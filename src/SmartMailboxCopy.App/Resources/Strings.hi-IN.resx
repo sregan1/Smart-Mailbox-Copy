@@ -370,4 +370,27 @@
   <data name="Set_ThemeSystem" xml:space="preserve"><value>Windows के समान</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>लाइट</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>डार्क</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>हाँ</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>नहीं</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>ठीक है</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>केवल उन मेलबॉक्स को दोबारा आज़माएँ जिन्हें देखना ज़रूरी है</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>Excel रिपोर्ट खोलें</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>इस माइग्रेशन को सहेजें…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>सहेजा हुआ माइग्रेशन खोलें…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>हाइलाइट की गई पंक्तियाँ चुनें</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>अनुमति सूची कॉपी करें</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>कनेक्शन जाँचें</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>कनेक्ट हो रहा है…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>कनेक्ट हो गया। दी गई एप्लिकेशन अनुमतियाँ: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>पहले क्लाइंट सीक्रेट दर्ज करके सहेजें, फिर जाँच करें।</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>पहले मान्य टेनेंट ID और एप्लिकेशन (क्लाइंट) ID दर्ज करें।</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy माइग्रेशन (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>इस माइग्रेशन को सहेजें</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>सहेजा हुआ माइग्रेशन खोलें</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>माइग्रेशन लोड हो गया: विकल्प सेट हैं। स्रोत और लक्ष्य से कनेक्ट करें, और सहेजे गए मेलबॉक्स और मिलान भर जाएँगे।</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>सहेजा गया। उन्हीं मेलबॉक्स, मिलान और विकल्पों के साथ आगे बढ़ने के लिए इसे बाद में स्वागत स्क्रीन से खोलें। इसमें मेलबॉक्स पते हैं, लेकिन कोई सीक्रेट नहीं।</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>वह फ़ाइल नहीं खोली जा सकी</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>सहेजे गए मेलबॉक्स में से {0} स्रोत टेनेंट की सूची में नहीं हैं और छोड़ दिए गए।</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>केवल उन {0} मेलबॉक्स को दोबारा आज़माया जा रहा है जो पिछली बार ठीक से पूरे नहीं हुए। बाकी जैसे हैं वैसे रहेंगे।</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>Excel रिपोर्ट नहीं लिखी जा सकी: {0}</value></data>
 </root>

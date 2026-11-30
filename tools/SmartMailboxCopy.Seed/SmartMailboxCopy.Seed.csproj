@@ -11,6 +11,12 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Identity.Client" Version="4.61.3" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The same remembered-sign-in helper the copy engine uses (tenant allowlist, DPAPI-encrypted cache), shared as source. -->
+    <Compile Include="..\..\src\SmartMailboxCopy.Core\SignInCache.cs" Link="SignInCache.cs" />
   </ItemGroup>
 
 </Project>

@@ -370,4 +370,27 @@ Detta glömmer den bara här. Appregistreringen i Microsoft Entra påverkas inte
   <data name="Set_ThemeSystem" xml:space="preserve"><value>Samma som Windows</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>Ljust</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>Mörkt</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>Ja</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>Nej</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>Försök igen endast med postlådor som behöver ses över</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>Öppna Excel-rapport</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>Spara den här migreringen…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>Öppna en sparad migrering…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Markera framhävda rader</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>Kopiera behörighetslista</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>Testa anslutning</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>Ansluter…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>Ansluten. Beviljade programbehörigheter: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Ange och spara först en klienthemlighet och testa sedan.</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>Ange först ett giltigt klientorganisations-ID och program-ID (klient-ID).</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy-migrering (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>Spara den här migreringen</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>Öppna en sparad migrering</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>Migreringen har lästs in: alternativen är angivna. Anslut till källan och målet så fylls de postlådor och matchningar du sparade i.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Sparat. Öppna den senare från välkomstskärmen för att fortsätta med samma postlådor, matchningar och alternativ. Den innehåller postlådeadresser men inga hemligheter.</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>Filen kunde inte öppnas</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>{0} av de sparade postlådorna finns inte i källklientens lista och utelämnades.</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>Försöker igen endast med de {0} postlådor som inte slutfördes felfritt förra gången. De andra lämnas som de är.</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>Excel-rapporten kunde inte skrivas: {0}</value></data>
 </root>

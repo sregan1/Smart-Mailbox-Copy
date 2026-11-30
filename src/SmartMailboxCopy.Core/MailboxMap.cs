@@ -29,7 +29,7 @@ public static class MailboxMap
         File.WriteAllLines(path, new[] { "source,target" }.Concat(rows.Select(r => $"{r.Source},{r.Target}")));
 
     /// <summary>Problems that must be fixed before a run. Empty means the map is usable.</summary>
-    public static List<string> Validate(IReadOnlyList<MapRow> rows, bool sameTenant, Func<string, bool> isProtected)
+    public static List<string> Validate(IReadOnlyList<MapRow> rows, Func<string, bool> isProtected)
     {
         var problems = new List<string>();
         if (rows.Count == 0) problems.Add("The map has no mailboxes.");
@@ -38,7 +38,8 @@ public static class MailboxMap
             var r = rows[i]; var n = i + 1;
             if (!r.Source.Contains('@')) problems.Add($"Row {n}: the source is not an email address.");
             if (!r.Target.Contains('@')) problems.Add($"Row {n}: the target is not an email address.");
-            if (sameTenant && string.Equals(r.Source, r.Target, StringComparison.OrdinalIgnoreCase)) problems.Add($"Row {n}: the source and target are the same mailbox.");
+            // an address belongs to one mailbox wherever it is typed, so this is checked whether the tenants look the same or not
+            if (string.Equals(r.Source, r.Target, StringComparison.OrdinalIgnoreCase)) problems.Add($"Row {n}: the source and target are the same mailbox.");
             if (isProtected(r.Target)) problems.Add($"Row {n}: the target is a protected mailbox.");
         }
         foreach (var g in rows.GroupBy(r => r.Source, StringComparer.OrdinalIgnoreCase).Where(g => g.Count() > 1)) problems.Add($"{g.Count()} rows have the same source ({g.Key}).");

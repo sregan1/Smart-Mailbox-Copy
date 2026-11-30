@@ -54,6 +54,9 @@ public sealed class AppRegistrationStore
     /// <summary>Mailboxes the tool must never write to, even if they are mapped as a target by mistake.</summary>
     public List<string> ProtectedMailboxes { get; set; } = new();
     public string LastContainer { get; set; } = "";
+    /// <summary>The registrations last used as source and target, as "tenantId|clientId", so the next start picks them again.</summary>
+    public string LastSource { get; set; } = "";
+    public string LastTarget { get; set; } = "";
     /// <summary>Additional calendars and contact folders to leave out by name (for example a subscribed holiday calendar).</summary>
     public List<string> LeaveOutCalendars { get; set; } = new();
     /// <summary>Display language as a culture code such as de-DE; empty follows the Windows display language. Applied at startup.</summary>
@@ -75,6 +78,12 @@ public sealed class AppRegistrationStore
         File.WriteAllText(tmp, JsonSerializer.Serialize(this, Json));   // write then move: a crash cannot leave a half-written file
         File.Move(tmp, FilePath, true);
     }
+
+    public static string KeyOf(AppRegistration? r) => r == null ? "" : r.TenantId.Trim() + "|" + r.ClientId.Trim();
+
+    /// <summary>The registration saved under a "tenantId|clientId" key, or null.</summary>
+    public AppRegistration? FindByKey(string key) =>
+        key.Split('|') is { Length: 2 } p ? Find(p[0], p[1]) : null;
 
     public AppRegistration? Find(string tenantId, string clientId) =>
         Registrations.FirstOrDefault(r => string.Equals(r.TenantId.Trim(), tenantId.Trim(), StringComparison.OrdinalIgnoreCase)

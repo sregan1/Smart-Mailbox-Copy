@@ -65,7 +65,7 @@ A nine-step wizard with a short explanation on every screen:
 | **Options** | Choose where the mail goes, whether to copy calendar events and contacts, and any limits |
 | **Review** | See the plan, a size and time estimate, and warnings |
 | **Copy** | Watch overall progress with time remaining; stop and resume at any time |
-| **Results** | Totals, a mailbox-by-mailbox table, what to do next, and CSV exports |
+| **Results** | Totals, a mailbox-by-mailbox table, what to do next, an Excel report and CSV exports; retry just the mailboxes that need a look |
 
 **Where the mail goes:**
 
@@ -79,10 +79,14 @@ A nine-step wizard with a short explanation on every screen:
 - **Limit what is copied (optional)** — leave out folders (with their subfolders), copy only mail created on or after a date, or skip messages over a size. Everything is copied unless you say otherwise
 - **Duplicate-safe re-runs** — mail already in the target (same internet message id) is skipped, and a resume journal remembers finished items, so an interrupted copy continues where it left off
 - **Field-by-field verification** — every copied message can be compared with its source afterward: dates, read state, flags, categories, importance, attachments, recipients and more
-- **Size and time estimate** before you start, an overall progress bar with time remaining while it runs, and a **Stop** button
-- **Results screen** with a results CSV, a per-item list (copied, skipped, failed, by item id), and the full log. Notes can be selected and copied
+- **Size and time estimate** before you start, an overall progress bar with time remaining while it runs, and a **Stop** button that works in every phase
+- **Faster, and gentle on Microsoft 365** — several items are copied and compared at once, and when Microsoft throttles the copy it pauses, slows down, and speeds up again when the throttling stops. Dropped connections and server errors are retried
+- **Excel results report** — written at the end of every copy: a summary with the settings used, one row per mailbox, one per folder, everything that needs a look (failed items by id, differing counts), and what was left out. It lists addresses and folder names but never mail content
+- **Results screen** with the Excel report, a results CSV, a per-item list (copied, skipped, failed, by item id), and the full log. Notes can be selected and copied. **Retry only mailboxes that need a look** runs just those again
+- **Save and reopen a migration** — the registrations, mailbox matches and every option in one `.smcmigration` file (no secrets)
+- **Outbox is never copied**, because unsent mail landing in a live Outbox could be sent by Outlook
 - **Looks like the rest of the Smart Copy family** — a blue app bar, a step bar across the top, and light and dark themes. **Settings** in the app bar also switches the display language: 30 languages, including right-to-left layout for Arabic and Hebrew. The translations are machine-assisted and not yet reviewed by native speakers; logs and CSV files stay in English
-- **Saved app registrations** with each client secret encrypted for your Windows user (DPAPI), and a permission check that shows ✓ or ✗ for every permission the app needs
+- **Saved app registrations** with each client secret encrypted for your Windows user (DPAPI), a **Test connection** button, and a permission check that shows ✓ or ✗ for every permission the app needs (with a button that copies the permission list)
 - **Command line** for scripting: `copy`, `copy-tree`, `list-mailboxes` and `copy-batch`. Run it with no arguments for all options
 
 **Not covered by this tool:** in-place archive, group and public-folder mailboxes (not in Microsoft's general release of the API yet), tasks, notes and journal folders, and Exchange settings such as mail rules and mailbox permissions. The [user guide](USER-GUIDE.md#12-other-things-to-migrate) has a checklist for moving those separately.
@@ -153,7 +157,7 @@ Open **App registrations…** in the wizard, choose **Add**, and enter the name,
 
 - **App registrations** — saved per Windows user in `%APPDATA%\SmartMailboxCopy\registrations.json`. Each client secret is encrypted for your Windows user and cannot be read on another PC or account. Secrets never appear in logs or reports.
 - **Everything else** — chosen in the wizard each run. The last container folder name and your *never write to* list are remembered.
-- **Run files** — under `%LOCALAPPDATA%\SmartMailboxCopy`: `logs\` (full log, errors-only log, and a per-item CSV), `reports\` (a readable summary and a per-mailbox results CSV) and `journals\` (the resume journal). The logs and the item list never contain subjects, sender names, folder names or attachment names, only opaque ids and folder positions.
+- **Run files** — under `%LOCALAPPDATA%\SmartMailboxCopy`: `logs\` (full log, errors-only log, and a per-item CSV), `reports\` (the Excel report, a readable summary and a per-mailbox results CSV) and `journals\` (the resume journal). The logs and the item list never contain subjects, sender names, folder names or attachment names, only opaque ids and folder positions. The Excel report lists addresses and folder names so it can be handed over, but never mail content.
 - **Command line** — reads `smartmailboxcopy.config.json` (copy `smartmailboxcopy.config.sample.json` and fill it in; it holds secrets and is ignored by git). Example:
 
 ```
@@ -181,7 +185,8 @@ See the [user guide](USER-GUIDE.md#6-copy-modes--detailed-reference) for filters
 
 - Every request is checked against a guard before it is sent. The source side is read-only (plus the export call, which only reads); the target side may only create folders under the destination, create an import session, and read back what the run created. It never deletes.
 - A target on the *never write to* list is refused.
-- Logs and reports hide addresses and secrets and never print subjects, sender names, folder names or attachment names.
+- Logs and the readable reports hide addresses and secrets and never print subjects, sender names, folder names or attachment names. The Excel report names mailboxes and folders (it is for you to hand over) but never contains mail content.
+- The Outbox is never copied.
 
 ---
 
@@ -214,7 +219,7 @@ Merging into a non-empty folder is refused by default. Tick **Allow target folde
 The journal and the duplicate check found everything already copied. That is the intended behavior. If you emptied the target on purpose, tick **Start over** under Advanced.
 
 **"HTTP 429 / waiting, then retrying" in the log**
-Microsoft is throttling. The tool waits and retries automatically; large copies may simply take longer.
+Microsoft is throttling. The tool pauses all requests for the time Microsoft asks, copies fewer items at once, retries, and speeds up again when the throttling stops. Large copies may simply take longer.
 
 **A mailbox shows "Needs a look"**
 Open the **Notes** column on the Results screen and the item list for the failed item ids. Fix the cause and run again; finished items are not copied twice.
@@ -235,7 +240,7 @@ Microsoft Graph is called directly over HTTPS; there is no Graph SDK dependency.
 
 Originally created and released in November 2026 by Sean Regan.
 
-This is the first release. Please [report issues](https://github.com/sregan1/Smart-Mailbox-Copy/issues); attaching the errors log from `%LOCALAPPDATA%\SmartMailboxCopy\logs` helps, and it contains no mail content.
+See the [changelog](CHANGELOG.md) for what changed in each release. Please [report issues](https://github.com/sregan1/Smart-Mailbox-Copy/issues); attaching the errors log from `%LOCALAPPDATA%\SmartMailboxCopy\logs` helps, and it contains no mail content.
 
 Copyright (c) 2026 Vivity, Inc.
 

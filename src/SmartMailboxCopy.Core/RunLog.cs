@@ -51,16 +51,27 @@ public sealed class RunLog
     public int Warnings => _warnings;
     public int Errors => _errors;
 
+    private readonly HashSet<string> _hiddenSet = new(StringComparer.OrdinalIgnoreCase);
+    private Regex? _hiddenRegex;   // rebuilt lazily when the hidden values change
+
+    /// <summary>Values (addresses, secrets) replaced by "&lt;hidden&gt;" in every output. Repeats are ignored.</summary>
     public void Hide(params string?[] values)
     {
-        foreach (var v in values)
-            if (!string.IsNullOrWhiteSpace(v) && v.Length > 3) lock (_lock) _hidden.Add(v);
+        lock (_lock)
+            foreach (var v in values)
+                if (!string.IsNullOrWhiteSpace(v) && v.Length > 3 && _hiddenSet.Add(v)) { _hidden.Add(v); _hiddenRegex = null; }
     }
 
+    /// <summary>One pass over the text however many values are hidden (a big batch hides two addresses per mailbox). Longest values first, so a short one cannot cut a longer one in half.</summary>
     public string Clean(string text)
     {
-        lock (_lock) foreach (var h in _hidden) text = text.Replace(h, "<hidden>", StringComparison.OrdinalIgnoreCase);
-        return text;
+        Regex? rx;
+        lock (_lock)
+        {
+            if (_hidden.Count == 0) return text;
+            rx = _hiddenRegex ??= new Regex(string.Join("|", _hidden.OrderByDescending(h => h.Length).Select(Regex.Escape)), RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+        }
+        return rx.Replace(text, "<hidden>");
     }
 
     /// <summary>Removes folder names from request URLs (they appear in $filter values).</summary>
@@ -97,13 +108,21 @@ public sealed class RunLog
             }
             try
             {
-                File.AppendAllText(FullLogPath, line + Environment.NewLine + (detail == "" ? "" : detail + Environment.NewLine));
-                if (level >= LogLevel.Warn) File.AppendAllText(ErrorLogPath, line + Environment.NewLine + (detail == "" ? "" : detail + Environment.NewLine));
+                var full = line + Environment.NewLine + (detail == "" ? "" : detail + Environment.NewLine);
+                (_fullWriter ??= OpenWriter(FullLogPath)).Write(full);
+                if (level >= LogLevel.Warn) (_errorWriter ??= OpenWriter(ErrorLogPath)).Write(full);
             }
             catch { /* logging must never stop a copy */ }
         }
-        try { Entry?.Invoke(level, detail == "" ? text : text + Environment.NewLine + detail); } catch { /* a UI problem must never stop a copy */ }
+        // The trace of every request (Debug) goes to the file only: a screen only needs Info and above, and a UI queue full of trace lines pushes the real ones out.
+        if (level >= LogLevel.Info)
+            try { Entry?.Invoke(level, detail == "" ? text : text + Environment.NewLine + detail); } catch { /* a UI problem must never stop a copy */ }
     }
+
+    // The log files stay open between lines (flushed after each one, so a crash loses nothing) instead of being reopened for every line.
+    private StreamWriter? _fullWriter, _errorWriter;
+    private static StreamWriter OpenWriter(string path) =>
+        new(new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite), new UTF8Encoding(false)) { AutoFlush = true };
 
     /// <summary>Appends one row to the item list. Cheap (one small write), and flushed at once so a crash loses nothing.</summary>
     public void Item(string folder, string itemId, string result, string detail = "")
@@ -127,7 +146,8 @@ public sealed class RunLog
 
     public string SaveReport()
     {
-        lock (_lock) { _items?.Dispose(); _items = null; }   // release the item list so it can be opened freely
+        // release the files so they can be opened freely (a later line simply reopens its file)
+        lock (_lock) { _items?.Dispose(); _items = null; _fullWriter?.Dispose(); _fullWriter = null; _errorWriter?.Dispose(); _errorWriter = null; }
         var path = Path.Combine(_root, "reports", $"copy-{_stamp}.md");
         lock (_lock) File.WriteAllText(path, _report.ToString());
         return path;

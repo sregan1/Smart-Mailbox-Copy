@@ -4,6 +4,46 @@ All notable changes to Smart Mailbox Copy are documented here.
 
 ---
 
+## 1.2.0 — 2026-11-30
+
+### Added
+
+- **The new screens and messages are translated** into all 29 other display languages (machine-assisted and not reviewed by native speakers, like the rest). The Yes, No and OK buttons of the new message boxes are translated too.
+
+- **Excel results report** — written at the end of every copy (wizard, `copy-tree` and `copy-batch`) to `%LOCALAPPDATA%\SmartMailboxCopy\reports\migration-report-*.xlsx`, and opened from the Results screen. Sheets: Summary (result, totals, comparison, the settings used), Mailboxes, Folders (per folder: source items, copied, already there, failed, items in target), Needs a look (failed items by opaque id, folders whose counts differ, mailboxes that failed or were not run) and Left out. It holds addresses and folder names but never mail content.
+- **`--exclude-folder-names`** on the command line (`copy-tree`, `copy-batch`) — leave out top-level folders by exact name, with everything under them.
+- **Retry only mailboxes that need a look** on the Results screen: the clean ones are not read or compared again.
+- **Save and open a migration** — the registrations, mailbox matches and every option in a `.smcmigration` file (no secrets). Open it from the Welcome screen.
+- **Test connection** in the App registrations dialog, a **Copy permission list** button on the Source and Target steps, **Tick highlighted rows** (and Space) on the Choose mailboxes step, and the last registrations used are chosen again at the next start.
+- Folder names (not just positions) in the live folder detail. Logs still never contain them.
+
+### Changed
+
+- **Faster at scale** — imports run four at a time per mailbox and the field-by-field comparison four messages at a time; the request guards look ids up in a hash set instead of scanning them; hidden addresses are replaced in one pass; log and journal files stay open instead of being reopened for every line; target folder lists are read once per parent.
+- **Adapts to throttling** — when Microsoft answers 429 or 503, every request pauses until its `Retry-After` has passed, the number of requests in flight is halved (once per burst, never below 1), and it climbs back one step after 30 clean responses, up to 4. The log says when it slows down and speeds up.
+- Export batches are also capped at about 50 MB, so a run of large attachments cannot exhaust memory.
+- Message boxes follow the theme (dark mode) and their buttons are translated.
+- Starting a copy while the estimate is still running now cancels the estimate instead of waiting for it; the estimate is kept when nothing has changed.
+- The log follows new lines only while it is scrolled to the bottom.
+- Registrations and Settings are unavailable while a copy runs.
+- The App registrations dialog is taller, so **Test connection** is visible without scrolling. The user guide and README describe all of the above; the screenshots were re-rendered.
+
+### Fixed
+
+- The field-by-field comparison no longer reports contacts, events and tasks that sit in a mail folder (Deleted Items often holds some) as missing copies: they are counted and reconciled, and said so in the log. Found by the first live merge test.
+- After a lost resume journal, a re-run into a container folder no longer copies a second time the contacts, events and tasks that sit in a mail folder (such as Deleted Items). The duplicate check works by internet message id, which those items do not have, so they are now left out when the container folder already holds items from an earlier run. (When merging into the real folders they cannot be told apart from the person's own items.) Found by the new test suite.
+- A dropped connection, DNS failure, timeout or HTTP 500/502 no longer ends the whole mailbox: the request is retried with a wait, and a `Retry-After` given as a date is honored.
+- A target typed as its mail address (when that differs from its sign-in name) failed at run time with "signed in as a different account"; it is now converted to the sign-in name first.
+- Stop now works during verification, reconcile and folder discovery, not only while importing. Closing the window during a copy stops it, saves the results, report and log, and then closes.
+- The Stop button stayed disabled after "Run again".
+- The Debug request trace no longer floods the live log and pushes real lines out.
+- An import URL that expires early is replaced and the item retried once instead of being marked failed.
+- Unsent mail in the Outbox is never copied (it could be sent by Outlook if it landed in a live Outbox).
+- Error messages no longer tell wizard users to pass command-line flags; the 403 check no longer fires on a number inside an ID; the same-mailbox check no longer depends on how the two tenants are written; addresses with unusual characters no longer break request URLs.
+- Ticking a mailbox takes one click instead of two.
+
+---
+
 ## 1.1.0 — 2026-11-25
 
 ### Added

@@ -370,4 +370,27 @@
   <data name="Set_ThemeSystem" xml:space="preserve"><value>與 Windows 相同</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>淺色</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>深色</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>是</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>否</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>確定</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>僅重試需要檢視的信箱</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>開啟 Excel 報告</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>儲存此移轉…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>開啟已儲存的移轉…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>勾選醒目提示的列</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>複製權限清單</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>測試連線</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>正在連線…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>已連線。已授與的應用程式權限:{0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>請先輸入並儲存用戶端密碼,然後再測試。</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>請先輸入有效的租用戶識別碼和應用程式 (用戶端) 識別碼。</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy 移轉 (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>儲存此移轉</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>開啟已儲存的移轉</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>已載入移轉:選項已設定。連線到來源與目標後,您儲存的信箱與比對項目將會自動填入。</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>已儲存。稍後可從歡迎畫面開啟,以使用相同的信箱、比對項目和選項繼續。其中包含信箱位址,但不包含祕密。</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>無法開啟該檔案</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>已儲存的信箱中有 {0} 個不在來源租用戶清單中,已被排除。</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>僅重試上次未順利完成的 {0} 個信箱。其他信箱保持不變。</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>無法寫入 Excel 報告:{0}</value></data>
 </root>

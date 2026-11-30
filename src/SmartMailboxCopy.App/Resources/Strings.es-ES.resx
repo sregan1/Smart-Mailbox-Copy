@@ -370,4 +370,27 @@ Esto solo lo olvida aquí. El registro de aplicaciones de Microsoft Entra no se 
   <data name="Set_ThemeSystem" xml:space="preserve"><value>Igual que Windows</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>Claro</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>Oscuro</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>Sí</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>No</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>Aceptar</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>Reintentar solo los buzones que requieren revisión</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>Abrir informe de Excel</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>Guardar esta migración…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>Abrir una migración guardada…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Marcar las filas resaltadas</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>Copiar lista de permisos</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>Probar conexión</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>Conectando…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>Conectado. Permisos de aplicación concedidos: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Primero escriba y guarde un secreto de cliente y luego pruebe.</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>Primero escriba un id. de inquilino y un id. de aplicación (cliente) válidos.</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Migración de Smart Mailbox Copy (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>Guardar esta migración</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>Abrir una migración guardada</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>Migración cargada: las opciones están establecidas. Conéctese al origen y al destino y se rellenarán los buzones y las coincidencias guardados.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Guardado. Ábrala más tarde desde la pantalla de bienvenida para continuar con los mismos buzones, coincidencias y opciones. Contiene direcciones de buzón, pero ningún secreto.</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>No se pudo abrir ese archivo</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>{0} de los buzones guardados no están en la lista del inquilino de origen y se omitieron.</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>Se reintentan solo los {0} buzones que no terminaron correctamente la última vez. Los demás se dejan como están.</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>No se pudo escribir el informe de Excel: {0}</value></data>
 </root>

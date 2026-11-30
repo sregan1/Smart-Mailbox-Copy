@@ -370,4 +370,27 @@ Dette glemmer den bare her. Appregistreringen i Microsoft Entra berøres ikke.</
   <data name="Set_ThemeSystem" xml:space="preserve"><value>Samme som Windows</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>Lyst</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>Mørkt</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>Ja</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>Nei</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>Prøv på nytt bare postbokser som må sjekkes</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>Åpne Excel-rapport</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>Lagre denne migreringen…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>Åpne en lagret migrering…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Merk uthevede rader</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>Kopier tillatelsesliste</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>Test tilkobling</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>Kobler til…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>Tilkoblet. Innvilgede programtillatelser: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Skriv inn og lagre en klienthemmelighet først, og test deretter.</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>Skriv inn en gyldig leietaker-ID og program-ID (klient-ID) først.</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy-migrering (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>Lagre denne migreringen</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>Åpne en lagret migrering</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>Migrering lastet inn: alternativene er satt. Koble til kilden og målet, så fylles de lagrede postboksene og samsvarene inn.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Lagret. Åpne den senere fra velkomstskjermen for å fortsette med de samme postboksene, samsvarene og alternativene. Den inneholder postboksadresser, men ingen hemmeligheter.</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>Filen kunne ikke åpnes</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>{0} av de lagrede postboksene finnes ikke i kildeleietakerens liste og ble utelatt.</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>Prøver på nytt bare de {0} postboksene som ikke ble fullført uten problemer forrige gang. De andre blir som de er.</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>Excel-rapporten kunne ikke skrives: {0}</value></data>
 </root>

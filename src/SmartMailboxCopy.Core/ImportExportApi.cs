@@ -84,10 +84,11 @@ internal static class ImportExportApi
         return new ImportSession { Url = url, ExpiresUtc = json.GetProperty("expirationDateTime").GetDateTime().ToUniversalTime() };
     }
 
-    public static async Task<(bool Ok, string Detail)> ImportAsync(GraphHttp http, ImportSession session, string adminFolderId, string data)
+    /// <summary>Status is the HTTP status; 401 or 403 usually means the import URL expired and a new session is needed.</summary>
+    public static async Task<(bool Ok, string Detail, int Status)> ImportAsync(GraphHttp http, ImportSession session, string adminFolderId, string data)
     {
         var content = new StringContent(JsonSerializer.Serialize(new { FolderId = adminFolderId, Mode = "create", Data = data }), Encoding.UTF8, "application/json");
         var (status, body) = await http.SendAsync(null, HttpMethod.Post, session.Url, content);   // no Authorization header, by design
-        return (status == 200, status == 200 ? "" : $"{status}: {GraphHttp.Truncate(body, 300)}");
+        return (status == 200, status == 200 ? "" : $"{status}: {GraphHttp.Truncate(body, 300)}", status);
     }
 }

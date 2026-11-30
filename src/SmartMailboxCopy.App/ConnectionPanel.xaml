@@ -26,6 +26,7 @@
                     <TextBlock Text="{loc:Loc Conn_PermsTitle}" Style="{StaticResource CardHeader}"/>
                     <TextBlock x:Name="PermissionsIntro" Style="{StaticResource Note}" Margin="0,3,0,8"/>
                     <TextBlock x:Name="PermissionsText" FontFamily="Consolas" FontSize="12" TextWrapping="Wrap"/>
+                    <Button Content="{loc:Loc Conn_CopyPerms}" Click="CopyPerms_Click" HorizontalAlignment="Left" Margin="0,10,0,0"/>
                 </StackPanel>
             </Border>
 

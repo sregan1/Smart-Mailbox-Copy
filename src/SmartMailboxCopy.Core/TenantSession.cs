@@ -21,7 +21,7 @@ public sealed class TenantSession
     public string MailboxId { get; set; } = "";
     public bool AppOnly => _capp != null;
     /// <summary>"/me" for a signed-in user, "/users/{address}" for app-only.</summary>
-    public string Me => AppOnly ? $"/users/{Upn}" : "/me";
+    public string Me => AppOnly ? $"/users/{Uri.EscapeDataString(Upn).Replace("%40", "@")}" : "/me";   // '@' stays as is; '#', an apostrophe or a space in an address would otherwise break the URL
     public Func<HttpMethod, string, bool>? Allowed { get; set; }
 
     private readonly IPublicClientApplication? _app;
@@ -33,15 +33,23 @@ public sealed class TenantSession
     private IAccount? _account;
     private readonly SemaphoreSlim _gate = new(1, 1);
 
-    public TenantSession(SessionRole role, SideConfig cfg, bool appOnly, RunLog log)
+    private readonly bool _remember;
+    private readonly string _tenantId;
+
+    /// <param name="rememberSignIn">Keep the interactive sign-in between runs (encrypted for this Windows user). The caller decides with
+    /// <see cref="CopyConfig.MayRememberSignIn"/>, which allows it only for tenants listed in rememberSignInTenants. Ignored for app-only.</param>
+    public TenantSession(SessionRole role, SideConfig cfg, bool appOnly, RunLog log, bool rememberSignIn = false)
     {
-        Role = role; Upn = cfg.Upn; _log = log;
+        Role = role; Upn = cfg.Upn; _log = log; _tenantId = cfg.Tenant;
         _scopes = (role == SessionRole.Source ? SourceScopes : TargetScopes).Select(s => "https://graph.microsoft.com/" + s).ToArray();
         var authority = $"https://login.microsoftonline.com/{cfg.Tenant}";
         if (appOnly)
             _capp = ConfidentialClientApplicationBuilder.Create(cfg.AppClientId).WithClientSecret(cfg.ClientSecret).WithAuthority(authority).Build();
         else
+        {
             _app = PublicClientApplicationBuilder.Create(cfg.ClientId).WithAuthority(authority).WithRedirectUri("http://localhost").Build();
+            if (rememberSignIn) { _remember = true; SignInCache.Attach(_app, cfg.Tenant, cfg.ClientId); }
+        }
     }
 
     /// <summary>
@@ -69,12 +77,24 @@ public sealed class TenantSession
         await _gate.WaitAsync();
         try
         {
+            var who = Role == SessionRole.Source ? "SOURCE" : "TARGET";
+            var fromCache = false;
+            if (_account == null && _remember)
+            {
+                // a sign-in remembered from an earlier run: only for this exact account in this exact tenant
+                _account = await SignInCache.FindAccountAsync(_app!, Upn, _tenantId);
+                fromCache = _account != null;
+            }
             if (_account != null)
             {
-                try { return (await _app!.AcquireTokenSilent(_scopes, _account).ExecuteAsync()).AccessToken; }
-                catch (MsalUiRequiredException) { }
+                try
+                {
+                    var t = (await _app!.AcquireTokenSilent(_scopes, _account).ExecuteAsync()).AccessToken;
+                    if (fromCache) _log.Info($">>> using the remembered sign-in: {who} (@{Domain}).");
+                    return t;
+                }
+                catch (MsalUiRequiredException) { if (fromCache) _log.Info($"The remembered {who} sign-in has expired or needs consent: signing in again."); _account = null; }
             }
-            var who = Role == SessionRole.Source ? "SOURCE" : "TARGET";
             // Four attempts, each opening a fresh browser tab: the newest tab is the one that counts.
             for (var attempt = 1; attempt <= Attempts; attempt++)
             {
@@ -84,7 +104,15 @@ public sealed class TenantSession
                 {
                     var r = await _app!.AcquireTokenInteractive(_scopes).WithLoginHint(Upn).ExecuteAsync(cts.Token);
                     if (!string.Equals(r.Account.Username, Upn, StringComparison.OrdinalIgnoreCase))
+                    {
+                        if (_remember) await _app.RemoveAsync(r.Account);   // never keep a sign-in for the wrong account
                         throw new InvalidOperationException($"The {who} sign-in used a different account than the one configured. Stopping so nothing is read or written with the wrong account.");
+                    }
+                    if (_remember && !string.Equals(r.Account.HomeAccountId?.TenantId, _tenantId, StringComparison.OrdinalIgnoreCase))
+                    {
+                        await _app.RemoveAsync(r.Account);   // an account from another home tenant is never kept
+                        throw new InvalidOperationException($"The {who} sign-in is from a different tenant than the configured one. Stopping.");
+                    }
                     _account = r.Account;
                     _log.Info($">>> signed in: {who} (@{Domain}).");
                     return r.AccessToken;

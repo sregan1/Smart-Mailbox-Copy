@@ -11,7 +11,6 @@
   "seedClientId": "<client ID of an app registration in that tenant with Mail.ReadWrite>",
   "seedUpn": "<address of the throwaway test account; never a real mailbox>",
   "protectedMailboxes": [ "<addresses of real mailboxes that must never be written to>" ],
-
   "sourceAppClientId": "<only for --app-only, and only if it differs from sourceClientId: client ID of the app-only registration in the source tenant>",
   "sourceClientSecret": "<only for --app-only: its client secret (the Value, not the secret ID)>",
   "targetAppClientId": "<only for --app-only, and only if it differs from targetClientId: client ID of the app-only registration in the target tenant>",

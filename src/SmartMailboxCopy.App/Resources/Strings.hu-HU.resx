@@ -370,4 +370,27 @@ Ezzel csak itt felejti el. A Microsoft Entrában lévő alkalmazásregisztráci�
   <data name="Set_ThemeSystem" xml:space="preserve"><value>Megegyezik a Windows beállításával</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>Világos</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>Sötét</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>Igen</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>Nem</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>Csak az ellenőrzést igénylő postaládák újrapróbálása</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>Excel-jelentés megnyitása</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>Migráció mentése…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>Mentett migráció megnyitása…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Kiemelt sorok kijelölése</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>Engedélylista másolása</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>Kapcsolat tesztelése</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>Csatlakozás…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>Csatlakozva. Megadott alkalmazásengedélyek: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Először adjon meg és mentsen el egy ügyfélkulcsot, majd tesztelje.</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>Először adjon meg érvényes bérlőazonosítót és alkalmazás- (ügyfél-) azonosítót.</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy migráció (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>Migráció mentése</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>Mentett migráció megnyitása</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>Migráció betöltve: a beállítások megvannak. Csatlakozzon a forráshoz és a célhoz, és a mentett postaládák és párosítások kitöltődnek.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Mentve. Később megnyithatja az Üdvözlőképernyőn, hogy ugyanazokkal a postaládákkal, párosításokkal és beállításokkal folytassa. E-mail-címeket tartalmaz, titkos adatokat nem.</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>A fájlt nem sikerült megnyitni</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>A mentett postaládák közül {0} nem szerepel a forrásbérlő listájában, ezért kimaradt.</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>Csak azt a {0} postaládát próbálja újra, amely legutóbb nem fejeződött be hibátlanul. A többi változatlan marad.</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>Az Excel-jelentést nem sikerült megírni: {0}</value></data>
 </root>

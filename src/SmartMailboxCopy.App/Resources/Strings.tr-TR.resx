@@ -370,4 +370,27 @@ Bu yalnızca burada unutulmasını sağlar. Microsoft Entra'daki uygulama kaydı
   <data name="Set_ThemeSystem" xml:space="preserve"><value>Windows ile aynı</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>Açık</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>Koyu</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>Evet</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>Hayır</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>Tamam</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>Yalnızca göz atılması gereken posta kutularını yeniden dene</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>Excel raporunu aç</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>Bu geçişi kaydet…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>Kaydedilmiş bir geçişi aç…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Vurgulanan satırları işaretle</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>İzin listesini kopyala</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>Bağlantıyı sına</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>Bağlanıyor…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>Bağlandı. Verilen uygulama izinleri: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Önce bir istemci gizli anahtarı girip kaydedin, sonra sınayın.</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>Önce geçerli bir kiracı kimliği ve uygulama (istemci) kimliği girin.</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy geçişi (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>Bu geçişi kaydet</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>Kaydedilmiş bir geçişi aç</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>Geçiş yüklendi: seçenekler ayarlandı. Kaynağa ve hedefe bağlanın; kaydettiğiniz posta kutuları ve eşleşmeler doldurulur.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Kaydedildi. Aynı posta kutuları, eşleşmeler ve seçeneklerle devam etmek için daha sonra Karşılama ekranından açın. Posta kutusu adresleri içerir, ancak gizli anahtar içermez.</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>Bu dosya açılamadı</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>Kaydedilen posta kutularından {0} tanesi kaynak kiracı listesinde yok ve dışarıda bırakıldı.</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>Yalnızca geçen sefer temiz bitmeyen {0} posta kutusu yeniden deneniyor. Diğerlerine dokunulmuyor.</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>Excel raporu yazılamadı: {0}</value></data>
 </root>

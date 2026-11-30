@@ -33,7 +33,7 @@ public sealed class BatchCopier
 
     public async Task<BatchOutcome> RunAsync(CancellationToken ct = default)
     {
-        var problems = MailboxMap.Validate(_rows, _cfg.Source.Tenant.Equals(_cfg.Target.Tenant, StringComparison.OrdinalIgnoreCase), _cfg.IsProtected);
+        var problems = MailboxMap.Validate(_rows, _cfg.IsProtected);
         if (problems.Count > 0) throw new InvalidOperationException("The mailbox map has problems:\n  " + string.Join("\n  ", problems));
 
         var results = new List<MailboxProgress>();
@@ -50,7 +50,7 @@ public sealed class BatchCopier
             _log.Context = n.ToString();
             _log.Info($"\n##### Mailbox {n} of {_rows.Count}");
             Report(results, new MailboxProgress(n, row, MailboxState.Running, null, "Copying…"), add: false);
-            var cfg = new CopyConfig(_cfg.Source with { Upn = row.Source }, _cfg.Target with { Upn = row.Target }, _cfg.Protected);
+            var cfg = new CopyConfig(_cfg.Source with { Upn = row.Source }, _cfg.Target with { Upn = row.Target }, _cfg.Protected, _cfg.RememberSignInTenants);
             var copier = new TreeCopier(cfg, _options(), _log);
             copier.PhaseChanged += p => Raise(() => PhaseChanged?.Invoke(n, p));
             copier.FoldersDiscovered += f => Raise(() => FoldersDiscovered?.Invoke(n, f));
@@ -59,11 +59,7 @@ public sealed class BatchCopier
             MailboxProgress done;
             try
             {
-                var o = await copier.RunAsync(ct);
-                var bad = o.Failed > 0 || o.CountMismatches > 0 || (o.Verification?.Different ?? 0) > 0 || (o.Verification?.Unpaired ?? 0) > 0;
-                done = new MailboxProgress(n, row, bad ? MailboxState.Problems : MailboxState.Done, o,
-                    bad ? $"{o.Imported} imported, {o.Failed} failed, {o.CountMismatches} folders with different counts" + (o.Verification is { } v ? $", {v.Different} messages differ, {v.Unpaired} not compared" : "")
-                        : $"{o.Imported} imported, {o.AlreadyDone} already done" + (o.Verification is { } vv ? $", {vv.Identical} of {vv.Paired} identical" : ""));
+                done = Summarize(n, row, await copier.RunAsync(ct));
             }
             catch (OperationCanceledException) { done = new MailboxProgress(n, row, MailboxState.Skipped, null, "Stopped. Run again to resume; finished items are remembered."); }
             catch (Exception ex)
@@ -75,6 +71,15 @@ public sealed class BatchCopier
         }
         _log.Info($"\nBatch finished: {results.Count(r => r.State == MailboxState.Done)} done, {results.Count(r => r.State == MailboxState.Problems)} with problems, {results.Count(r => r.State == MailboxState.Failed)} failed, {results.Count(r => r.State == MailboxState.Skipped)} not run, of {_rows.Count}.");
         return new BatchOutcome(results);
+    }
+
+    /// <summary>Turns one finished mailbox copy into its result line: clean, or "needs a look" when anything failed, differed or could not be compared.</summary>
+    public static MailboxProgress Summarize(int n, MapRow row, TreeOutcome o)
+    {
+        var bad = o.Failed > 0 || o.CountMismatches > 0 || (o.Verification?.Different ?? 0) > 0 || (o.Verification?.Unpaired ?? 0) > 0;
+        return new MailboxProgress(n, row, bad ? MailboxState.Problems : MailboxState.Done, o,
+            bad ? $"{o.Imported} imported, {o.Failed} failed, {o.CountMismatches} folders with different counts" + (o.Verification is { } v ? $", {v.Different} messages differ, {v.Unpaired} not compared" : "")
+                : $"{o.Imported} imported, {o.AlreadyDone} already done" + (o.Verification is { } vv ? $", {vv.Identical} of {vv.Paired} identical" : ""));
     }
 
     private void Report(List<MailboxProgress> results, MailboxProgress p, bool add)

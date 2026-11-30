@@ -27,7 +27,29 @@ public partial class RegistrationsDialog : Window
         Form.IsEnabled = RemoveButton.IsEnabled = r != null;
         NameBox.Text = r?.Name ?? ""; TenantBox.Text = r?.TenantId ?? ""; ClientBox.Text = r?.ClientId ?? "";
         SecretBox.Password = ""; SecretSaved.Visibility = r?.HasClientSecret == true ? Visibility.Visible : Visibility.Collapsed;
+        TestResult.Text = "";
         _loading = false;
+    }
+
+    /// <summary>Signs in with the selected registration (as typed so far, saved or not) and lists the application permissions it was granted. Changes nothing.</summary>
+    private async void Test_Click(object s, RoutedEventArgs e)
+    {
+        if (Current is not { } r) return;
+        void Say(string text, string brush) { TestResult.Text = text; TestResult.Foreground = ThemeManager.Brush(brush); }
+        if (!Guid.TryParse(r.TenantId, out _) || !Guid.TryParse(r.ClientId, out _)) { Say(Loc.T("Reg_TestNeedIds"), "DangerBrush"); return; }
+        var secret = r.GetClientSecret();
+        if (secret == null) { Say(Loc.T("Reg_TestNeedSecret"), "DangerBrush"); return; }
+        TestButton.IsEnabled = false; Say(Loc.T("Reg_Testing"), "TextTertiaryBrush");
+        try
+        {
+            var side = new SideConfig(r.TenantId, r.ClientId, "", r.ClientId, secret);
+            var log = new RunLog(); log.Hide(secret);
+            var dir = new MailboxDirectory(new CopyConfig(side, side), SessionRole.Source, true, log);
+            var granted = await Task.Run(() => dir.GetGrantedRolesAsync());
+            Say(Loc.T("Reg_TestOk", granted.Count == 0 ? "–" : string.Join(", ", granted)), "SuccessBrush");
+        }
+        catch (Exception ex) { Say(MainWindow.Friendly(ex.Message), "DangerBrush"); }
+        finally { TestButton.IsEnabled = true; }
     }
 
     private void Field_Changed(object s, TextChangedEventArgs e)
@@ -60,8 +82,7 @@ public partial class RegistrationsDialog : Window
     private void Remove_Click(object s, RoutedEventArgs e)
     {
         if (Current is not { } r) return;
-        if (MessageBox.Show(this, Loc.T("Reg_RemoveText", r.DisplayName), Loc.T("Reg_RemoveTitle"),
-                MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+        if (!ThemedMessage.Show(this, Loc.T("Reg_RemoveText", r.DisplayName), Loc.T("Reg_RemoveTitle"), yesNo: true)) return;
         _store.Registrations.Remove(r);
         List.Items.Refresh();
         if (_store.Registrations.Count > 0) List.SelectedIndex = 0; else List_SelectionChanged(this, null!);
@@ -71,12 +92,12 @@ public partial class RegistrationsDialog : Window
     {
         foreach (var r in _store.Registrations)
         {
-            if (string.IsNullOrWhiteSpace(r.Name)) { MessageBox.Show(this, Loc.T("Reg_NeedName"), Loc.T("Reg_CheckTitle")); return; }
+            if (string.IsNullOrWhiteSpace(r.Name)) { ThemedMessage.Show(this, Loc.T("Reg_NeedName"), Loc.T("Reg_CheckTitle")); return; }
             if (!Guid.TryParse(r.TenantId, out _) || !Guid.TryParse(r.ClientId, out _))
-            { MessageBox.Show(this, Loc.T("Reg_NeedGuid", r.DisplayName), Loc.T("Reg_CheckTitle")); return; }
+            { ThemedMessage.Show(this, Loc.T("Reg_NeedGuid", r.DisplayName), Loc.T("Reg_CheckTitle")); return; }
         }
         try { _store.Save(); DialogResult = true; }
-        catch (Exception ex) { MessageBox.Show(this, Loc.T("Reg_SaveFailed", ex.Message), Loc.T("Reg_SaveFailedTitle")); }
+        catch (Exception ex) { ThemedMessage.Show(this, Loc.T("Reg_SaveFailed", ex.Message), Loc.T("Reg_SaveFailedTitle"), warning: true); }
     }
 
     private void Cancel_Click(object s, RoutedEventArgs e) => DialogResult = false;

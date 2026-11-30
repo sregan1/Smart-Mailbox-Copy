@@ -370,4 +370,27 @@ Dadurch wird sie nur hier vergessen. Die App-Registrierung in Microsoft Entra bl
   <data name="Set_ThemeSystem" xml:space="preserve"><value>Wie Windows</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>Hell</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>Dunkel</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>Ja</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>Nein</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>Nur Postfächer wiederholen, die geprüft werden müssen</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>Excel-Bericht öffnen</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>Diese Migration speichern…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>Gespeicherte Migration öffnen…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Markierte Zeilen auswählen</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>Berechtigungsliste kopieren</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>Verbindung testen</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>Verbindung wird hergestellt…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>Verbunden. Gewährte Anwendungsberechtigungen: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Geben Sie zuerst ein Clientgeheimnis ein und speichern Sie es, dann testen Sie.</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>Geben Sie zuerst eine gültige Mandanten-ID und Anwendungs-ID (Client-ID) ein.</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy-Migration (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>Diese Migration speichern</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>Gespeicherte Migration öffnen</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>Migration geladen: Die Optionen sind eingestellt. Verbinden Sie sich mit Quelle und Ziel, dann werden die gespeicherten Postfächer und Zuordnungen eingetragen.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Gespeichert. Öffnen Sie sie später über den Willkommensbildschirm, um mit denselben Postfächern, Zuordnungen und Optionen fortzufahren. Sie enthält Postfachadressen, aber keine Geheimnisse.</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>Diese Datei konnte nicht geöffnet werden</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>{0} der gespeicherten Postfächer sind nicht in der Liste des Quellmandanten enthalten und wurden ausgelassen.</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>Es werden nur die {0} Postfächer wiederholt, die beim letzten Mal nicht sauber abgeschlossen wurden. Die anderen bleiben unverändert.</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>Der Excel-Bericht konnte nicht geschrieben werden: {0}</value></data>
 </root>

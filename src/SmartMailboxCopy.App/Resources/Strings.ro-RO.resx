@@ -370,4 +370,27 @@ Aceasta doar o uită aici. Înregistrarea de aplicație din Microsoft Entra nu e
   <data name="Set_ThemeSystem" xml:space="preserve"><value>La fel ca Windows</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>Luminoasă</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>Întunecată</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>Da</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>Nu</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>Reîncearcă doar căsuțele care necesită atenție</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>Deschide raportul Excel</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>Salvează această migrare…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>Deschide o migrare salvată…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Bifează rândurile evidențiate</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>Copiază lista de permisiuni</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>Testează conexiunea</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>Se conectează…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>Conectat. Permisiuni de aplicație acordate: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Introduceți și salvați mai întâi un secret client, apoi testați.</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>Introduceți mai întâi un ID de tenant și un ID de aplicație (client) valide.</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Migrare Smart Mailbox Copy (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>Salvați această migrare</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>Deschideți o migrare salvată</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>Migrare încărcată: opțiunile sunt setate. Conectați-vă la sursă și la țintă, iar căsuțele poștale și potrivirile salvate vor fi completate.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Salvat. Deschideți-o mai târziu din ecranul de bun venit pentru a continua cu aceleași căsuțe poștale, potriviri și opțiuni. Conține adrese de căsuțe poștale, dar nu și secrete.</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>Fișierul nu a putut fi deschis</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>{0} dintre căsuțele poștale salvate nu se află în lista tenantului sursă și au fost omise.</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>Se reîncearcă doar cele {0} căsuțe poștale care nu s-au terminat curat data trecută. Celelalte rămân neschimbate.</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>Raportul Excel nu a putut fi scris: {0}</value></data>
 </root>

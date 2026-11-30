@@ -370,4 +370,27 @@ Dit vergeet de registratie alleen hier. De app-registratie in Microsoft Entra wo
   <data name="Set_ThemeSystem" xml:space="preserve"><value>Zelfde als Windows</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>Licht</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>Donker</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>Ja</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>Nee</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>Alleen mailboxen die aandacht nodig hebben opnieuw proberen</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>Excel-rapport openen</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>Deze migratie opslaan…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>Een opgeslagen migratie openen…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Gemarkeerde rijen aanvinken</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>Machtigingenlijst kopiëren</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>Verbinding testen</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>Verbinden…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>Verbonden. Verleende toepassingsmachtigingen: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Voer eerst een clientgeheim in en sla het op, en test daarna.</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>Voer eerst een geldige tenant-id en toepassings-id (client-id) in.</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy-migratie (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>Deze migratie opslaan</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>Een opgeslagen migratie openen</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>Migratie geladen: de opties zijn ingesteld. Maak verbinding met de bron en het doel, dan worden de opgeslagen mailboxen en koppelingen ingevuld.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Opgeslagen. Open de migratie later via het welkomstscherm om verder te gaan met dezelfde mailboxen, koppelingen en opties. Ze bevat mailboxadressen maar geen geheimen.</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>Dat bestand kon niet worden geopend</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>{0} van de opgeslagen mailboxen staan niet in de lijst van de brontenant en zijn weggelaten.</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>Alleen de {0} mailboxen die vorige keer niet netjes zijn voltooid, worden opnieuw geprobeerd. De rest blijft ongewijzigd.</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>Het Excel-rapport kon niet worden geschreven: {0}</value></data>
 </root>

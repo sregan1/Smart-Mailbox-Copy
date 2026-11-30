@@ -370,4 +370,27 @@
   <data name="Set_ThemeSystem" xml:space="preserve"><value>مثل Windows</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>فاتح</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>داكن</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>نعم</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>لا</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>موافق</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>إعادة المحاولة فقط لصناديق البريد التي تحتاج إلى مراجعة</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>فتح تقرير Excel</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>حفظ هذا الترحيل…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>فتح ترحيل محفوظ…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>تحديد الصفوف المميزة</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>نسخ قائمة الأذونات</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>اختبار الاتصال</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>جارٍ الاتصال…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>تم الاتصال. أذونات التطبيق الممنوحة: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>أدخل سر العميل واحفظه أولاً، ثم اختبر.</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>أدخل أولاً معرّف مستأجر ومعرّف تطبيق (عميل) صالحين.</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>ترحيل Smart Mailbox Copy (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>حفظ هذا الترحيل</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>فتح ترحيل محفوظ</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>تم تحميل الترحيل: تم ضبط الخيارات. اتصل بالمصدر والهدف وسيتم ملء صناديق البريد والمطابقات المحفوظة.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>تم الحفظ. افتحه لاحقاً من شاشة الترحيب لمتابعة العمل بنفس صناديق البريد والمطابقات والخيارات. يحتوي على عناوين صناديق البريد ولكن بدون أسرار.</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>تعذّر فتح هذا الملف</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>{0} من صناديق البريد المحفوظة ليست في قائمة مستأجر المصدر وتم استبعادها.</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>تتم إعادة المحاولة فقط لصناديق البريد البالغ عددها {0} التي لم تنتهِ بشكل سليم في المرة السابقة. أما الباقي فيبقى كما هو.</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>تعذّرت كتابة تقرير Excel: {0}</value></data>
 </root>

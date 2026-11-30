@@ -370,4 +370,27 @@
   <data name="Set_ThemeSystem" xml:space="preserve"><value>Windows と同じ</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>ライト</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>ダーク</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>はい</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>いいえ</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>確認が必要なメールボックスのみ再試行</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>Excel レポートを開く</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>この移行を保存…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>保存した移行を開く…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>強調表示された行を選択</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>アクセス許可の一覧をコピー</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>接続をテスト</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>接続中…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>接続しました。付与されたアプリケーションのアクセス許可: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>先にクライアント シークレットを入力して保存してから、テストしてください。</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>先に有効なテナント ID とアプリケーション (クライアント) ID を入力してください。</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy 移行 (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>この移行を保存</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>保存した移行を開く</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>移行を読み込みました。オプションが設定されています。コピー元とコピー先に接続すると、保存したメールボックスと対応が入力されます。</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>保存しました。後でようこそ画面から開くと、同じメールボックス、対応、オプションで続行できます。メールボックスのアドレスは含まれますが、シークレットは含まれません。</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>そのファイルを開けませんでした</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>保存したメールボックスのうち {0} 件はコピー元テナントの一覧にないため、除外されました。</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>前回正常に完了しなかった {0} 件のメールボックスのみ再試行します。その他はそのままです。</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>Excel レポートを書き込めませんでした: {0}</value></data>
 </root>

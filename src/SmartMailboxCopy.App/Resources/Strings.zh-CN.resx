@@ -370,4 +370,27 @@
   <data name="Set_ThemeSystem" xml:space="preserve"><value>与 Windows 相同</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>浅色</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>深色</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>是</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>否</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>确定</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>仅重试需要查看的邮箱</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>打开 Excel 报告</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>保存此迁移…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>打开已保存的迁移…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>勾选突出显示的行</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>复制权限列表</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>测试连接</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>正在连接…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>已连接。已授予的应用程序权限:{0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>请先输入并保存客户端密码,然后再测试。</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>请先输入有效的租户 ID 和应用程序(客户端)ID。</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy 迁移 (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>保存此迁移</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>打开已保存的迁移</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>迁移已加载:选项已设置。连接到源和目标后,你保存的邮箱和匹配项将自动填入。</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>已保存。稍后可从欢迎页面打开,以使用相同的邮箱、匹配项和选项继续。其中包含邮箱地址,但不包含密码。</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>无法打开该文件</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>已保存的邮箱中有 {0} 个不在源租户列表中,已被排除。</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>仅重试上次未顺利完成的 {0} 个邮箱。其他邮箱保持不变。</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>无法写入 Excel 报告:{0}</value></data>
 </root>

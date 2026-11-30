@@ -370,4 +370,27 @@ Tämä vain unohtaa sen täällä. Microsoft Entrassa olevaan sovellusrekisterö
   <data name="Set_ThemeSystem" xml:space="preserve"><value>Sama kuin Windowsissa</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>Vaalea</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>Tumma</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>Kyllä</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>Ei</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>Yritä uudelleen vain tarkistusta vaativille postilaatikoille</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>Avaa Excel-raportti</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>Tallenna tämä siirto…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>Avaa tallennettu siirto…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Valitse korostetut rivit</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>Kopioi käyttöoikeusluettelo</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>Testaa yhteys</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>Yhdistetään…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>Yhdistetty. Myönnetyt sovelluksen käyttöoikeudet: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Anna ja tallenna ensin asiakassalaisuus ja testaa sitten.</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>Anna ensin kelvollinen vuokraajan tunnus ja sovelluksen (asiakkaan) tunnus.</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy -siirto (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>Tallenna tämä siirto</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>Avaa tallennettu siirto</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>Siirto ladattu: asetukset on määritetty. Yhdistä lähteeseen ja kohteeseen, niin tallennetut postilaatikot ja vastaavuudet täytetään.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Tallennettu. Avaa se myöhemmin Tervetuloa-näytöstä jatkaaksesi samoilla postilaatikoilla, vastaavuuksilla ja asetuksilla. Se sisältää postilaatikoiden osoitteet mutta ei salaisuuksia.</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>Tiedostoa ei voitu avata</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>{0} tallennetuista postilaatikoista ei ole lähdevuokraajan luettelossa, ja ne jätettiin pois.</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>Yritetään uudelleen vain niitä {0} postilaatikkoa, jotka eivät valmistuneet puhtaasti viime kerralla. Muut jätetään ennalleen.</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>Excel-raporttia ei voitu kirjoittaa: {0}</value></data>
 </root>

@@ -370,4 +370,27 @@ Cela ne fait que l'oublier ici. L'inscription d'application dans Microsoft Entra
   <data name="Set_ThemeSystem" xml:space="preserve"><value>Identique à Windows</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>Clair</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>Sombre</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>Oui</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>Non</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>Réessayer uniquement les boîtes aux lettres à vérifier</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>Ouvrir le rapport Excel</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>Enregistrer cette migration…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>Ouvrir une migration enregistrée…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Cocher les lignes en surbrillance</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>Copier la liste des autorisations</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>Tester la connexion</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>Connexion en cours…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>Connecté. Autorisations d'application accordées : {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Saisissez et enregistrez d'abord un secret client, puis testez.</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>Saisissez d'abord un ID de locataire et un ID d'application (client) valides.</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Migration Smart Mailbox Copy (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>Enregistrer cette migration</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>Ouvrir une migration enregistrée</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>Migration chargée : les options sont définies. Connectez-vous à la source et à la cible, et les boîtes aux lettres et correspondances enregistrées seront remplies.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Enregistré. Rouvrez-la plus tard depuis l'écran d'accueil pour continuer avec les mêmes boîtes aux lettres, correspondances et options. Elle contient des adresses de boîtes aux lettres, mais aucun secret.</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>Ce fichier n'a pas pu être ouvert</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>{0} des boîtes aux lettres enregistrées ne figurent pas dans la liste du locataire source et ont été ignorées.</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>Nouvelle tentative uniquement pour les {0} boîtes aux lettres qui ne se sont pas terminées correctement la dernière fois. Les autres restent telles quelles.</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>Le rapport Excel n'a pas pu être écrit : {0}</value></data>
 </root>

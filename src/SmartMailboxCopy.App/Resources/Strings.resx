@@ -370,4 +370,27 @@ This only forgets it here. The app registration in Microsoft Entra is not touche
   <data name="Set_ThemeSystem" xml:space="preserve"><value>Same as Windows</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>Light</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>Yes</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>No</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>Retry only mailboxes that need a look</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>Open Excel report</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>Save this migration…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>Open a saved migration…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Tick highlighted rows</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>Copy permission list</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>Test connection</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>Connecting…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>Connected. Application permissions granted: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Enter and save a client secret first, then test.</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>Enter a valid tenant ID and application (client) ID first.</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy migration (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>Save this migration</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>Open a saved migration</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>Migration loaded: the options are set. Connect to the source and target, and the mailboxes and matches you saved are filled in.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Saved. Open it later from the Welcome screen to carry on with the same mailboxes, matches and options. It holds mailbox addresses but no secrets.</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>That file could not be opened</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>{0} of the saved mailboxes are not in the source tenant list and were left out.</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>Retrying only the {0} mailboxes that did not finish cleanly last time. The others are left as they are.</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>The Excel report could not be written: {0}</value></data>
 </root>

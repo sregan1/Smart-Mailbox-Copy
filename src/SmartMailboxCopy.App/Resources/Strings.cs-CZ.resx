@@ -370,4 +370,27 @@ Tím se zde pouze zapomene. Registrace aplikace v Microsoft Entra zůstane nedot
   <data name="Set_ThemeSystem" xml:space="preserve"><value>Stejný jako ve Windows</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>Světlý</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>Tmavý</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>Ano</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>Ne</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>Zopakovat jen schránky, které je třeba zkontrolovat</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>Otevřít sestavu Excel</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>Uložit tuto migraci…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>Otevřít uloženou migraci…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Zaškrtnout zvýrazněné řádky</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>Kopírovat seznam oprávnění</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>Otestovat připojení</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>Připojování…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>Připojeno. Udělená oprávnění aplikace: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Nejprve zadejte a uložte tajný klíč klienta, potom otestujte.</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>Nejprve zadejte platné ID tenanta a ID aplikace (klienta).</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Migrace Smart Mailbox Copy (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>Uložit tuto migraci</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>Otevřít uloženou migraci</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>Migrace načtena: možnosti jsou nastaveny. Připojte se ke zdroji a cíli a uložené schránky a přiřazení se vyplní.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Uloženo. Později ji otevřete z úvodní obrazovky a pokračujte se stejnými schránkami, přiřazeními a možnostmi. Obsahuje adresy schránek, ale žádná tajemství.</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>Tento soubor se nepodařilo otevřít</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>{0} uložených schránek není v seznamu zdrojového tenanta a bylo vynecháno.</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>Znovu se zkouší jen {0} schránek, které minule neskončily bez problémů. Ostatní zůstávají beze změny.</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>Sestavu Excel se nepodařilo zapsat: {0}</value></data>
 </root>

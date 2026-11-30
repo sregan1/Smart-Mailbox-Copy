@@ -7,12 +7,14 @@ namespace SmartMailboxCopy;
 /// Remembers which source items were already imported so an interrupted copy can resume without duplicating mail.
 /// One line per imported source item id, appended right after each successful import.
 /// Known limit: if the process is killed between an import and its journal line, that one item is imported again on resume.
+/// The file stays open while the copy runs (each line is flushed at once), so dispose the journal when the copy ends.
 /// </summary>
-internal sealed class Journal
+internal sealed class Journal : IDisposable
 {
     private readonly string _path;
     private readonly HashSet<string> _done = new(StringComparer.Ordinal);
     private readonly object _lock = new();
+    private StreamWriter? _writer;
 
     public Journal(string sourceUpn, string sourceFolder, string targetUpn, string targetFolder, bool fresh)
     {
@@ -22,8 +24,11 @@ internal sealed class Journal
         _path = Path.Combine(dir, key + ".jsonl");
         if (fresh && File.Exists(_path)) File.Delete(_path);
         if (File.Exists(_path))
-            foreach (var line in File.ReadAllLines(_path))
-                if (line.Length > 0) _done.Add(line);
+        {
+            using var rd = new StreamReader(new FileStream(_path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite));
+            string? line;
+            while ((line = rd.ReadLine()) != null) if (line.Length > 0) _done.Add(line);
+        }
     }
 
     public int Count { get { lock (_lock) return _done.Count; } }
@@ -33,7 +38,11 @@ internal sealed class Journal
     {
         lock (_lock)
         {
-            if (_done.Add(sourceItemId)) File.AppendAllText(_path, sourceItemId + Environment.NewLine);
+            if (!_done.Add(sourceItemId)) return;
+            _writer ??= new StreamWriter(new FileStream(_path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite), new UTF8Encoding(false)) { AutoFlush = true };
+            _writer.WriteLine(sourceItemId);
         }
     }
+
+    public void Dispose() { lock (_lock) { _writer?.Dispose(); _writer = null; } }
 }

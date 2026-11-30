@@ -370,4 +370,27 @@
   <data name="Set_ThemeSystem" xml:space="preserve"><value>เหมือนกับ Windows</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>สว่าง</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>มืด</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>ใช่</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>ไม่</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>ตกลง</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>ลองใหม่เฉพาะกล่องจดหมายที่ต้องตรวจสอบ</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>เปิดรายงาน Excel</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>บันทึกการย้ายข้อมูลนี้…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>เปิดการย้ายข้อมูลที่บันทึกไว้…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>ทำเครื่องหมายแถวที่ไฮไลต์</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>คัดลอกรายการสิทธิ์</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>ทดสอบการเชื่อมต่อ</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>กำลังเชื่อมต่อ…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>เชื่อมต่อแล้ว สิทธิ์ของแอปพลิเคชันที่ได้รับ: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>ป้อนและบันทึกรหัสลับไคลเอนต์ก่อน แล้วจึงทดสอบ</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>ป้อนรหัสผู้เช่าและรหัสแอปพลิเคชัน (ไคลเอนต์) ที่ถูกต้องก่อน</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>การย้ายข้อมูล Smart Mailbox Copy (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>บันทึกการย้ายข้อมูลนี้</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>เปิดการย้ายข้อมูลที่บันทึกไว้</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>โหลดการย้ายข้อมูลแล้ว: ตั้งค่าตัวเลือกเรียบร้อย เชื่อมต่อกับต้นทางและปลายทาง แล้วกล่องจดหมายและการจับคู่ที่คุณบันทึกไว้จะถูกกรอกให้</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>บันทึกแล้ว เปิดภายหลังจากหน้าจอต้อนรับเพื่อดำเนินการต่อด้วยกล่องจดหมาย การจับคู่ และตัวเลือกเดิม ไฟล์นี้มีที่อยู่กล่องจดหมายแต่ไม่มีรหัสลับ</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>ไม่สามารถเปิดไฟล์นั้นได้</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>กล่องจดหมายที่บันทึกไว้ {0} กล่องไม่อยู่ในรายการผู้เช่าต้นทางและถูกข้ามไป</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>กำลังลองใหม่เฉพาะกล่องจดหมาย {0} กล่องที่ไม่เสร็จสมบูรณ์ในครั้งก่อน กล่องอื่นจะไม่ถูกแตะต้อง</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>ไม่สามารถเขียนรายงาน Excel ได้: {0}</value></data>
 </root>

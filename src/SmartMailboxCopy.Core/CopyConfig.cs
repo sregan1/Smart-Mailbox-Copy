@@ -5,8 +5,15 @@ namespace SmartMailboxCopy;
 /// <summary>One side (source or target) of a copy: which tenant, which app registration, which account.</summary>
 public sealed record SideConfig(string Tenant, string ClientId, string Upn, string AppClientId, string ClientSecret);
 
-public sealed record CopyConfig(SideConfig Source, SideConfig Target, IReadOnlyList<string>? Protected = null)
+public sealed record CopyConfig(SideConfig Source, SideConfig Target, IReadOnlyList<string>? Protected = null, IReadOnlyList<string>? RememberSignInTenants = null)
 {
+    /// <summary>
+    /// Whether an interactive sign-in may be remembered between runs: only when the side's tenant ID is on the rememberSignInTenants list, and never for
+    /// a protected mailbox as a copy target (a remembered write-capable sign-in must not outlive the run for a real mailbox).
+    /// </summary>
+    public bool MayRememberSignIn(SessionRole role, SideConfig side) =>
+        SignInCache.IsAllowed(side.Tenant, RememberSignInTenants) && !(role == SessionRole.Target && IsProtected(side.Upn));
+
     /// <summary>True when the address is listed in the config's protectedMailboxes: a real mailbox that must never be written to.</summary>
     public bool IsProtected(string upn) => Protected?.Any(p => string.Equals(p, upn, StringComparison.OrdinalIgnoreCase)) == true;
 
@@ -42,9 +49,11 @@ public sealed record CopyConfig(SideConfig Source, SideConfig Target, IReadOnlyL
         string App(string side) => C(side + "AppClientId") is { Length: > 0 } a && !a.StartsWith('<') ? a : C(side + "ClientId");
         var prot = root.TryGetProperty("protectedMailboxes", out var pm) && pm.ValueKind == JsonValueKind.Array
             ? pm.EnumerateArray().Select(x => x.GetString() ?? "").Where(x => x != "" && !x.StartsWith('<')).ToList() : new List<string>();
+        var remember = root.TryGetProperty("rememberSignInTenants", out var rt) && rt.ValueKind == JsonValueKind.Array
+            ? rt.EnumerateArray().Select(x => x.GetString() ?? "").Where(x => x != "" && !x.StartsWith('<')).ToList() : new List<string>();
         return new CopyConfig(
             new SideConfig(C("sourceTenant"), C("sourceClientId"), C("sourceUpn"), App("source"), C("sourceClientSecret")),
             new SideConfig(C("targetTenant"), C("targetClientId"), C("targetUpn"), App("target"), C("targetClientSecret")),
-            prot);
+            prot, remember);
     }
 }

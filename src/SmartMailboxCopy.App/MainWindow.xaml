@@ -209,7 +209,7 @@
                         <TextBlock Text="{loc:Loc App_Name}" FontSize="16" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0,0,0">
-                        <Button Style="{StaticResource AppBarBtn}" Margin="0,0,8,0" Click="ManageRegs_Click">
+                        <Button x:Name="RegsButton" Style="{StaticResource AppBarBtn}" Margin="0,0,8,0" Click="ManageRegs_Click">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE77B;" Style="{StaticResource GlyphIcon}" FontSize="13" Margin="0,0,6,0"/>
                                 <TextBlock Text="{loc:Loc Bar_Registrations}" VerticalAlignment="Center"/>
@@ -221,7 +221,7 @@
                                 <TextBlock Text="{loc:Loc Bar_Reports}" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
-                        <Button Style="{StaticResource AppBarBtn}" Click="Settings_Click">
+                        <Button x:Name="SettingsButton" Style="{StaticResource AppBarBtn}" Click="Settings_Click">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE713;" Style="{StaticResource GlyphIcon}" FontSize="13" Margin="0,0,6,0"/>
                                 <TextBlock Text="{loc:Loc Bar_Settings}" VerticalAlignment="Center"/>
@@ -330,6 +330,7 @@
                         <Border Style="{StaticResource InfoBanner}" Padding="14,10" Margin="0,4,0,0">
                             <TextBlock TextWrapping="Wrap" Text="{loc:Loc Welcome_NextHint}"/>
                         </Border>
+                        <Button Content="{loc:Loc Btn_OpenMigration}" Click="OpenMigration_Click" HorizontalAlignment="Left" Margin="0,14,0,0"/>
                     </StackPanel>
                 </ScrollViewer>
 
@@ -357,10 +358,16 @@
                             </WrapPanel>
                         </StackPanel>
                     </Border>
-                    <DataGrid x:Name="MailboxGrid" Grid.Row="2" SelectionMode="Extended" AutomationProperties.Name="{loc:Loc Boxes_AutoGrid}">
+                    <DataGrid x:Name="MailboxGrid" Grid.Row="2" SelectionMode="Extended" PreviewKeyDown="MailboxGrid_KeyDown" AutomationProperties.Name="{loc:Loc Boxes_AutoGrid}">
                         <DataGrid.Columns>
-                            <DataGridCheckBoxColumn Header="{loc:Loc Boxes_ColCopy}" Binding="{Binding Selected, UpdateSourceTrigger=PropertyChanged}" Width="70"
-                                                    ElementStyle="{StaticResource GridCheck}" EditingElementStyle="{StaticResource GridCheck}"/>
+                            <!-- A template column, not a DataGridCheckBoxColumn: that one needs a click to select the row and another to tick it -->
+                            <DataGridTemplateColumn Header="{loc:Loc Boxes_ColCopy}" Width="70" SortMemberPath="Selected">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding Selected, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource GridCheck}" AutomationProperties.Name="{loc:Loc Boxes_ColCopy}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
                             <DataGridTextColumn Header="{loc:Loc Boxes_ColName}" Binding="{Binding Name}" IsReadOnly="True" Width="200"/>
                             <DataGridTextColumn Header="{loc:Loc Boxes_ColAddress}" Binding="{Binding Upn}" IsReadOnly="True" Width="*"/>
                             <DataGridTextColumn Header="{loc:Loc Boxes_ColType}" Binding="{Binding KindText}" IsReadOnly="True" Width="250"/>
@@ -370,6 +377,7 @@
                     <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,10,0,0">
                         <Button Content="{loc:Loc Boxes_TickAll}" Click="SelectShown_Click" Margin="0,0,8,0"/>
                         <Button Content="{loc:Loc Boxes_UntickAll}" Click="UnselectShown_Click" Margin="0,0,8,0"/>
+                        <Button Content="{loc:Loc Boxes_TickHighlighted}" Click="TickHighlighted_Click" Margin="0,0,8,0"/>
                         <Button Content="{loc:Loc Boxes_Refresh}" Click="RefreshSource_Click" Margin="0,0,16,0"/>
                         <TextBlock x:Name="SelectionText" VerticalAlignment="Center" FontWeight="SemiBold"/>
                     </StackPanel>
@@ -512,6 +520,7 @@
                             <TextBlock x:Name="WarnText" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}"/>
                         </Border>
                         <CheckBox x:Name="Understand" Visibility="Collapsed" Margin="0,6,0,0" Click="Option_Changed" TextBlock.FontWeight="SemiBold" Content="{loc:Loc Rev_Understand}"/>
+                        <Button Content="{loc:Loc Btn_SaveMigration}" Click="SaveMigration_Click" HorizontalAlignment="Left" Margin="0,14,0,8"/>
                     </StackPanel>
                 </ScrollViewer>
 
@@ -527,6 +536,13 @@
                         <ItemsControl x:Name="StatsList" ItemTemplate="{StaticResource StatTile}">
                             <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
                         </ItemsControl>
+                        <!-- The report files. The Excel report is written at the end of every copy. -->
+                        <WrapPanel x:Name="FileButtons" Margin="0,0,0,4" Visibility="Collapsed">
+                            <Button x:Name="OpenExcelButton" Content="{loc:Loc Btn_OpenExcel}" Style="{StaticResource PrimaryBtn}" Click="OpenExcel_Click" Margin="0,0,8,8"/>
+                            <Button x:Name="OpenResultsButton" Content="{loc:Loc Btn_OpenResults}" Click="OpenResults_Click" Margin="0,0,8,8"/>
+                            <Button x:Name="OpenItemsButton" Content="{loc:Loc Btn_OpenItems}" Click="OpenItems_Click" Margin="0,0,8,8"/>
+                            <Button x:Name="OpenLogButton" Content="{loc:Loc Btn_OpenLog}" Click="OpenLog_Click" Margin="0,0,8,8"/>
+                        </WrapPanel>
                         <TextBlock Style="{StaticResource Heading}" Text="{loc:Loc Res_ByMailbox}"/>
                         <DataGrid x:Name="ResultGrid" MaxHeight="380" IsReadOnly="True" RowStyle="{StaticResource ProblemRow}" AutomationProperties.Name="{loc:Loc Res_AutoGrid}">
                             <DataGrid.Columns>
@@ -642,9 +658,7 @@
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <TextBlock x:Name="NavHint" VerticalAlignment="Center" Style="{StaticResource Note}" Margin="0,0,16,0"/>
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
-                    <Button x:Name="OpenResultsButton" Content="{loc:Loc Btn_OpenResults}" Click="OpenResults_Click" Visibility="Collapsed" Margin="0,0,8,0"/>
-                    <Button x:Name="OpenItemsButton" Content="{loc:Loc Btn_OpenItems}" Click="OpenItems_Click" Visibility="Collapsed" Margin="0,0,8,0"/>
-                    <Button x:Name="OpenLogButton" Content="{loc:Loc Btn_OpenLog}" Click="OpenLog_Click" Visibility="Collapsed" Margin="0,0,8,0"/>
+                    <Button x:Name="RetryProblemsButton" Content="{loc:Loc Btn_RetryProblems}" Click="RetryProblems_Click" Visibility="Collapsed" Margin="0,0,8,0"/>
                     <Button x:Name="RunAgainButton" Content="{loc:Loc Btn_RunAgain}" Click="RunAgain_Click" Visibility="Collapsed" Margin="0,0,8,0"/>
                     <Button x:Name="StopButton" Content="{loc:Loc Btn_Stop}" Style="{StaticResource DangerBtn}" Click="Stop_Click" Visibility="Collapsed" Margin="0,0,8,0"/>
                     <Button x:Name="BackButton" Content="{loc:Loc Btn_Back}" Click="Back_Click" Margin="0,0,8,0" MinWidth="88"/>

@@ -33,9 +33,9 @@ public sealed class FolderCopier
     {
         _log.Hide(_cfg.Source.Upn, _cfg.Target.Upn, _cfg.Source.ClientSecret, _cfg.Target.ClientSecret);
         var started = DateTime.Now;
-        var http = new GraphHttp(_log);
-        var src = new TenantSession(SessionRole.Source, _cfg.Source, _opt.AppOnly, _log);
-        var tgt = new TenantSession(SessionRole.Target, _cfg.Target, _opt.AppOnly, _log);
+        var http = new GraphHttp(_log) { Cancel = ct };
+        var src = new TenantSession(SessionRole.Source, _cfg.Source, _opt.AppOnly, _log, _cfg.MayRememberSignIn(SessionRole.Source, _cfg.Source));
+        var tgt = new TenantSession(SessionRole.Target, _cfg.Target, _opt.AppOnly, _log, _cfg.MayRememberSignIn(SessionRole.Target, _cfg.Target));
         var ss = new SourceScope(); var ts = new TargetScope();
         Guards.Apply(src, ss, tgt, ts);
 
@@ -71,7 +71,7 @@ public sealed class FolderCopier
         }
 
         // ---- resume bookkeeping ----
-        var journal = new Journal(_cfg.Source.Upn, _opt.SourceFolder, _cfg.Target.Upn, _opt.TargetFolder, _opt.Fresh);
+        using var journal = new Journal(_cfg.Source.Upn, _opt.SourceFolder, _cfg.Target.Upn, _opt.TargetFolder, _opt.Fresh);
         var pending = items.Where(i => !journal.IsDone(i.Id)).ToList();
         if (journal.Count > 0) _log.Info($"Resuming: {journal.Count} items were already imported by an earlier run, {pending.Count} remain.");
 
@@ -116,7 +116,12 @@ public sealed class FolderCopier
             {
                 ct.ThrowIfCancellationRequested();
                 if (session.NearlyExpired) session = await ImportExportApi.CreateSessionAsync(http, tgt);
-                var (ok, detail) = await ImportExportApi.ImportAsync(http, session, targetAdminFolderId, item.Data);
+                var (ok, detail, status) = await ImportExportApi.ImportAsync(http, session, targetAdminFolderId, item.Data);
+                if (!ok && status is 401 or 403)   // the import URL expired early: get a new one and try this item once more
+                {
+                    session = await ImportExportApi.CreateSessionAsync(http, tgt);
+                    (ok, detail, _) = await ImportExportApi.ImportAsync(http, session, targetAdminFolderId, item.Data);
+                }
                 if (ok) { imported++; journal.MarkDone(item.Id); }
                 else { failed++; _log.Error($"IMPORT FAILED for source item id {item.Id}: {detail}"); }
                 if ((imported + failed) % 10 == 0) _log.Info($"  imported {imported}/{exported.Count} (failed {failed})");

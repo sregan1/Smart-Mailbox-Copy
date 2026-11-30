@@ -2,7 +2,7 @@
 
 *Copy Exchange Online mail between mailboxes and tenants*
 
-**Version 1.1.0  ·  November 2026**
+**Version 1.2.0  ·  November 2026**
 
 ---
 
@@ -50,7 +50,9 @@ A guided wizard takes you through nine steps, with a short explanation on every 
 - **Duplicate-safe re-runs** — mail already in the target is skipped, so a run can be repeated safely
 - **Field-by-field verification** — every copied message can be compared with its source afterward
 - **Size and time estimate** before you start, and a progress bar with time remaining while it runs
-- **Results screen** with totals, a mailbox-by-mailbox table, and exports (results CSV, a per-item list, the full log)
+- **Adapts to throttling** — when Microsoft slows the copy down, the tool pauses, copies fewer items at once, and speeds up again when the throttling stops
+- **Results screen** with totals, a mailbox-by-mailbox table, and exports: an **Excel report**, a results CSV, a per-item list and the full log
+- **Retry only the mailboxes that need a look**, and **save a migration** to a file to carry on later with the same mailboxes, matches and options
 - **Read-only source** — the source is only ever read. The tool never deletes anything, anywhere
 
 ---
@@ -81,7 +83,9 @@ The tool can create folders under the destination, create an import session, and
 
 ### Logs Contain No Mail Content
 
-Logs and reports hide addresses and secrets and never show subjects, sender names, folder names or attachment names. The per-item list holds opaque item ids and folder positions only.
+Logs and the per-mailbox reports hide addresses and secrets and never show subjects, sender names, folder names or attachment names. The per-item list holds opaque item ids and folder positions only.
+
+Two places do show more, on purpose, because they are for you. The live **Folder detail** on the Copy step shows folder names on screen (they are never written to a log). The **Excel report** lists mailbox addresses and folder names so it can be handed to someone. It still never contains mail content: no subjects, senders, recipients or attachment names. Keep it as private as the mailboxes themselves.
 
 ### No External Servers or Telemetry
 
@@ -132,13 +136,13 @@ Open **Certificates & secrets** → **New client secret**. Copy the secret's **V
 
 ### Step 4 — Save the Registration in the App
 
-Open **App registrations…** at the bottom left of the wizard, choose **Add**, and fill in a name, the tenant ID, the client ID and the client secret. Save.
+Select **App registrations** in the blue bar at the top of the wizard, choose **Add**, and fill in a name, the tenant ID, the client ID and the client secret. Select **Test connection** to check the details: it signs in and lists the application permissions the app was granted, and it changes nothing. Then **Save**.
 
 ![The App registrations dialog with two saved registrations](docs/screenshots/13-app-registrations.png)
 
 *App registrations dialog — saved registrations, with each client secret encrypted for your Windows user*
 
-> **Note:** The same dialog is available from the **Manage…** button on the Source and Target steps.
+> **Note:** The same dialog is available from the **Manage…** button on the Source and Target steps. The app remembers which registrations you used last and picks them again at the next start. The App registrations and Settings buttons are unavailable while a copy is running.
 
 ### Language and Theme
 
@@ -162,7 +166,7 @@ A summary of what the tool will and will not do and what you need before you sta
 
 *Step 1 — Welcome*
 
-Click **Get started** to proceed.
+Click **Get started** to proceed. To carry on with a migration you saved earlier, select **Open a saved migration…** instead (see [Saving a Migration](#saving-a-migration)).
 
 ### Step 2 — Source Tenant
 
@@ -172,7 +176,7 @@ Choose the app registration for the tenant you are copying **from**, then select
 
 *Step 2 — Source tenant, connected, with the permission check*
 
-The panel lists the exact permissions the registration needs. After connecting it also checks which **application permissions the app has actually been granted**, with a ✓ or ✗ for each (permissions that are only needed for additional calendars and contact folders show a dash if missing). A permission you added a moment ago can take a few minutes to appear; wait and connect again. If the connection fails, the message says why; see [Troubleshooting](#10-troubleshooting).
+The panel lists the exact permissions the registration needs; **Copy permission list** puts their names on the clipboard, one per line, ready to paste into a ticket or a script. After connecting it also checks which **application permissions the app has actually been granted**, with a ✓ or ✗ for each (permissions that are only needed for additional calendars and contact folders show a dash if missing). A permission you added a moment ago can take a few minutes to appear; wait and connect again. If the connection fails, the message says why; see [Troubleshooting](#10-troubleshooting).
 
 Click **Next** once it connects.
 
@@ -205,6 +209,7 @@ Every mailbox in the source tenant is listed. Use the filters to narrow the list
 
 - Your ticks are kept while you change the filters; the count at the bottom shows how many are selected and how many are hidden by the filters.
 - **Tick all shown** and **Untick all shown** act on the filtered list only.
+- A single click on a check box ticks it. To tick many at once, highlight rows (Ctrl or Shift with the mouse) and select **Tick highlighted rows**, or press **Space**; if they are all ticked already it unticks them.
 
 Click **Next** once your selection is complete.
 
@@ -267,10 +272,12 @@ A plain-language summary of the plan, a **size and time estimate**, and any warn
 
 *Step 7 — Review, with the size and time estimate and warnings*
 
-- To make the estimate, the tool reads the size of each selected mailbox (read only; it never contacts the target). **Start copying** becomes available when the estimate finishes, or choose **Skip the estimate**.
-- The time is a range, based on speeds measured in tests with ordinary messages. Very large attachments take longer.
+- To make the estimate, the tool reads the size of each selected mailbox (read only; it never contacts the target). You do not have to wait for it: **Start copying** cancels an estimate that is still running. Going back and forward again without changing anything keeps the estimate it already made.
+- The time is a range, based on speeds measured in tests with ordinary messages. Very large attachments take longer, and throttling by Microsoft can slow a run down.
 - Warnings tell you, for example, how many mailboxes will be left out because no target was found, or that merging adds items permanently.
 - If you chose to merge, tick the acknowledgment box.
+- After a **Retry only mailboxes that need a look** (see Step 9), the plan says how many mailboxes are being retried; the others are left as they are.
+- **Save this migration…** writes everything on the plan to a file (see [Saving a Migration](#saving-a-migration)).
 
 Click **Start copying** and confirm.
 
@@ -282,10 +289,12 @@ An overall progress bar, the time remaining, and a row for each mailbox. Open **
 
 *Step 8 — Copy in progress*
 
-- Mailboxes are copied one after another.
-- **Stop** ends the run after the current item. Finished items are remembered, so you can run again later and it continues where it left off.
+- Mailboxes are copied one after another. Within a mailbox, several items are copied at once (up to four).
+- **Throttling:** if Microsoft answers that it is busy, every request pauses for the time it asks, the copy slows down to fewer items at once, and it speeds back up after a stretch without throttling. The log says when it slows down and speeds up. You do not need to do anything.
+- **Stop** works in every phase, including the comparison afterward. Finished items are remembered, so you can run again later and it continues where it left off.
+- **Folder detail** shows each folder by name (on screen only). The **Log** follows new lines only while it is scrolled to the bottom, so you can scroll up and read without it jumping.
 
-> **Note:** Do not close the window while a copy is running. Closing stops the copy (you will be asked to confirm).
+> **Note:** If you close the window while a copy is running you are asked to confirm. The copy then stops, the results, the Excel report and the log are saved, and the window closes.
 
 ### Step 9 — Results
 
@@ -299,7 +308,9 @@ When the copy finishes, the Results screen opens.
 - The tiles show mailboxes copied, messages copied, already in the target, failed items, messages verified identical, and the time taken.
 - **Mailbox by mailbox** lists each mailbox's result with counts. The **Notes** column explains anything that needs a look; select its text to copy it, or select a row and press Ctrl+C.
 - **What to do next** gives steps that fit what happened.
-- **Copy this summary** puts a plain-text summary on the clipboard. **Open results (CSV)**, **Open item list (CSV)** and **Open log** open the files described in [section 7](#7-results-logs-and-files). **Run again (resume)** returns to the Review step. **New migration** returns to Choose mailboxes.
+- **Open Excel report** opens the report written at the end of the copy (see [section 7](#7-results-logs-and-files)); use Save As in Excel to keep a copy wherever you like. **Open results (CSV)**, **Open item list (CSV)** and **Open log** open the other files described there. **Copy this summary** puts a plain-text summary on the clipboard.
+- **Retry only mailboxes that need a look** (shown when any mailbox did not finish cleanly) returns to Review with just those mailboxes. The clean ones are not read, copied or compared again.
+- **Run again (resume)** returns to Review with every mailbox; finished items are skipped. **New migration** returns to Choose mailboxes.
 
 ![The Results step when everything is clean](docs/screenshots/12-results-complete.png)
 
@@ -319,7 +330,7 @@ When the copy finishes, the Results screen opens.
 | Undo | Delete the folder in Outlook | Not possible with this tool. Remove items yourself in Outlook |
 | Refuses a non-empty target? | No | Yes, unless **Allow target folders that already contain items** is ticked |
 
-Empty system folders (such as Conversation History) are left out. A real folder that has no match in the target is copied as an ordinary folder.
+Empty system folders (such as Conversation History) are left out. A real folder that has no match in the target is copied as an ordinary folder. **The Outbox is never copied** (in either mode): unsent mail landing in a live Outbox could be sent by Outlook.
 
 ### Filters
 
@@ -361,11 +372,26 @@ Everything is written under `%LOCALAPPDATA%\SmartMailboxCopy`:
 | `logs\run-<time>.log` | The full log, including a line for every request |
 | `logs\run-<time>.errors.log` | Warnings and errors only, with details |
 | `logs\items-<time>.csv` | One row per item: time, mailbox number, folder position, item id, result (`copied`, `skipped`, `failed`) and detail |
+| `reports\migration-report-<time>.xlsx` | The **Excel report** (see below) |
 | `reports\batch-<time>.csv` | One row per mailbox with its result. Mailbox numbers match the item list |
 | `reports\copy-<time>.md` | A readable summary of the run |
 | `journals\` | The resume journal (see [section 8](#8-running-again-and-resuming)) |
 
-The **Past runs and reports** button (bottom left) opens the reports folder. The logs and the item list never contain subjects, sender names, folder names or attachment names, only opaque ids and folder positions such as `3.2`. The item list opens in Excel.
+The **Past runs and reports** button (blue bar at the top) opens the reports folder. The logs and the item list never contain subjects, sender names, folder names or attachment names, only opaque ids and folder positions such as `3.2`. The item list opens in Excel.
+
+### The Excel Report
+
+Every copy ends by writing an Excel workbook, even one that stopped early or hit an error, so there is always something to hand over. Open it from the Results screen (**Open Excel report**) or from the reports folder. The command line writes it too and prints its path. Its sheets:
+
+| Sheet | What it shows |
+|---|---|
+| **Summary** | The overall result, when it started and how long it took, totals (mailboxes, items copied, already there, failed, data size), the comparison with the source (compared, identical, different, not compared), and the settings the run used |
+| **Mailboxes** | One row per mailbox: result (colored), folders, items, copied, already there, failed, folders whose counts differ, comparison counts, size and notes |
+| **Folders** | One row per folder per mailbox: position, name, kind, items in the source, copied, already there, failed, items in the target and status |
+| **Needs a look** | Failed items (by opaque item id, never content), folders whose item counts differ, folders that could not be compared, mailboxes that failed or were not run, and why |
+| **Left out** | Folders that were skipped, with the reason (the Outbox, tasks and notes, folders you chose to leave out) |
+
+The report lists mailbox addresses and folder names, so keep it as private as the mailboxes. It never contains mail content. Contacts and calendar items are counted and reconciled but not compared field by field.
 
 ---
 
@@ -374,7 +400,12 @@ The **Past runs and reports** button (bottom left) opens the reports folder. The
 - **Resume journal** — remembers every item that was copied for each source and target pair. If a run is stopped or interrupted, **Run again (resume)** carries on without copying anything twice
 - **Duplicate check** — a second safeguard: even if the journal is lost, mail already in the target is skipped
 - **Catching up** — to pick up mail that arrived in the source after a run, run again with the same settings. Only new mail is copied
-- **Start over** (Advanced) — ignores the journal. Use it only after you have emptied the target yourself; otherwise the journal would make the tool skip items you deleted
+- **Retry only mailboxes that need a look** — on the Results screen; runs again for just the mailboxes that did not finish cleanly
+- **Start over** (Advanced) — ignores the journal. Use it only after you have emptied the target yourself; otherwise the journal would make the tool skip items you deleted. When merging, the earlier copy's mail is now in those folders, so the "Allow target folders that already contain items" box must also be ticked
+
+### Saving a Migration
+
+Choosing mailboxes and matching them can take a while for a large tenant. On the Review step, **Save this migration…** writes a `.smcmigration` file holding the two registrations (by tenant and client ID), every mailbox match and every option. It holds mailbox addresses but no secrets. To carry on later, select **Open a saved migration…** on the Welcome screen: the options are set at once, then connect to the source and target and the mailboxes and matches you saved are filled in. Mailboxes that are no longer in the source tenant are left out, and you are told how many.
 
 > **Note:** Because the tool cannot delete, resetting a test target is a manual job in Outlook: delete the folders and items the copy added, and tick **Start over** before the next run.
 
@@ -391,7 +422,7 @@ The **Past runs and reports** button (bottom left) opens the reports folder. The
 | `copy-tree …` | Copy one mailbox's whole folder tree (interactive sign-in or `--app-only`) |
 | `copy …` | Copy one top-level folder into a new folder |
 
-Useful options: `--include-pim`, `--pim-only`, `--no-extra-pim`, `--exclude-calendars`, `--allow-nonempty`, `--no-dedupe`, `--no-verify`, `--fresh`, `--scan` (read-only survey), `--exclude-folders`, `--since`, `--max-item-mb`.
+`copy-tree` and `copy-batch` write the Excel report when they finish and print `excel:` with its path. Useful options: `--include-pim`, `--pim-only`, `--no-extra-pim`, `--exclude-calendars`, `--exclude-folder-names` (leave out top-level folders by exact name, separated by semicolons), `--allow-nonempty`, `--allow-existing` (import into a destination folder that already exists), `--no-dedupe`, `--no-verify`, `--fresh`, `--scan` (read-only survey), `--exclude-folders`, `--since`, `--max-item-mb`, `--config <path>` (use a config file other than the one found by searching upward from the current folder) and `--verbose` (also show the request-by-request trace on screen; it is always written to the log file).
 
 The command line reads its settings from `smartmailboxcopy.config.json` (copy `smartmailboxcopy.config.sample.json` and fill it in; the file is ignored by git because it holds secrets).
 
@@ -429,7 +460,7 @@ The target mailbox does not exist or has no mailbox address yet. Create or licen
 
 ### "These target folders already hold mail"
 
-Merging into a non-empty folder is refused by default. Tick **Allow target folders that already contain items** if that is what you want.
+Merging into a non-empty folder is refused by default. Tick **Allow target folders that already contain items** if that is what you want. This also applies after **Start over**, because the earlier copy's mail is now in those folders.
 
 ### A re-run copies nothing
 
@@ -437,7 +468,15 @@ The journal or the duplicate check found everything already copied. That is the 
 
 ### "HTTP 429 / waiting, then retrying" in the log
 
-Microsoft is throttling. The tool waits and retries automatically; large copies may simply take longer.
+Microsoft is throttling. The tool pauses all requests for the time Microsoft asks, copies fewer items at once ("throttled: … slows to N at a time"), retries, and speeds up again when the throttling stops ("speeding up to N at a time"). Large copies may simply take longer. Dropped connections and server errors (HTTP 500, 502) are retried the same way, without slowing down.
+
+### "The Excel report could not be written"
+
+The copy itself is not affected. The most common cause is an earlier copy of the report still open in Excel under the same name, or no write access to `%LOCALAPPDATA%\SmartMailboxCopy\reports`. The results CSV and the log are still there.
+
+### "… of the saved mailboxes are not in the source tenant list"
+
+A saved migration named mailboxes that the source tenant no longer lists (deleted, renamed, or the wrong source registration). They are left out; check that you connected the same source tenant the migration was saved from.
 
 ### A mailbox shows "Needs a look"
 
@@ -445,7 +484,11 @@ Open **Notes** on the Results screen and the item list for the failed item ids. 
 
 ### The wizard asks to confirm before closing
 
-A copy is running. Closing stops it, but it can be resumed.
+A copy is running. Closing stops it (the results, report and log are saved first), and it can be resumed.
+
+### A "Failed" mailbox says the target "is signed in as a different account"
+
+The address you typed in the Match step is not that mailbox's sign-in name. The wizard converts a mail address to the sign-in name automatically; if you still see this, check the address against the target tenant's list.
 
 ### Getting Help
 

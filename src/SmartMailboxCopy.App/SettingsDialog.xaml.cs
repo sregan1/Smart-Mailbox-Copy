@@ -31,7 +31,7 @@ public partial class SettingsDialog : Window
         var theme = ThemeLight.IsChecked == true ? AppTheme.Light : ThemeDark.IsChecked == true ? AppTheme.Dark : AppTheme.System;
         _store.Theme = theme.ToString();
         try { _store.Save(); }
-        catch (Exception ex) { MessageBox.Show(this, Loc.T("Reg_SaveFailed", ex.Message), Loc.T("Reg_SaveFailedTitle")); return; }
+        catch (Exception ex) { ThemedMessage.Show(this, Loc.T("Reg_SaveFailed", ex.Message), Loc.T("Reg_SaveFailedTitle"), warning: true); return; }
         ThemeManager.Apply(theme);
         DialogResult = true;
     }

@@ -370,4 +370,27 @@
   <data name="Set_ThemeSystem" xml:space="preserve"><value>Як у Windows</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>Світла</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>Темна</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>Так</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>Ні</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>Повторити лише для скриньок, які потребують уваги</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>Відкрити звіт Excel</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>Зберегти цю міграцію…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>Відкрити збережену міграцію…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Позначити виділені рядки</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>Копіювати список дозволів</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>Перевірити підключення</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>Підключення…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>Підключено. Надані дозволи програми: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Спочатку введіть і збережіть секрет клієнта, потім перевірте.</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>Спочатку введіть дійсні ідентифікатор клієнта (tenant) та ідентифікатор застосунку (клієнта).</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Міграція Smart Mailbox Copy (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>Зберегти цю міграцію</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>Відкрити збережену міграцію</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>Міграцію завантажено: параметри задано. Підключіться до джерела й цілі, і збережені скриньки та відповідності буде заповнено.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Збережено. Відкрийте її пізніше з екрана привітання, щоб продовжити з тими самими скриньками, відповідностями та параметрами. Вона містить адреси скриньок, але не містить секретів.</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>Не вдалося відкрити цей файл</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>{0} зі збережених скриньок немає в списку клієнта-джерела, їх пропущено.</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>Повторна обробка лише {0} скриньок, які минулого разу завершилися не повністю. Решту не чіпано.</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>Не вдалося записати звіт Excel: {0}</value></data>
 </root>

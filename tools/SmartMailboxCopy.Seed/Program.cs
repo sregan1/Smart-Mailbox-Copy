@@ -8,6 +8,7 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
 using Microsoft.Identity.Client;
+using SmartMailboxCopy;   // SignInCache, shared as source with the copy engine
 
 const string Prefix = "ZZ-Seed-";
 const string Graph = "https://graph.microsoft.com/v1.0";
@@ -19,7 +20,7 @@ const string Usage = """
     Smart Mailbox Copy seeding harness (writes synthetic mail into a TEST mailbox).
 
       SmartMailboxCopySeed seed    --confirm-test-mailbox <upn> [--size small|volume] [--count <bulk messages>] [--wellknown] [--pim] [--pim-extra] [--mailbox <shared upn>] [--config <path>]
-      SmartMailboxCopySeed cleanup --confirm-test-mailbox <upn> [--mailbox <shared upn>] [--config <path>]
+      SmartMailboxCopySeed cleanup --confirm-test-mailbox <upn> [--only <seed folder> | --keep <seed folder;seed folder>] [--mailbox <shared upn>] [--config <path>]
 
     seed     creates a ZZ-Seed-<timestamp> folder holding a nested tree (4 levels, special characters, a long name, the same
              name under two parents, an empty folder), 9 designed messages (attachments incl. 8 MB, inline image, attached
@@ -82,8 +83,20 @@ var scopes = pimMode
     : new[] { "https://graph.microsoft.com/Mail.ReadWrite" };
 if (mailbox != null) scopes = scopes.Append("https://graph.microsoft.com/Mail.ReadWrite.Shared").ToArray();
 IAccount? account = null;
+// Remember the seed sign-in between runs only when its tenant ID is on the config's rememberSignInTenants list (see SignInCache).
+Environment.SetEnvironmentVariable(SignInCache.HarnessVariable, "1");   // the seeder is part of the test harness, so it may remember its sign-in
+var rememberList =root.TryGetProperty("rememberSignInTenants", out var rtl) && rtl.ValueKind == JsonValueKind.Array ? rtl.EnumerateArray().Select(x => x.GetString() ?? "").ToList() : new List<string>();
+var remember = SignInCache.IsAllowed(tenant, rememberList);
+if (remember) SignInCache.Attach(app, tenant, clientId);
 async Task<string> Token()
 {
+    if (account == null && remember)
+    {
+        account = await SignInCache.FindAccountAsync(app, upn, tenant);
+        if (account != null)
+            try { var t = (await app.AcquireTokenSilent(scopes, account).ExecuteAsync()).AccessToken; Console.WriteLine(">>> using the remembered seed sign-in."); return t; }
+            catch (MsalUiRequiredException) { account = null; Console.WriteLine("The remembered seed sign-in has expired or needs consent: signing in again."); }
+    }
     if (account != null) { try { return (await app.AcquireTokenSilent(scopes, account).ExecuteAsync()).AccessToken; } catch (MsalUiRequiredException) { } }
     // Fixed on purpose: 4 attempts of 12 seconds, each opening a fresh browser window (use the newest).
     for (var attempt = 1; attempt <= 4; attempt++)
@@ -93,7 +106,11 @@ async Task<string> Token()
         try
         {
             var r = await app.AcquireTokenInteractive(scopes).WithLoginHint(upn).ExecuteAsync(cts.Token);
-            if (!string.Equals(r.Account.Username, upn, StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("Signed in as a different account than the configured seed account. Stopping.");
+            if (!string.Equals(r.Account.Username, upn, StringComparison.OrdinalIgnoreCase) || (remember && !string.Equals(r.Account.HomeAccountId?.TenantId, tenant, StringComparison.OrdinalIgnoreCase)))
+            {
+                if (remember) await app.RemoveAsync(r.Account);   // never keep a sign-in for the wrong account or tenant
+                throw new InvalidOperationException("Signed in as a different account than the configured seed account. Stopping.");
+            }
             account = r.Account; return r.AccessToken;
         }
         catch (OperationCanceledException) { Console.WriteLine("no sign-in within 12s."); }
@@ -159,8 +176,12 @@ return await Seed();
 // =====================================================================================
 async Task<int> Cleanup()
 {
+    // --only <name>: remove just that one seed container (the well-known and contact/event seeds are left alone).
+    // --keep <a;b>: remove everything except these seed containers (for example a big volume seed that is kept between test runs).
+    var only = Opt("--only");
+    var keep = (Opt("--keep") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToHashSet(StringComparer.Ordinal);
     var deleted = 0;
-    foreach (var f in Directory.GetFiles(seedsDir, "wellknown-*.ids"))
+    foreach (var f in only != null ? Array.Empty<string>() : Directory.GetFiles(seedsDir, "wellknown-*.ids"))
     {
         foreach (var id in File.ReadAllLines(f).Where(l => l.Length > 0))
         {
@@ -170,9 +191,9 @@ async Task<int> Cleanup()
         }
         File.Delete(f);
     }
-    Say($"Deleted {deleted} well-known-folder seed messages.");
+    if (only == null) Say($"Deleted {deleted} well-known-folder seed messages.");
     var pimDeleted = 0;
-    foreach (var f in Directory.GetFiles(seedsDir, "pim-*.ids"))
+    foreach (var f in only != null ? Array.Empty<string>() : Directory.GetFiles(seedsDir, "pim-*.ids"))
     {
         foreach (var line in File.ReadAllLines(f).Where(l => l.Contains('|')))
         {
@@ -192,7 +213,13 @@ async Task<int> Cleanup()
         {
             var (st, j, b) = await G(HttpMethod.Get, next);
             if (st != 200) { Say($"Could not list folders ({st})."); return 1; }
-            foreach (var f in j.GetProperty("value").EnumerateArray()) if (Str(f, "displayName").StartsWith(Prefix, StringComparison.Ordinal)) tops.Add((Str(f, "id"), Str(f, "displayName")));
+            foreach (var f in j.GetProperty("value").EnumerateArray())
+            {
+                var nm = Str(f, "displayName");
+                if (!nm.StartsWith(Prefix, StringComparison.Ordinal)) continue;
+                if (only != null ? nm != only : keep.Contains(nm)) continue;
+                tops.Add((Str(f, "id"), nm));
+            }
             next = j.TryGetProperty("@odata.nextLink", out var nl) ? nl.GetString() : null;
         }
     }

@@ -370,4 +370,27 @@ Thao tác này chỉ quên nó tại đây. Đăng ký ứng dụng trong Micros
   <data name="Set_ThemeSystem" xml:space="preserve"><value>Giống Windows</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>Sáng</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>Tối</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>Có</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>Không</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>Chỉ thử lại các hộp thư cần xem xét</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>Mở báo cáo Excel</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>Lưu quá trình di chuyển này…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>Mở quá trình di chuyển đã lưu…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Chọn các hàng được đánh dấu</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>Sao chép danh sách quyền</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>Kiểm tra kết nối</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>Đang kết nối…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>Đã kết nối. Quyền ứng dụng đã được cấp: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Hãy nhập và lưu khóa bí mật của ứng dụng trước, rồi kiểm tra.</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>Hãy nhập ID tenant và ID ứng dụng (client) hợp lệ trước.</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Quá trình di chuyển Smart Mailbox Copy (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>Lưu quá trình di chuyển này</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>Mở quá trình di chuyển đã lưu</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>Đã tải quá trình di chuyển: các tùy chọn đã được đặt. Hãy kết nối với nguồn và đích, các hộp thư và cặp ghép bạn đã lưu sẽ được điền sẵn.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Đã lưu. Hãy mở lại từ màn hình Chào mừng để tiếp tục với cùng các hộp thư, cặp ghép và tùy chọn. Tệp chứa địa chỉ hộp thư nhưng không có bí mật.</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>Không thể mở tệp đó</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>{0} trong số các hộp thư đã lưu không có trong danh sách tenant nguồn và đã bị bỏ qua.</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>Chỉ thử lại {0} hộp thư không hoàn tất trọn vẹn lần trước. Các hộp thư còn lại được giữ nguyên.</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>Không thể ghi báo cáo Excel: {0}</value></data>
 </root>

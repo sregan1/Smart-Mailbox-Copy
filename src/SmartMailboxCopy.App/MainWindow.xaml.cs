@@ -42,7 +42,17 @@ public partial class MainWindow : Window
     private bool _ready, _running, _finished, _sourceOk, _targetOk, _mapStale = true;
     private CancellationTokenSource? _cts;
     private RunLog? _runLog;
-    private string? _resultsPath;
+    private string? _resultsPath, _excelPath;
+    private bool _closeAfterRun;
+    /// <summary>Sources of mailboxes that finished cleanly and are left out of a "retry only the ones that need a look" run.</summary>
+    private HashSet<string> _skipSources = new(StringComparer.OrdinalIgnoreCase);
+    private IReadOnlyList<MailboxProgress>? _lastResults;
+    // A saved migration being applied: the mailboxes to tick once the source list is loaded, and the targets to fill in once the map is built.
+    private HashSet<string>? _pendingSources;
+    private Dictionary<string, string>? _pendingTargets;
+    private string _estKey = "";
+    private int _scanGen;
+    private ScrollViewer? _logScroll;
 
     // ---- estimate and progress ----
     // Speeds measured on the test mailbox (493 small messages, 0 throttling): copy about 0.29 s per message, field-by-field verify about 0.24 s per
@@ -87,8 +97,8 @@ public partial class MainWindow : Window
         SourcePanel.ManageRequested += ManageRegs; TargetPanel.ManageRequested += ManageRegs;
         SourcePanel.TestRequested += async () => await ConnectAsync(SourcePanel, SessionRole.Source);
         TargetPanel.TestRequested += async () => await ConnectAsync(TargetPanel, SessionRole.Target);
-        SourcePanel.SelectionChangedByUser += () => { _sourceOk = false; _boxes.Clear(); _map.Clear(); _mapStale = true; UpdateNav(); };
-        TargetPanel.SelectionChangedByUser += () => { _targetOk = false; _targetBoxes = new(); _targetAddrs.Clear(); _mapStale = true; UpdateNav(); };
+        SourcePanel.SelectionChangedByUser += () => { _sourceOk = false; _boxes.Clear(); _map.Clear(); _mapStale = true; RememberRegistrations(); UpdateNav(); };
+        TargetPanel.SelectionChangedByUser += () => { _targetOk = false; _targetBoxes = new(); _targetAddrs.Clear(); _mapStale = true; RememberRegistrations(); UpdateNav(); };
 
         if (!_demo) ImportLegacyConfig();
         RefreshRegistrations(null, null);
@@ -115,9 +125,18 @@ public partial class MainWindow : Window
     {
         // a registration object may have been replaced by a reload: find the same one by tenant and client ID
         AppRegistration? Same(AppRegistration? r) => r == null ? null : _regs.Find(r.TenantId, r.ClientId);
-        SourcePanel.SetRegistrations(_regs.Registrations, Same(keepS) ?? (_regs.Registrations.Count > 0 && keepS == null ? _regs.Registrations[0] : null));
-        TargetPanel.SetRegistrations(_regs.Registrations, Same(keepT) ?? (_regs.Registrations.Count > 1 && keepT == null ? _regs.Registrations[1] : _regs.Registrations.Count > 0 && keepT == null ? _regs.Registrations[0] : null));
+        // nothing kept: the ones used last time, otherwise the first for the source and the second for the target
+        SourcePanel.SetRegistrations(_regs.Registrations, Same(keepS) ?? (keepS == null ? _regs.FindByKey(_regs.LastSource) ?? (_regs.Registrations.Count > 0 ? _regs.Registrations[0] : null) : null));
+        TargetPanel.SetRegistrations(_regs.Registrations, Same(keepT) ?? (keepT == null ? _regs.FindByKey(_regs.LastTarget) ?? (_regs.Registrations.Count > 1 ? _regs.Registrations[1] : _regs.Registrations.Count > 0 ? _regs.Registrations[0] : null) : null));
         _sourceOk = _targetOk = false; UpdateNav();
+    }
+
+    /// <summary>Saves which registrations were chosen, so the next start opens with the same ones.</summary>
+    private void RememberRegistrations()
+    {
+        if (_demo) return;
+        _regs.LastSource = AppRegistrationStore.KeyOf(SourcePanel.Selected); _regs.LastTarget = AppRegistrationStore.KeyOf(TargetPanel.Selected);
+        try { _regs.Save(); } catch { }
     }
 
     /// <summary>First run: bring over the tenant, app and secret already in an old config file so nothing has to be retyped.</summary>
@@ -145,13 +164,14 @@ public partial class MainWindow : Window
         catch { }
     }
 
-    private static string Friendly(string msg)
+    internal static string Friendly(string msg)
     {
         if (msg.Contains("7000215")) return Loc.T("Err_SecretInvalid");
         if (msg.Contains("7000222")) return Loc.T("Err_SecretExpired");
         if (msg.Contains("700016")) return Loc.T("Err_ClientNotFound");
         if (msg.Contains("90002") || msg.Contains("90013")) return Loc.T("Err_TenantNotFound");
-        if (msg.Contains("403") || msg.Contains("Authorization_RequestDenied")) return Loc.T("Err_MissingUserRead");
+        // the HTTP status as the engine writes it, "(403)", not any "403" that happens to sit inside an ID or a trace number
+        if (msg.Contains("(403)") || msg.Contains("Authorization_RequestDenied")) return Loc.T("Err_MissingUserRead");
         return msg.Length > 260 ? msg[..260] + "…" : msg;
     }
 
@@ -221,7 +241,30 @@ public partial class MainWindow : Window
         var domains = list.Select(d => d.Domain).Where(x => x != "").Distinct(StringComparer.OrdinalIgnoreCase).OrderBy(x => x).ToList();
         DomainFilter.ItemsSource = new[] { Loc.T("Boxes_AllDomains") }.Concat(domains).ToList();
         DomainFilter.SelectedIndex = 0;
+        if (_pendingSources != null)   // a saved migration: tick the mailboxes it named
+        {
+            var found = 0;
+            foreach (var b in _boxes) if (_pendingSources.Contains(b.Upn)) { b.Selected = true; found++; }
+            var missing = _pendingSources.Count - found; _pendingSources = null;
+            if (missing > 0) ThemedMessage.Show(this, Loc.T("Mig_NotMatched", missing), Loc.T("App_Name"), warning: true);
+        }
         _boxView.Refresh(); UpdateSelectionText();
+    }
+
+    /// <summary>Ticks (or, when they are all ticked already, unticks) the rows highlighted in the grid.</summary>
+    private void TickHighlighted_Click(object s, RoutedEventArgs e)
+    {
+        var rows = MailboxGrid.SelectedItems.OfType<MailboxItem>().ToList();
+        var to = !rows.All(r => r.Selected);
+        foreach (var r in rows) r.Selected = to;
+    }
+
+    /// <summary>Space ticks or unticks every highlighted row at once (a focused check box handles its own Space).</summary>
+    private void MailboxGrid_KeyDown(object s, System.Windows.Input.KeyEventArgs e)
+    {
+        if (e.Key != System.Windows.Input.Key.Space || e.OriginalSource is CheckBox or TextBox) return;
+        TickHighlighted_Click(s, e);
+        e.Handled = true;
     }
 
     private bool PassesFilter(object o)
@@ -264,8 +307,26 @@ public partial class MainWindow : Window
             item.PropertyChanged += (_, a) => { if (a.PropertyName == nameof(MapItem.Target)) { RecheckAll(); UpdateNav(); } };
             _map.Add(item);
         }
+        if (_pendingTargets != null)   // a saved migration: put back the matches it holds
+        {
+            foreach (var m in _map) if (_pendingTargets.TryGetValue(m.Source, out var saved) && saved != "") m.Target = saved;
+            _pendingTargets = null;
+        }
         RecheckAll(); _mapStale = false;
     }
+
+    /// <summary>
+    /// The address the engine must use for a typed target. The Match step accepts either the sign-in name (UPN) or the mail address, but the engine
+    /// checks the signed-in account against the UPN, so a mail address that differs from it is turned into the UPN here.
+    /// </summary>
+    private string TargetUpn(string typed)
+    {
+        var t = typed.Trim();
+        return _targetBoxes.FirstOrDefault(b => string.Equals(b.Upn, t, StringComparison.OrdinalIgnoreCase) || string.Equals(b.Mail, t, StringComparison.OrdinalIgnoreCase))?.Upn ?? t;
+    }
+
+    /// <summary>The mailboxes that will be copied: matched and ready, minus any a "retry only the ones that need a look" run leaves out.</summary>
+    private List<MapItem> ReadyRows() => _map.Where(m => m.Ready && !_skipSources.Contains(m.Source)).ToList();
 
     private string Suggest(string source) => TargetDomain.Text.Trim() == "" ? "" : MailboxMap.DomainSwap(new[] { source }, TargetDomain.Text.Trim())[0].Target;
 
@@ -295,9 +356,9 @@ public partial class MainWindow : Window
             var rows = MailboxMap.Load(dlg.FileName); var matched = 0;
             foreach (var r in rows) if (_map.FirstOrDefault(m => string.Equals(m.Source, r.Source, StringComparison.OrdinalIgnoreCase)) is { } m) { m.Target = r.Target; matched++; }
             RecheckAll(); UpdateNav();
-            MessageBox.Show(this, Loc.T("Match_Imported", matched, rows.Count), Loc.T("Match_ImportedTitle"));
+            ThemedMessage.Show(this, Loc.T("Match_Imported", matched, rows.Count), Loc.T("Match_ImportedTitle"));
         }
-        catch (Exception ex) { MessageBox.Show(this, ex.Message, Loc.T("Match_ReadFail"), MessageBoxButton.OK, MessageBoxImage.Warning); }
+        catch (Exception ex) { ThemedMessage.Show(this, ex.Message, Loc.T("Match_ReadFail"), warning: true); }
     }
 
     private void ExportMap_Click(object s, RoutedEventArgs e)
@@ -371,9 +432,10 @@ public partial class MainWindow : Window
 
     private void BuildReview()
     {
-        var ready = _map.Where(m => m.Ready).ToList(); var left = _map.Count - ready.Count;
+        var ready = ReadyRows(); var left = _map.Count(m => !m.Ready);
         var sb = new StringBuilder();
         sb.AppendLine(Loc.T("Rev_Copy", ready.Count, SourcePanel.Selected?.DisplayName, TargetPanel.Selected?.DisplayName));
+        if (_skipSources.Count > 0) sb.AppendLine(Loc.T("Rev_Retry", ready.Count));
         if (PimOnlyOn) sb.AppendLine(Loc.T("Rev_PimOnly"));
         else sb.AppendLine(Merge ? Loc.T("Rev_Merge") : Loc.T("Rev_Container", ContainerName.Text.Trim()));
         if (WantsPim && LeaveOutSet().Count > 0) sb.AppendLine(Loc.T("Rev_LeftOutCal", LeaveOutSet().Count));
@@ -412,7 +474,7 @@ public partial class MainWindow : Window
         3 => _boxes.Any(b => b.Selected),
         4 => _map.Any(m => m.Ready),
         5 => (Merge || ContainerName.Text.Trim() != "") && FiltersValid(),
-        6 => (!Merge || Understand.IsChecked == true) && !_scanning,
+        6 => !Merge || Understand.IsChecked == true,   // an estimate still running does not block Start: Start cancels it
         7 => _finished,
         _ => true,
     };
@@ -424,7 +486,7 @@ public partial class MainWindow : Window
         3 => _boxes.Any(b => b.Selected) ? "" : Loc.T("Hint_TickOne"),
         4 => _map.Any(m => m.Ready) ? "" : Loc.T("Hint_OneReady"),
         5 => !Merge && ContainerName.Text.Trim() == "" ? Loc.T("Hint_EnterFolder") : !FiltersValid() ? Loc.T("Hint_Filters") : "",
-        6 => _scanning ? Loc.T("Hint_Estimating") : !Merge || Understand.IsChecked == true ? "" : Loc.T("Hint_Understand"),
+        6 => !Merge || Understand.IsChecked == true ? "" : Loc.T("Hint_Understand"),
         _ => "",
     };
 
@@ -437,6 +499,8 @@ public partial class MainWindow : Window
         NextButton.Content = Loc.T(_step switch { 0 => "Btn_GetStarted", 6 => "Btn_Start", 7 => "Btn_ViewResults", 8 => "Btn_NewMigration", _ => "Btn_Next" });
         RunAgainButton.Visibility = _step == 8 ? Visibility.Visible : Visibility.Collapsed;
         NextButton.IsEnabled = CanNext();
+        RegsButton.IsEnabled = SettingsButton.IsEnabled = !_running;   // changing registrations or settings mid-copy would pull the ground from under it
+        RetryProblemsButton.Visibility = _step == 8 && _lastResults != null && _lastResults.Any(r => r.State != MailboxState.Done) ? Visibility.Visible : Visibility.Collapsed;
         NavHint.Text = NextHint();
         foreach (var n in _nav) n.Done = n.Number - 1 < _step;
     }
@@ -497,23 +561,24 @@ public partial class MainWindow : Window
 
     private async Task StartRunAsync()
     {
-        var ready = _map.Where(m => m.Ready).ToList();
+        var ready = ReadyRows();
         var sReg = SourcePanel.Selected!; var tReg = TargetPanel.Selected!;
         var sSecret = sReg.GetClientSecret(); var tSecret = tReg.GetClientSecret();
-        if (sSecret == null || tSecret == null) { MessageBox.Show(this, Loc.T("Run_NoSecret"), Loc.T("Run_CannotStart"), MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+        if (sSecret == null || tSecret == null) { ThemedMessage.Show(this, Loc.T("Run_NoSecret"), Loc.T("Run_CannotStart"), warning: true); return; }
         var prot = ProtectedList();
         var cfg = new CopyConfig(new SideConfig(sReg.TenantId, sReg.ClientId, "", sReg.ClientId, sSecret), new SideConfig(tReg.TenantId, tReg.ClientId, "", tReg.ClientId, tSecret), prot);
-        var rows = ready.Select(m => new MapRow(m.Source.Trim(), m.Target.Trim())).ToList();
-        var problems = MailboxMap.Validate(rows, string.Equals(sReg.TenantId, tReg.TenantId, StringComparison.OrdinalIgnoreCase), cfg.IsProtected);
-        if (problems.Count > 0) { MessageBox.Show(this, Loc.T("Run_FixFirst") + "\n\n" + string.Join("\n", problems), Loc.T("Run_CannotStart"), MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+        var rows = ready.Select(m => new MapRow(m.Source.Trim(), TargetUpn(m.Target))).ToList();
+        var problems = MailboxMap.Validate(rows, cfg.IsProtected);
+        if (problems.Count > 0) { ThemedMessage.Show(this, Loc.T("Run_FixFirst") + "\n\n" + string.Join("\n", problems), Loc.T("Run_CannotStart"), warning: true); return; }
 
         var merge = Merge; var container = ContainerName.Text.Trim(); var pim = WantsPim; var pimOnly = PimOnlyOn; var nonEmpty = merge && AllowNonEmpty.IsChecked == true;
         var dedupe = Dedupe.IsChecked == true; var verify = Verify.IsChecked == true; var fresh = Fresh.IsChecked == true; var flt = ReadFilters(); var leaveOut = LeaveOutSet();
 
-        var ok = MessageBox.Show(this, Loc.T("Run_Confirm", rows.Count, merge ? Loc.T("Run_ConfirmMerge") : Loc.T("Run_ConfirmContainer", container)),
-            Loc.T("Run_ConfirmTitle"), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
-        if (ok != MessageBoxResult.Yes) return;
+        if (!ThemedMessage.Show(this, Loc.T("Run_Confirm", rows.Count, merge ? Loc.T("Run_ConfirmMerge") : Loc.T("Run_ConfirmContainer", container)),
+            Loc.T("Run_ConfirmTitle"), yesNo: true)) return;
 
+        // an estimate still running is only a read-only look: stop it and wait for it to let go before the copy starts
+        if (_scanning) { _scanCts?.Cancel(); while (_scanning) await Task.Delay(50); }
         SaveSettings();
         _log.Clear(); _warnings = _errors = 0; UpdateCounts(); _folders.Clear(); _byPath.Clear(); _runRows.Clear();
         for (var i = 0; i < rows.Count; i++) _runRows.Add(new RunRow { Index = i + 1, Source = rows[i].Source, Target = rows[i].Target });
@@ -523,17 +588,19 @@ public partial class MainWindow : Window
         MailboxBar.Value = 0; TotalsText.Text = ""; PhaseText.Text = ""; EtaText.Text = Loc.T("Run_Starting");
         _timer.Tick -= Timer_Tick; _timer.Tick += Timer_Tick; _timer.Start();
         RunHeadline.Text = Loc.T("Run_Headline", rows.Count);
-        OpenResultsButton.Visibility = OpenLogButton.Visibility = OpenItemsButton.Visibility = Visibility.Collapsed; _finished = false; _running = true;
+        FileButtons.Visibility = Visibility.Collapsed; _finished = false; _running = true; _closeAfterRun = false; _excelPath = null;
+        StopButton.IsEnabled = true;   // a second run (Run again) must be stoppable too
         GoTo(7);
 
         _runLog = new RunLog();
         _runLog.Entry += (level, text) => Dispatcher.BeginInvoke(() => OnLog(level, text));
-        var batch = new BatchCopier(cfg, rows, () => new TreeOptions
+        TreeOptions MakeOptions() => new()
         {
             TargetContainer = merge ? "" : container, MergeWellKnown = merge, AllowNonEmpty = nonEmpty, Dedupe = dedupe, IncludePim = pim, PimOnly = pimOnly,
             ExcludeWellKnown = flt.Exclude, ExcludeUserFolders = flt.ExcludeUser, CreatedOnOrAfter = flt.Since, MaxItemBytes = flt.MaxBytes, LeaveOutPimNames = leaveOut,
             AppOnly = true, MaxItems = int.MaxValue, Fresh = fresh, Verify = verify && !pimOnly,
-        }, _runLog);
+        };
+        var batch = new BatchCopier(cfg, rows, MakeOptions, _runLog);
         batch.MailboxChanged += p => Dispatcher.BeginInvoke(() => OnMailbox(p, rows.Count));
         batch.PhaseChanged += (n, p) => Dispatcher.BeginInvoke(() => OnPhase(n, p, rows.Count));
         batch.FoldersDiscovered += (n, list) => Dispatcher.BeginInvoke(() => OnFolders(list));
@@ -554,14 +621,26 @@ public partial class MainWindow : Window
         }
         catch (Exception ex) { _runLog.Error($"STOPPED: {ex.GetType().Name}: {ex.Message}", ex); headline = Loc.T("Run_StoppedByError", ex.Message); runError = ex.Message; }
 
+        // the Excel report: written even when the run stopped early, so there is always something to hand over
+        try
+        {
+            _excelPath = ResultsReport.SaveExcel(outcome?.Results ?? Array.Empty<MailboxProgress>(),
+                new ReportInfo(_runStart, DateTime.Now - _runStart, ResultsReport.DescribeSettings(MakeOptions()), runError));
+            _runLog.Info($"Excel report: {_excelPath}");
+        }
+        catch (Exception ex) { _excelPath = null; _runLog.Warn(Loc.T("Run_ExcelFailed", ex.Message)); }
+
         _runLog.Info($"\nFinished with {_runLog.Errors} errors and {_runLog.Warnings} warnings.");
         _runLog.SaveReport();
         _running = false; _finished = true; _timer.Stop();
+        if (_closeAfterRun) { Close(); return; }   // the window was closed during the copy: everything is saved now, so let it go
         for (var i = 0; i < _prog.Length; i++) if (_runRows[i].State is MailboxState.Done or MailboxState.Problems or MailboxState.Failed) _prog[i] = 1;
         MailboxBar.Value = _runRows.All(r => r.State is MailboxState.Done or MailboxState.Problems or MailboxState.Failed) ? 1000 : MailboxBar.Value;
         EtaText.Text = Loc.T("Run_Took", Dur(DateTime.Now - _runStart)).Replace("..", ".");
         RunHeadline.Text = headline; PhaseText.Text = "";
-        OpenLogButton.Visibility = Visibility.Visible; OpenResultsButton.Visibility = _resultsPath != null ? Visibility.Visible : Visibility.Collapsed;
+        FileButtons.Visibility = Visibility.Visible;
+        OpenExcelButton.Visibility = _excelPath != null ? Visibility.Visible : Visibility.Collapsed;
+        OpenResultsButton.Visibility = _resultsPath != null ? Visibility.Visible : Visibility.Collapsed;
         OpenItemsButton.Visibility = File.Exists(_runLog.ItemsPath) ? Visibility.Visible : Visibility.Collapsed;
         ShowResults(outcome, runError, merge, container, pim, verify, DateTime.Now - _runStart);
         GoTo(8);
@@ -585,6 +664,7 @@ public partial class MainWindow : Window
     private void ShowResults(BatchOutcome? o, string? error, bool merge, string container, bool pim, bool verify, TimeSpan took)
     {
         var results = o?.Results ?? (IReadOnlyList<MailboxProgress>)Array.Empty<MailboxProgress>();
+        _lastResults = results;
         var done = results.Count(r => r.State == MailboxState.Done); var prob = results.Count(r => r.State == MailboxState.Problems);
         var fail = results.Count(r => r.State == MailboxState.Failed); var notRun = results.Count(r => r.State == MailboxState.Skipped);
         var oc = results.Select(r => r.Outcome).Where(x => x != null).Select(x => x!).ToList();
@@ -639,7 +719,15 @@ public partial class MainWindow : Window
     }
 
     private void CopySummary_Click(object s, RoutedEventArgs e) { try { Clipboard.SetText(_summaryText); } catch { } }
-    private void RunAgain_Click(object s, RoutedEventArgs e) { if (!_running) GoTo(6); }
+    private void RunAgain_Click(object s, RoutedEventArgs e) { if (_running) return; _skipSources.Clear(); GoTo(6); }
+
+    /// <summary>Back to Review with only the mailboxes that did not finish cleanly: the clean ones are not read, copied or compared again.</summary>
+    private void RetryProblems_Click(object s, RoutedEventArgs e)
+    {
+        if (_running || _lastResults == null) return;
+        _skipSources = _lastResults.Where(r => r.State == MailboxState.Done).Select(r => r.Row.Source).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        GoTo(6);
+    }
 
     private void OnMailbox(MailboxProgress p, int total)
     {
@@ -700,13 +788,19 @@ public partial class MainWindow : Window
 
     private async Task EstimateAsync()
     {
-        _est.Clear(); _estRange = "";
-        var rows = _map.Where(m => m.Ready).Select(m => new MapRow(m.Source.Trim(), m.Target.Trim())).ToList();
+        var rows = ReadyRows().Select(m => new MapRow(m.Source.Trim(), TargetUpn(m.Target))).ToList();
         var sReg = SourcePanel.Selected; var tReg = TargetPanel.Selected;
         var sSecret = sReg?.GetClientSecret(); var tSecret = tReg?.GetClientSecret();
-        if (rows.Count == 0 || sReg == null || tReg == null || sSecret == null || tSecret == null) { EstimateText.Text = Loc.T("Est_NeedsConn"); return; }
+        if (rows.Count == 0 || sReg == null || tReg == null || sSecret == null || tSecret == null) { _est.Clear(); _estRange = ""; _estKey = ""; EstimateText.Text = Loc.T("Est_NeedsConn"); return; }
         var cfg = new CopyConfig(new SideConfig(sReg.TenantId, sReg.ClientId, "", sReg.ClientId, sSecret), new SideConfig(tReg.TenantId, tReg.ClientId, "", tReg.ClientId, tSecret), ProtectedList());
         var flt0 = ReadFilters(); var leaveOut0 = LeaveOutSet(); var pimOnlyScan = PimOnlyOn; var mergeScan = Merge; var pimScan = WantsPim; var verify = Verify.IsChecked == true && !pimOnlyScan;
+
+        // Walking every folder of every mailbox takes a while, so going Back and Next again, with nothing changed, keeps the estimate it already has.
+        var key = string.Join("|", rows.Select(r => r.Source + ">" + r.Target)) + $"#{pimOnlyScan}{mergeScan}{pimScan}{verify}#{string.Join(",", flt0.Exclude.OrderBy(x => x))}{flt0.ExcludeUser}{flt0.Since:O}{flt0.MaxBytes}#{string.Join(",", leaveOut0.OrderBy(x => x))}#{sReg.ClientId}{tReg.ClientId}";
+        if (key == _estKey && _est.Count > 0) return;
+        _scanCts?.Cancel();
+        var gen = ++_scanGen;   // an older scan that is still winding down must not touch the screen any more
+        _est.Clear(); _estRange = ""; _estKey = "";
 
         _scanning = true; EstimateBar.Visibility = SkipEstimateButton.Visibility = Visibility.Visible; EstimateBar.Value = 0;
         EstimateText.Text = Loc.T("Est_Reading", rows.Count); UpdateNav();
@@ -715,15 +809,17 @@ public partial class MainWindow : Window
         var log = new RunLog(); log.Hide(sSecret, tSecret);
         var batch = new BatchCopier(cfg, rows, () => pimOnlyScan ? new TreeOptions { MergeWellKnown = true, IncludePim = true, PimOnly = true, ScanOnly = true, AppOnly = true, MaxItems = int.MaxValue, LeaveOutPimNames = leaveOut0 } : new TreeOptions { TargetContainer = mergeScan ? "" : "scan", MergeWellKnown = mergeScan, IncludePim = pimScan, ScanOnly = true, AppOnly = true, MaxItems = int.MaxValue, ExcludeWellKnown = flt0.Exclude, ExcludeUserFolders = flt0.ExcludeUser, CreatedOnOrAfter = flt0.Since, MaxItemBytes = flt0.MaxBytes, LeaveOutPimNames = leaveOut0 }, log);
         var done = 0;
-        batch.MailboxChanged += p => { if (p.State != MailboxState.Running) Dispatcher.BeginInvoke(() => { EstimateBar.Value = ++done / (double)rows.Count; }); };
+        batch.MailboxChanged += p => { if (p.State != MailboxState.Running) Dispatcher.BeginInvoke(() => { if (gen == _scanGen) EstimateBar.Value = ++done / (double)rows.Count; }); };
         BatchOutcome? outcome = null; string? error = null;
         try { outcome = await Task.Run(() => batch.RunAsync(token)); }
         catch (Exception ex) { error = ex.Message; }
-        finally { _scanning = false; EstimateBar.Visibility = SkipEstimateButton.Visibility = Visibility.Collapsed; }
+        if (gen != _scanGen) return;   // a newer estimate has taken over; leave the screen to it
+        _scanning = false; EstimateBar.Visibility = SkipEstimateButton.Visibility = Visibility.Collapsed;
 
         if (token.IsCancellationRequested) { EstimateText.Text = Loc.T("Est_Skipped"); UpdateNav(); return; }
         if (outcome == null) { EstimateText.Text = Loc.T("Est_Failed", Friendly(error ?? "")); UpdateNav(); return; }
 
+        _estKey = key;
         foreach (var r in outcome.Results.Where(r => r.Outcome != null)) _est[r.Row.Source] = (r.Outcome!.Listed, r.Outcome.Bytes);
         var items = _est.Values.Sum(v => v.Items); var mb = _est.Values.Sum(v => v.Bytes) / 1048576.0;
         var secs = rows.Count * SecPerMailbox + items * (SecPerMessageCopy + (verify ? SecPerMessageVerify : 0));
@@ -745,7 +841,8 @@ public partial class MainWindow : Window
         _folders.Clear(); _byPath.Clear();
         foreach (var f in list)
         {
-            var row = new FolderRow { Path = f.Path, Display = new string(' ', f.Depth * 3) + f.Path, WellKnown = f.WellKnown, Items = f.ItemCount };
+            // The folder's name is shown here, on the screen only. It is never written to a log; the position (Path) stays the key.
+            var row = new FolderRow { Path = f.Path, Display = new string(' ', f.Depth * 3) + (f.Name != "" ? f.Name : f.Path), WellKnown = f.WellKnown, Items = f.ItemCount };
             _byPath[f.Path] = row; _folders.Add(row);
         }
     }
@@ -762,7 +859,8 @@ public partial class MainWindow : Window
     private void NewMigration()
     {
         _finished = false; _runRows.Clear(); _folders.Clear(); _byPath.Clear(); _log.Clear();
-        OpenResultsButton.Visibility = OpenLogButton.Visibility = OpenItemsButton.Visibility = Visibility.Collapsed; StopButton.IsEnabled = true;
+        _skipSources.Clear(); _lastResults = null; _estKey = "";
+        FileButtons.Visibility = Visibility.Collapsed; StopButton.IsEnabled = true;
         GoTo(3);
     }
 
@@ -777,10 +875,21 @@ public partial class MainWindow : Window
             _prog[_cur] = Math.Max(_prog[_cur], after + (1 - after) * int.Parse(cm.Groups[1].Value) / int.Parse(cm.Groups[2].Value));
             RecalcProgress();
         }
+        // follow the newest line only while the view is already at the bottom: someone scrolled up to read is left alone
+        _logScroll ??= FindScrollViewer(LogList);
+        var follow = _logScroll == null || _logScroll.ScrollableHeight <= 0 || _logScroll.VerticalOffset >= _logScroll.ScrollableHeight - 2;
         _log.Add(new LogLine { Level = level, Text = $"{DateTime.Now:HH:mm:ss}  {text}" });
         while (_log.Count > MaxLogLines) _log.RemoveAt(0);
         UpdateCounts();
-        if (LogList.Items.Count > 0) LogList.ScrollIntoView(LogList.Items[^1]);
+        if (follow && LogList.Items.Count > 0) LogList.ScrollIntoView(LogList.Items[^1]);
+    }
+
+    private static ScrollViewer? FindScrollViewer(DependencyObject d)
+    {
+        if (d is ScrollViewer sv) return sv;
+        for (var i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(d); i++)
+            if (FindScrollViewer(System.Windows.Media.VisualTreeHelper.GetChild(d, i)) is { } found) return found;
+        return null;
     }
 
     private void UpdateCounts() => CountsText.Text = Loc.T("Run_Counts", _errors, _warnings);
@@ -796,10 +905,72 @@ public partial class MainWindow : Window
     private void OpenItems_Click(object s, RoutedEventArgs e) { if (_runLog != null && File.Exists(_runLog.ItemsPath)) Process.Start(new ProcessStartInfo(_runLog.ItemsPath) { UseShellExecute = true }); }
     private void OpenLog_Click(object s, RoutedEventArgs e) { if (_runLog != null && File.Exists(_runLog.FullLogPath)) Process.Start(new ProcessStartInfo(_runLog.FullLogPath) { UseShellExecute = true }); }
 
+    private void OpenExcel_Click(object s, RoutedEventArgs e) { if (_excelPath != null && File.Exists(_excelPath)) Process.Start(new ProcessStartInfo(_excelPath) { UseShellExecute = true }); }
+
     private void Window_Closing(object? s, CancelEventArgs e)
     {
+        _scanCts?.Cancel();
         if (!_running) return;
-        if (MessageBox.Show(this, Loc.T("Run_Closing"), Loc.T("Run_ClosingTitle"), MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) e.Cancel = true;
-        else _cts?.Cancel();
+        if (_closeAfterRun) { e.Cancel = true; return; }   // already stopping: the window closes by itself once the results are saved
+        if (!ThemedMessage.Show(this, Loc.T("Run_Closing"), Loc.T("Run_ClosingTitle"), yesNo: true, warning: true)) { e.Cancel = true; return; }
+        // Stop the copy and keep the window until it has stopped, so the results, the Excel report and the log are written before the process ends.
+        _closeAfterRun = true; e.Cancel = true; _cts?.Cancel(); StopButton.IsEnabled = false; PhaseText.Text = Loc.T("Run_Stopping");
+    }
+
+    // =============================== save and open a migration ===============================
+
+    private MigrationFile CaptureMigration()
+    {
+        var f = ReadFilters(); var left = f.Exclude.OrderBy(x => x).ToList(); if (f.ExcludeUser) left.Add("user");
+        return new MigrationFile
+        {
+            SourceRegistration = AppRegistrationStore.KeyOf(SourcePanel.Selected), TargetRegistration = AppRegistrationStore.KeyOf(TargetPanel.Selected),
+            Mailboxes = _map.Select(m => new MigrationRow { Source = m.Source, Target = m.Target.Trim() }).ToList(),
+            PimOnly = PimOnlyOn, Merge = ModeMerge.IsChecked == true, ContainerName = ContainerName.Text.Trim(),
+            IncludePim = IncludePim.IsChecked == true, Dedupe = Dedupe.IsChecked == true, Verify = Verify.IsChecked == true, AllowNonEmpty = AllowNonEmpty.IsChecked == true,
+            LeaveOutFolders = left, Since = f.Since?.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), MaxMb = f.MaxBytes > 0 ? (int)(f.MaxBytes / 1048576) : null,
+        };
+    }
+
+    private void SaveMigration_Click(object s, RoutedEventArgs e)
+    {
+        var dlg = new Microsoft.Win32.SaveFileDialog { Filter = Loc.T("Mig_FileFilter"), FileName = "migration" + MigrationFile.Extension, Title = Loc.T("Mig_SaveTitle") };
+        if (dlg.ShowDialog(this) != true) return;
+        try { CaptureMigration().Save(dlg.FileName); ThemedMessage.Show(this, Loc.T("Mig_Saved"), Loc.T("Mig_SaveTitle")); }
+        catch (Exception ex) { ThemedMessage.Show(this, ex.Message, Loc.T("Reg_SaveFailedTitle"), warning: true); }
+    }
+
+    private void OpenMigration_Click(object s, RoutedEventArgs e)
+    {
+        var dlg = new Microsoft.Win32.OpenFileDialog { Filter = Loc.T("Mig_FileFilter"), Title = Loc.T("Mig_OpenTitle") };
+        if (dlg.ShowDialog(this) != true) return;
+        try { ApplyMigration(MigrationFile.Load(dlg.FileName)); }
+        catch (Exception ex) { ThemedMessage.Show(this, ex.Message, Loc.T("Mig_ReadFail"), warning: true); return; }
+        ThemedMessage.Show(this, Loc.T("Mig_Loaded"), Loc.T("Mig_OpenTitle"));
+        GoTo(1);
+    }
+
+    /// <summary>Sets the registrations and every option from a saved migration. The mailboxes and matches are put back when the source list is loaded and the map is built.</summary>
+    private void ApplyMigration(MigrationFile m)
+    {
+        if (_regs.FindByKey(m.SourceRegistration) is { } s) SourcePanel.Select(s);
+        if (_regs.FindByKey(m.TargetRegistration) is { } t) TargetPanel.Select(t);
+        SourcePanel.SetResult("", null); SourcePanel.SetChecks("", true); TargetPanel.SetResult("", null); TargetPanel.SetChecks("", true);
+        _sourceOk = _targetOk = false; _boxes.Clear(); _map.Clear(); _targetBoxes = new(); _targetAddrs.Clear(); _mapStale = true; _skipSources.Clear(); _estKey = "";
+
+        _pendingSources = new HashSet<string>(StringComparer.OrdinalIgnoreCase); _pendingTargets = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var r in m.Mailboxes) if (r.Source != "") { _pendingSources.Add(r.Source); _pendingTargets.TryAdd(r.Source, r.Target); }
+
+        PimOnly.IsChecked = m.PimOnly; ModeMerge.IsChecked = m.Merge; ModeContainer.IsChecked = !m.Merge;
+        if (m.ContainerName != "") ContainerName.Text = m.ContainerName;
+        IncludePim.IsChecked = m.IncludePim; Dedupe.IsChecked = m.Dedupe; Verify.IsChecked = m.Verify; AllowNonEmpty.IsChecked = m.AllowNonEmpty;
+        bool Left(string k) => m.LeaveOutFolders.Contains(k, StringComparer.OrdinalIgnoreCase);
+        FolderInbox.IsChecked = Left("inbox"); FolderSent.IsChecked = Left("sentitems"); FolderDrafts.IsChecked = Left("drafts"); FolderDeleted.IsChecked = Left("deleteditems");
+        FolderJunk.IsChecked = Left("junkemail"); FolderArchive.IsChecked = Left("archive"); FolderUser.IsChecked = Left("user");
+        DateFilter.IsChecked = DateTime.TryParseExact(m.Since, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var since);
+        SinceDate.SelectedDate = DateFilter.IsChecked == true ? since : null;
+        SizeFilter.IsChecked = m.MaxMb is > 0; if (m.MaxMb is > 0) MaxMb.Text = m.MaxMb.Value.ToString();
+        Mode_Changed(this, null!); Option_Changed(this, (RoutedEventArgs)null!);
+        UpdateNav();
     }
 }

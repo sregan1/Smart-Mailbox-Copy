@@ -370,4 +370,27 @@
   <data name="Set_ThemeSystem" xml:space="preserve"><value>Как в Windows</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>Светлая</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>Темная</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>Да</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>Нет</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>ОК</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>Повторить только для ящиков, требующих внимания</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>Открыть отчет Excel</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>Сохранить эту миграцию…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>Открыть сохраненную миграцию…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Отметить выделенные строки</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>Копировать список разрешений</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>Проверить подключение</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>Подключение…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>Подключено. Предоставленные разрешения приложения: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Сначала введите и сохраните секрет клиента, затем проверьте.</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>Сначала введите действительные идентификатор клиента (tenant) и идентификатор приложения (клиента).</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Миграция Smart Mailbox Copy (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>Сохранить эту миграцию</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>Открыть сохраненную миграцию</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>Миграция загружена: параметры заданы. Подключитесь к источнику и целевому клиенту, и сохраненные почтовые ящики и сопоставления будут заполнены.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Сохранено. Откройте ее позже с экрана приветствия, чтобы продолжить с теми же почтовыми ящиками, сопоставлениями и параметрами. Файл содержит адреса почтовых ящиков, но не содержит секретов.</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>Не удалось открыть этот файл</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>{0} из сохраненных почтовых ящиков нет в списке клиента-источника, они пропущены.</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>Повторная обработка только {0} почтовых ящиков, которые в прошлый раз завершились не полностью. Остальные не затрагиваются.</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>Не удалось записать отчет Excel: {0}</value></data>
 </root>

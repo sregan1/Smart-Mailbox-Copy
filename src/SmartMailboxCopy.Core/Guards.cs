@@ -29,7 +29,7 @@ internal static class Guards
     private const string G = GraphHttp.Graph;
 
     /// <summary>Well-known folders that merge mode maps onto the target's real folders (read to find their ids; items are only ever added).</summary>
-    public static readonly string[] MergeableWellKnown = { "inbox", "sentitems", "drafts", "deleteditems", "junkemail", "outbox", "archive" };
+    public static readonly string[] MergeableWellKnown = { "inbox", "sentitems", "drafts", "deleteditems", "junkemail", "archive" };   // not outbox: unsent mail is never copied (see TreeCopier)
 
     /// <summary>Tree mode: the source may read the folder tree and items of folders discovered from it; the target may only create folders under the container this run owns.</summary>
     public static void ApplyTree(TenantSession src, SourceScope ss, TenantSession tgt, TargetScope ts)

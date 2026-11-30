@@ -59,6 +59,13 @@ public partial class ConnectionPanel : UserControl
         SelectionChangedByUser?.Invoke();
     }
 
+    /// <summary>Copies just the permission names, one per line, ready to paste into a ticket or a script (the notes beside them are left out).</summary>
+    private void CopyPerms_Click(object s, RoutedEventArgs e)
+    {
+        var names = PermissionsText.Text.Split('\n', '\r').Select(l => l.Trim().Split(' ')[0]).Where(n => n != "");
+        try { Clipboard.SetText(string.Join(Environment.NewLine, names)); } catch { }
+    }
+
     private void Manage_Click(object s, RoutedEventArgs e) => ManageRequested?.Invoke();
     private void Test_Click(object s, RoutedEventArgs e) => TestRequested?.Invoke();
 }

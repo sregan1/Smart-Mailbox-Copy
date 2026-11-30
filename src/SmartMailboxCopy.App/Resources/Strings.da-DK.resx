@@ -370,4 +370,27 @@ Dette glemmer den kun her. Appregistreringen i Microsoft Entra berøres ikke.</v
   <data name="Set_ThemeSystem" xml:space="preserve"><value>Samme som Windows</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>Lyst</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>Mørkt</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>Ja</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>Nej</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>Prøv kun igen med postkasser, der skal tjekkes</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>Åbn Excel-rapport</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>Gem denne migrering…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>Åbn en gemt migrering…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Markér fremhævede rækker</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>Kopiér tilladelsesliste</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>Test forbindelse</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>Opretter forbindelse…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>Forbundet. Tildelte programtilladelser: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Angiv og gem først en klienthemmelighed, og test derefter.</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>Angiv først et gyldigt lejer-id og program-id (klient-id).</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy-migrering (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>Gem denne migrering</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>Åbn en gemt migrering</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>Migrering indlæst: indstillingerne er angivet. Opret forbindelse til kilden og målet, så udfyldes de gemte postkasser og match.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Gemt. Åbn den senere fra velkomstskærmen for at fortsætte med de samme postkasser, match og indstillinger. Den indeholder postkasseadresser, men ingen hemmeligheder.</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>Filen kunne ikke åbnes</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>{0} af de gemte postkasser findes ikke på kildelejerens liste og blev udeladt.</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>Der prøves kun igen med de {0} postkasser, der ikke blev færdige uden problemer sidste gang. De øvrige efterlades uændrede.</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>Excel-rapporten kunne ikke skrives: {0}</value></data>
 </root>

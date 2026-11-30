@@ -370,4 +370,27 @@ Spowoduje to tylko zapomnienie jej tutaj. Rejestracja aplikacji w Microsoft Entr
   <data name="Set_ThemeSystem" xml:space="preserve"><value>Taki sam jak w systemie Windows</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>Jasny</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>Ciemny</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>Tak</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>Nie</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>Ponów tylko skrzynki wymagające sprawdzenia</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>Otwórz raport programu Excel</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>Zapisz tę migrację…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>Otwórz zapisaną migrację…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Zaznacz wyróżnione wiersze</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>Kopiuj listę uprawnień</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>Testuj połączenie</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>Łączenie…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>Połączono. Przyznane uprawnienia aplikacji: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Najpierw wprowadź i zapisz klucz tajny klienta, a potem przetestuj.</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>Najpierw wprowadź prawidłowy identyfikator dzierżawy i identyfikator aplikacji (klienta).</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>Migracja Smart Mailbox Copy (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>Zapisz tę migrację</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>Otwórz zapisaną migrację</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>Migracja wczytana: opcje są ustawione. Połącz się ze źródłem i miejscem docelowym, a zapisane skrzynki i dopasowania zostaną wypełnione.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Zapisano. Otwórz ją później z ekranu powitalnego, aby kontynuować z tymi samymi skrzynkami, dopasowaniami i opcjami. Zawiera adresy skrzynek, ale nie zawiera kluczy tajnych.</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>Nie można otworzyć tego pliku</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>Liczba zapisanych skrzynek nieobecnych na liście dzierżawy źródłowej, które pominięto: {0}.</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>Ponawiane są tylko skrzynki, które poprzednio nie zakończyły się poprawnie (liczba: {0}). Pozostałe pozostają bez zmian.</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>Nie można zapisać raportu programu Excel: {0}</value></data>
 </root>

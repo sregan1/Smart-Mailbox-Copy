@@ -37,19 +37,30 @@ internal sealed class FidelityVerifier
     public async Task<VerifyOutcome> CompareAsync(IReadOnlyList<(string Key, string SrcId, string DstId)> pairs, int unpaired)
     {
         int identical = 0; var perField = new SortedDictionary<string, int>(); var info = new SortedDictionary<string, int>(); var i = 0;
-        foreach (var (key, sid, did) in pairs)
+        var gate = new object();
+        // Four pairs at a time (the measured sweet spot per mailbox); the source and target side of one pair are read together.
+        await Parallel.ForEachAsync(pairs, new ParallelOptions { MaxDegreeOfParallelism = 4, CancellationToken = _http.Cancel }, async (pair, _) =>
         {
-            if (++i % 25 == 0) _log.Info($"  …compared {i}/{pairs.Count}");
-            var a = await SnapshotAsync(_src, sid); var b = await SnapshotAsync(_tgt, did);
+            var (key, sid, did) = pair;
+            var ta = SnapshotAsync(_src, sid); var tb = SnapshotAsync(_tgt, did);
+            var a = await ta; var b = await tb;
             var keys = a.Keys.Union(b.Keys).ToList();
             var diffs = keys.Where(k => !k.StartsWith("info.") && a.GetValueOrDefault(k) != b.GetValueOrDefault(k)).ToList();
-            foreach (var k in keys.Where(k => k.StartsWith("info.") && a.GetValueOrDefault(k) != b.GetValueOrDefault(k))) info[k] = info.GetValueOrDefault(k) + 1;
-            foreach (var k in diffs) perField[k] = perField.GetValueOrDefault(k) + 1;
-            if (diffs.Count == 0) { identical++; continue; }
+            var infoDiffs = keys.Where(k => k.StartsWith("info.") && a.GetValueOrDefault(k) != b.GetValueOrDefault(k)).ToList();
+            int n;
+            lock (gate)
+            {
+                n = ++i;
+                foreach (var k in infoDiffs) info[k] = info.GetValueOrDefault(k) + 1;
+                foreach (var k in diffs) perField[k] = perField.GetValueOrDefault(k) + 1;
+                if (diffs.Count == 0) identical++;
+            }
+            if (n % 25 == 0) _log.Info($"  …compared {n}/{pairs.Count}");
+            if (diffs.Count == 0) return;
             _log.Info($"- {key}: differs in " + string.Join("; ", diffs.Select(k => ShownValues.Contains(k) ? $"{k} `{a.GetValueOrDefault(k)}` → `{b.GetValueOrDefault(k)}`" : k)));
             if (diffs.Contains("attachments"))   // sizes and inline flags only, never names
                 _log.Info($"    attachments (size, inline) source: [{AttachmentShape(a.GetValueOrDefault("attachments"))}]  target: [{AttachmentShape(b.GetValueOrDefault("attachments"))}]");
-        }
+        });
         _log.Info($"{identical} of {pairs.Count} items identical on every compared field; {unpaired} could not be paired.");
         _log.Info($"Fields that differed, by number of items: {(perField.Count == 0 ? "none" : string.Join(", ", perField.Select(p => $"{p.Key}={p.Value}")))}");
         _log.Info($"Informational differences (not counted as loss): {(info.Count == 0 ? "none" : string.Join(", ", info.Select(p => $"{p.Key}={p.Value}")))}");

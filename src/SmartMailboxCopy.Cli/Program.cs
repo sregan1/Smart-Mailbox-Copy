@@ -15,8 +15,8 @@ const string Usage = """
           Copies every mailbox in the map, one after another, each as a copy-tree run. Needs --app-only: a signed-in person can only reach their own mailbox.
 
     Options:
-      --config <path>        Config file (default: smartmailboxcopy.config.json, searched upward from the current folder)
-      --max <n>              Refuse a source folder with more than n items (default 100)
+      --config <path>       Config file (default: smartmailboxcopy.config.json, searched upward from the current folder)
+      --max <n>              Refuse a source folder or tree with more than n items (defaults: copy 100, copy-tree 500, copy-batch 100000)
       --app-only             Use application permissions (client secrets) instead of interactive sign-in
       --allow-existing       Import into a destination folder that already exists
       --fresh                Ignore the resume journal and start over
@@ -25,11 +25,13 @@ const string Usage = """
                              target's real folders; other folders are recreated beside/under them. Adds mail only, never changes or deletes.
                              Refuses a target folder that already holds mail unless --allow-nonempty is also given.
       --allow-nonempty       (copy-tree --merge-wellknown) Add alongside mail that is already in the target's folders
-      --include-pim          (copy-tree --merge-wellknown) M3 first step: also copy the default Contacts and Calendar into the target's default ones
-                             (counted and reconciled; not yet compared field by field). Other contact/calendar folders are still skipped.
+      --include-pim          (copy-tree --merge-wellknown) Also copy the default Contacts and Calendar into the target's default ones, and additional
+                             calendars and contact folders by name (counted and reconciled; not compared field by field). --no-extra-pim limits it to the defaults.
       --exclude-folders <list>  (copy-tree, copy-batch) Leave out top-level folders and everything under them: any of inbox, sentitems,
                              drafts, deleteditems, junkemail, archive, outbox, user (the person's own top-level folders). Comma separated.
-      --since <date>         (copy-tree, copy-batch) Only mail created on or after this date (yyyy-MM-dd). Does not apply to contacts and calendar.
+      --exclude-folder-names <list>  (copy-tree, copy-batch) Leave out top-level folders by exact name (with everything under them), separated by
+                             semicolons. For example a big test folder that should not be part of this copy.
+      --since <date>        (copy-tree, copy-batch) Only mail created on or after this date (yyyy-MM-dd). Does not apply to contacts and calendar.
       --max-item-mb <n>      (copy-tree, copy-batch) Skip mail items larger than n MB. Does not apply to contacts and calendar.
       --exclude-calendars <list>  (with --include-pim) Names of additional calendars or contact folders to leave out, separated by semicolons
                              (for example a subscribed holiday calendar). A contact folder takes its subfolders with it.
@@ -66,6 +68,7 @@ var exTokens = (Opt("--exclude-folders") ?? "").Split(',', StringSplitOptions.Re
 var knownEx = new[] { "inbox", "sentitems", "drafts", "deleteditems", "junkemail", "archive", "outbox", "user" };
 if (exTokens.FirstOrDefault(x => !knownEx.Contains(x)) is { } badEx) { Console.WriteLine($"--exclude-folders: '{badEx}' is not one of {string.Join(", ", knownEx)}."); return 1; }
 var leaveOutPim = (Opt("--exclude-calendars") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToHashSet(StringComparer.OrdinalIgnoreCase);
+var exNames = (Opt("--exclude-folder-names") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToHashSet(StringComparer.OrdinalIgnoreCase);
 var exUser = exTokens.Contains("user"); var exWk = exTokens.Where(x => x != "user").ToHashSet(StringComparer.OrdinalIgnoreCase);
 DateTime? since = null;
 if (Opt("--since") is { } sinceText)
@@ -89,6 +92,7 @@ log.Info($"Smart Mailbox Copy: {args[0]}. Full log: {log.FullLogPath}");
 log.Info($"Errors and warnings only: {log.ErrorLogPath}");
 AppDomain.CurrentDomain.UnhandledException += (_, e) => log.Error("Unhandled exception", e.ExceptionObject as Exception);
 var exitCode = 0;
+var runStart = DateTime.Now;
 try
 {
     if (list)
@@ -123,10 +127,11 @@ var found = (await directory.ListAsync()).Where(filter.Matches).ToList();
         {
             TargetContainer = container ?? "", MergeWellKnown = merge, AllowNonEmpty = Flag("--allow-nonempty"), Dedupe = !Flag("--no-dedupe"), IncludePim = Flag("--include-pim"), PimOnly = Flag("--pim-only"), ExtraPim = !Flag("--no-extra-pim"), LeaveOutPimNames = leaveOutPim, AppOnly = true,
             MaxItems = int.TryParse(Opt("--max"), out var bmax) ? bmax : 100000,
-            AllowExisting = Flag("--allow-existing"), Fresh = Flag("--fresh"), IncludeRooms = false, ScanOnly = Flag("--scan"), ExcludeWellKnown = exWk, ExcludeUserFolders = exUser, CreatedOnOrAfter = since, MaxItemBytes = maxBytes, Verify = !Flag("--no-verify"),
+            AllowExisting = Flag("--allow-existing"), Fresh = Flag("--fresh"), IncludeRooms = false, ScanOnly = Flag("--scan"), ExcludeWellKnown = exWk, ExcludeUserFolders = exUser, ExcludeFolderNames = exNames, CreatedOnOrAfter = since, MaxItemBytes = maxBytes, Verify = !Flag("--no-verify"),
         };
         var b = await new BatchCopier(config, rows, bopts, log).RunAsync(cts.Token);
         Console.WriteLine($"results:    {BatchCopier.SaveResults(b)}");
+        if (!Flag("--scan")) Console.WriteLine($"excel:      {ResultsReport.SaveExcel(b.Results, new ReportInfo(runStart, DateTime.Now - runStart, ResultsReport.DescribeSettings(bopts())))}");
         if (b.Problems > 0 || b.Failed > 0 || b.Results.Any(r => r.State == MailboxState.Skipped)) exitCode = 2;
     }
     else if (tree)
@@ -136,9 +141,14 @@ var found = (await directory.ListAsync()).Where(filter.Matches).ToList();
             TargetContainer = container ?? "", MergeWellKnown = merge, AllowNonEmpty = Flag("--allow-nonempty"), Dedupe = !Flag("--no-dedupe"), IncludePim = Flag("--include-pim"), PimOnly = Flag("--pim-only"), ExtraPim = !Flag("--no-extra-pim"), LeaveOutPimNames = leaveOutPim, AppOnly = appOnly,
             MaxItems = int.TryParse(Opt("--max"), out var tmax) ? tmax : 500,
             AllowExisting = Flag("--allow-existing"), Fresh = Flag("--fresh"), IncludeRooms = Flag("--include-rooms"),
-            ScanOnly = Flag("--scan"), ExcludeWellKnown = exWk, ExcludeUserFolders = exUser, CreatedOnOrAfter = since, MaxItemBytes = maxBytes, Verify = !Flag("--no-verify"),
+            ScanOnly = Flag("--scan"), ExcludeWellKnown = exWk, ExcludeUserFolders = exUser, ExcludeFolderNames = exNames, CreatedOnOrAfter = since, MaxItemBytes = maxBytes, Verify = !Flag("--no-verify"),
         };
         var t = await new TreeCopier(config, topts, log).RunAsync(cts.Token);
+        if (!topts.ScanOnly)
+        {
+            var one = BatchCopier.Summarize(1, new MapRow(config.Source.Upn, config.Target.Upn), t);
+            Console.WriteLine($"excel:      {ResultsReport.SaveExcel(new[] { one }, new ReportInfo(runStart, DateTime.Now - runStart, ResultsReport.DescribeSettings(topts)))}");
+        }
         if (t.Failed > 0 || t.CountMismatches > 0 || (t.Verification?.Different ?? 0) > 0 || (t.Verification?.Unpaired ?? 0) > 0) exitCode = 2;
     }
     else

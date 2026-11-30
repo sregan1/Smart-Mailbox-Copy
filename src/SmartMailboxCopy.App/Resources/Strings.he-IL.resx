@@ -370,4 +370,27 @@
   <data name="Set_ThemeSystem" xml:space="preserve"><value>כמו ב-Windows</value></data>
   <data name="Set_ThemeLight" xml:space="preserve"><value>בהיר</value></data>
   <data name="Set_ThemeDark" xml:space="preserve"><value>כהה</value></data>
+  <data name="Btn_Yes" xml:space="preserve"><value>כן</value></data>
+  <data name="Btn_No" xml:space="preserve"><value>לא</value></data>
+  <data name="Btn_Ok" xml:space="preserve"><value>אישור</value></data>
+  <data name="Btn_RetryProblems" xml:space="preserve"><value>נסה שוב רק תיבות דואר שדורשות בדיקה</value></data>
+  <data name="Btn_OpenExcel" xml:space="preserve"><value>פתח דוח Excel</value></data>
+  <data name="Btn_SaveMigration" xml:space="preserve"><value>שמור העברה זו…</value></data>
+  <data name="Btn_OpenMigration" xml:space="preserve"><value>פתח העברה שמורה…</value></data>
+  <data name="Boxes_TickHighlighted" xml:space="preserve"><value>סמן שורות מודגשות</value></data>
+  <data name="Conn_CopyPerms" xml:space="preserve"><value>העתק רשימת הרשאות</value></data>
+  <data name="Reg_Test" xml:space="preserve"><value>בדוק חיבור</value></data>
+  <data name="Reg_Testing" xml:space="preserve"><value>מתחבר…</value></data>
+  <data name="Reg_TestOk" xml:space="preserve"><value>מחובר. הרשאות יישום שהוענקו: {0}</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>הזן ושמור תחילה סוד לקוח, ואז בדוק.</value></data>
+  <data name="Reg_TestNeedIds" xml:space="preserve"><value>הזן תחילה מזהה דייר ומזהה יישום (לקוח) תקינים.</value></data>
+  <data name="Mig_FileFilter" xml:space="preserve"><value>העברת Smart Mailbox Copy (*.smcmigration)|*.smcmigration</value></data>
+  <data name="Mig_SaveTitle" xml:space="preserve"><value>שמור העברה זו</value></data>
+  <data name="Mig_OpenTitle" xml:space="preserve"><value>פתח העברה שמורה</value></data>
+  <data name="Mig_Loaded" xml:space="preserve"><value>ההעברה נטענה: האפשרויות הוגדרו. התחבר למקור וליעד, ותיבות הדואר וההתאמות ששמרת יתמלאו.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>נשמר. פתח אותה מאוחר יותר ממסך הפתיחה כדי להמשיך עם אותן תיבות דואר, התאמות ואפשרויות. היא מכילה כתובות תיבות דואר אך לא סודות.</value></data>
+  <data name="Mig_ReadFail" xml:space="preserve"><value>לא ניתן היה לפתוח קובץ זה</value></data>
+  <data name="Mig_NotMatched" xml:space="preserve"><value>{0} מתיבות הדואר השמורות אינן ברשימת דייר המקור ולכן הושמטו.</value></data>
+  <data name="Rev_Retry" xml:space="preserve"><value>מנסה שוב רק את {0} תיבות הדואר שלא הסתיימו בצורה תקינה בפעם הקודמת. האחרות נשארות כפי שהן.</value></data>
+  <data name="Run_ExcelFailed" xml:space="preserve"><value>לא ניתן היה לכתוב את דוח Excel: {0}</value></data>
 </root>

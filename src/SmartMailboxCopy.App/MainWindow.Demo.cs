@@ -76,7 +76,8 @@ public partial class MainWindow
         _folders.Clear(); _byPath.Clear();
         void F(string path, string kind, int items, int copied, int already, int failed, string status)
         {
-            var r = new FolderRow { Path = path, Display = new string(' ', path.Count(c => c == '.') * 3) + path, WellKnown = kind == "user folder" ? "" : kind, Items = items, Imported = copied, AlreadyDone = already, Failed = failed, Status = status };
+            var name = kind switch { "inbox" => "Inbox", "sentitems" => "Sent Items", "drafts" => "Drafts", "deleteditems" => "Deleted Items", "archive" => "Archive", _ => path == "1.1" ? "Clients" : path == "5" ? "Projects" : "2025 reviews" };
+            var r = new FolderRow { Path = path, Display = new string(' ', path.Count(c => c == '.') * 3) + name, WellKnown = kind == "user folder" ? "" : kind, Items = items, Imported = copied, AlreadyDone = already, Failed = failed, Status = status };
             _byPath[path] = r; _folders.Add(r);
         }
         F("1", "inbox", 3120, 3120, 0, 0, "Done"); F("1.1", "user folder", 640, 640, 0, 0, "Done"); F("2", "sentitems", 2275, 2275, 0, 0, "Done");
@@ -111,7 +112,7 @@ public partial class MainWindow
             });
         }
         ShowResults(Make(), null, true, Loc.T("Opt_DefaultFolderName"), true, true, new TimeSpan(4, 12, 0));
-        OpenResultsButton.Visibility = OpenLogButton.Visibility = OpenItemsButton.Visibility = Visibility.Visible;
+        FileButtons.Visibility = OpenExcelButton.Visibility = OpenResultsButton.Visibility = OpenLogButton.Visibility = OpenItemsButton.Visibility = Visibility.Visible;
         GoTo(8);
     }
 }
