@@ -393,4 +393,13 @@
   <data name="Mig_NotMatched" xml:space="preserve"><value>保存したメールボックスのうち {0} 件はコピー元テナントの一覧にないため、除外されました。</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>前回正常に完了しなかった {0} 件のメールボックスのみ再試行します。その他はそのままです。</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Excel レポートを書き込めませんでした: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>同時に処理するメールボックス</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>各メールボックスはすでに複数のアイテムを同時にコピーしています。複数のメールボックスを同時にコピーすると、大規模な移行を早く終えられる場合がありますが、Microsoft はテナント内で 1 つのアプリが行える処理量にも制限を設けています。まず 1 または 2 で始めてください。Microsoft がコピーを遅くした場合はログに表示されます。</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>{0} 件のメールボックスを同時にコピーします。コピー元は一切変更されません。</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>通常のメッセージで実施したテストでの測定速度に基づいています。非常に大きな添付ファイルがある場合は時間がかかります。{0} 件のメールボックスを同時にコピーするため、おおまかな目安です。停止した場合、次回の実行は中断した位置から再開されます。</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft がこのコピーを遅くしています。メールボックスごとの同時リクエスト数: {0}。自動的に再び速くなります。</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>選択したメールボックスのフォルダー</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>コピー先</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>すべての行を表示</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>自動で一致して非表示: {0}。表示するには「すべての行を表示」をオンにしてください。</value></data>
 </root>

@@ -393,4 +393,13 @@
   <data name="Mig_NotMatched" xml:space="preserve"><value>กล่องจดหมายที่บันทึกไว้ {0} กล่องไม่อยู่ในรายการผู้เช่าต้นทางและถูกข้ามไป</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>กำลังลองใหม่เฉพาะกล่องจดหมาย {0} กล่องที่ไม่เสร็จสมบูรณ์ในครั้งก่อน กล่องอื่นจะไม่ถูกแตะต้อง</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>ไม่สามารถเขียนรายงาน Excel ได้: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>กล่องจดหมายพร้อมกัน</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>กล่องจดหมายแต่ละกล่องคัดลอกหลายรายการพร้อมกันอยู่แล้ว การคัดลอกกล่องจดหมายมากกว่าหนึ่งกล่องพร้อมกันอาจทำให้การย้ายข้อมูลขนาดใหญ่เสร็จเร็วขึ้น แต่ Microsoft ก็จำกัดปริมาณงานที่แอปหนึ่งทำได้ในผู้เช่าด้วย เริ่มจาก 1 หรือ 2 บันทึกจะแจ้งเมื่อ Microsoft ทำให้การคัดลอกช้าลง</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>กำลังคัดลอกกล่องจดหมาย {0} กล่องพร้อมกัน ไม่มีการเปลี่ยนแปลงใดๆ ในต้นทาง</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>อ้างอิงจากความเร็วที่วัดได้ในการทดสอบของเรากับข้อความทั่วไป ไฟล์แนบขนาดใหญ่มากจะใช้เวลานานกว่า กำลังคัดลอกกล่องจดหมาย {0} กล่องพร้อมกัน จึงเป็นการประมาณคร่าวๆ หากคุณหยุด การรันครั้งถัดไปจะทำต่อจากจุดที่ค้างไว้</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft กำลังทำให้การคัดลอกนี้ช้าลง: {0} คำขอต่อกล่องจดหมายในแต่ละครั้ง ความเร็วจะกลับมาเพิ่มขึ้นเอง</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>โฟลเดอร์ของกล่องจดหมายที่เลือก</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>ในปลายทาง</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>แสดงทุกแถว</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>จับคู่อัตโนมัติและซ่อนอยู่: {0} เลือก “แสดงทุกแถว” เพื่อดูรายการเหล่านั้น</value></data>
 </root>

@@ -393,4 +393,13 @@ Dadurch wird sie nur hier vergessen. Die App-Registrierung in Microsoft Entra bl
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} der gespeicherten Postfächer sind nicht in der Liste des Quellmandanten enthalten und wurden ausgelassen.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Es werden nur die {0} Postfächer wiederholt, die beim letzten Mal nicht sauber abgeschlossen wurden. Die anderen bleiben unverändert.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Der Excel-Bericht konnte nicht geschrieben werden: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Postfächer gleichzeitig</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Jedes Postfach kopiert bereits mehrere Elemente gleichzeitig. Mehrere Postfächer gleichzeitig zu kopieren kann eine große Migration früher abschließen, aber Microsoft begrenzt auch, wie viel eine App in einem Mandanten leisten darf. Beginnen Sie mit 1 oder 2; das Protokoll meldet, wenn Microsoft das Kopieren verlangsamt.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>{0} Postfächer werden gleichzeitig kopiert. An der Quelle wird nichts geändert.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Basierend auf in unseren Tests mit gewöhnlichen Nachrichten gemessenen Geschwindigkeiten; sehr große Anhänge dauern länger. {0} Postfächer werden gleichzeitig kopiert, daher ist dies eine gröbere Schätzung. Wenn Sie beenden, wird der nächste Lauf dort fortgesetzt, wo er aufgehört hat.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft verlangsamt dieses Kopieren: {0} Anforderung(en) gleichzeitig pro Postfach. Es wird von selbst wieder schneller.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Ordner des ausgewählten Postfachs</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>Im Ziel</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Alle Zeilen anzeigen</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Automatisch zugeordnet und ausgeblendet: {0}. Aktivieren Sie „Alle Zeilen anzeigen“, um sie zu sehen.</value></data>
 </root>

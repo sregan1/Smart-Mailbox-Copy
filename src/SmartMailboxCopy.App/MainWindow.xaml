@@ -392,7 +392,8 @@
                         <ComboBox x:Name="TargetDomain" IsEditable="True" Width="240" Margin="0,0,10,0" FlowDirection="LeftToRight" AutomationProperties.Name="{loc:Loc Match_AutoDomain}"/>
                         <Button Content="{loc:Loc Match_ApplyDomain}" Click="ApplyDomain_Click" Margin="0,0,16,0"/>
                         <Button Content="{loc:Loc Match_Import}" Click="ImportMap_Click" Margin="0,0,8,0"/>
-                        <Button Content="{loc:Loc Match_Export}" Click="ExportMap_Click"/>
+                        <Button Content="{loc:Loc Match_Export}" Click="ExportMap_Click" Margin="0,0,16,0"/>
+                        <CheckBox x:Name="ShowAllRows" Content="{loc:Loc Match_ShowAll}" VerticalAlignment="Center" Checked="ShowAllRows_Changed" Unchecked="ShowAllRows_Changed"/>
                     </WrapPanel>
                     <DataGrid x:Name="MapGrid" Grid.Row="2" AutomationProperties.Name="{loc:Loc Match_AutoGrid}">
                         <DataGrid.Columns>
@@ -409,7 +410,10 @@
                             </DataGridTemplateColumn>
                         </DataGrid.Columns>
                     </DataGrid>
-                    <TextBlock x:Name="MapSummary" Grid.Row="3" Margin="0,10,0,0" FontWeight="SemiBold"/>
+                    <StackPanel Grid.Row="3" Margin="0,10,0,0">
+                        <TextBlock x:Name="MapSummary" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="MapHidden" Style="{StaticResource Note}" Margin="0,2,0,0"/>
+                    </StackPanel>
                 </Grid>
 
                 <!-- 5 Options -->
@@ -488,6 +492,11 @@
                         <Expander Header="{loc:Loc Opt_Advanced}" Style="{StaticResource OptionsExpander}" Margin="0,0,0,10">
                             <StackPanel>
                                 <CheckBox x:Name="Fresh" Content="{loc:Loc Opt_Fresh}"/>
+                                <TextBlock Style="{StaticResource Heading}" Text="{loc:Loc Opt_ParallelTitle}"/>
+                                <TextBlock Style="{StaticResource Note}" Text="{loc:Loc Opt_ParallelNote}"/>
+                                <ComboBox x:Name="ParallelBox" SelectedIndex="0" Width="80" HorizontalAlignment="Left" Margin="0,6,0,0" AutomationProperties.Name="{loc:Loc Opt_ParallelTitle}">
+                                    <ComboBoxItem Content="1"/><ComboBoxItem Content="2"/><ComboBoxItem Content="3"/><ComboBoxItem Content="4"/>
+                                </ComboBox>
                                 <TextBlock Style="{StaticResource Heading}" Text="{loc:Loc Opt_LeaveOutCalTitle}"/>
                                 <TextBlock Style="{StaticResource Note}" Text="{loc:Loc Opt_LeaveOutCalNote}"/>
                                 <TextBox x:Name="LeaveOutCal" AcceptsReturn="True" Height="64" VerticalScrollBarVisibility="Auto" Margin="0,6,0,0" AutomationProperties.Name="{loc:Loc Opt_LeaveOutCalTitle}"/>
@@ -544,7 +553,7 @@
                             <Button x:Name="OpenLogButton" Content="{loc:Loc Btn_OpenLog}" Click="OpenLog_Click" Margin="0,0,8,8"/>
                         </WrapPanel>
                         <TextBlock Style="{StaticResource Heading}" Text="{loc:Loc Res_ByMailbox}"/>
-                        <DataGrid x:Name="ResultGrid" MaxHeight="380" IsReadOnly="True" RowStyle="{StaticResource ProblemRow}" AutomationProperties.Name="{loc:Loc Res_AutoGrid}">
+                        <DataGrid x:Name="ResultGrid" MaxHeight="380" IsReadOnly="True" SelectionChanged="ResultGrid_SelectionChanged" RowStyle="{StaticResource ProblemRow}" AutomationProperties.Name="{loc:Loc Res_AutoGrid}">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="{loc:Loc Col_Source}" Binding="{Binding Source}" Width="Auto"/>
                                 <DataGridTextColumn Header="{loc:Loc Col_Target}" Binding="{Binding Target}" Width="Auto"/>
@@ -570,6 +579,28 @@
                                 </DataGridTemplateColumn>
                             </DataGrid.Columns>
                         </DataGrid>
+                        <Expander x:Name="ResultFolderExpander" Header="{loc:Loc Res_FolderDetail}" Style="{StaticResource OptionsExpander}" Margin="0,10,0,0" Visibility="Collapsed">
+                            <DataGrid x:Name="ResultFolderGrid" MaxHeight="260" IsReadOnly="True" AutomationProperties.Name="{loc:Loc Res_FolderDetail}">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="{loc:Loc Col_Folder}" Binding="{Binding Display}" Width="200"/>
+                                    <DataGridTextColumn Header="{loc:Loc Col_Kind}" Binding="{Binding Kind}" Width="130"/>
+                                    <DataGridTextColumn Header="{loc:Loc Col_Items}" Binding="{Binding Items}" Width="70"/>
+                                    <DataGridTextColumn Header="{loc:Loc Col_Copied}" Binding="{Binding Imported}" Width="80"/>
+                                    <DataGridTextColumn Header="{loc:Loc Col_Already}" Binding="{Binding AlreadyDone}" Width="110"/>
+                                    <DataGridTextColumn Header="{loc:Loc Col_Failed}" Binding="{Binding Failed}" Width="70"/>
+                                    <DataGridTextColumn Header="{loc:Loc Col_InTarget}" Binding="{Binding InTarget}" Width="110"/>
+                                    <DataGridTemplateColumn Header="{loc:Loc Col_Status}" Width="*" SortMemberPath="Status">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border Style="{StaticResource StatusChip}">
+                                                    <TextBlock Text="{Binding StatusText}" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Expander>
                         <TextBlock Style="{StaticResource Heading}" Text="{loc:Loc Res_NextTitle}"/>
                         <Border Style="{StaticResource Card}">
                             <TextBlock x:Name="NextSteps" TextWrapping="Wrap" LineHeight="22"/>
@@ -587,10 +618,11 @@
                             <ProgressBar x:Name="MailboxBar" Height="10" Margin="0,10,0,6" Minimum="0" Maximum="1000" AutomationProperties.Name="{loc:Loc Run_AutoProgress}"/>
                             <TextBlock x:Name="EtaText" FontWeight="SemiBold" TextWrapping="Wrap"/>
                             <TextBlock x:Name="PhaseText" Style="{StaticResource Note}"/>
+                            <TextBlock x:Name="ThrottleText" Style="{StaticResource Note}" Foreground="{DynamicResource WarningTextBrush}" Visibility="Collapsed"/>
                         </StackPanel>
                     </Border>
                     <TextBlock Grid.Row="1" Text="{loc:Loc Run_Mailboxes}" Style="{StaticResource Heading}" Margin="0,12,0,6"/>
-                    <DataGrid x:Name="RunGrid" Grid.Row="2" IsReadOnly="True" RowStyle="{StaticResource ProblemRow}" AutomationProperties.Name="{loc:Loc Run_AutoGrid}">
+                    <DataGrid x:Name="RunGrid" Grid.Row="2" IsReadOnly="True" SelectionChanged="RunGrid_SelectionChanged" RowStyle="{StaticResource ProblemRow}" AutomationProperties.Name="{loc:Loc Run_AutoGrid}">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="{loc:Loc Col_Index}" Binding="{Binding Index}" Width="46"/>
                             <DataGridTextColumn Header="{loc:Loc Col_Source}" Binding="{Binding Source}" Width="Auto"/>

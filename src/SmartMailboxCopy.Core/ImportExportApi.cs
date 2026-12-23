@@ -12,6 +12,8 @@ internal sealed class ImportSession
 {
     public string Url { get; init; } = "";
     public DateTime ExpiresUtc { get; init; }
+    /// <summary>The target session this import URL belongs to: imports count against that mailbox's request budget.</summary>
+    public TenantSession? Owner { get; init; }
     public bool NearlyExpired => ExpiresUtc - DateTime.UtcNow < TimeSpan.FromSeconds(60);
 }
 
@@ -19,6 +21,7 @@ internal sealed class ImportSession
 internal static class ImportExportApi
 {
     private const string G = GraphHttp.Graph;
+    private static readonly JsonSerializerOptions ImportJson = new() { Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping };
 
     public static async Task<string> GetMailboxIdAsync(GraphHttp http, TenantSession s)
     {
@@ -50,15 +53,15 @@ internal static class ImportExportApi
         for (var offset = 0; offset < ids.Count; offset += 20)
         {
             var batch = ids.Skip(offset).Take(20).ToList();
-            var (status, json, body) = await http.JsonAsync(s, HttpMethod.Post, url, new { itemIds = batch });
-            if (status == 200) Collect(json, result);
+            var (status, body) = await Post(batch);
+            if (status == 200 && TryCollect(body, result)) { }
             else
             {
                 log.Warn($"batch export of {batch.Count} items failed ({status}): {GraphHttp.Truncate(body, 200)} — retrying that batch one item at a time");
                 foreach (var id in batch)
                 {
-                    var (s1, j1, b1) = await http.JsonAsync(s, HttpMethod.Post, url, new { itemIds = new[] { id } });
-                    if (s1 == 200) Collect(j1, result);
+                    var (s1, b1) = await Post(new[] { id });
+                    if (s1 == 200 && TryCollect(b1, result)) { }
                     else log.Error($"EXPORT FAILED for source item id {id} ({s1}): {GraphHttp.Truncate(b1, 200)}");
                 }
             }
@@ -66,10 +69,22 @@ internal static class ImportExportApi
         }
         return result;
 
-        static void Collect(JsonElement json, List<ExportedItem> into)
+        Task<(int Status, string Body)> Post(IEnumerable<string> itemIds) =>
+            http.SendAsync(s, HttpMethod.Post, url, new StringContent(JsonSerializer.Serialize(new { itemIds }), Encoding.UTF8, "application/json"));
+
+        // Reads the items straight out of the response and lets go of the parsed copy at once (a batch can be tens of MB); nothing is added unless all parse.
+        static bool TryCollect(string body, List<ExportedItem> into)
         {
-            foreach (var v in json.GetProperty("value").EnumerateArray())
-                into.Add(new ExportedItem(v.GetProperty("itemId").GetString()!, v.GetProperty("data").GetString()!));
+            try
+            {
+                using var doc = JsonDocument.Parse(body);
+                var got = new List<ExportedItem>();
+                foreach (var v in doc.RootElement.GetProperty("value").EnumerateArray())
+                    got.Add(new ExportedItem(v.GetProperty("itemId").GetString()!, v.GetProperty("data").GetString()!));
+                into.AddRange(got);
+                return true;
+            }
+            catch (Exception ex) when (ex is JsonException or KeyNotFoundException or InvalidOperationException) { return false; }
         }
     }
 
@@ -81,14 +96,23 @@ internal static class ImportExportApi
         // The URL is pre-authenticated, so make sure it points at the target mailbox and nowhere else.
         if (new Uri(url).Host != "outlook.office365.com" || !url.Contains(target.MailboxId))
             throw new InvalidOperationException("The import URL is not the target mailbox on outlook.office365.com. Stopping.");
-        return new ImportSession { Url = url, ExpiresUtc = json.GetProperty("expirationDateTime").GetDateTime().ToUniversalTime() };
+        return new ImportSession { Url = url, ExpiresUtc = json.GetProperty("expirationDateTime").GetDateTime().ToUniversalTime(), Owner = target };
     }
 
     /// <summary>Status is the HTTP status; 401 or 403 usually means the import URL expired and a new session is needed.</summary>
     public static async Task<(bool Ok, string Detail, int Status)> ImportAsync(GraphHttp http, ImportSession session, string adminFolderId, string data)
     {
-        var content = new StringContent(JsonSerializer.Serialize(new { FolderId = adminFolderId, Mode = "create", Data = data }), Encoding.UTF8, "application/json");
-        var (status, body) = await http.SendAsync(null, HttpMethod.Post, session.Url, content);   // no Authorization header, by design
-        return (status == 200, status == 200 ? "" : $"{status}: {GraphHttp.Truncate(body, 300)}", status);
+        // Relaxed escaping keeps '+' in the base64 as it is (the default writes \u002B, about 8% more to upload); base64 holds nothing that needs escaping.
+        var content = new StringContent(JsonSerializer.Serialize(new { FolderId = adminFolderId, Mode = "create", Data = data }, ImportJson), Encoding.UTF8, "application/json");
+        try
+        {
+            // not idempotent: after a timeout or a dropped connection the item may already be in the target, and sending it again would duplicate it
+            var (status, body) = await http.SendAsync(null, HttpMethod.Post, session.Url, content, idempotent: false, limitAs: session.Owner);   // no Authorization header, by design
+            return (status == 200, status == 200 ? "" : $"{status}: {GraphHttp.Truncate(body, 300)}", status);
+        }
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException && !http.Cancel.IsCancellationRequested)
+        {
+            return (false, $"no answer ({ex.GetType().Name}); the item may or may not have been imported. Run again: the duplicate check skips it if it arrived", 0);
+        }
     }
 }

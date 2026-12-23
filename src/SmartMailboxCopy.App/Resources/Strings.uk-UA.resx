@@ -393,4 +393,13 @@
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} зі збережених скриньок немає в списку клієнта-джерела, їх пропущено.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Повторна обробка лише {0} скриньок, які минулого разу завершилися не повністю. Решту не чіпано.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Не вдалося записати звіт Excel: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Скриньки одночасно</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Кожна скринька вже копіює кілька елементів одночасно. Одночасне копіювання кількох скриньок може швидше завершити велику міграцію, але Microsoft також обмежує, скільки може робити один застосунок в орендарі. Почніть з 1 або 2; у журналі зазначається, коли Microsoft сповільнює копіювання.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>Кількість скриньок, що копіюються одночасно: {0}. У джерелі нічого не змінюється.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Ґрунтується на швидкостях, виміряних у наших тестах зі звичайними листами; дуже великі вкладення потребують більше часу. Кількість скриньок, що копіюються одночасно: {0}, тому це грубіша оцінка. Якщо зупинити, наступний запуск продовжить із місця зупинки.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft сповільнює це копіювання. Одночасних запитів на скриньку: {0}. Швидкість відновиться сама.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Папки вибраної скриньки</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>У місці призначення</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Показати всі рядки</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Зіставлено автоматично й приховано: {0}. Установіть прапорець «Показати всі рядки», щоб побачити їх.</value></data>
 </root>

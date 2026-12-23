@@ -9,7 +9,7 @@
   Build the app first (dotnet build SmartMailboxCopy.slnx -c Release). Output goes to docs\screenshots.
 #>
 param(
-    [string]$Exe = (Join-Path $PSScriptRoot '..\src\SmartMailboxCopy.App\bin\Release\net10.0-windows\SmartMailboxCopyApp.exe'),
+    [string]$Exe = (Join-Path $PSScriptRoot '..\src\SmartMailboxCopy.App\bin\Release\net10.0-windows\SmartMailboxCopy.exe'),
     [string]$OutDir = (Join-Path $PSScriptRoot '..\docs\screenshots')
 )
 

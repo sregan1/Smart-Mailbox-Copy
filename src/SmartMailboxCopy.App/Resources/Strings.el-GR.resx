@@ -393,4 +393,13 @@
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} από τα αποθηκευμένα γραμματοκιβώτια δεν υπάρχουν στη λίστα του μισθωτή πηγής και παραλείφθηκαν.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Επανάληψη μόνο για τα {0} γραμματοκιβώτια που δεν ολοκληρώθηκαν σωστά την προηγούμενη φορά. Τα υπόλοιπα μένουν ως έχουν.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Δεν ήταν δυνατή η εγγραφή της αναφοράς Excel: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Γραμματοκιβώτια ταυτόχρονα</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Κάθε γραμματοκιβώτιο αντιγράφει ήδη πολλά στοιχεία ταυτόχρονα. Η ταυτόχρονη αντιγραφή περισσότερων του ενός γραμματοκιβωτίων μπορεί να ολοκληρώσει μια μεγάλη μετεγκατάσταση νωρίτερα, αλλά η Microsoft περιορίζει επίσης πόσα μπορεί να κάνει μία εφαρμογή σε έναν μισθωτή. Ξεκινήστε με 1 ή 2· το αρχείο καταγραφής αναφέρει πότε η Microsoft επιβραδύνει την αντιγραφή.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>{0} γραμματοκιβώτια αντιγράφονται ταυτόχρονα. Τίποτα στην πηγή δεν αλλάζει.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Βασίζεται σε ταχύτητες που μετρήθηκαν στις δοκιμές μας με συνηθισμένα μηνύματα· πολύ μεγάλα συνημμένα διαρκούν περισσότερο. {0} γραμματοκιβώτια αντιγράφονται ταυτόχρονα, επομένως πρόκειται για πιο πρόχειρη εκτίμηση. Αν διακόψετε, η επόμενη εκτέλεση συνεχίζει από εκεί που σταμάτησε.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Η Microsoft επιβραδύνει αυτήν την αντιγραφή: {0} αίτημα/αιτήματα τη φορά ανά γραμματοκιβώτιο. Επιταχύνεται ξανά από μόνη της.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Φάκελοι του επιλεγμένου γραμματοκιβωτίου</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>Στον προορισμό</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Εμφάνιση όλων των γραμμών</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Αντιστοιχίστηκαν αυτόματα και είναι κρυφά: {0}. Επιλέξτε «Εμφάνιση όλων των γραμμών» για να τα δείτε.</value></data>
 </root>

@@ -393,4 +393,13 @@ Isso apenas o esquece aqui. O registro de aplicativo no Microsoft Entra não é 
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} das caixas salvas não estão na lista de locatários de origem e foram deixadas de fora.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Tentando novamente só as {0} caixas que não terminaram corretamente da última vez. As outras ficam como estão.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Não foi possível gravar o relatório do Excel: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Caixas de correio ao mesmo tempo</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Cada caixa de correio já copia vários itens ao mesmo tempo. Copiar mais de uma caixa de correio ao mesmo tempo pode concluir uma migração grande mais cedo, mas a Microsoft também limita o quanto um aplicativo pode fazer em um locatário. Comece com 1 ou 2; o log informa quando a Microsoft desacelera a cópia.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>{0} caixas de correio são copiadas ao mesmo tempo. Nada na origem é alterado.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Baseado em velocidades medidas em nossos testes com mensagens comuns; anexos muito grandes levam mais tempo. {0} caixas de correio são copiadas ao mesmo tempo, então esta é uma estimativa mais aproximada. Se você parar, a próxima execução continua de onde parou.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>A Microsoft está desacelerando esta cópia: {0} solicitação(ões) por vez por caixa de correio. Ela acelera de novo sozinha.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Pastas da caixa de correio selecionada</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>No destino</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Mostrar todas as linhas</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Correspondidas automaticamente e ocultas: {0}. Marque Mostrar todas as linhas para vê-las.</value></data>
 </root>

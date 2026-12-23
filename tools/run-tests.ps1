@@ -103,7 +103,7 @@ foreach ($proj in 'src\SmartMailboxCopy.Cli\SmartMailboxCopy.Cli.csproj', 'tools
     dotnet build $proj -v q --nologo | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "Build failed: $proj" }
 }
-$cli = Join-Path $repo 'src\SmartMailboxCopy.Cli\bin\Debug\net8.0\SmartMailboxCopy.dll'
+$cli = Join-Path $repo 'src\SmartMailboxCopy.Cli\bin\Debug\net8.0\SmartMailboxCopyCli.dll'
 $seed = Join-Path $repo 'tools\SmartMailboxCopy.Seed\bin\Debug\net8.0\SmartMailboxCopySeed.dll'
 
 # ---- 2. seed ----

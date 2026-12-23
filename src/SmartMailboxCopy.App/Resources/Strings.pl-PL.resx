@@ -393,4 +393,13 @@ Spowoduje to tylko zapomnienie jej tutaj. Rejestracja aplikacji w Microsoft Entr
   <data name="Mig_NotMatched" xml:space="preserve"><value>Liczba zapisanych skrzynek nieobecnych na liście dzierżawy źródłowej, które pominięto: {0}.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Ponawiane są tylko skrzynki, które poprzednio nie zakończyły się poprawnie (liczba: {0}). Pozostałe pozostają bez zmian.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Nie można zapisać raportu programu Excel: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Skrzynki jednocześnie</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Każda skrzynka już kopiuje kilka elementów naraz. Kopiowanie więcej niż jednej skrzynki jednocześnie może szybciej zakończyć dużą migrację, ale Microsoft ogranicza też, ile może zrobić jedna aplikacja w dzierżawie. Zacznij od 1 lub 2; dziennik informuje, kiedy Microsoft spowalnia kopiowanie.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>Liczba skrzynek kopiowanych jednocześnie: {0}. Nic w źródle nie jest zmieniane.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Na podstawie szybkości zmierzonych w naszych testach ze zwykłymi wiadomościami; bardzo duże załączniki trwają dłużej. Liczba skrzynek kopiowanych jednocześnie: {0}, więc jest to mniej dokładne oszacowanie. Jeśli zatrzymasz, następne uruchomienie wznowi od miejsca, w którym przerwano.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft spowalnia to kopiowanie: liczba żądań naraz na skrzynkę: {0}. Szybkość sama wróci do normy.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Foldery wybranej skrzynki</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>W miejscu docelowym</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Pokaż wszystkie wiersze</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Dopasowane automatycznie i ukryte: {0}. Zaznacz Pokaż wszystkie wiersze, aby je zobaczyć.</value></data>
 </root>

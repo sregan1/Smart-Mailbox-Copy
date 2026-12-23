@@ -393,4 +393,13 @@
   <data name="Mig_NotMatched" xml:space="preserve"><value>已儲存的信箱中有 {0} 個不在來源租用戶清單中,已被排除。</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>僅重試上次未順利完成的 {0} 個信箱。其他信箱保持不變。</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>無法寫入 Excel 報告:{0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>同時處理的信箱</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>每個信箱已經會同時複製多個項目。同時複製多個信箱可以更快完成大型移轉,但 Microsoft 也會限制一個應用程式在租用戶中能執行的作業量。建議從 1 或 2 開始;當 Microsoft 減慢複製速度時,記錄檔會有說明。</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>將同時複製 {0} 個信箱。來源中不會有任何變更。</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>依據我們以一般郵件測得的速度;非常大的附件會花費更長時間。將同時複製 {0} 個信箱,因此這是較粗略的估計。如果您停止,下次執行會從中斷處繼續。</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft 正在減慢此次複製:每個信箱同時 {0} 個要求。速度會自動恢復。</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>所選信箱的資料夾</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>在目標中</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>顯示所有資料列</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>已自動比對並隱藏:{0}。勾選「顯示所有資料列」即可查看。</value></data>
 </root>

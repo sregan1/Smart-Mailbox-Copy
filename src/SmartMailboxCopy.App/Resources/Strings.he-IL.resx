@@ -393,4 +393,13 @@
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} מתיבות הדואר השמורות אינן ברשימת דייר המקור ולכן הושמטו.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>מנסה שוב רק את {0} תיבות הדואר שלא הסתיימו בצורה תקינה בפעם הקודמת. האחרות נשארות כפי שהן.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>לא ניתן היה לכתוב את דוח Excel: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>תיבות דואר בו-זמנית</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>כל תיבת דואר כבר מעתיקה כמה פריטים בו-זמנית. העתקה של יותר מתיבת דואר אחת בו-זמנית יכולה לסיים הגירה גדולה מהר יותר, אך Microsoft גם מגבילה כמה אפליקציה אחת יכולה לעשות בדייר. התחילו ב-1 או 2; היומן מציין מתי Microsoft מאטה את ההעתקה.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>מספר תיבות הדואר המועתקות בו-זמנית: {0}. דבר במקור אינו משתנה.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>מבוסס על מהירויות שנמדדו בבדיקות שלנו עם הודעות רגילות; קבצים מצורפים גדולים מאוד לוקחים יותר זמן. מספר תיבות הדואר המועתקות בו-זמנית: {0}, ולכן זו הערכה גסה יותר. אם תעצרו, ההרצה הבאה תמשיך מהמקום שבו נעצרה.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft מאטה את ההעתקה הזו: מספר הבקשות בו-זמנית לכל תיבת דואר: {0}. היא תאיץ שוב מעצמה.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>התיקיות של תיבת הדואר שנבחרה</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>ביעד</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>הצג את כל השורות</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>הותאמו אוטומטית ומוסתרות: {0}. סמנו ״הצג את כל השורות״ כדי לראות אותן.</value></data>
 </root>

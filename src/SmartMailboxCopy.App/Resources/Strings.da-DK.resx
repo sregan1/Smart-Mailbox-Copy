@@ -393,4 +393,13 @@ Dette glemmer den kun her. Appregistreringen i Microsoft Entra berøres ikke.</v
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} af de gemte postkasser findes ikke på kildelejerens liste og blev udeladt.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Der prøves kun igen med de {0} postkasser, der ikke blev færdige uden problemer sidste gang. De øvrige efterlades uændrede.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Excel-rapporten kunne ikke skrives: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Postkasser på samme tid</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Hver postkasse kopierer allerede flere elementer ad gangen. Hvis du kopierer mere end én postkasse ad gangen, kan en stor migrering blive færdig hurtigere, men Microsoft begrænser også, hvor meget én app må udføre i en tenant. Start med 1 eller 2; loggen viser, når Microsoft sænker farten på kopieringen.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>{0} postkasser kopieres på samme tid. Intet i kilden ændres.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Baseret på hastigheder målt i vores tests med almindelige meddelelser; meget store vedhæftede filer tager længere tid. {0} postkasser kopieres på samme tid, så dette er et grovere skøn. Hvis du stopper, genoptager næste kørsel, hvor den slap.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft sænker farten på denne kopiering: {0} anmodning(er) ad gangen pr. postkasse. Den sætter farten op igen af sig selv.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Mapper i den valgte postkasse</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>I målet</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Vis alle rækker</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Matchet automatisk og skjult: {0}. Markér Vis alle rækker for at se dem.</value></data>
 </root>

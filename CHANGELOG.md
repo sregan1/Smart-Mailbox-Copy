@@ -4,6 +4,43 @@ All notable changes to Smart Mailbox Copy are documented here.
 
 ---
 
+## 1.3.0 — 2026-12-23
+
+### Fixed
+
+- **An import is no longer repeated after a dropped connection, timeout or server error** (only after a throttle answer), because the first attempt may already have added the message. The item is reported as failed with a note; a re-run skips it if it arrived.
+- A message with unusual data no longer fails the whole comparison; it is counted as "could not be compared".
+- A failure or Stop during counting or comparison no longer discards the copy results: they are still in the report.
+- Additional calendars nested in the source are created under the default Calendar and found again; `--pim-only` keeps additional calendars and contact folders.
+- Contacts, events and tasks skipped because a container folder was not empty are no longer recorded as done, so a later clean run copies them.
+- A folder that already exists after a retried create is reused instead of failing.
+- A warning appears when the duplicate check cannot match message ids.
+- The "only mail since" date now starts at local midnight, not UTC midnight. The report lists the leave-out-by-name and start-over settings.
+
+### Added
+
+- **Copy several mailboxes at the same time.** In the app: Options, Advanced, *Mailboxes at the same time* (1 to 4, default 1). On the command line: `copy-batch --parallel <n>`. Each mailbox keeps its own connection, request budget, resume record and results. The Copy step's folder detail follows one running mailbox (click a row to pick another), log lines now start with the mailbox number such as `[#3]`, and the time estimate allows for the speed-up. The setting is saved in migration files. Start with 2: Microsoft also limits what one app may do in a tenant.
+
+- **Run a saved plan from the command line:** `copy-batch --migration plan.smcmigration --app-only` uses the mailboxes, matches and options saved from the app (options typed on the command line override the file), so a migration can be scheduled or scripted.
+- **Results by folder:** on the Results step, selecting a mailbox shows how each of its folders went.
+- **Throttling indicator:** while Microsoft slows the copy down, the Copy step says how many requests per mailbox are allowed at once.
+- Docs: how to add X500 proxy addresses so replies to migrated mail work across tenants.
+- **The new screens and messages are translated** into all 29 other display languages (machine-assisted and not reviewed by native speakers).
+
+### Changed
+
+- The app's progress now comes from events the engine sends (the phase number and how many messages are compared) instead of reading the log text, and the totals shown while copying can no longer step backwards.
+- Faster: import uploads are about 8% smaller, and message listings use pages of 1000.
+- Faster: the next batch is exported from the source while the current one is still being imported (four imports at a time, no waiting for the slowest item of a batch). Memory stays bounded: export batches are capped at 25 MB, and export responses are read without an extra copy.
+- Faster: the source and the target mailbox each get their own request budget, so throttling on one no longer slows the other. A request body is read once, not copied again for every retry.
+- Faster comparison: copied messages are read back in groups of 10 through Graph's `$batch` call (one call per mailbox per group, one group at a time) instead of one request per message. Each read is still checked against the same safety rules as a single request, the source is still only read, and no new permission is needed. If `$batch` is not available the comparison falls back to single reads by itself, and reads that Microsoft throttles are asked for again after the wait it names.
+- When a copy is stopped part way through a folder, the items already imported in that folder now appear in the counts and report (status "Stopped").
+- The log separates throttling from network retries.
+- **The Match mailboxes step only appears when it has something to decide.** If every selected mailbox finds its target by the domain swap, the wizard skips it; otherwise it lists only the rows that need a decision, with a *Show all rows* option.
+- **The programs have new file names:** the wizard is now `SmartMailboxCopy.exe` (it was `SmartMailboxCopyApp.exe`) and the command-line tool is `SmartMailboxCopyCli.exe` (it was `SmartMailboxCopy.exe`). Update any script or shortcut that starts either one.
+
+---
+
 ## 1.2.0 — 2026-11-30
 
 ### Added

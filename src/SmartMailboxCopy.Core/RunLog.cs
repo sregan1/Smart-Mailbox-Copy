@@ -44,8 +44,12 @@ public sealed class RunLog
     public string FullLogPath { get; }
     /// <summary>One row per item the copy handled (copied, skipped or failed): folder position, opaque item id, result. No subjects, addresses or names.</summary>
     public string ItemsPath { get; }
-    /// <summary>Which mailbox of a batch the following item rows belong to ("3"); empty for a single copy.</summary>
-    public string Context { get; set; } = "";
+    /// <summary>
+    /// Which mailbox of a batch the following lines and item rows belong to ("3"); empty for a single copy. It follows the running work (not the whole
+    /// log), so several mailboxes copied at the same time each keep their own number. Lines carry it as a "[#3]" tag.
+    /// </summary>
+    public string Context { get => _context.Value ?? ""; set => _context.Value = value; }
+    private readonly AsyncLocal<string> _context = new();
     private StreamWriter? _items;
     public string ErrorLogPath { get; }
     public int Warnings => _warnings;
@@ -85,6 +89,8 @@ public sealed class RunLog
     private void Write(LogLevel level, string message, Exception? ex)
     {
         var text = Clean(message);
+        var ctx = Context;
+        if (ctx != "") { var lead = text.Length - text.TrimStart('\n').Length; text = text[..lead] + $"[#{ctx}] " + text[lead..]; }
         var detail = ex == null ? "" : Clean(ex.ToString());
         var now = DateTime.Now;
         var tag = level switch { LogLevel.Debug => "DEBUG", LogLevel.Info => "INFO ", LogLevel.Warn => "WARN ", _ => "ERROR" };

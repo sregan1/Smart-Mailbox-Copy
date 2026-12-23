@@ -393,4 +393,13 @@ Cela ne fait que l'oublier ici. L'inscription d'application dans Microsoft Entra
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} des boîtes aux lettres enregistrées ne figurent pas dans la liste du locataire source et ont été ignorées.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Nouvelle tentative uniquement pour les {0} boîtes aux lettres qui ne se sont pas terminées correctement la dernière fois. Les autres restent telles quelles.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Le rapport Excel n'a pas pu être écrit : {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Boîtes aux lettres simultanées</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Chaque boîte aux lettres copie déjà plusieurs éléments à la fois. Copier plusieurs boîtes aux lettres en même temps peut terminer plus tôt une grande migration, mais Microsoft limite aussi ce qu&apos;une application peut faire dans un tenant. Commencez par 1 ou 2 ; le journal indique quand Microsoft ralentit la copie.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>{0} boîtes aux lettres sont copiées en même temps. Rien n&apos;est modifié dans la source.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Basée sur les vitesses mesurées lors de nos tests avec des messages ordinaires ; les très grosses pièces jointes prennent plus de temps. {0} boîtes aux lettres sont copiées en même temps, il s&apos;agit donc d&apos;une estimation plus approximative. Si vous arrêtez, la prochaine exécution reprend là où elle s&apos;était arrêtée.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft ralentit cette copie : {0} requête(s) à la fois par boîte aux lettres. Elle réaccélère d&apos;elle-même.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Dossiers de la boîte aux lettres sélectionnée</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>Dans la cible</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Afficher toutes les lignes</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Associées automatiquement et masquées : {0}. Cochez « Afficher toutes les lignes » pour les voir.</value></data>
 </root>

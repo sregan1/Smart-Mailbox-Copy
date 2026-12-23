@@ -393,4 +393,13 @@ Detta glömmer den bara här. Appregistreringen i Microsoft Entra påverkas inte
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} av de sparade postlådorna finns inte i källklientens lista och utelämnades.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Försöker igen endast med de {0} postlådor som inte slutfördes felfritt förra gången. De andra lämnas som de är.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Excel-rapporten kunde inte skrivas: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Postlådor samtidigt</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Varje postlåda kopierar redan flera objekt samtidigt. Att kopiera fler än en postlåda åt gången kan göra en stor migrering klar snabbare, men Microsoft begränsar också hur mycket en app får göra i en klientorganisation. Börja med 1 eller 2; loggen anger när Microsoft saktar ned kopieringen.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>{0} postlådor kopieras samtidigt. Ingenting i källan ändras.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Baserat på hastigheter som uppmätts i våra tester med vanliga meddelanden; mycket stora bilagor tar längre tid. {0} postlådor kopieras samtidigt, så detta är en grövre uppskattning. Om du stoppar återupptar nästa körning där den slutade.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft saktar ned den här kopieringen: {0} begäran/begäranden åt gången per postlåda. Den ökar farten igen av sig själv.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Mappar i den valda postlådan</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>I målet</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Visa alla rader</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Matchade automatiskt och dolda: {0}. Markera Visa alla rader för att se dem.</value></data>
 </root>

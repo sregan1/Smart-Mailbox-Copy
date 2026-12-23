@@ -31,7 +31,7 @@ A free and open source Windows desktop application for copying Exchange Online m
 
 1. **Download** the latest release from the [Releases page](https://github.com/sregan1/Smart-Mailbox-Copy/releases/latest): a zip with the wizard and the command line, or just the wizard `.exe`. Both are self-contained single-file binaries, no extraction or installer needed.
 2. **Register an app in each tenant** (source and target) — follow the [Entra App Registration](#entra-app-registration) steps below.
-3. **Launch** `SmartMailboxCopyApp.exe`, choose **App registrations…**, and add one for each tenant (name, tenant ID, application ID, client secret).
+3. **Launch** `SmartMailboxCopy.exe`, choose **App registrations…**, and add one for each tenant (name, tenant ID, application ID, client secret).
 4. **Connect and copy** — follow the wizard: connect both tenants, choose mailboxes, match them, choose options, review, and copy.
 
 > **Windows SmartScreen** may show a warning on first launch because the binary is downloaded from the internet. Click **More info → Run anyway**. No .NET runtime installation is required — the runtime is bundled in the executable.
@@ -61,7 +61,7 @@ A nine-step wizard with a short explanation on every screen:
 | **Welcome** | Read what the tool will and will not do |
 | **Source tenant / Target tenant** | Pick a saved app registration, connect, and see which permissions it was granted |
 | **Choose mailboxes** | List every mailbox in the source tenant; filter by users, shared/room/equipment (unlicensed), guests, enabled accounts, domain or text; tick the ones to copy |
-| **Match mailboxes** | Match each source mailbox to a target mailbox (domain swap, editable, CSV import and export); only rows that exist in the target are copied |
+| **Match mailboxes** | Match each source mailbox to a target mailbox (domain swap, editable, CSV import and export); only rows that exist in the target are copied. Skipped when every mailbox matches by itself; otherwise only the rows that need a decision are shown |
 | **Options** | Choose where the mail goes, whether to copy calendar events and contacts, and any limits |
 | **Review** | See the plan, a size and time estimate, and warnings |
 | **Copy** | Watch overall progress with time remaining; stop and resume at any time |
@@ -84,10 +84,11 @@ A nine-step wizard with a short explanation on every screen:
 - **Excel results report** — written at the end of every copy: a summary with the settings used, one row per mailbox, one per folder, everything that needs a look (failed items by id, differing counts), and what was left out. It lists addresses and folder names but never mail content
 - **Results screen** with the Excel report, a results CSV, a per-item list (copied, skipped, failed, by item id), and the full log. Notes can be selected and copied. **Retry only mailboxes that need a look** runs just those again
 - **Save and reopen a migration** — the registrations, mailbox matches and every option in one `.smcmigration` file (no secrets)
+- **Several mailboxes at once (optional)** — copy up to four mailboxes side by side (Options, Advanced, or `copy-batch --parallel n`); each keeps its own request budget, resume record and results
 - **Outbox is never copied**, because unsent mail landing in a live Outbox could be sent by Outlook
 - **Looks like the rest of the Smart Copy family** — a blue app bar, a step bar across the top, and light and dark themes. **Settings** in the app bar also switches the display language: 30 languages, including right-to-left layout for Arabic and Hebrew. The translations are machine-assisted and not yet reviewed by native speakers; logs and CSV files stay in English
 - **Saved app registrations** with each client secret encrypted for your Windows user (DPAPI), a **Test connection** button, and a permission check that shows ✓ or ✗ for every permission the app needs (with a button that copies the permission list)
-- **Command line** for scripting: `copy`, `copy-tree`, `list-mailboxes` and `copy-batch`. Run it with no arguments for all options
+- **Command line** for scripting: `copy`, `copy-tree`, `list-mailboxes` and `copy-batch` (which can also run a plan saved from the app with `--migration`). Run it with no arguments for all options
 
 **Not covered by this tool:** in-place archive, group and public-folder mailboxes (not in Microsoft's general release of the API yet), tasks, notes and journal folders, and Exchange settings such as mail rules and mailbox permissions. The [user guide](USER-GUIDE.md#12-other-things-to-migrate) has a checklist for moving those separately.
 

@@ -4,15 +4,18 @@ const string Usage = """
     Smart Mailbox Copy: copy a mail folder between Exchange Online mailboxes (same or different tenant).
 
     Usage:
-      SmartMailboxCopy copy --source-folder <name> --target-folder <name> [options]
-      SmartMailboxCopy copy-tree (--target-container <name> | --merge-wellknown) [options]
+      SmartMailboxCopyCli copy --source-folder <name> --target-folder <name> [options]
+      SmartMailboxCopyCli copy-tree (--target-container <name> | --merge-wellknown) [options]
           Copies the whole mail folder tree into a new container folder (--max is the total for the tree, default 500).
-      SmartMailboxCopy list-mailboxes --side source|target [--kind users|resources|guests|all] [--domain <d>] [--contains <text>]
+      SmartMailboxCopyCli list-mailboxes --side source|target [--kind users|resources|guests|all] [--domain <d>] [--contains <text>]
                                       [--enabled-only] [--map-to-domain <d> --out <map.csv>] [--app-only]
           Lists the tenant's mailboxes (read only). With --map-to-domain and --out it also writes a source,target map
           (user@old.com becomes user@<d>) that you can edit and pass to copy-batch.
-      SmartMailboxCopy copy-batch --map <map.csv> (--target-container <name> | --merge-wellknown) --app-only [options]
-          Copies every mailbox in the map, one after another, each as a copy-tree run. Needs --app-only: a signed-in person can only reach their own mailbox.
+      SmartMailboxCopyCli copy-batch --map <map.csv> (--target-container <name> | --merge-wellknown) --app-only [options]
+      SmartMailboxCopyCli copy-batch --migration <file.smcmigration> --app-only [options]
+          Runs a plan saved from the app (mailboxes, matches and options). Credentials still come from the config file. Anything you also
+          give on the command line overrides the file.
+          Copies every mailbox in the map, each as a copy-tree run (one after another unless --parallel is given). Needs --app-only: a signed-in person can only reach their own mailbox.
 
     Options:
       --config <path>       Config file (default: smartmailboxcopy.config.json, searched upward from the current folder)
@@ -41,6 +44,8 @@ const string Usage = """
                              (by default a re-run, or a lost resume journal, cannot duplicate mail)
       --scan                 (copy-tree) Read-only look at the source folder tree and counts; the target is not touched
       --verbose              Also show the request-by-request trace on screen (it is always written to the log file)
+      --parallel <n>         (copy-batch) Copy n mailboxes at the same time, 1 to 4 (default 1). Each mailbox already copies several items at once and
+                             Microsoft also limits one app per tenant, so start with 2 and watch the throttle warnings in the log.
       --no-verify            Skip the field-by-field comparison afterwards (copy and copy-tree)
 
     The source mailbox is only ever read. Both accounts are checked against the config before anything happens.
@@ -48,6 +53,48 @@ const string Usage = """
 
 if (args.Length == 0 || args[0] is "-h" or "--help" or "help") { Console.WriteLine(Usage); return args.Length == 0 ? 1 : 0; }
 if (args[0] is not ("copy" or "copy-tree" or "list-mailboxes" or "copy-batch")) { Console.WriteLine($"Unknown command '{args[0]}'.\n\n{Usage}"); return 1; }
+// A migration file saved by the app supplies the map and the options; whatever is also typed on the command line wins.
+string? migrationMap = null;
+if (args.Contains("--migration"))
+{
+    var mp = args[Array.IndexOf(args, "--migration") is var mi && mi + 1 < args.Length ? mi + 1 : 0];
+    if (args[0] != "copy-batch" || mp.StartsWith("--") || !File.Exists(mp)) { Console.WriteLine($"--migration <file> works with copy-batch and needs an existing .smcmigration file.\n\n{Usage}"); return 1; }
+    try
+    {
+        using var doc = System.Text.Json.JsonDocument.Parse(File.ReadAllText(mp)); var m = doc.RootElement;
+        string Sv(string n) => m.TryGetProperty(n, out var v) && v.ValueKind == System.Text.Json.JsonValueKind.String ? v.GetString() ?? "" : "";
+        bool Bv(string n, bool d) => m.TryGetProperty(n, out var v) && v.ValueKind is System.Text.Json.JsonValueKind.True or System.Text.Json.JsonValueKind.False ? v.GetBoolean() : d;
+        var rowsText = new List<string> { "source,target" };
+        if (m.TryGetProperty("Mailboxes", out var mb) && mb.ValueKind == System.Text.Json.JsonValueKind.Array)
+            foreach (var r in mb.EnumerateArray())
+            {
+                var src = r.TryGetProperty("Source", out var a) ? a.GetString() ?? "" : ""; var dst = r.TryGetProperty("Target", out var b) ? b.GetString() ?? "" : "";
+                if (src != "" && dst != "") rowsText.Add($"{src},{dst}");   // a row with no match yet is left out, as in the app
+            }
+        migrationMap = Path.Combine(Path.GetTempPath(), $"smc-migration-{Guid.NewGuid():N}.csv");
+        File.WriteAllLines(migrationMap, rowsText);
+        AppDomain.CurrentDomain.ProcessExit += (_, _) => { try { File.Delete(migrationMap); } catch { } };
+        var extra = new List<string> { "--map", migrationMap };
+        void Opt2(string name, string value) { if (!args.Contains(name) && value != "") extra.AddRange(new[] { name, value }); }
+        void Flag2(string name) { if (!args.Contains(name)) extra.Add(name); }
+        var pimOnlyM = Bv("PimOnly", false); var mergeM = pimOnlyM || Bv("Merge", false);
+        if (!args.Contains("--merge-wellknown") && !args.Contains("--target-container"))
+        {
+            if (mergeM) Flag2("--merge-wellknown"); else Opt2("--target-container", Sv("ContainerName"));
+        }
+        if (pimOnlyM) { Flag2("--pim-only"); Flag2("--include-pim"); } else if (mergeM && Bv("IncludePim", true)) Flag2("--include-pim");
+        if (!Bv("Dedupe", true)) Flag2("--no-dedupe");
+        if (!Bv("Verify", true)) Flag2("--no-verify");
+        if (mergeM && Bv("AllowNonEmpty", false)) Flag2("--allow-nonempty");
+        if (m.TryGetProperty("LeaveOutFolders", out var lf) && lf.ValueKind == System.Text.Json.JsonValueKind.Array) Opt2("--exclude-folders", string.Join(",", lf.EnumerateArray().Select(x => x.GetString() ?? "").Where(x => x != "")));
+        Opt2("--since", Sv("Since"));
+        if (m.TryGetProperty("MaxMb", out var mmv) && mmv.ValueKind == System.Text.Json.JsonValueKind.Number) Opt2("--max-item-mb", mmv.GetInt32().ToString());
+        if (m.TryGetProperty("Parallel", out var pv) && pv.ValueKind == System.Text.Json.JsonValueKind.Number) Opt2("--parallel", pv.GetInt32().ToString());
+        args = args.Concat(extra).ToArray();
+        Console.WriteLine($"Using the migration file: {rowsText.Count - 1} mailboxes and its options (options typed here override it).");
+    }
+    catch (Exception ex) when (ex is System.Text.Json.JsonException or IOException) { Console.WriteLine($"The migration file could not be read: {ex.Message}"); return 1; }
+}
 var list = args[0] == "list-mailboxes"; var batch = args[0] == "copy-batch";
 var tree = args[0] == "copy-tree" || batch;
 
@@ -64,6 +111,10 @@ if (!tree && !list && (string.IsNullOrWhiteSpace(sourceFolder) || string.IsNullO
 { Console.WriteLine($"--source-folder and --target-folder are required.\n\n{Usage}"); return 1; }
 
 var appOnly = Flag("--app-only");
+var parallel = 1;
+if (Opt("--parallel") is { } parText && (!int.TryParse(parText, out parallel) || parallel < 1 || parallel > BatchCopier.MaxParallelism))
+{ Console.WriteLine($"--parallel needs a number from 1 to {BatchCopier.MaxParallelism}."); return 1; }
+if (Flag("--parallel") && !batch) { Console.WriteLine("--parallel only applies to copy-batch."); return 1; }
 var exTokens = (Opt("--exclude-folders") ?? "").Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Select(x => x.ToLowerInvariant()).ToList();
 var knownEx = new[] { "inbox", "sentitems", "drafts", "deleteditems", "junkemail", "archive", "outbox", "user" };
 if (exTokens.FirstOrDefault(x => !knownEx.Contains(x)) is { } badEx) { Console.WriteLine($"--exclude-folders: '{badEx}' is not one of {string.Join(", ", knownEx)}."); return 1; }
@@ -129,7 +180,7 @@ var found = (await directory.ListAsync()).Where(filter.Matches).ToList();
             MaxItems = int.TryParse(Opt("--max"), out var bmax) ? bmax : 100000,
             AllowExisting = Flag("--allow-existing"), Fresh = Flag("--fresh"), IncludeRooms = false, ScanOnly = Flag("--scan"), ExcludeWellKnown = exWk, ExcludeUserFolders = exUser, ExcludeFolderNames = exNames, CreatedOnOrAfter = since, MaxItemBytes = maxBytes, Verify = !Flag("--no-verify"),
         };
-        var b = await new BatchCopier(config, rows, bopts, log).RunAsync(cts.Token);
+        var b = await new BatchCopier(config, rows, bopts, log, parallel).RunAsync(cts.Token);
         Console.WriteLine($"results:    {BatchCopier.SaveResults(b)}");
         if (!Flag("--scan")) Console.WriteLine($"excel:      {ResultsReport.SaveExcel(b.Results, new ReportInfo(runStart, DateTime.Now - runStart, ResultsReport.DescribeSettings(bopts())))}");
         if (b.Problems > 0 || b.Failed > 0 || b.Results.Any(r => r.State == MailboxState.Skipped)) exitCode = 2;

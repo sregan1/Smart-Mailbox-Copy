@@ -393,4 +393,13 @@ Tämä vain unohtaa sen täällä. Microsoft Entrassa olevaan sovellusrekisterö
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} tallennetuista postilaatikoista ei ole lähdevuokraajan luettelossa, ja ne jätettiin pois.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Yritetään uudelleen vain niitä {0} postilaatikkoa, jotka eivät valmistuneet puhtaasti viime kerralla. Muut jätetään ennalleen.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Excel-raporttia ei voitu kirjoittaa: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Postilaatikot samanaikaisesti</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Jokainen postilaatikko kopioi jo useita kohteita kerralla. Useamman kuin yhden postilaatikon kopioiminen samanaikaisesti voi saada ison siirron valmiiksi nopeammin, mutta Microsoft rajoittaa myös sitä, kuinka paljon yksi sovellus saa tehdä vuokraajassa. Aloita arvolla 1 tai 2; loki kertoo, kun Microsoft hidastaa kopiointia.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>{0} postilaatikkoa kopioidaan samanaikaisesti. Lähteessä ei muuteta mitään.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Perustuu testeissämme tavallisilla viesteillä mitattuihin nopeuksiin; erittäin suuret liitteet kestävät kauemmin. {0} postilaatikkoa kopioidaan samanaikaisesti, joten tämä on karkeampi arvio. Jos pysäytät, seuraava ajo jatkaa siitä, mihin jäätiin.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft hidastaa tätä kopiointia: {0} pyyntöä kerrallaan postilaatikkoa kohden. Nopeus palautuu itsestään.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Valitun postilaatikon kansiot</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>Kohteessa</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Näytä kaikki rivit</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Yhdistetty automaattisesti ja piilotettu: {0}. Valitse Näytä kaikki rivit, niin näet ne.</value></data>
 </root>

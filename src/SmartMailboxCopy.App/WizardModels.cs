@@ -78,6 +78,8 @@ public sealed class FolderRow : Notifier
     /// <summary>The engine's name for the folder: a well-known name such as "inbox", or empty for a folder people created.</summary>
     public string WellKnown { get; init; } = "";
     public int Items { get; init; }
+    /// <summary>Items in the target folder after the copy, for the results screen; empty when not counted.</summary>
+    public string InTarget { get; init; } = "";
     private int _imported, _already, _failed; private string _status = "Waiting";
     public string Kind => WellKnown switch
     {
@@ -119,4 +121,6 @@ public sealed class ResultRow
     public string Verified { get; init; } = "";
     public string Notes { get; init; } = "";
     public bool HasProblem { get; init; }
+    /// <summary>This mailbox's per-folder results, shown when its row is selected; null when the copy never got as far as reading the folders.</summary>
+    public IReadOnlyList<FolderResult>? Folders { get; init; }
 }

@@ -214,6 +214,13 @@
   <data name="Rev_MaxSize" xml:space="preserve"><value>Messages larger than {0} MB are skipped.</value></data>
   <data name="Rev_VerifyOn" xml:space="preserve"><value>Every copied message is compared with its source afterward.</value></data>
   <data name="Rev_VerifyOff" xml:space="preserve"><value>No comparison afterward.</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Mailboxes at the same time</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Each mailbox already copies several items at once. Copying more than one mailbox at a time can finish a large migration sooner, but Microsoft also limits how much one app may do in a tenant. Start with 1 or 2; the log says when Microsoft slows the copy down.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>{0} mailboxes are copied at the same time. Nothing in the source is changed.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Based on speeds measured in our tests with ordinary messages; very large attachments take longer. {0} mailboxes are copied at the same time, so this is a rougher guess. If you stop, the next run resumes where it left off.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft is slowing this copy down: {0} request(s) at a time per mailbox. It speeds up again by itself.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Folders of the selected mailbox</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>In target</value></data>
   <data name="Rev_Sequential" xml:space="preserve"><value>Mailboxes are copied one after another. Nothing in the source is changed.</value></data>
   <data name="Rev_EstimateTitle" xml:space="preserve"><value>Size and time estimate</value></data>
   <data name="Rev_SkipEstimate" xml:space="preserve"><value>Skip the estimate</value></data>
@@ -393,4 +400,6 @@ This only forgets it here. The app registration in Microsoft Entra is not touche
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} of the saved mailboxes are not in the source tenant list and were left out.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Retrying only the {0} mailboxes that did not finish cleanly last time. The others are left as they are.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>The Excel report could not be written: {0}</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Show all rows</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Matched automatically and hidden: {0}. Tick Show all rows to see them.</value></data>
 </root>

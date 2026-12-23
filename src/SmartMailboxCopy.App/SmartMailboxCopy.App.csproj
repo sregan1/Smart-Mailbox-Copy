@@ -7,7 +7,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>SmartMailboxCopy.App</RootNamespace>
-    <AssemblyName>SmartMailboxCopyApp</AssemblyName>
+    <AssemblyName>SmartMailboxCopy</AssemblyName>
   </PropertyGroup>
 
   <ItemGroup>

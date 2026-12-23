@@ -393,4 +393,13 @@ Dit vergeet de registratie alleen hier. De app-registratie in Microsoft Entra wo
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} van de opgeslagen mailboxen staan niet in de lijst van de brontenant en zijn weggelaten.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Alleen de {0} mailboxen die vorige keer niet netjes zijn voltooid, worden opnieuw geprobeerd. De rest blijft ongewijzigd.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Het Excel-rapport kon niet worden geschreven: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Mailboxen tegelijk</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Elke mailbox kopieert al meerdere items tegelijk. Meer dan één mailbox tegelijk kopiëren kan een grote migratie eerder afronden, maar Microsoft beperkt ook hoeveel één app in een tenant mag doen. Begin met 1 of 2; het logboek meldt wanneer Microsoft het kopiëren vertraagt.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>{0} mailboxen worden tegelijk gekopieerd. Er wordt niets in de bron gewijzigd.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Gebaseerd op snelheden die in onze tests met gewone berichten zijn gemeten; zeer grote bijlagen duren langer. {0} mailboxen worden tegelijk gekopieerd, dus dit is een ruwere schatting. Als u stopt, gaat de volgende uitvoering verder waar die was gebleven.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft vertraagt dit kopiëren: {0} verzoek(en) tegelijk per mailbox. Het gaat vanzelf weer sneller.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Mappen van de geselecteerde mailbox</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>In het doel</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Alle rijen tonen</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Automatisch gekoppeld en verborgen: {0}. Schakel Alle rijen tonen in om ze te zien.</value></data>
 </root>

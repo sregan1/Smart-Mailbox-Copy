@@ -393,4 +393,13 @@
   <data name="Mig_NotMatched" xml:space="preserve"><value>저장된 사서함 중 {0}개가 원본 테넌트 목록에 없어 제외되었습니다.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>지난번에 정상적으로 끝나지 않은 사서함 {0}개만 다시 시도합니다. 나머지는 그대로 둡니다.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Excel 보고서를 쓸 수 없습니다: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>동시에 복사할 사서함</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>각 사서함은 이미 여러 항목을 한꺼번에 복사합니다. 사서함을 둘 이상 동시에 복사하면 대규모 마이그레이션을 더 빨리 끝낼 수 있지만, Microsoft는 테넌트에서 앱 하나가 할 수 있는 작업량도 제한합니다. 1 또는 2로 시작하세요. Microsoft가 복사 속도를 늦추면 로그에 표시됩니다.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>사서함 {0}개를 동시에 복사합니다. 원본은 전혀 변경되지 않습니다.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>일반적인 메시지로 테스트하여 측정한 속도를 기준으로 합니다. 매우 큰 첨부 파일은 더 오래 걸립니다. 사서함 {0}개를 동시에 복사하므로 대략적인 추정치입니다. 중지하면 다음 실행은 중단된 지점부터 이어집니다.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft가 이 복사 속도를 늦추고 있습니다. 사서함당 동시 요청 수: {0}. 저절로 다시 빨라집니다.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>선택한 사서함의 폴더</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>대상</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>모든 행 표시</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>자동으로 일치하여 숨김: {0}. 보려면 &apos;모든 행 표시&apos;를 선택하세요.</value></data>
 </root>

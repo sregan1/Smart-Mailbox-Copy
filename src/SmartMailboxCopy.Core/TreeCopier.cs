@@ -55,7 +55,7 @@ public sealed record FolderResult(string Path, string Name, string Kind, int Ite
 public sealed record ItemIssue(string Folder, string ItemId, string What, string Detail);
 
 public sealed record TreeOutcome(int Folders, int SkippedFolders, int Listed, int AlreadyDone, int Imported, int Failed, int CountMismatches, VerifyOutcome? Verification = null, long Bytes = 0,
-    IReadOnlyList<FolderResult>? FolderResults = null, IReadOnlyList<ItemIssue>? Issues = null, IReadOnlyList<string>? Skipped = null);
+    IReadOnlyList<FolderResult>? FolderResults = null, IReadOnlyList<ItemIssue>? Issues = null, IReadOnlyList<string>? Skipped = null, bool Stopped = false);
 
 /// <summary>A folder found in the source tree. Path is its position (for example 3.2), not its name. Name is for the screen only; the engine never logs it.</summary>
 public sealed record FolderInfo(string Path, string WellKnown, int Depth, int ItemCount, string Name = "");
@@ -78,8 +78,8 @@ public sealed class TreeCopier
 
     /// <summary>Imports running at once into one target mailbox: about 4 is the measured sweet spot before throttling.</summary>
     private const int ImportParallelism = 4;
-    /// <summary>An export batch holds at most 20 items and about this many bytes (each arrives as one base64 string, so memory use is a few times this).</summary>
-    private const long MaxBatchBytes = 50L * 1024 * 1024;
+    /// <summary>An export batch holds at most 20 items and about this many bytes (each arrives as one base64 string, so memory use is a few times this; the export runs ahead of the imports, so two batches can be in memory at once).</summary>
+    private const long MaxBatchBytes = 25L * 1024 * 1024;
 
     /// <summary>Splits items into batches of at most maxCount items and maxBytes bytes. An item bigger than maxBytes travels alone.</summary>
     private static IEnumerable<List<AdminItem>> BatchBySize(List<AdminItem> items, int maxCount, long maxBytes)
@@ -98,6 +98,13 @@ public sealed class TreeCopier
 
     // Progress for a UI. Raised from the copy's thread; a subscriber must not throw or block.
     public event Action<string>? PhaseChanged;
+    /// <summary>The phase number (1 to 6) that has just started; for a progress display.</summary>
+    public event Action<int>? PhaseStep;
+    /// <summary>Messages compared so far and in total during the field-by-field comparison.</summary>
+    public event Action<int, int>? VerifyProgress;
+    private GraphHttp? _httpInUse;
+    /// <summary>How many requests per mailbox are allowed at once right now (4 normally, fewer while Microsoft is throttling).</summary>
+    public int CurrentLimit => _httpInUse?.CurrentLimit ?? 4;
     public event Action<IReadOnlyList<FolderInfo>>? FoldersDiscovered;
     public event Action<FolderProgress>? FolderChanged;
     public event Action<TreeTotals>? TotalsChanged;
@@ -120,6 +127,7 @@ public sealed class TreeCopier
         _log.Hide(_cfg.Source.Upn, _cfg.Target.Upn, _cfg.Source.ClientSecret, _cfg.Target.ClientSecret);
         var started = DateTime.Now;
         var http = new GraphHttp(_log) { Cancel = ct };   // Stop reaches every phase, including verification and the waits between retries
+        _httpInUse = http;
         var issues = new List<ItemIssue>();
         void Issue(string folder, string id, string what, string detail) { lock (issues) if (issues.Count < 10000) issues.Add(new ItemIssue(folder, id, what, detail)); }
         var src = new TenantSession(SessionRole.Source, _cfg.Source, _opt.AppOnly, _log, _cfg.MayRememberSignIn(SessionRole.Source, _cfg.Source));
@@ -141,7 +149,7 @@ public sealed class TreeCopier
         {
             var mailFolders = folders.Count;
             var pimRoots = folders.Where(f => f.ParentId == "" && (string.Equals(f.WellKnown, "contacts", StringComparison.OrdinalIgnoreCase) || string.Equals(f.WellKnown, "calendar", StringComparison.OrdinalIgnoreCase))).Select(f => f.Path).ToList();
-            folders = folders.Where(f => pimRoots.Any(r => f.Path == r || f.Path.StartsWith(r + "."))).ToList();
+            folders = folders.Where(f => pimRoots.Any(r => f.Path == r || f.Path.StartsWith(r + ".")) || (_opt.ExtraPim && PimKind(f.Type) != "")).ToList();
             _log.Info($"Calendar and contacts only: {folders.Count} of {mailFolders} folders kept; every mail folder is left out.");
         }
         var total = folders.Sum(f => f.ItemCount);
@@ -225,9 +233,19 @@ public sealed class TreeCopier
             {
                 if (journal.Count > 0) throw new InvalidOperationException("An earlier run is recorded but its container folder is gone. Tick \"Start over\" under Advanced on the Options step (command line: --fresh).");
                 var (cs, cj, cb) = await http.JsonAsync(tgt, HttpMethod.Post, $"{G}{tgt.Me}/mailFolders", new { displayName = _opt.TargetContainer });
-                if (cs != 201) throw new InvalidOperationException($"Could not create the container folder ({cs}): {GraphHttp.Truncate(cb)}");
-                rootMailId = cj.GetProperty("id").GetString()!;
-                _log.Info("Created the container folder.");
+                if (cs == 409)   // a retried create after the first one went through: use the folder that is there now
+                {
+                    var again = await http.GetAllAsync(tgt, $"{G}{tgt.Me}/mailFolders?$filter=displayName eq '{Uri.EscapeDataString(_opt.TargetContainer.Replace("'", "''"))}'&$select=id,displayName");
+                    if (again.Count != 1) throw new InvalidOperationException($"Could not create the container folder ({cs}): {GraphHttp.Truncate(cb)}");
+                    rootMailId = Str(again[0], "id");
+                    _log.Info("The container folder already exists (created a moment ago); using it.");
+                }
+                else
+                {
+                    if (cs != 201) throw new InvalidOperationException($"Could not create the container folder ({cs}): {GraphHttp.Truncate(cb)}");
+                    rootMailId = cj.GetProperty("id").GetString()!;
+                    _log.Info("Created the container folder.");
+                }
             }
             ts.Folders.Add(rootMailId);
             rootAdminId = await FindAdminFolderAsync(http, tgt, null, _opt.TargetContainer);
@@ -255,6 +273,10 @@ public sealed class TreeCopier
         var folderStats = new Dictionary<string, (int Copied, int AlreadyDone, int Failed, string Status)>();   // source folder id -> what happened
         var targetCounts = new Dictionary<string, int>();                                                       // source folder id -> items in the target folder afterwards
         int imported = 0, failed = 0, already = 0, mismatches = 0;
+        var reportLock = new object();
+        var stopped = false;   // Stop was pressed: what was copied so far is still reported
+        try
+        {
         foreach (var f in folders)
         {
             ct.ThrowIfCancellationRequested();
@@ -268,7 +290,9 @@ public sealed class TreeCopier
                 {
                     var kind = PimKind(f.Type);
                     string? parentAdmin = null, parentCreated = null;
-                    if (f.ParentId != "" && map.TryGetValue(f.ParentId, out var pp)) { parentAdmin = pp.AdminId; pimCreated.TryGetValue(f.ParentId, out parentCreated); }
+                    // Graph has no nested calendars: every additional calendar is created beside the others, under the default Calendar
+                    if (kind == "calendar" && wkTargets.TryGetValue("calendar", out var calRoot)) parentAdmin = calRoot.AdminId;
+                    else if (f.ParentId != "" && map.TryGetValue(f.ParentId, out var pp)) { parentAdmin = pp.AdminId; pimCreated.TryGetValue(f.ParentId, out parentCreated); }
                     else if (wkTargets.TryGetValue(kind == "calendar" ? "calendar" : "contacts", out var dflt)) parentAdmin = dflt.AdminId;
                     else throw new InvalidOperationException($"The target's default {kind} folder was not located.");
                     var made = await EnsurePimFolderAsync(http, tgt, ts, kind, f.Name, parentCreated, parentAdmin);
@@ -320,7 +344,8 @@ public sealed class TreeCopier
                         var loose = pending.Where(i => IsNotAMessage(i.Type)).ToList();
                         if (loose.Count > 0)
                         {
-                            foreach (var d in loose) { journal.MarkDone(d.Id); _log.Item(f.Path, d.Id, "skipped", "contact, event or task: cannot be duplicate-checked, and the target folder already holds items from an earlier run"); }
+                            foreach (var d in loose) _log.Item(f.Path, d.Id, "skipped", "contact, event or task: cannot be duplicate-checked, and the target folder already holds items from an earlier run");   // not journaled: a later clean run still copies them
+                            Issue(f.Path, "", "Not copied again", $"{loose.Count} contacts, events or tasks were left out: they cannot be checked for duplicates and the target folder already holds items");
                             pending = pending.Where(i => !IsNotAMessage(i.Type)).ToList();
                             _log.Warn($"folder {f.Path}: {loose.Count} contacts, events or tasks are not copied again: they cannot be checked for duplicates, and the target folder already holds items from an earlier run.");
                         }
@@ -330,11 +355,16 @@ public sealed class TreeCopier
                     else
                     {
                         var have = new HashSet<string>();
-                        foreach (var m in await http.GetAllAsync(tgt, $"{G}{tgt.Me}/mailFolders/{mailId}/messages?$select=id,internetMessageId&$top=100"))
+                        foreach (var m in await http.GetAllAsync(tgt, $"{G}{tgt.Me}/mailFolders/{mailId}/messages?$select=id,internetMessageId&$top=1000"))
                         { var x = Str(m, "internetMessageId"); if (x != "") have.Add(x); }
                         var dup = new HashSet<string>();
-                        foreach (var m in await http.GetAllAsync(src, $"{G}{src.Me}/mailFolders/{srcMailId}/messages?$select=id,internetMessageId&$top=100"))
+                        foreach (var m in await http.GetAllAsync(src, $"{G}{src.Me}/mailFolders/{srcMailId}/messages?$select=id,internetMessageId&$top=1000"))
                         { var id = Str(m, "id"); ss.MessageIds.Add(id); var x = Str(m, "internetMessageId"); if (x != "" && have.Contains(x)) dup.Add(id); }
+                        if (dup.Count > 0 && !f.Items.Any(i => dup.Contains(i.Id)))
+                        {
+                            _log.Warn($"folder {f.Path}: the duplicate check found {dup.Count} matching messages, but none of their ids belong to the folder's listed items, so duplicates cannot be skipped reliably here.");
+                            Issue(f.Path, "", "Duplicate check unreliable", "message ids do not match the import/export item ids; mail already in the target may be copied again");
+                        }
                         var already1 = pending.Where(i => dup.Contains(i.Id)).ToList();
                         foreach (var d in already1) { journal.MarkDone(d.Id); _log.Item(f.Path, d.Id, "skipped", "already in the target (same internet message id)"); }
                         pending = pending.Where(i => !dup.Contains(i.Id)).ToList();
@@ -346,23 +376,44 @@ public sealed class TreeCopier
             int fImported = 0, fFailed = 0, fAlready = f.Items.Count - pending.Count;
             void Report(string status)
             {
-                Raise(() => FolderChanged?.Invoke(new FolderProgress(f.Path, fImported, fAlready, fFailed, status)));
-                Raise(() => TotalsChanged?.Invoke(new TreeTotals(total, imported + fImported, already, failed + fFailed, mismatches)));
+                // one at a time, with the numbers read inside, so the four import threads cannot deliver an older total after a newer one
+                lock (reportLock)
+                {
+                    Raise(() => FolderChanged?.Invoke(new FolderProgress(f.Path, fImported, fAlready, fFailed, status)));
+                    Raise(() => TotalsChanged?.Invoke(new TreeTotals(total, imported + fImported, already, failed + fFailed, mismatches)));
+                }
             }
             Report("Copying");
-            foreach (var batchItems in BatchBySize(pending, 20, MaxBatchBytes))
+            // Pipeline: one task exports the next batch from the source while four workers import what is already exported. The hand-over channel
+            // holds only two items, so memory stays bounded (a batch is capped in bytes) and the export runs ahead of the imports by at most a little.
+            using var pipeCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            var handOver = System.Threading.Channels.Channel.CreateBounded<ExportedItem>(new System.Threading.Channels.BoundedChannelOptions(2) { SingleWriter = true });
+            Exception? exportError = null;
+            var exporter = Task.Run(async () =>
             {
-                ct.ThrowIfCancellationRequested();
-                var batch = batchItems.Select(i => i.Id).ToList();
-                if (batch.Any(id => !ss.AdminItemIds.Has(id))) throw new InvalidOperationException("Refusing to export an item that was not listed from the source tree.");
-                var exported = await ImportExportApi.ExportAsync(http, src, batch, _log);
-                var exportedIds = exported.Select(x => x.Id).ToHashSet();
-                var lostIds = batch.Where(id => !exportedIds.Contains(id)).ToList();
-                if (lostIds.Count > 0) _log.Error($"folder {f.Path}: {lostIds.Count} of {batch.Count} items in this batch could not be exported (ids are in the lines above)");
-                fFailed += lostIds.Count;
-                foreach (var lost in lostIds) { _log.Item(f.Path, lost, "failed", "could not be exported from the source"); Issue(f.Path, lost, "Export failed", "could not be exported from the source"); }
+                try
+                {
+                    foreach (var batchItems in BatchBySize(pending, 20, MaxBatchBytes))
+                    {
+                        pipeCts.Token.ThrowIfCancellationRequested();
+                        var batch = batchItems.Select(i => i.Id).ToList();
+                        if (batch.Any(id => !ss.AdminItemIds.Has(id))) throw new InvalidOperationException("Refusing to export an item that was not listed from the source tree.");
+                        var exported = await ImportExportApi.ExportAsync(http, src, batch, _log);
+                        var exportedIds = exported.Select(x => x.Id).ToHashSet();
+                        var lostIds = batch.Where(id => !exportedIds.Contains(id)).ToList();
+                        if (lostIds.Count > 0) _log.Error($"folder {f.Path}: {lostIds.Count} of {batch.Count} items in this batch could not be exported (ids are in the lines above)");
+                        Interlocked.Add(ref fFailed, lostIds.Count);
+                        foreach (var lost in lostIds) { _log.Item(f.Path, lost, "failed", "could not be exported from the source"); Issue(f.Path, lost, "Export failed", "could not be exported from the source"); }
+                        foreach (var item in exported) await handOver.Writer.WriteAsync(item, pipeCts.Token);
+                    }
+                    handOver.Writer.TryComplete();
+                }
+                catch (Exception ex) { exportError = ex; handOver.Writer.TryComplete(ex); }
+            }, CancellationToken.None);
+            try
+            {
                 // Four imports at a time into the one import session (the measured sweet spot per mailbox).
-                await Parallel.ForEachAsync(exported, new ParallelOptions { MaxDegreeOfParallelism = ImportParallelism, CancellationToken = ct }, async (item, lct) =>
+                await Parallel.ForEachAsync(handOver.Reader.ReadAllAsync(pipeCts.Token), new ParallelOptions { MaxDegreeOfParallelism = ImportParallelism, CancellationToken = ct }, async (item, lct) =>
                 {
                     var s = await SessionAsync(null);
                     var (ok, detail, status) = await ImportExportApi.ImportAsync(http, s, adminId, item.Data);
@@ -387,16 +438,29 @@ public sealed class TreeCopier
                     }
                 });
             }
+            catch (System.Threading.Channels.ChannelClosedException) when (exportError != null) { /* the exporter failed: its own error is thrown below */ }
+            finally
+            {
+                pipeCts.Cancel();   // lets an exporter that is waiting for a free slot end
+                await exporter;
+                // what was done so far counts even when the run is stopped part way through this folder
+                imported += fImported; failed += fFailed;
+                folderStats[f.Id] = (fImported, f.Items.Count - pending.Count, fFailed, ct.IsCancellationRequested ? "Stopped" : fFailed > 0 ? $"{fFailed} failed" : "Done");
+            }
+            if (exportError != null) System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(exportError).Throw();
             Report(fFailed > 0 ? $"{fFailed} failed" : "Done");
-            imported += fImported; failed += fFailed;
-            folderStats[f.Id] = (fImported, f.Items.Count - pending.Count, fFailed, fFailed > 0 ? $"{fFailed} failed" : "Done");
             var line = $"  folder {f.Path} [{(f.WellKnown == "" ? "user" : f.WellKnown)}]: {f.ItemCount} items, {fImported} imported, {f.Items.Count - pending.Count} already done, {fFailed} failed   (running total {imported + failed}/{total - already})";
             if (fFailed > 0) _log.Warn(line); else _log.Info(line);
         }
 
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested) { stopped = true; _log.Warn("Stopped. What was copied so far is kept and remembered; run again to resume."); }
+
         // ---- reconcile counts ----
-        Phase(5, "Reconcile: compare item counts per folder", started);
-        foreach (var f in folders.Where(x => map.ContainsKey(x.Id)))
+        if (!stopped) Phase(5, "Reconcile: compare item counts per folder", started);
+        try
+        {
+        foreach (var f in folders.Where(x => !stopped && map.ContainsKey(x.Id)))
         {
             ct.ThrowIfCancellationRequested();
             var targetCount = (await ImportExportApi.ListItemsAsync(http, tgt, map[f.Id].AdminId)).Count;
@@ -405,17 +469,30 @@ public sealed class TreeCopier
             if (_opt.MergeWellKnown && targetCount > f.ItemCount) _log.Info($"folder {f.Path}: the target holds {targetCount - f.ItemCount} more items than the source (mail that was already there).");
             if (_opt.MergeWellKnown ? targetCount < f.ItemCount : targetCount != f.ItemCount) { mismatches++; _log.Error($"MISMATCH folder {f.Path}: source {f.ItemCount}, target {targetCount}"); Issue(f.Path, "", "Item count differs", $"source {f.ItemCount}, target {targetCount}"); if (folderStats.TryGetValue(f.Id, out var fs0)) folderStats[f.Id] = (fs0.Copied, fs0.AlreadyDone, fs0.Failed, "Count differs"); Raise(() => FolderChanged?.Invoke(new FolderProgress(f.Path, targetCount, 0, 0, "Mismatch"))); }
         }
-        _log.Info(mismatches == 0 ? (_opt.MergeWellKnown ? "Every folder holds at least its source's item count." : "Every folder's item count matches.") : $"{mismatches} folders do not match.");
+        if (!stopped) _log.Info(mismatches == 0 ? (_opt.MergeWellKnown ? "Every folder holds at least its source's item count." : "Every folder's item count matches.") : $"{mismatches} folders do not match.");
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested) { stopped = true; }
+        catch (Exception ex)
+        {
+            mismatches++; _log.Error($"The count reconciliation stopped early: {ex.GetType().Name}: {ex.Message}", ex);
+            Issue("", "", "Counts not checked", $"{ex.GetType().Name}: {GraphHttp.Truncate(ex.Message, 200)}");
+        }
 
         // ---- field-by-field verification ----
         VerifyOutcome? verification = null;
-        if (_opt.Verify)
+        if (_opt.Verify && !stopped)
         {
             Phase(6, "Verify: compare every copied message with its source, field by field", started);
-            verification = await VerifyTreeAsync(http, src, tgt, ss, ts, folders, map, resolver, Issue);
+            try { verification = await VerifyTreeAsync(http, src, tgt, ss, ts, folders, map, resolver, Issue); }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested) { stopped = true; }
+            catch (Exception ex)
+            {
+                mismatches++; _log.Error($"The comparison stopped early: {ex.GetType().Name}: {ex.Message}", ex);
+                Issue("", "", "Comparison failed", $"{ex.GetType().Name}: {GraphHttp.Truncate(ex.Message, 200)}");
+            }
         }
         if (resolver.ById + resolver.ByName > 0) _log.Info($"Source mail-API folders located: {resolver.ById} by the same id as the import/export API, {resolver.ByName} by name.");
-        _log.Info($"\nDone in {(DateTime.Now - started).TotalMinutes:0.0} min. Imported {imported}, failed {failed}. Throttle responses: {http.Throttles}. The source mailbox was only read.");
+        _log.Info($"\nDone in {(DateTime.Now - started).TotalMinutes:0.0} min. Imported {imported}, failed {failed}. Throttle responses: {http.Throttles}, network retries: {http.NetworkRetries}. The source mailbox was only read.");
 
         // per-folder results for the report (folder names are in the report file only, never in a log)
         var results = folders.Select(f =>
@@ -424,7 +501,7 @@ public sealed class TreeCopier
             var status = folderStats.ContainsKey(f.Id) ? st.Status : skippedIds.Contains(f.Id) ? "Left out" : "Not copied";
             return new FolderResult(f.Path, f.Name, f.WellKnown, f.ItemCount, st.Copied, st.AlreadyDone, st.Failed, targetCounts.TryGetValue(f.Id, out var tc) ? tc : null, status);
         }).ToList();
-        return new TreeOutcome(folders.Count, skipped.Count, total, already, imported, failed, mismatches, verification, folders.Sum(f => f.Items.Sum(i => i.Size)), results, issues.ToList(), skipped);
+        return new TreeOutcome(folders.Count, skipped.Count, total, already, imported, failed, mismatches, verification, folders.Sum(f => f.Items.Sum(i => i.Size)), results, issues.ToList(), skipped, stopped);
     }
 
     // ---- source mail-API folders (verification and dedupe) ----
@@ -505,13 +582,13 @@ public sealed class TreeCopier
             }
 
             var srcByMsgId = new Dictionary<string, string>();
-            foreach (var m in await http.GetAllAsync(src, $"{G}{src.Me}/mailFolders/{srcMailId}/messages?$select=id,internetMessageId&$top=100"))
+            foreach (var m in await http.GetAllAsync(src, $"{G}{src.Me}/mailFolders/{srcMailId}/messages?$select=id,internetMessageId&$top=1000"))
             {
                 var id = Str(m, "id"); ss.MessageIds.Add(id);
                 var imid = Str(m, "internetMessageId"); if (imid != "") srcByMsgId.TryAdd(imid, id);
             }
             var n = 0; var extras = 0;
-            foreach (var m in await http.GetAllAsync(tgt, $"{G}{tgt.Me}/mailFolders/{map[f.Id].MailId}/messages?$select=id,internetMessageId&$top=100"))
+            foreach (var m in await http.GetAllAsync(tgt, $"{G}{tgt.Me}/mailFolders/{map[f.Id].MailId}/messages?$select=id,internetMessageId&$top=1000"))
             {
                 var id = Str(m, "id"); ts.Messages.Add(id);
                 var imid = Str(m, "internetMessageId");
@@ -529,7 +606,7 @@ public sealed class TreeCopier
             }
         }
         _log.Info($"{pairs.Count} messages paired across {folders.Count(f => f.ItemCount > 0)} folders; {unpaired} could not be paired.");
-        return await new FidelityVerifier(http, src, tgt, _log).CompareAsync(pairs, unpaired);
+        return await new FidelityVerifier(http, src, tgt, _log).CompareAsync(pairs, unpaired, (done, all) => Raise(() => VerifyProgress?.Invoke(done, all)));
     }
 
     // ---- source tree ----
@@ -626,7 +703,6 @@ public sealed class TreeCopier
         return (Str(json, "id"), json.TryGetProperty("totalItemCount", out var c) && c.ValueKind == JsonValueKind.Number ? c.GetInt32() : 0);
     }
 
-    /// <summary>The import/export-API id of a top-level well-known folder, found by its wellKnownName.</summary>
     /// <summary>"calendar" or "contact" for an import/export folder type such as IPF.Appointment or IPF.Contact; empty for anything else (mail, tasks, notes, journal).</summary>
     private static string PimKind(string type) =>
         type.Contains(".Birthday", StringComparison.OrdinalIgnoreCase) ? ""   // Outlook builds the Birthdays calendar from contact birthdays; copying it would create a duplicate
@@ -660,6 +736,7 @@ public sealed class TreeCopier
         return (adminId, id, existed);
     }
 
+    /// <summary>The import/export-API id of a top-level well-known folder, found by its wellKnownName.</summary>
     private static async Task<string> FindAdminWellKnownAsync(GraphHttp http, TenantSession t, string wellKnown)
     {
         var all = await http.GetAllAsync(t, $"{G}/admin/exchange/mailboxes/{t.MailboxId}/folders?$top=100");
@@ -679,13 +756,19 @@ public sealed class TreeCopier
         }
         if (kids.TryGetValue(name, out var existing)) return existing;
         var (status, json, body) = await http.JsonAsync(t, HttpMethod.Post, $"{G}{t.Me}/mailFolders/{parentMailId}/childFolders", new { displayName = name });
+        if (status == 409)   // already exists (for example a create that was retried): read the list again and use that folder
+        {
+            foreach (var k in await http.GetAllAsync(t, $"{G}{t.Me}/mailFolders/{parentMailId}/childFolders?$top=100&$select=id,displayName"))
+                kids[Str(k, "displayName")] = Str(k, "id");
+            if (kids.TryGetValue(name, out var found)) return found;
+        }
         if (status != 201) throw new InvalidOperationException($"Could not create a target folder ({status}): {GraphHttp.Truncate(body, 200)}");
         var id = Str(json, "id"); kids[name] = id; return id;
     }
 
-    /// <summary>Finds a folder's import/export-API id by name under a parent (null = top level). Retries, because new folders can take a moment to appear.</summary>
     private readonly Dictionary<string, List<JsonElement>> _adminKids = new();   // target parent (admin id, or "" for the top) -> its children as last listed
 
+    /// <summary>Finds a folder's import/export-API id by name under a parent (null = top level). Retries, because new folders can take a moment to appear.</summary>
     private async Task<string> FindAdminFolderAsync(GraphHttp http, TenantSession t, string? parentAdminId, string name)
     {
         var url = parentAdminId == null
@@ -714,6 +797,7 @@ public sealed class TreeCopier
     {
         _log.Info($"\n=== [{n}/6] {name}   (elapsed {(DateTime.Now - started).TotalMinutes:0.0} min)");
         Raise(() => PhaseChanged?.Invoke($"[{n}/6] {name}"));
+        Raise(() => PhaseStep?.Invoke(n));
     }
 
     private static async Task VerifyIdentityAsync(GraphHttp http, TenantSession s)

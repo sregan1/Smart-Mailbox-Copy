@@ -393,4 +393,13 @@ Aceasta doar o uită aici. Înregistrarea de aplicație din Microsoft Entra nu e
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} dintre căsuțele poștale salvate nu se află în lista tenantului sursă și au fost omise.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Se reîncearcă doar cele {0} căsuțe poștale care nu s-au terminat curat data trecută. Celelalte rămân neschimbate.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Raportul Excel nu a putut fi scris: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Căsuțe poștale simultan</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Fiecare căsuță poștală copiază deja mai multe elemente deodată. Copierea a mai mult de o căsuță poștală simultan poate încheia mai repede o migrare mare, dar Microsoft limitează și cât poate face o aplicație într-un tenant. Începeți cu 1 sau 2; jurnalul spune când Microsoft încetinește copierea.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>Căsuțe poștale copiate simultan: {0}. Nimic nu se modifică în sursă.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Bazată pe vitezele măsurate în testele noastre cu mesaje obișnuite; atașamentele foarte mari durează mai mult. Căsuțe poștale copiate simultan: {0}, deci este o estimare mai aproximativă. Dacă opriți, următoarea rulare continuă de unde a rămas.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft încetinește această copiere: cereri simultane pe căsuță poștală: {0}. Viteza crește din nou singură.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Folderele căsuței poștale selectate</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>În destinație</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Afișează toate rândurile</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Potrivite automat și ascunse: {0}. Bifați Afișează toate rândurile pentru a le vedea.</value></data>
 </root>

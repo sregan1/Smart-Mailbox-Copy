@@ -18,6 +18,7 @@
     S5  Calendar and contacts with --include-pim --pim-only, app-only: default and additional calendars and contact folders arrive with matching
         counts; a second run imports nothing. This ADDS items to the target's default Calendar and Contacts, which the tool cannot remove.
         Counts and reconciliation only: events and contacts are not yet compared field by field.
+    S7  Parallel mailboxes: copy-batch --parallel 2 over TWO test mailbox pairs (needs source2Upn and target2Upn in the config; the second source must already hold some synthetic mail, for example seeded with the seeder's --mailbox option). Checks both finish clean, the log lines are tagged [#1] and [#2], the two copies overlapped in time, and each mailbox's counts and field-by-field comparison are right.
     S6  Interruption: a copy is killed part-way, then run again: it must resume, end with exactly the source's counts (no duplicates) and identical messages.
 
   Target containers are named ZZ-Suite-<time>-<letter>; delete them in Outlook when finished (the tool has no delete on the target by design).
@@ -33,7 +34,7 @@
   Skip the confirmation prompt.
 #>
 param(
-    [ValidateSet('S1', 'S2', 'S3', 'S4', 'S5', 'S6')][string[]]$Only,
+    [ValidateSet('S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7')][string[]]$Only,
     [switch]$Reseed,
     [switch]$Cleanup,
     [switch]$Yes
@@ -55,6 +56,13 @@ foreach ($k in 'sourceClientSecret', 'targetClientSecret') {
     if ([string]::IsNullOrWhiteSpace($cfg.$k) -or ([string]$cfg.$k).StartsWith('<')) { throw "S3 and S5 use application permissions: '$k' is not filled in the config." }
 }
 
+$pair2 = (-not [string]::IsNullOrWhiteSpace($cfg.source2Upn)) -and (-not ([string]$cfg.source2Upn).StartsWith('<')) -and (-not [string]::IsNullOrWhiteSpace($cfg.target2Upn)) -and (-not ([string]$cfg.target2Upn).StartsWith('<'))
+if ($pair2) {
+    if (@($cfg.protectedMailboxes) -contains $cfg.target2Upn) { throw 'target2Upn is a protected mailbox. Refusing.' }
+    if ($cfg.target2Upn -eq $cfg.targetUpn -or $cfg.source2Upn -eq $cfg.sourceUpn -or $cfg.target2Upn -eq $cfg.sourceUpn -or $cfg.target2Upn -eq $seedUpn) { throw 'source2Upn/target2Upn must be different mailboxes from the first pair (and the target must not be the seed account). Refusing.' }
+}
+if ($Only -contains 'S7' -and -not $pair2) { throw 'S7 needs source2Upn and target2Upn (a second pair of TEST mailboxes) in smartmailboxcopy.config.json.' }
+
 function Want([string]$Id) { (-not $Only) -or ($Only -contains $Id) -or ($Id -eq 'S1' -and ($Only -contains 'S2')) }
 
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
@@ -73,9 +81,9 @@ Write-Host 'This suite will:' -ForegroundColor Cyan
 if ($reuseSeed) { Write-Host "  - REUSE the suite seed in the TEST mailbox $seedUpn ($($saved.folder), seeded $($saved.seededAt))" }
 else { Write-Host "  - WRITE a suite seed into the TEST mailbox ${seedUpn}: mail tree, Inbox/Sent/Drafts/Deleted/Junk mail, contacts and events$(if ($saved) { ' (after removing the old seed)' })" }
 if ($otherSeeds.Count -gt 0) { Write-Host "  - LEAVE ALONE the other seed$(if ($otherSeeds.Count -gt 1) { 's' }) in the source ($($otherSeeds -join ', ')); $(if ($otherSeeds.Count -eq 1) { 'it is' } else { 'they are' }) left out of every copy" }
-Write-Host "  - COPY it into new ZZ-Suite-$stamp-* folders in $($cfg.targetUpn): container copies (S1, S2, S3, S4, S6)"
+Write-Host "  - COPY it into new ZZ-Suite-$stamp-* folders in $($cfg.targetUpn): container copies (S1, S2, S3, S4, S6$(if ($pair2) { ', S7' }))"
 if (Want 'S5') { Write-Host "  - ADD calendar events and contacts to the DEFAULT Calendar and Contacts of $($cfg.targetUpn) (S5). The tool cannot remove them." }
-Write-Host "  - Scenarios: $(if ($Only) { ($Only -join ', ') } else { 'S1, S2, S3, S4, S5, S6' }); S3 and S5 use application permissions; S6 kills a copy part-way on purpose"
+Write-Host "  - Scenarios: $(if ($Only) { ($Only -join ', ') } else { 'S1, S2, S3, S4, S5, S6' + $(if ($pair2) { ', S7 (two mailboxes at once, into ' + $cfg.target2Upn + ')' } else { '' }) }); S3, S5 and S7 use application permissions; S6 kills a copy part-way on purpose"
 if ($Cleanup) { Write-Host "  - DELETE the suite seed from $seedUpn at the end" } else { Write-Host '  - KEEP the seed in the source for the next run' }
 Write-Host 'The source is only read during copies. Your protected mailbox is never used.'
 if (-not $Yes) { if ((Read-Host 'Type YES to start') -ne 'YES') { Write-Host 'Cancelled.'; exit 1 } }
@@ -186,7 +194,7 @@ foreach ($proj in 'src\SmartMailboxCopy.Cli\SmartMailboxCopy.Cli.csproj', 'tools
     dotnet build $proj -v q --nologo | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "Build failed: $proj" }
 }
-$cli = Join-Path $repo 'src\SmartMailboxCopy.Cli\bin\Debug\net8.0\SmartMailboxCopy.dll'
+$cli = Join-Path $repo 'src\SmartMailboxCopy.Cli\bin\Debug\net8.0\SmartMailboxCopyCli.dll'
 $seed = Join-Path $repo 'tools\SmartMailboxCopy.Seed\bin\Debug\net8.0\SmartMailboxCopySeed.dll'
 
 # ---------------------------------------------------------------- seed (kept between runs)
@@ -281,7 +289,9 @@ if ($seedOk -and (Want 'S5')) {
     $pimArgs = @($cli, 'copy-batch', '--map', $map, '--merge-wellknown', '--include-pim', '--pim-only', '--allow-nonempty', '--app-only')
     $r = Run-Step 'S5a calendar events and contacts only, app-only (default and additional calendars and contact folders)' 'dotnet' $pimArgs
     $n = Assert-Copy 'S5a' $r -NoCompare
-    Check 'S5a copied calendar events and contacts' ($n -gt 0) "($n items)"
+    # The merge journal remembers earlier runs, so with a reused seed nothing is copied again (and nothing is added to the target twice): that also passes.
+    $journaled = [regex]::Match($r.Text, 'Resuming: (\d+) items were already imported')
+    Check 'S5a copied calendar events and contacts (or the journal already holds them from an earlier run)' ($n -gt 0 -or ($journaled.Success -and [int]$journaled.Groups[1].Value -gt 0)) "($n items now, $(if ($journaled.Success) { $journaled.Groups[1].Value } else { 0 }) remembered)"
     Check 'S5a no sign-in window was needed' ($r.Text -notmatch 'SIGN IN NOW')
     Check 'S5a additional calendar and contact folders were created or reused' (([regex]::Matches($r.Text, '\[calendar\]: (created|an existing)')).Count -ge 1 -and ([regex]::Matches($r.Text, '\[contact\]: (created|an existing)')).Count -ge 1)
     Check 'S5a said events and contacts are counted, not compared' ($r.Text -match 'counted and reconciled but not yet compared field by field')
@@ -321,8 +331,42 @@ if ($seedOk -and (Want 'S6')) {
         $n = Assert-Copy 'S6' $r   # container mode: the counts must EQUAL the source's, so a duplicate would show as a mismatch here
         $res = [regex]::Match($r.Text, 'Resuming: (\d+) items were already imported')
         Check 'S6 it resumed from the journal' ($res.Success -and [int]$res.Groups[1].Value -gt 0) "($($res.Groups[1].Value) already done, $n imported now)"
-        if ($importedS1 -gt 0 -and $res.Success) { Check 'S6 resumed plus new equals the whole tree' (([int]$res.Groups[1].Value + $n) -eq $importedS1) "($($res.Groups[1].Value) + $n vs $importedS1)" }
+        # Items imported just before the kill may not have reached the journal; the duplicate check then skips them ("N items already exist in the target"), so they count too.
+        $dupSkipped = 0; foreach ($mm in [regex]::Matches($r.Text, '(\d+) items already exist in the target \(same internet message id\)')) { $dupSkipped += [int]$mm.Groups[1].Value }
+        if ($importedS1 -gt 0 -and $res.Success) { Check 'S6 resumed plus duplicate-skipped plus new equals the whole tree' (([int]$res.Groups[1].Value + $dupSkipped + $n) -eq $importedS1) "($($res.Groups[1].Value) journaled + $dupSkipped found already in the target + $n imported now vs $importedS1)" }
     }
+}
+
+# ---------------------------------------------------------------- S7
+if ($seedOk -and $pair2 -and (Want 'S7')) {
+    $h = New-Container 'G'
+    $map2 = Join-Path $outDir "suite-map2-$stamp.csv"
+    "source,target`n$($cfg.sourceUpn),$($cfg.targetUpn)`n$($cfg.source2Upn),$($cfg.target2Upn)" | Set-Content $map2
+    $r = Run-Step "S7 two mailboxes at the same time (--parallel 2) into '$h' in both targets" 'dotnet' (@($cli, 'copy-batch', '--map', $map2, '--target-container', $h, '--app-only', '--parallel', '2') + $batchExclude)
+    Check 'S7 exit code 0' ($r.Code -eq 0) "(exit $($r.Code))"
+    Check 'S7 batch finished with two clean mailboxes' ($r.Text -match 'Batch finished: 2 done, 0 with problems, 0 failed, 0 not run')
+    Check 'S7 the log said two mailboxes run together' ($r.Text -match 'Copying 2 mailboxes at the same time')
+    $lines = $r.Text -split "`n"
+    foreach ($k in 1, 2) {
+        Check "S7 mailbox $k lines are tagged [#$k]" (@($lines | Where-Object { $_ -match "\[#$k\] " }).Count -gt 10)
+        Check "S7 mailbox $k imported with no failure" ($r.Text -match "\[#$k\] .*Imported (\d+), failed 0")
+        Check "S7 mailbox $k counts reconcile" ($r.Text -match "\[#$k\] Every folder's item count matches")
+        $v = [regex]::Match($r.Text, "\[#$k\] (\d+) of (\d+) items identical on every compared field; (\d+) could not be paired")
+        Check "S7 mailbox $k every message identical" ($v.Success -and $v.Groups[1].Value -eq $v.Groups[2].Value -and $v.Groups[3].Value -eq '0' -and [int]$v.Groups[2].Value -gt 0) $(if ($v.Success) { "($($v.Groups[1].Value) of $($v.Groups[2].Value))" } else { '(verification did not run)' })
+    }
+    # overlap: mailbox 2 must have STARTED before mailbox 1 finished, otherwise nothing ran in parallel
+    $start2 = ($lines | Select-String -Pattern '\[#2\] ##### Mailbox 2 of 2' | Select-Object -First 1).LineNumber
+    $end1 = ($lines | Select-String -Pattern '\[#1\] .*Done in' | Select-Object -Last 1).LineNumber
+    Check 'S7 the two copies overlapped in time' ($start2 -and $end1 -and $start2 -lt $end1) "(mailbox 2 started at log line $start2, mailbox 1 finished at $end1)"
+    $rc = [regex]::Match($r.Text, 'results:\s+(\S.*\.csv)')
+    Check 'S7 results CSV lists both mailboxes as Done' ($rc.Success -and (Test-Path $rc.Groups[1].Value.Trim()) -and ([regex]::Matches((Get-Content $rc.Groups[1].Value.Trim() -Raw), ',Done,')).Count -eq 2)
+    $il = [regex]::Match($r.Text, 'Item list:\s+(\S.*\.csv)')
+    if ($il.Success -and (Test-Path $il.Groups[1].Value.Trim())) {
+        $boxes = @(Import-Csv $il.Groups[1].Value.Trim() | Select-Object -ExpandProperty mailbox -Unique | Sort-Object)
+        Check 'S7 the item list names both mailboxes (1 and 2)' (($boxes -join ',') -eq '1,2') "(found: $($boxes -join ','))"
+    } else { Check 'S7 the item list was written' $false }
+    $thr = [regex]::Matches($r.Text, 'Throttle responses: (\d+)') | ForEach-Object { [int]$_.Groups[1].Value }
+    Write-Host "  [info] Throttle responses per mailbox: $($thr -join ', ')  (a few are normal; many means use --parallel 1)" -ForegroundColor Yellow
 }
 
 # ---------------------------------------------------------------- cleanup and verdict
@@ -339,6 +383,7 @@ Write-Host ("RESULT: {0}  ({1} of {2} checks passed)" -f $(if ($pass) { 'PASS' }
 if (-not $pass) { $failures | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red } }
 Write-Host "Transcript: $transcript"
 if ($containers.Count -gt 0) { Write-Host "Delete these folders from $($cfg.targetUpn) in Outlook when finished: $($containers -join ', ')" }
+if ($pair2 -and (Want 'S7')) { Write-Host "S7 also created the ZZ-Suite-$stamp-G folder in $($cfg.target2Upn) (and in $($cfg.targetUpn)); delete both in Outlook when finished." }
 if (Want 'S5') { Write-Host "S5 added calendar events and contacts to the default Calendar and Contacts of $($cfg.targetUpn); remove them in Outlook if you do not want them." }
 if (-not $Cleanup) { Write-Host 'The suite seed stays in the source and is reused next time (-Cleanup removes it, -Reseed rebuilds it).' }
 exit $(if ($pass) { 0 } else { 1 })

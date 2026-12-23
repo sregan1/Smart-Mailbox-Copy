@@ -73,12 +73,12 @@ public partial class MainWindow
         _runRows.Clear();
         for (var i = 0; i < rows.Length; i++) _runRows.Add(new RunRow { Index = i + 1, Source = rows[i].From, Target = rows[i].To, State = rows[i].State, Message = rows[i].Msg });
 
-        _folders.Clear(); _byPath.Clear();
+        _folders.Clear();
         void F(string path, string kind, int items, int copied, int already, int failed, string status)
         {
             var name = kind switch { "inbox" => "Inbox", "sentitems" => "Sent Items", "drafts" => "Drafts", "deleteditems" => "Deleted Items", "archive" => "Archive", _ => path == "1.1" ? "Clients" : path == "5" ? "Projects" : "2025 reviews" };
             var r = new FolderRow { Path = path, Display = new string(' ', path.Count(c => c == '.') * 3) + name, WellKnown = kind == "user folder" ? "" : kind, Items = items, Imported = copied, AlreadyDone = already, Failed = failed, Status = status };
-            _byPath[path] = r; _folders.Add(r);
+            _folders.Add(r);
         }
         F("1", "inbox", 3120, 3120, 0, 0, "Done"); F("1.1", "user folder", 640, 640, 0, 0, "Done"); F("2", "sentitems", 2275, 2275, 0, 0, "Done");
         F("3", "drafts", 18, 18, 0, 0, "Done"); F("4", "deleteditems", 905, 905, 0, 0, "Done"); F("5", "user folder", 1480, 1042, 0, 0, "Copying");

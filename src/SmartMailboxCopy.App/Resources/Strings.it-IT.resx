@@ -393,4 +393,13 @@ Questo la dimentica solo qui. La registrazione app in Microsoft Entra non viene 
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} delle caselle salvate non sono nell'elenco del tenant di origine e sono state escluse.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Vengono riprovate solo le {0} caselle che l'ultima volta non sono terminate correttamente. Le altre restano invariate.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Impossibile scrivere il report Excel: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Caselle di posta contemporaneamente</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Ogni casella di posta copia già più elementi alla volta. Copiare più caselle di posta contemporaneamente può completare prima una migrazione grande, ma Microsoft limita anche quanto può fare una singola app in un tenant. Inizia con 1 o 2; il log indica quando Microsoft rallenta la copia.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>{0} caselle di posta vengono copiate contemporaneamente. Nell&apos;origine non viene modificato nulla.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Basata sulle velocità misurate nei nostri test con messaggi ordinari; gli allegati molto grandi richiedono più tempo. {0} caselle di posta vengono copiate contemporaneamente, quindi è una stima più approssimativa. Se interrompi, l&apos;esecuzione successiva riprende da dove si era fermata.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft sta rallentando questa copia: {0} richiesta/e alla volta per casella di posta. Riprende velocità da sola.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Cartelle della casella di posta selezionata</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>Nella destinazione</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Mostra tutte le righe</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Abbinate automaticamente e nascoste: {0}. Seleziona «Mostra tutte le righe» per vederle.</value></data>
 </root>

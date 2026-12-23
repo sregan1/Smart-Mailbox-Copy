@@ -393,4 +393,13 @@ Thao tác này chỉ quên nó tại đây. Đăng ký ứng dụng trong Micros
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} trong số các hộp thư đã lưu không có trong danh sách tenant nguồn và đã bị bỏ qua.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Chỉ thử lại {0} hộp thư không hoàn tất trọn vẹn lần trước. Các hộp thư còn lại được giữ nguyên.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Không thể ghi báo cáo Excel: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Các hộp thư cùng lúc</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Mỗi hộp thư vốn đã sao chép nhiều mục cùng lúc. Sao chép nhiều hơn một hộp thư cùng lúc có thể hoàn tất một cuộc di chuyển lớn sớm hơn, nhưng Microsoft cũng giới hạn mức một ứng dụng được làm trong một tenant. Hãy bắt đầu với 1 hoặc 2; nhật ký cho biết khi Microsoft làm chậm việc sao chép.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>{0} hộp thư được sao chép cùng lúc. Không có gì trong nguồn bị thay đổi.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Dựa trên tốc độ đo được trong các thử nghiệm của chúng tôi với thư thông thường; tệp đính kèm rất lớn mất nhiều thời gian hơn. {0} hộp thư được sao chép cùng lúc nên đây là ước tính thô hơn. Nếu bạn dừng, lần chạy tiếp theo sẽ tiếp tục từ chỗ đã dừng.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft đang làm chậm việc sao chép này: {0} yêu cầu cùng lúc cho mỗi hộp thư. Tốc độ sẽ tự tăng lại.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Các thư mục của hộp thư đã chọn</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>Trong đích</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Hiện tất cả các hàng</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Đã khớp tự động và đang ẩn: {0}. Chọn Hiện tất cả các hàng để xem.</value></data>
 </root>

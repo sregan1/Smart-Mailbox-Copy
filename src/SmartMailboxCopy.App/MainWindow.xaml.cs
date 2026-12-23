@@ -32,15 +32,23 @@ public partial class MainWindow : Window
     private readonly ObservableCollection<MapItem> _map = new();
     private readonly ObservableCollection<RunRow> _runRows = new();
     private readonly ObservableCollection<FolderRow> _folders = new();
-    private readonly Dictionary<string, FolderRow> _byPath = new();
+    /// <summary>What the Copy step shows for one mailbox: its folder rows, and the last totals and phase lines.</summary>
+    private sealed class FolderSet { public readonly List<FolderRow> Rows = new(); public readonly Dictionary<string, FolderRow> ByPath = new(); public string Totals = "", Phase = ""; }
+    private readonly Dictionary<int, FolderSet> _sets = new();
+    private int _viewing = -1;      // 1-based number of the mailbox whose folder detail, totals and phase are on screen
+    private bool _pinned;           // the person clicked a row, so the view stays on it while it is running
+    private int Parallelism => Math.Clamp(ParallelBox.SelectedIndex + 1, 1, BatchCopier.MaxParallelism);
     private readonly ObservableCollection<LogLine> _log = new();
     private readonly ICollectionView _logView;
     private readonly FrameworkElement[] _panels;
     private HashSet<string> _targetAddrs = new(StringComparer.OrdinalIgnoreCase);
     private List<DirectoryMailbox> _targetBoxes = new();
     private int _step, _warnings, _errors;
+    private ICollectionView _mapView = null!;
+    private bool _matchSkipped;   // the Match step was skipped because every mailbox matched by itself, so Back from Options goes to Choose mailboxes
     private bool _ready, _running, _finished, _sourceOk, _targetOk, _mapStale = true;
     private CancellationTokenSource? _cts;
+    private BatchCopier? _batch;
     private RunLog? _runLog;
     private string? _resultsPath, _excelPath;
     private bool _closeAfterRun;
@@ -65,12 +73,9 @@ public partial class MainWindow : Window
     private string _estRange = "";
     private double[] _weights = Array.Empty<double>(), _prog = Array.Empty<double>();
     private bool[] _known = Array.Empty<bool>();
-    private int _cur;
     private bool _verifyOn;
     private DateTime _runStart;
     private readonly System.Windows.Threading.DispatcherTimer _timer = new() { Interval = TimeSpan.FromSeconds(1) };
-    private static readonly System.Text.RegularExpressions.Regex ComparedRx = new(@"compared (\d+)/(\d+)", System.Text.RegularExpressions.RegexOptions.Compiled);
-    private static readonly System.Text.RegularExpressions.Regex PhaseRx = new(@"^\[(\d)/6\]", System.Text.RegularExpressions.RegexOptions.Compiled);
     private double CopyShare => _verifyOn ? 0.50 : 0.92;
 
     public MainWindow(DemoOptions? demo = null)
@@ -85,7 +90,9 @@ public partial class MainWindow : Window
         _boxView = CollectionViewSource.GetDefaultView(_boxes);
         _boxView.Filter = PassesFilter;
         MailboxGrid.ItemsSource = _boxView;
-        MapGrid.ItemsSource = _map;
+        _mapView = CollectionViewSource.GetDefaultView(_map);
+        _mapView.Filter = o => ShowAllRows.IsChecked == true || (o is MapItem mi && !mi.Ready);   // only the rows that still need a decision, unless "show all" is ticked
+        MapGrid.ItemsSource = _mapView;
         RunGrid.ItemsSource = _runRows;
         FolderGrid.ItemsSource = _folders;
         _logView = CollectionViewSource.GetDefaultView(_log);
@@ -345,7 +352,20 @@ public partial class MainWindow : Window
         MapSummary.Text = Loc.T("Match_Summary", readyCount, _map.Count) + (readyCount < _map.Count ? Loc.T("Match_SummaryLeft", _map.Count - readyCount) : "");
     }
 
-    private void ApplyDomain_Click(object s, RoutedEventArgs e) { foreach (var m in _map) m.Target = Suggest(m.Source); RecheckAll(); UpdateNav(); }
+    private void ApplyDomain_Click(object s, RoutedEventArgs e) { foreach (var m in _map) m.Target = Suggest(m.Source); RecheckAll(); RefreshMapView(); UpdateNav(); }
+
+    private void ShowAllRows_Changed(object s, RoutedEventArgs e) { if (_mapView != null) RefreshMapView(); }
+
+    /// <summary>Re-applies the "only rows that need a decision" filter and says how many matched rows are hidden. Not called while typing, so a row you just fixed stays in view until you leave.</summary>
+    private void RefreshMapView()
+    {
+        _mapView.Refresh();
+        var hidden = ShowAllRows.IsChecked == true ? 0 : _map.Count(m => m.Ready);
+        MapHidden.Text = hidden > 0 ? Loc.T("Match_HiddenMatched", hidden) : "";
+    }
+
+    /// <summary>True when every selected mailbox already found its target, so the Match step has nothing to decide.</summary>
+    private bool AllMatched() { if (_mapStale) BuildMap(); return _map.Count > 0 && _map.All(m => m.Ready); }
 
     private void ImportMap_Click(object s, RoutedEventArgs e)
     {
@@ -355,7 +375,7 @@ public partial class MainWindow : Window
         {
             var rows = MailboxMap.Load(dlg.FileName); var matched = 0;
             foreach (var r in rows) if (_map.FirstOrDefault(m => string.Equals(m.Source, r.Source, StringComparison.OrdinalIgnoreCase)) is { } m) { m.Target = r.Target; matched++; }
-            RecheckAll(); UpdateNav();
+            RecheckAll(); RefreshMapView(); UpdateNav();
             ThemedMessage.Show(this, Loc.T("Match_Imported", matched, rows.Count), Loc.T("Match_ImportedTitle"));
         }
         catch (Exception ex) { ThemedMessage.Show(this, ex.Message, Loc.T("Match_ReadFail"), warning: true); }
@@ -413,7 +433,7 @@ public partial class MainWindow : Window
         var ex = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         void Add(CheckBox box, string wk) { if (box.IsChecked == true) ex.Add(wk); }
         Add(FolderInbox, "inbox"); Add(FolderSent, "sentitems"); Add(FolderDrafts, "drafts"); Add(FolderDeleted, "deleteditems"); Add(FolderJunk, "junkemail"); Add(FolderArchive, "archive");
-        DateTime? since = DateFilter.IsChecked == true && SinceDate.SelectedDate is { } d ? DateTime.SpecifyKind(d.Date, DateTimeKind.Utc) : null;
+        DateTime? since = DateFilter.IsChecked == true && SinceDate.SelectedDate is { } d ? DateTime.SpecifyKind(d.Date, DateTimeKind.Local).ToUniversalTime() : null;
         var bytes = SizeFilter.IsChecked == true && long.TryParse(MaxMb.Text.Trim(), out var mb) && mb > 0 ? mb * 1048576 : 0;
         return new Filters(ex, FolderUser.IsChecked == true, since, bytes);
     }
@@ -452,7 +472,7 @@ public partial class MainWindow : Window
             if (f.MaxBytes > 0) sb.AppendLine(Loc.T("Rev_MaxSize", f.MaxBytes / 1048576));
         }
         if (!PimOnlyOn) sb.AppendLine(Loc.T(Verify.IsChecked == true ? "Rev_VerifyOn" : "Rev_VerifyOff"));
-        sb.Append(Loc.T("Rev_Sequential"));
+        sb.Append(Parallelism > 1 ? Loc.T("Rev_Parallel", Parallelism) : Loc.T("Rev_Sequential"));
         PlanText.Text = sb.ToString();
 
         var warn = new List<string>();
@@ -515,6 +535,7 @@ public partial class MainWindow : Window
         if (_panels[step] is ScrollViewer sv) Dispatcher.BeginInvoke(() => sv.ScrollToTop(), System.Windows.Threading.DispatcherPriority.Loaded);   // always open a screen at its top
         if (step == 3) UpdateSelectionText();
         if (step == 4 && _mapStale) BuildMap();
+        if (step == 4) { _matchSkipped = false; ShowAllRows.IsChecked = !_map.Any(m => !m.Ready); RefreshMapView(); }
         if (step == 5) Mode_Changed(this, null!);
         if (step == 6) { SaveSettings(); BuildReview(); if (!_demo) _ = EstimateAsync(); }
         UpdateNav();
@@ -546,7 +567,7 @@ public partial class MainWindow : Window
         new SettingsDialog(_regs) { Owner = this }.ShowDialog();
     }
 
-    private void Back_Click(object s, RoutedEventArgs e) { if (_step > 0 && !_running) GoTo(_step - 1); }
+    private void Back_Click(object s, RoutedEventArgs e) { if (_step > 0 && !_running) GoTo(_step == 5 && _matchSkipped ? 3 : _step - 1); }
 
     private async void Next_Click(object s, RoutedEventArgs e)
     {
@@ -554,6 +575,7 @@ public partial class MainWindow : Window
         if (_step == 6) await StartRunAsync();
         else if (_step == 7) GoTo(8);
         else if (_step == 8) NewMigration();
+        else if (_step == 3 && AllMatched()) { GoTo(5); _matchSkipped = true; }   // nothing to match by hand: skip the Match step
         else GoTo(_step + 1);
     }
 
@@ -580,9 +602,9 @@ public partial class MainWindow : Window
         // an estimate still running is only a read-only look: stop it and wait for it to let go before the copy starts
         if (_scanning) { _scanCts?.Cancel(); while (_scanning) await Task.Delay(50); }
         SaveSettings();
-        _log.Clear(); _warnings = _errors = 0; UpdateCounts(); _folders.Clear(); _byPath.Clear(); _runRows.Clear();
+        _log.Clear(); _warnings = _errors = 0; UpdateCounts(); _folders.Clear(); _sets.Clear(); _viewing = -1; _pinned = false; _runRows.Clear();
         for (var i = 0; i < rows.Count; i++) _runRows.Add(new RunRow { Index = i + 1, Source = rows[i].Source, Target = rows[i].Target });
-        _verifyOn = verify; _cur = 0; _runStart = DateTime.Now;
+        _verifyOn = verify; _runStart = DateTime.Now; var parallel = Parallelism;
         _prog = new double[rows.Count]; _weights = new double[rows.Count]; _known = new bool[rows.Count];
         for (var i = 0; i < rows.Count; i++) if (_est.TryGetValue(rows[i].Source, out var e0)) { _weights[i] = Math.Max(1, e0.Items); _known[i] = true; }
         MailboxBar.Value = 0; TotalsText.Text = ""; PhaseText.Text = ""; EtaText.Text = Loc.T("Run_Starting");
@@ -600,11 +622,13 @@ public partial class MainWindow : Window
             ExcludeWellKnown = flt.Exclude, ExcludeUserFolders = flt.ExcludeUser, CreatedOnOrAfter = flt.Since, MaxItemBytes = flt.MaxBytes, LeaveOutPimNames = leaveOut,
             AppOnly = true, MaxItems = int.MaxValue, Fresh = fresh, Verify = verify && !pimOnly,
         };
-        var batch = new BatchCopier(cfg, rows, MakeOptions, _runLog);
+        var batch = new BatchCopier(cfg, rows, MakeOptions, _runLog, parallel);
         batch.MailboxChanged += p => Dispatcher.BeginInvoke(() => OnMailbox(p, rows.Count));
-        batch.PhaseChanged += (n, p) => Dispatcher.BeginInvoke(() => OnPhase(n, p, rows.Count));
-        batch.FoldersDiscovered += (n, list) => Dispatcher.BeginInvoke(() => OnFolders(list));
-        batch.FolderChanged += (n, p) => Dispatcher.BeginInvoke(() => OnFolderChanged(p));
+        batch.PhaseStepChanged += (n, k) => Dispatcher.BeginInvoke(() => OnPhaseStep(n, k, rows.Count));
+        batch.VerifyProgressChanged += (n, done, all) => Dispatcher.BeginInvoke(() => OnVerifyProgress(n, done, all));
+        _batch = batch;
+        batch.FoldersDiscovered += (n, list) => Dispatcher.BeginInvoke(() => OnFolders(n, list));
+        batch.FolderChanged += (n, p) => Dispatcher.BeginInvoke(() => OnFolderChanged(n, p));
         batch.TotalsChanged += (n, t) => Dispatcher.BeginInvoke(() => OnTotals(n, t));
 
         _cts = new CancellationTokenSource();
@@ -632,7 +656,7 @@ public partial class MainWindow : Window
 
         _runLog.Info($"\nFinished with {_runLog.Errors} errors and {_runLog.Warnings} warnings.");
         _runLog.SaveReport();
-        _running = false; _finished = true; _timer.Stop();
+        _running = false; _finished = true; _timer.Stop(); _batch = null; ThrottleText.Visibility = Visibility.Collapsed;
         if (_closeAfterRun) { Close(); return; }   // the window was closed during the copy: everything is saved now, so let it go
         for (var i = 0; i < _prog.Length; i++) if (_runRows[i].State is MailboxState.Done or MailboxState.Problems or MailboxState.Failed) _prog[i] = 1;
         MailboxBar.Value = _runRows.All(r => r.State is MailboxState.Done or MailboxState.Problems or MailboxState.Failed) ? 1000 : MailboxBar.Value;
@@ -702,7 +726,9 @@ public partial class MainWindow : Window
             Verified = r.Outcome?.Verification is { } v ? Loc.T("Stat_Of", v.Identical.ToString("N0"), v.Paired.ToString("N0")) : verify ? "–" : Loc.T("Stat_NotChecked"),
             Notes = r.State == MailboxState.Done ? "" : r.Message,
             HasProblem = r.State is MailboxState.Problems or MailboxState.Failed,
+            Folders = r.Outcome?.FolderResults,
         }).ToList();
+        ResultFolderExpander.Visibility = Visibility.Collapsed; ResultFolderGrid.ItemsSource = null;
 
         var steps = new List<string>();
         if (error != null || fail > 0 || prob > 0 || notRun > 0) steps.Add(Loc.T("Next_Problems"));
@@ -716,6 +742,19 @@ public partial class MainWindow : Window
             + (verify ? Loc.T("Sum_LineVerified", done, results.Count, copied.ToString("N0"), already.ToString("N0"), failedItems.ToString("N0"), vOk.ToString("N0"), vAll.ToString("N0"), Dur(took))
                       : Loc.T("Sum_Line", done, results.Count, copied.ToString("N0"), already.ToString("N0"), failedItems.ToString("N0"), Dur(took))) + "\n"
             + string.Join("\n", results.Select(r => $"  {r.Row.Source} -> {r.Row.Target}: {RunRow.StateName(r.State, running: false)}" + (r.Message != "" ? $" ({r.Message})" : "")));
+    }
+
+    /// <summary>Selecting a mailbox in the results shows how each of its folders went.</summary>
+    private void ResultGrid_SelectionChanged(object s, SelectionChangedEventArgs e)
+    {
+        var folders = (ResultGrid.SelectedItem as ResultRow)?.Folders;
+        if (folders == null || folders.Count == 0) { ResultFolderExpander.Visibility = Visibility.Collapsed; ResultFolderGrid.ItemsSource = null; return; }
+        ResultFolderGrid.ItemsSource = folders.Select(f => new FolderRow
+        {
+            Path = f.Path, Display = new string(' ', f.Path.Count(c => c == '.') * 3) + (f.Name != "" ? f.Name : f.Path), WellKnown = f.Kind, Items = f.Items,
+            Imported = f.Copied, AlreadyDone = f.AlreadyDone, Failed = f.Failed, InTarget = f.TargetCount?.ToString("N0") ?? "", Status = f.Status,
+        }).ToList();
+        ResultFolderExpander.Visibility = Visibility.Visible; ResultFolderExpander.IsExpanded = true;
     }
 
     private void CopySummary_Click(object s, RoutedEventArgs e) { try { Clipboard.SetText(_summaryText); } catch { } }
@@ -733,34 +772,58 @@ public partial class MainWindow : Window
     {
         if (p.Index < 1 || p.Index > _runRows.Count) return;
         var row = _runRows[p.Index - 1]; row.State = p.State; row.Message = p.Message;
-        if (p.State == MailboxState.Running) { _cur = p.Index - 1; _folders.Clear(); _byPath.Clear(); TotalsText.Text = ""; }
+        if (p.State == MailboxState.Running)
+        {
+            _sets[p.Index] = new FolderSet();
+            // the view moves to a mailbox that has just started once the one on screen is finished (unless the person pinned it by clicking its row)
+            if (_viewing < 1 || (!_pinned && _runRows[_viewing - 1].State != MailboxState.Running)) ViewMailbox(p.Index);
+        }
+        else if (p.Index == _viewing && !_pinned && _runRows.FirstOrDefault(r => r.State == MailboxState.Running) is { } running) ViewMailbox(running.Index);
         if (p.State is MailboxState.Done or MailboxState.Problems or MailboxState.Failed or MailboxState.Skipped) _prog[p.Index - 1] = 1;
         RecalcProgress();
     }
 
-    private void OnPhase(int n, string phase, int total)
+    /// <summary>The engine reports the phase number (1 to 6); the app shows that phase in the chosen language and moves the mailbox's progress.</summary>
+    private void OnPhaseStep(int n, int k, int total)
     {
-        var m = PhaseRx.Match(phase);
-        // The engine's phase text is English; the app shows the same phase in the chosen language, keyed by its number.
-        PhaseText.Text = Loc.T("Run_Phase", n, total, m.Success ? $"[{m.Groups[1].Value}/6] " + Loc.T("Phase_" + m.Groups[1].Value) : phase);
-        if (m.Success && n >= 1 && n <= _prog.Length)
+        var phaseText = Loc.T("Run_Phase", n, total, $"[{k}/6] " + Loc.T("Phase_" + k));
+        if (_sets.TryGetValue(n, out var ps)) ps.Phase = phaseText;
+        if (n == _viewing) PhaseText.Text = phaseText;
+        if (n >= 1 && n <= _prog.Length)
         {
-            var k = int.Parse(m.Groups[1].Value);
             _prog[n - 1] = k <= 3 ? OverheadShare * k / 3 : k == 4 ? OverheadShare : OverheadShare + CopyShare;
             RecalcProgress();
         }
     }
 
+    /// <summary>The comparison fills the rest of the mailbox's share.</summary>
+    private void OnVerifyProgress(int n, int done, int all)
+    {
+        if (!_running || n < 1 || n > _prog.Length || all <= 0) return;
+        var after = OverheadShare + CopyShare;
+        _prog[n - 1] = Math.Max(_prog[n - 1], after + (1 - after) * done / all);
+        RecalcProgress();
+    }
+
     private void OnTotals(int n, TreeTotals t)
     {
-        TotalsText.Text = Loc.T("Run_Totals", n, (t.Imported + t.AlreadyDone + t.Failed).ToString("N0"), t.Total.ToString("N0"), t.Imported.ToString("N0"), t.AlreadyDone.ToString("N0"), t.Failed.ToString("N0"));
+        var totalsText = Loc.T("Run_Totals", n, (t.Imported + t.AlreadyDone + t.Failed).ToString("N0"), t.Total.ToString("N0"), t.Imported.ToString("N0"), t.AlreadyDone.ToString("N0"), t.Failed.ToString("N0"));
+        if (_sets.TryGetValue(n, out var ts)) ts.Totals = totalsText;
+        if (n == _viewing) TotalsText.Text = totalsText;
         if (n < 1 || n > _prog.Length) return;
         if (t.Total > 0 && !_known[n - 1]) { _weights[n - 1] = t.Total; _known[n - 1] = true; }
         if (t.Total > 0) _prog[n - 1] = Math.Max(_prog[n - 1], OverheadShare + CopyShare * Math.Min(1.0, (t.Imported + t.AlreadyDone + t.Failed) / (double)t.Total));
         RecalcProgress();
     }
 
-    private void Timer_Tick(object? s, EventArgs e) { if (_running) RecalcProgress(); }
+    private void Timer_Tick(object? s, EventArgs e)
+    {
+        if (!_running) return;
+        RecalcProgress();
+        var limit = _batch?.CurrentLimit ?? 4;   // below 4 while Microsoft is throttling
+        ThrottleText.Visibility = limit < 4 ? Visibility.Visible : Visibility.Collapsed;
+        if (limit < 4) ThrottleText.Text = Loc.T("Run_Throttled", limit);
+    }
 
     /// <summary>Overall progress is each mailbox's progress weighted by its message count (estimated, or the average of the known ones until its tree is read).</summary>
     private void RecalcProgress()
@@ -796,7 +859,8 @@ public partial class MainWindow : Window
         var flt0 = ReadFilters(); var leaveOut0 = LeaveOutSet(); var pimOnlyScan = PimOnlyOn; var mergeScan = Merge; var pimScan = WantsPim; var verify = Verify.IsChecked == true && !pimOnlyScan;
 
         // Walking every folder of every mailbox takes a while, so going Back and Next again, with nothing changed, keeps the estimate it already has.
-        var key = string.Join("|", rows.Select(r => r.Source + ">" + r.Target)) + $"#{pimOnlyScan}{mergeScan}{pimScan}{verify}#{string.Join(",", flt0.Exclude.OrderBy(x => x))}{flt0.ExcludeUser}{flt0.Since:O}{flt0.MaxBytes}#{string.Join(",", leaveOut0.OrderBy(x => x))}#{sReg.ClientId}{tReg.ClientId}";
+        var parallelEst = Parallelism;
+        var key = string.Join("|", rows.Select(r => r.Source + ">" + r.Target)) + $"#{parallelEst}#{pimOnlyScan}{mergeScan}{pimScan}{verify}#{string.Join(",", flt0.Exclude.OrderBy(x => x))}{flt0.ExcludeUser}{flt0.Since:O}{flt0.MaxBytes}#{string.Join(",", leaveOut0.OrderBy(x => x))}#{sReg.ClientId}{tReg.ClientId}";
         if (key == _estKey && _est.Count > 0) return;
         _scanCts?.Cancel();
         var gen = ++_scanGen;   // an older scan that is still winding down must not touch the screen any more
@@ -822,13 +886,15 @@ public partial class MainWindow : Window
         _estKey = key;
         foreach (var r in outcome.Results.Where(r => r.Outcome != null)) _est[r.Row.Source] = (r.Outcome!.Listed, r.Outcome.Bytes);
         var items = _est.Values.Sum(v => v.Items); var mb = _est.Values.Sum(v => v.Bytes) / 1048576.0;
-        var secs = rows.Count * SecPerMailbox + items * (SecPerMessageCopy + (verify ? SecPerMessageVerify : 0));
+        // Mailboxes at the same time help less than linearly (shared limits, the longest mailbox decides): a rough 70% of the ideal gain per extra mailbox.
+        var speedUp = 1 + (Math.Min(parallelEst, rows.Count) - 1) * 0.7;
+        var secs = (rows.Count * SecPerMailbox + items * (SecPerMessageCopy + (verify ? SecPerMessageVerify : 0))) / speedUp;
         var lo = TimeSpan.FromSeconds(secs * 0.8); var hi = TimeSpan.FromSeconds(secs * 1.8);
         _estRange = Dur(lo) == Dur(hi) ? Dur(hi) : $"{(lo.TotalMinutes < 60 ? Math.Round(lo.TotalMinutes).ToString() : Dur(lo))}–{Dur(hi)}";
         var sb = new StringBuilder();
         sb.AppendLine(Loc.T("Est_Summary", items.ToString("N0"), mb.ToString("N0"), _est.Count));
         sb.AppendLine(Loc.T("Est_Time", _estRange).Replace("..", "."));
-        sb.Append(Loc.T("Est_Basis"));
+        sb.Append(parallelEst > 1 ? Loc.T("Est_BasisParallel", parallelEst) : Loc.T("Est_Basis"));
         var failed = outcome.Results.Where(r => r.State == MailboxState.Failed).ToList();
         if (failed.Count > 0) sb.Append("\n\n" + Loc.T("Est_Unreadable", failed.Count, Friendly(failed[0].Message)));
         EstimateText.Text = sb.ToString();
@@ -836,29 +902,46 @@ public partial class MainWindow : Window
     }
 
 
-    private void OnFolders(IReadOnlyList<FolderInfo> list)
+    private void OnFolders(int n, IReadOnlyList<FolderInfo> list)
     {
-        _folders.Clear(); _byPath.Clear();
+        var set = _sets[n] = new FolderSet();
         foreach (var f in list)
         {
             // The folder's name is shown here, on the screen only. It is never written to a log; the position (Path) stays the key.
             var row = new FolderRow { Path = f.Path, Display = new string(' ', f.Depth * 3) + (f.Name != "" ? f.Name : f.Path), WellKnown = f.WellKnown, Items = f.ItemCount };
-            _byPath[f.Path] = row; _folders.Add(row);
+            set.ByPath[f.Path] = row; set.Rows.Add(row);
         }
+        if (n == _viewing) ViewMailbox(n);
     }
 
-    private void OnFolderChanged(FolderProgress p)
+    private void OnFolderChanged(int n, FolderProgress p)
     {
-        if (!_byPath.TryGetValue(p.Path, out var r)) return;
+        if (!_sets.TryGetValue(n, out var set) || !set.ByPath.TryGetValue(p.Path, out var r)) return;
         if (p.Status == "Mismatch") { r.Status = "Mismatch"; return; }
         r.Imported = p.Imported; r.AlreadyDone = p.AlreadyDone; r.Failed = p.Failed; r.Status = p.Status;
+    }
+
+    /// <summary>Shows one mailbox's folder detail, totals and phase on the Copy step. Several mailboxes can run at once; the screen follows one of them.</summary>
+    private void ViewMailbox(int n)
+    {
+        _viewing = n;
+        _folders.Clear();
+        if (!_sets.TryGetValue(n, out var set)) { TotalsText.Text = ""; return; }
+        foreach (var r in set.Rows) _folders.Add(r);
+        TotalsText.Text = set.Totals; if (_running) PhaseText.Text = set.Phase;
+    }
+
+    /// <summary>Clicking a mailbox row shows that mailbox's folders (and keeps showing it until the person picks another).</summary>
+    private void RunGrid_SelectionChanged(object s, SelectionChangedEventArgs e)
+    {
+        if (RunGrid.SelectedItem is RunRow r && _sets.ContainsKey(r.Index)) { _pinned = true; ViewMailbox(r.Index); }
     }
 
     private void Stop_Click(object s, RoutedEventArgs e) { _cts?.Cancel(); StopButton.IsEnabled = false; PhaseText.Text = Loc.T("Run_Stopping"); }
 
     private void NewMigration()
     {
-        _finished = false; _runRows.Clear(); _folders.Clear(); _byPath.Clear(); _log.Clear();
+        _finished = false; _runRows.Clear(); _folders.Clear(); _sets.Clear(); _viewing = -1; _pinned = false; _log.Clear();
         _skipSources.Clear(); _lastResults = null; _estKey = "";
         FileButtons.Visibility = Visibility.Collapsed; StopButton.IsEnabled = true;
         GoTo(3);
@@ -869,12 +952,6 @@ public partial class MainWindow : Window
     private void OnLog(LogLevel level, string text)
     {
         if (level == LogLevel.Warn) _warnings++; else if (level == LogLevel.Error) _errors++;
-        if (_running && _cur < _prog.Length && ComparedRx.Match(text) is { Success: true } cm && int.Parse(cm.Groups[2].Value) > 0)
-        {
-            var after = OverheadShare + CopyShare;   // the verify phase fills the rest of the mailbox's share
-            _prog[_cur] = Math.Max(_prog[_cur], after + (1 - after) * int.Parse(cm.Groups[1].Value) / int.Parse(cm.Groups[2].Value));
-            RecalcProgress();
-        }
         // follow the newest line only while the view is already at the bottom: someone scrolled up to read is left alone
         _logScroll ??= FindScrollViewer(LogList);
         var follow = _logScroll == null || _logScroll.ScrollableHeight <= 0 || _logScroll.VerticalOffset >= _logScroll.ScrollableHeight - 2;
@@ -928,7 +1005,7 @@ public partial class MainWindow : Window
             Mailboxes = _map.Select(m => new MigrationRow { Source = m.Source, Target = m.Target.Trim() }).ToList(),
             PimOnly = PimOnlyOn, Merge = ModeMerge.IsChecked == true, ContainerName = ContainerName.Text.Trim(),
             IncludePim = IncludePim.IsChecked == true, Dedupe = Dedupe.IsChecked == true, Verify = Verify.IsChecked == true, AllowNonEmpty = AllowNonEmpty.IsChecked == true,
-            LeaveOutFolders = left, Since = f.Since?.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), MaxMb = f.MaxBytes > 0 ? (int)(f.MaxBytes / 1048576) : null,
+            Parallel = Parallelism, LeaveOutFolders = left, Since = f.Since?.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), MaxMb = f.MaxBytes > 0 ? (int)(f.MaxBytes / 1048576) : null,
         };
     }
 
@@ -969,6 +1046,7 @@ public partial class MainWindow : Window
         FolderJunk.IsChecked = Left("junkemail"); FolderArchive.IsChecked = Left("archive"); FolderUser.IsChecked = Left("user");
         DateFilter.IsChecked = DateTime.TryParseExact(m.Since, "yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out var since);
         SinceDate.SelectedDate = DateFilter.IsChecked == true ? since : null;
+        ParallelBox.SelectedIndex = Math.Clamp(m.Parallel, 1, BatchCopier.MaxParallelism) - 1;
         SizeFilter.IsChecked = m.MaxMb is > 0; if (m.MaxMb is > 0) MaxMb.Text = m.MaxMb.Value.ToString();
         Mode_Changed(this, null!); Option_Changed(this, (RoutedEventArgs)null!);
         UpdateNav();

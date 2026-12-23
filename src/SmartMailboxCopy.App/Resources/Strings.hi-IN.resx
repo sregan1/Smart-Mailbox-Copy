@@ -393,4 +393,13 @@
   <data name="Mig_NotMatched" xml:space="preserve"><value>सहेजे गए मेलबॉक्स में से {0} स्रोत टेनेंट की सूची में नहीं हैं और छोड़ दिए गए।</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>केवल उन {0} मेलबॉक्स को दोबारा आज़माया जा रहा है जो पिछली बार ठीक से पूरे नहीं हुए। बाकी जैसे हैं वैसे रहेंगे।</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Excel रिपोर्ट नहीं लिखी जा सकी: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>एक साथ मेलबॉक्स</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>हर मेलबॉक्स पहले से ही एक साथ कई आइटम कॉपी करता है। एक समय में एक से अधिक मेलबॉक्स कॉपी करने से बड़ा माइग्रेशन जल्दी पूरा हो सकता है, लेकिन Microsoft यह भी सीमित करता है कि एक ऐप किसी टेनेंट में कितना कर सकता है। 1 या 2 से शुरू करें; Microsoft जब कॉपी को धीमा करता है तो लॉग में बताया जाता है।</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>{0} मेलबॉक्स एक साथ कॉपी किए जा रहे हैं। स्रोत में कुछ भी नहीं बदला जाता।</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>सामान्य संदेशों के साथ हमारे परीक्षणों में मापी गई गति पर आधारित; बहुत बड़े अनुलग्नकों में अधिक समय लगता है। {0} मेलबॉक्स एक साथ कॉपी किए जा रहे हैं, इसलिए यह मोटा अनुमान है। यदि आप रोकते हैं, तो अगला रन वहीं से जारी रहता है जहाँ रुका था।</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft इस कॉपी को धीमा कर रहा है: प्रति मेलबॉक्स एक समय में {0} अनुरोध। यह अपने आप फिर तेज़ हो जाएगी।</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>चुने गए मेलबॉक्स के फ़ोल्डर</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>लक्ष्य में</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>सभी पंक्तियाँ दिखाएँ</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>अपने आप मिलान हुए और छिपे हुए: {0}। उन्हें देखने के लिए “सभी पंक्तियाँ दिखाएँ” चुनें।</value></data>
 </root>

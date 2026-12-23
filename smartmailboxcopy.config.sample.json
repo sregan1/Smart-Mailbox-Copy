@@ -10,6 +10,8 @@
   "seedTenant": "<only for the seeding tool: tenant of a THROWAWAY test account>",
   "seedClientId": "<client ID of an app registration in that tenant with Mail.ReadWrite>",
   "seedUpn": "<address of the throwaway test account; never a real mailbox>",
+  "source2Upn": "<optional, only for tools/run-suite.ps1 scenario S7 (two mailboxes at once): a SECOND test source mailbox that already holds some synthetic mail>",
+  "target2Upn": "<optional, only for S7: a SECOND test target mailbox, different from targetUpn>",
   "protectedMailboxes": [ "<addresses of real mailboxes that must never be written to>" ],
   "sourceAppClientId": "<only for --app-only, and only if it differs from sourceClientId: client ID of the app-only registration in the source tenant>",
   "sourceClientSecret": "<only for --app-only: its client secret (the Value, not the secret ID)>",

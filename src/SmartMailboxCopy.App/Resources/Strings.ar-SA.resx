@@ -393,4 +393,13 @@
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} من صناديق البريد المحفوظة ليست في قائمة مستأجر المصدر وتم استبعادها.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>تتم إعادة المحاولة فقط لصناديق البريد البالغ عددها {0} التي لم تنتهِ بشكل سليم في المرة السابقة. أما الباقي فيبقى كما هو.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>تعذّرت كتابة تقرير Excel: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>صناديق البريد في الوقت نفسه</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>يقوم كل صندوق بريد بنسخ عدة عناصر في وقت واحد بالفعل. قد يؤدي نسخ أكثر من صندوق بريد في الوقت نفسه إلى إنهاء عملية ترحيل كبيرة بشكل أسرع، لكن Microsoft تحدّ أيضاً مما يمكن لتطبيق واحد فعله في المستأجر. ابدأ بـ 1 أو 2؛ ويذكر السجل متى تُبطئ Microsoft عملية النسخ.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>صناديق البريد التي تُنسخ في الوقت نفسه: {0}. لا يتم تغيير أي شيء في المصدر.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>بناءً على السرعات المقاسة في اختباراتنا مع رسائل عادية؛ وتستغرق المرفقات الكبيرة جداً وقتاً أطول. صناديق البريد التي تُنسخ في الوقت نفسه: {0}، لذا فهذا تقدير أقل دقة. إذا أوقفت العملية، فسيستأنف التشغيل التالي من حيث توقف.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>تُبطئ Microsoft عملية النسخ هذه: عدد الطلبات في الوقت نفسه لكل صندوق بريد: {0}. ستزداد السرعة من جديد تلقائياً.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>مجلدات صندوق البريد المحدد</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>في الهدف</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>عرض كل الصفوف</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>صناديق البريد المطابقة تلقائياً والمخفية: {0}. حدّد «عرض كل الصفوف» لإظهارها.</value></data>
 </root>

@@ -393,4 +393,13 @@ Bu yalnızca burada unutulmasını sağlar. Microsoft Entra'daki uygulama kaydı
   <data name="Mig_NotMatched" xml:space="preserve"><value>Kaydedilen posta kutularından {0} tanesi kaynak kiracı listesinde yok ve dışarıda bırakıldı.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Yalnızca geçen sefer temiz bitmeyen {0} posta kutusu yeniden deneniyor. Diğerlerine dokunulmuyor.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Excel raporu yazılamadı: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Aynı anda posta kutuları</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Her posta kutusu zaten aynı anda birkaç öğe kopyalar. Birden fazla posta kutusunu aynı anda kopyalamak büyük bir geçişi daha erken bitirebilir, ancak Microsoft bir uygulamanın bir kiracıda ne kadar işlem yapabileceğini de sınırlar. 1 veya 2 ile başlayın; Microsoft kopyalamayı yavaşlattığında günlük bunu belirtir.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>{0} posta kutusu aynı anda kopyalanıyor. Kaynakta hiçbir şey değiştirilmez.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Sıradan iletilerle yaptığımız testlerde ölçülen hızlara dayanır; çok büyük ekler daha uzun sürer. {0} posta kutusu aynı anda kopyalandığı için bu daha kaba bir tahmindir. Durdurursanız sonraki çalıştırma kaldığı yerden devam eder.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft bu kopyalamayı yavaşlatıyor: posta kutusu başına aynı anda {0} istek. Kendiliğinden yeniden hızlanır.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Seçili posta kutusunun klasörleri</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>Hedefte</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Tüm satırları göster</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Otomatik eşleşti ve gizlendi: {0}. Görmek için Tüm satırları göster kutusunu işaretleyin.</value></data>
 </root>

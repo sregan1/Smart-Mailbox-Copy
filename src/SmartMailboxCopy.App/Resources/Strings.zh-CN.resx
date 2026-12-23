@@ -393,4 +393,13 @@
   <data name="Mig_NotMatched" xml:space="preserve"><value>已保存的邮箱中有 {0} 个不在源租户列表中,已被排除。</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>仅重试上次未顺利完成的 {0} 个邮箱。其他邮箱保持不变。</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>无法写入 Excel 报告:{0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>同时处理的邮箱</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>每个邮箱已经会同时复制多个项目。同时复制多个邮箱可以更快完成大型迁移,但 Microsoft 也会限制一个应用在租户中能执行的操作量。建议从 1 或 2 开始;当 Microsoft 减慢复制速度时,日志会有说明。</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>将同时复制 {0} 个邮箱。源中不会有任何更改。</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>基于我们使用普通邮件测得的速度;超大附件会花费更长时间。将同时复制 {0} 个邮箱,因此这是一个较粗略的估计。如果你停止,下次运行会从中断处继续。</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft 正在减慢此次复制:每个邮箱同时 {0} 个请求。速度会自动恢复。</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>所选邮箱的文件夹</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>目标中</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>显示所有行</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>已自动匹配并隐藏:{0}。勾选“显示所有行”即可查看。</value></data>
 </root>

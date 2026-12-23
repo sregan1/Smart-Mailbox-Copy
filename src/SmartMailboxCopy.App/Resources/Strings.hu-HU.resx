@@ -393,4 +393,13 @@ Ezzel csak itt felejti el. A Microsoft Entrában lévő alkalmazásregisztráci�
   <data name="Mig_NotMatched" xml:space="preserve"><value>A mentett postaládák közül {0} nem szerepel a forrásbérlő listájában, ezért kimaradt.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Csak azt a {0} postaládát próbálja újra, amely legutóbb nem fejeződött be hibátlanul. A többi változatlan marad.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Az Excel-jelentést nem sikerült megírni: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Postaládák egy időben</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Minden postaláda már most is több elemet másol egyszerre. Több postaláda egyidejű másolása hamarabb befejezhet egy nagy migrálást, de a Microsoft azt is korlátozza, mennyit tehet egy alkalmazás egy bérlőben. Kezdje 1-gyel vagy 2-vel; a napló jelzi, ha a Microsoft lassítja a másolást.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>{0} postaládát másol egyszerre. A forrásban semmi sem változik.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>A tesztjeinkben, hétköznapi üzenetekkel mért sebességeken alapul; a nagyon nagy mellékletek tovább tartanak. {0} postaládát másol egyszerre, ezért ez durvább becslés. Ha leállítja, a következő futtatás ott folytatja, ahol abbahagyta.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>A Microsoft lassítja ezt a másolást: postaládánként {0} kérés egyszerre. Magától újra felgyorsul.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>A kijelölt postaláda mappái</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>A célban</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Az összes sor megjelenítése</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Automatikusan párosítva és elrejtve: {0}. A megtekintésükhöz jelölje be az „Az összes sor megjelenítése” négyzetet.</value></data>
 </root>

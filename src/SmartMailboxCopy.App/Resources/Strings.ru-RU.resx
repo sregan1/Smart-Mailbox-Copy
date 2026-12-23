@@ -393,4 +393,13 @@
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} из сохраненных почтовых ящиков нет в списке клиента-источника, они пропущены.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Повторная обработка только {0} почтовых ящиков, которые в прошлый раз завершились не полностью. Остальные не затрагиваются.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Не удалось записать отчет Excel: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Почтовые ящики одновременно</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Каждый почтовый ящик уже копирует несколько элементов одновременно. Одновременное копирование нескольких почтовых ящиков может быстрее завершить крупную миграцию, но Microsoft также ограничивает, сколько может делать одно приложение в клиенте. Начните с 1 или 2; в журнале указывается, когда Microsoft замедляет копирование.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>Почтовых ящиков копируется одновременно: {0}. В источнике ничего не изменяется.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Основано на скоростях, измеренных в наших тестах с обычными сообщениями; очень большие вложения занимают больше времени. Почтовых ящиков копируется одновременно: {0}, поэтому оценка более приблизительная. Если вы остановите копирование, следующий запуск продолжится с того же места.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft замедляет это копирование. Одновременных запросов на почтовый ящик: {0}. Скорость восстановится сама.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Папки выбранного почтового ящика</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>В целевом</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Показать все строки</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Сопоставлено автоматически и скрыто: {0}. Установите флажок «Показать все строки», чтобы увидеть их.</value></data>
 </root>

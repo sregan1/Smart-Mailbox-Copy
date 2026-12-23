@@ -393,4 +393,13 @@ Tím se zde pouze zapomene. Registrace aplikace v Microsoft Entra zůstane nedot
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} uložených schránek není v seznamu zdrojového tenanta a bylo vynecháno.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Znovu se zkouší jen {0} schránek, které minule neskončily bez problémů. Ostatní zůstávají beze změny.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Sestavu Excel se nepodařilo zapsat: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Schránky současně</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Každá schránka už kopíruje několik položek najednou. Kopírování více schránek současně může velkou migraci dokončit dříve, ale Microsoft také omezuje, kolik toho může jedna aplikace v tenantovi udělat. Začněte s 1 nebo 2; protokol uvádí, kdy Microsoft kopírování zpomalí.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>Počet schránek kopírovaných současně: {0}. Ve zdroji se nic nemění.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Vychází z rychlostí naměřených v našich testech s běžnými zprávami; velmi velké přílohy trvají déle. Počet schránek kopírovaných současně: {0}, takže jde o hrubší odhad. Pokud zastavíte, další běh pokračuje tam, kde skončil.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft toto kopírování zpomaluje: počet požadavků najednou na schránku: {0}. Rychlost se sama opět zvýší.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Složky vybrané schránky</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>V cíli</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Zobrazit všechny řádky</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Automaticky spárováno a skryto: {0}. Zaškrtnutím možnosti Zobrazit všechny řádky je zobrazíte.</value></data>
 </root>

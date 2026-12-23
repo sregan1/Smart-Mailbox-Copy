@@ -94,7 +94,7 @@ jobs:
           # The zip holds the wizard and the command line; the loose exe is the wizard alone.
           Get-ChildItem publish -Filter *.pdb | Remove-Item
           Compress-Archive -Path publish\* -DestinationPath $zip
-          Copy-Item publish\SmartMailboxCopyApp.exe $exe
+          Copy-Item publish\SmartMailboxCopy.exe $exe
 
           # The tag already exists (it triggered this run); --verify-tag stops gh from ever creating one.
           gh release create $tag $zip $exe `

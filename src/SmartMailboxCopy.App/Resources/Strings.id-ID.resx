@@ -393,4 +393,13 @@ Ini hanya melupakannya di sini. Pendaftaran aplikasi di Microsoft Entra tidak di
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} dari kotak surat tersimpan tidak ada dalam daftar tenant sumber dan dilewati.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Hanya mengulang {0} kotak surat yang tidak selesai dengan bersih sebelumnya. Yang lain dibiarkan apa adanya.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Laporan Excel tidak dapat ditulis: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Kotak surat secara bersamaan</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Setiap kotak surat sudah menyalin beberapa item sekaligus. Menyalin lebih dari satu kotak surat secara bersamaan dapat menyelesaikan migrasi besar lebih cepat, tetapi Microsoft juga membatasi seberapa banyak yang boleh dilakukan satu aplikasi di sebuah tenant. Mulailah dengan 1 atau 2; log akan memberi tahu saat Microsoft memperlambat penyalinan.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>{0} kotak surat disalin secara bersamaan. Tidak ada yang diubah di sumber.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Berdasarkan kecepatan yang diukur dalam pengujian kami dengan pesan biasa; lampiran yang sangat besar memakan waktu lebih lama. {0} kotak surat disalin secara bersamaan, jadi ini perkiraan yang lebih kasar. Jika Anda berhenti, proses berikutnya dilanjutkan dari tempat terakhir.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft memperlambat penyalinan ini: {0} permintaan sekaligus per kotak surat. Kecepatan akan naik lagi dengan sendirinya.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Folder kotak surat yang dipilih</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>Di target</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Tampilkan semua baris</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Dicocokkan otomatis dan disembunyikan: {0}. Centang Tampilkan semua baris untuk melihatnya.</value></data>
 </root>

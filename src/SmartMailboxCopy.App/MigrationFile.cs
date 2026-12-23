@@ -33,6 +33,8 @@ public sealed class MigrationFile
     public List<string> LeaveOutFolders { get; set; } = new();
     public string? Since { get; set; }
     public int? MaxMb { get; set; }
+    /// <summary>Mailboxes copied at the same time (1 to 4).</summary>
+    public int Parallel { get; set; } = 1;
 
     public void Save(string path) => File.WriteAllText(path, JsonSerializer.Serialize(this, Json));
 

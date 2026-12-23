@@ -393,4 +393,13 @@ Dette glemmer den bare her. Appregistreringen i Microsoft Entra berøres ikke.</
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} av de lagrede postboksene finnes ikke i kildeleietakerens liste og ble utelatt.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Prøver på nytt bare de {0} postboksene som ikke ble fullført uten problemer forrige gang. De andre blir som de er.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>Excel-rapporten kunne ikke skrives: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Postbokser samtidig</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Hver postboks kopierer allerede flere elementer samtidig. Å kopiere mer enn én postboks om gangen kan fullføre en stor migrering raskere, men Microsoft begrenser også hvor mye én app kan gjøre i en tenant. Start med 1 eller 2; loggen sier fra når Microsoft bremser kopieringen.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>{0} postbokser kopieres samtidig. Ingenting i kilden endres.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Basert på hastigheter målt i testene våre med vanlige meldinger; svært store vedlegg tar lengre tid. {0} postbokser kopieres samtidig, så dette er et grovere anslag. Hvis du stopper, gjenopptar neste kjøring der den slapp.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft bremser denne kopieringen: {0} forespørsel/forespørsler om gangen per postboks. Farten øker igjen av seg selv.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Mapper i den valgte postboksen</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>I målet</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Vis alle rader</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Samsvart automatisk og skjult: {0}. Merk av for Vis alle rader for å se dem.</value></data>
 </root>

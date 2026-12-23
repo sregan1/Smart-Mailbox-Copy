@@ -393,4 +393,13 @@ Esto solo lo olvida aquí. El registro de aplicaciones de Microsoft Entra no se 
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} de los buzones guardados no están en la lista del inquilino de origen y se omitieron.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Se reintentan solo los {0} buzones que no terminaron correctamente la última vez. Los demás se dejan como están.</value></data>
   <data name="Run_ExcelFailed" xml:space="preserve"><value>No se pudo escribir el informe de Excel: {0}</value></data>
+  <data name="Opt_ParallelTitle" xml:space="preserve"><value>Buzones al mismo tiempo</value></data>
+  <data name="Opt_ParallelNote" xml:space="preserve"><value>Cada buzón ya copia varios elementos a la vez. Copiar más de un buzón al mismo tiempo puede terminar antes una migración grande, pero Microsoft también limita cuánto puede hacer una aplicación en un inquilino. Empieza con 1 o 2; el registro indica cuándo Microsoft ralentiza la copia.</value></data>
+  <data name="Rev_Parallel" xml:space="preserve"><value>Se copian {0} buzones al mismo tiempo. No se cambia nada en el origen.</value></data>
+  <data name="Est_BasisParallel" xml:space="preserve"><value>Basado en velocidades medidas en nuestras pruebas con mensajes normales; los datos adjuntos muy grandes tardan más. Se copian {0} buzones al mismo tiempo, así que es una estimación más aproximada. Si te detienes, la siguiente ejecución se reanuda donde se quedó.</value></data>
+  <data name="Run_Throttled" xml:space="preserve"><value>Microsoft está ralentizando esta copia: {0} solicitud(es) a la vez por buzón. Vuelve a acelerar por sí sola.</value></data>
+  <data name="Res_FolderDetail" xml:space="preserve"><value>Carpetas del buzón seleccionado</value></data>
+  <data name="Col_InTarget" xml:space="preserve"><value>En el destino</value></data>
+  <data name="Match_ShowAll" xml:space="preserve"><value>Mostrar todas las filas</value></data>
+  <data name="Match_HiddenMatched" xml:space="preserve"><value>Emparejados automáticamente y ocultos: {0}. Marca «Mostrar todas las filas» para verlos.</value></data>
 </root>
