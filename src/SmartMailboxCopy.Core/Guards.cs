@@ -17,6 +17,7 @@ internal sealed class TargetScope
     public readonly IdSet Folders = new();
     public readonly IdSet Messages = new();
     public readonly IdSet AdminFolders = new();   // tree mode: import/export-API ids of folders this run created or resumed
+    public bool TypedFolders;                     // set only when tasks, notes and journal are being copied
 }
 
 /// <summary>
@@ -63,9 +64,43 @@ internal static class Guards
             {
                 if (method == HttpMethod.Get && url.Contains("/folders", StringComparison.OrdinalIgnoreCase) && (!url.Contains("/items", StringComparison.OrdinalIgnoreCase) || ts.AdminFolders.InUrl(url))) return true;
                 if (method == HttpMethod.Post && url.EndsWith("/createImportSession", StringComparison.OrdinalIgnoreCase)) return true;
+                // tasks, notes and journal folders are typed folders: created at the top, or under one this run owns
+                if (ts.TypedFolders && method == HttpMethod.Post && url == $"{G}/admin/exchange/mailboxes/{tgt.MailboxId}/folders") return true;
+                if (ts.TypedFolders && method == HttpMethod.Post && url.EndsWith("/childFolders") && ts.AdminFolders.InUrl(url)) return true;
             }
             return method == HttpMethod.Get && (ts.Folders.InUrl(url) || ts.Messages.InUrl(url));   // read-back for verification
         };
+    }
+
+    /// <summary>Archive mailboxes: the source may list folders and items and export; the target may list, create folders and import. Nothing else.</summary>
+    public static void ApplyArchive(TenantSession src, SourceScope ss, TenantSession tgt, TargetScope ts)
+    {
+        var sBase = $"{src.ApiRoot}/admin/exchange/mailboxes/{src.MailboxId}/";
+        var tBase = $"{tgt.ApiRoot}/admin/exchange/mailboxes/{tgt.MailboxId}/";
+        src.Allowed = (method, url) =>
+        {
+            if (!url.StartsWith(sBase.TrimEnd('/'), StringComparison.OrdinalIgnoreCase)) return false;
+            if (method == HttpMethod.Get)
+                return url.Contains("/folders", StringComparison.OrdinalIgnoreCase) && (!url.Contains("/items", StringComparison.OrdinalIgnoreCase) || ss.TreeFolders.InUrl(url));
+            return method == HttpMethod.Post && url == sBase + "exportItems";
+        };
+        tgt.Allowed = (method, url) =>
+        {
+            if (!url.StartsWith(tBase.TrimEnd('/'), StringComparison.OrdinalIgnoreCase)) return false;
+            if (method == HttpMethod.Get)
+                return url.Contains("/folders", StringComparison.OrdinalIgnoreCase) && (!url.Contains("/items", StringComparison.OrdinalIgnoreCase) || ts.AdminFolders.InUrl(url));
+            if (method != HttpMethod.Post) return false;
+            return url == tBase + "createImportSession" || url == tBase + "folders" || (url.EndsWith("/childFolders") && ts.AdminFolders.InUrl(url));
+        };
+    }
+
+    /// <summary>Mail rules: the source is read only; the target may look up folders by name and add Inbox rules. No update, no delete.</summary>
+    public static void ApplyRules(TenantSession src, TenantSession tgt)
+    {
+        src.Allowed = (method, url) => method == HttpMethod.Get && url.StartsWith($"{G}{src.Me}/mailFolders/");
+        tgt.Allowed = (method, url) =>
+            (method == HttpMethod.Get && url.StartsWith($"{G}{tgt.Me}/mailFolders")) ||
+            (method == HttpMethod.Post && url == $"{G}{tgt.Me}/mailFolders/inbox/messageRules");
     }
 
     public static void Apply(TenantSession src, SourceScope ss, TenantSession tgt, TargetScope ts)

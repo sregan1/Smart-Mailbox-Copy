@@ -402,4 +402,26 @@ Cela ne fait que l'oublier ici. L'inscription d'application dans Microsoft Entra
   <data name="Col_InTarget" xml:space="preserve"><value>Dans la cible</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Afficher toutes les lignes</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Associées automatiquement et masquées : {0}. Cochez « Afficher toutes les lignes » pour les voir.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Copier aussi les tâches, les notes et le journal</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Nécessite l’autorisation MailboxFolder.ReadWrite.All sur l’application cible.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Copier aussi la boîte aux lettres d’archivage</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Les deux boîtes doivent avoir une archive. Utilise une API Microsoft en préversion ; les éléments sont comptés, pas comparés.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Copier aussi les règles de la boîte de réception</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Chaque règle est créée désactivée pour que vous puissiez la vérifier. Nécessite les autorisations MailboxSettings.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>Également copié : {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Autorisations de boîte aux lettres…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>Copie l’accès total, Envoyer en tant que, Envoyer de la part de et les autorisations Calendrier et Boîte de réception entre les boîtes associées. Vous vous connectez à chaque locataire en tant qu’administrateur Exchange. Vous voyez d’abord ce qui serait accordé ; rien ne change tant que vous n’avez pas choisi Accorder.</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>Administrateur source (facultatif)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>Administrateur cible (facultatif)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>Vérifier les autorisations</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>Accorder</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>Le module Exchange Online PowerShell est nécessaire. Dans PowerShell, exécutez : {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>Boîtes aux lettres de groupe…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Copie la boîte aux lettres d’un groupe Microsoft 365 dans une autre. Créez d’abord le groupe cible. Les éléments sont ajoutés ; rien n’est modifié ni supprimé. Vous vous connectez à chaque locataire en tant qu’administrateur Exchange pour trouver les groupes. Fonction expérimentale : Microsoft ne documente pas la copie des boîtes de groupe. Les fichiers et conversations Teams ne sont pas inclus.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>Groupe source (adresse e-mail)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>Groupe cible (adresse e-mail)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>Rechercher les groupes</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>Copier le groupe</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>Les deux groupes ont été trouvés. Choisissez Copier le groupe pour ajouter les éléments du groupe source au groupe cible.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>Importés : {0}. En échec : {1}. Dossiers avec un nombre différent : {2}.</value></data>
 </root>

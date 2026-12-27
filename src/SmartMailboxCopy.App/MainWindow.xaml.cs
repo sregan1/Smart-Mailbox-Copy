@@ -21,8 +21,9 @@ public partial class MainWindow : Window
     private static string DescOf(int step) => Loc.T($"Step{step}_Desc");
 
     // The permission names are Microsoft's and stay as they are; only the notes beside them are translated.
-    private static string SourcePerms => "Mail.Read\nMailboxItem.ImportExport.All  (" + Loc.T("Conn_PermNoteExport") + ")\nMailboxItem.Read.All\nMailboxFolder.Read.All\nUser.Read.All";
+    private static string SourcePerms => "Mail.Read\nMailboxItem.ImportExport.All  (" + Loc.T("Conn_PermNoteExport") + ")\nMailboxItem.Read.All\nMailboxFolder.Read.All\nUser.Read.All\nMailboxSettings.Read  (" + Loc.T("Opt_IncludeRules") + ")";
     private static string TargetPerms => "Mail.ReadWrite\nMailboxItem.ImportExport.All\nMailboxItem.Read.All\nMailboxFolder.Read.All\nUser.Read.All\n"
+        + "MailboxFolder.ReadWrite.All  (" + Loc.T("Opt_IncludeOther") + ")\nMailboxSettings.ReadWrite  (" + Loc.T("Opt_IncludeRules") + ")\n"
         + "Calendars.ReadWrite  (" + Loc.T("Chk_WhyCalendars") + ")\nContacts.ReadWrite  (" + Loc.T("Chk_WhyContacts") + ")";
 
     private AppRegistrationStore _regs = null!;
@@ -392,6 +393,9 @@ public partial class MainWindow : Window
     private bool PimOnlyOn => PimOnly.IsChecked == true;
     private bool Merge => PimOnlyOn || ModeMerge.IsChecked == true;
     private bool WantsPim => Merge && (PimOnlyOn || IncludePim.IsChecked == true);
+    private bool WantsOther => !PimOnlyOn && Merge && IncludeOther.IsChecked == true;
+    private bool WantsArchive => !PimOnlyOn && IncludeArchive.IsChecked == true;
+    private bool WantsRules => !PimOnlyOn && IncludeRules.IsChecked == true;
     private HashSet<string> LeaveOutSet() => LeaveOutCal.Text.Split('\n', '\r').Select(x => x.Trim()).Where(x => x != "").ToHashSet(StringComparer.OrdinalIgnoreCase);
     private List<string> LeaveOutList() => LeaveOutSet().ToList();
     private List<string> ProtectedList() => Protected.Text.Split('\n', '\r', ';', ',').Select(x => x.Trim()).Where(x => x != "").Distinct(StringComparer.OrdinalIgnoreCase).ToList();
@@ -402,6 +406,7 @@ public partial class MainWindow : Window
         MailSection.Visibility = PimOnlyOn ? Visibility.Collapsed : Visibility.Visible;
         ContainerName.IsEnabled = !Merge;
         IncludePim.IsEnabled = ModeMerge.IsChecked == true && !PimOnlyOn;
+        IncludeOther.IsEnabled = ModeMerge.IsChecked == true && !PimOnlyOn;
         AllowNonEmpty.IsEnabled = Merge;
         Dedupe.IsEnabled = !PimOnlyOn; Verify.IsEnabled = !PimOnlyOn;
         UpdateFilterHeader();
@@ -472,6 +477,11 @@ public partial class MainWindow : Window
             if (f.MaxBytes > 0) sb.AppendLine(Loc.T("Rev_MaxSize", f.MaxBytes / 1048576));
         }
         if (!PimOnlyOn) sb.AppendLine(Loc.T(Verify.IsChecked == true ? "Rev_VerifyOn" : "Rev_VerifyOff"));
+        var also = new List<string>();
+        if (WantsOther) also.Add(Loc.T("Opt_IncludeOther"));
+        if (WantsArchive) also.Add(Loc.T("Opt_IncludeArchive"));
+        if (WantsRules) also.Add(Loc.T("Opt_IncludeRules"));
+        if (also.Count > 0) sb.AppendLine(Loc.T("Rev_Also", string.Join("; ", also)));
         sb.Append(Parallelism > 1 ? Loc.T("Rev_Parallel", Parallelism) : Loc.T("Rev_Sequential"));
         PlanText.Text = sb.ToString();
 
@@ -594,7 +604,7 @@ public partial class MainWindow : Window
         if (problems.Count > 0) { ThemedMessage.Show(this, Loc.T("Run_FixFirst") + "\n\n" + string.Join("\n", problems), Loc.T("Run_CannotStart"), warning: true); return; }
 
         var merge = Merge; var container = ContainerName.Text.Trim(); var pim = WantsPim; var pimOnly = PimOnlyOn; var nonEmpty = merge && AllowNonEmpty.IsChecked == true;
-        var dedupe = Dedupe.IsChecked == true; var verify = Verify.IsChecked == true; var fresh = Fresh.IsChecked == true; var flt = ReadFilters(); var leaveOut = LeaveOutSet();
+        var other = WantsOther; var archive = WantsArchive; var mailRules = WantsRules; var dedupe = Dedupe.IsChecked == true; var verify = Verify.IsChecked == true; var fresh = Fresh.IsChecked == true; var flt = ReadFilters(); var leaveOut = LeaveOutSet();
 
         if (!ThemedMessage.Show(this, Loc.T("Run_Confirm", rows.Count, merge ? Loc.T("Run_ConfirmMerge") : Loc.T("Run_ConfirmContainer", container)),
             Loc.T("Run_ConfirmTitle"), yesNo: true)) return;
@@ -619,6 +629,7 @@ public partial class MainWindow : Window
         TreeOptions MakeOptions() => new()
         {
             TargetContainer = merge ? "" : container, MergeWellKnown = merge, AllowNonEmpty = nonEmpty, Dedupe = dedupe, IncludePim = pim, PimOnly = pimOnly,
+            IncludeOther = other, IncludeArchive = archive, IncludeRules = mailRules,
             ExcludeWellKnown = flt.Exclude, ExcludeUserFolders = flt.ExcludeUser, CreatedOnOrAfter = flt.Since, MaxItemBytes = flt.MaxBytes, LeaveOutPimNames = leaveOut,
             AppOnly = true, MaxItems = int.MaxValue, Fresh = fresh, Verify = verify && !pimOnly,
         };
@@ -761,6 +772,25 @@ public partial class MainWindow : Window
     private void RunAgain_Click(object s, RoutedEventArgs e) { if (_running) return; _skipSources.Clear(); GoTo(6); }
 
     /// <summary>Back to Review with only the mailboxes that did not finish cleanly: the clean ones are not read, copied or compared again.</summary>
+    private void Permissions_Click(object s, RoutedEventArgs e)
+    {
+        if (_running) return;
+        var rows = _lastResults?.Select(r => r.Row).ToList();
+        if (rows == null || rows.Count == 0) rows = ReadyRows().Select(m => new MapRow(m.Source.Trim(), TargetUpn(m.Target))).ToList();
+        var prot = ProtectedList();
+        new PermissionsDialog(rows, u => prot.Contains(u, StringComparer.OrdinalIgnoreCase)) { Owner = this }.ShowDialog();
+    }
+
+    private void Groups_Click(object s, RoutedEventArgs e)
+    {
+        if (_running) return;
+        var sReg = SourcePanel.Selected; var tReg = TargetPanel.Selected;
+        var sSecret = sReg?.GetClientSecret(); var tSecret = tReg?.GetClientSecret();
+        if (sReg == null || tReg == null || sSecret == null || tSecret == null) { ThemedMessage.Show(this, Loc.T("Run_NoSecret"), Loc.T("Run_CannotStart"), warning: true); return; }
+        var prot = ProtectedList();
+        new GroupsDialog((sTenant, tTenant) => new CopyConfig(new SideConfig(sTenant, sReg.ClientId, "", sReg.ClientId, sSecret), new SideConfig(tTenant, tReg.ClientId, "", tReg.ClientId, tSecret), prot)) { Owner = this }.ShowDialog();
+    }
+
     private void RetryProblems_Click(object s, RoutedEventArgs e)
     {
         if (_running || _lastResults == null) return;
@@ -856,7 +886,7 @@ public partial class MainWindow : Window
         var sSecret = sReg?.GetClientSecret(); var tSecret = tReg?.GetClientSecret();
         if (rows.Count == 0 || sReg == null || tReg == null || sSecret == null || tSecret == null) { _est.Clear(); _estRange = ""; _estKey = ""; EstimateText.Text = Loc.T("Est_NeedsConn"); return; }
         var cfg = new CopyConfig(new SideConfig(sReg.TenantId, sReg.ClientId, "", sReg.ClientId, sSecret), new SideConfig(tReg.TenantId, tReg.ClientId, "", tReg.ClientId, tSecret), ProtectedList());
-        var flt0 = ReadFilters(); var leaveOut0 = LeaveOutSet(); var pimOnlyScan = PimOnlyOn; var mergeScan = Merge; var pimScan = WantsPim; var verify = Verify.IsChecked == true && !pimOnlyScan;
+        var flt0 = ReadFilters(); var leaveOut0 = LeaveOutSet(); var pimOnlyScan = PimOnlyOn; var mergeScan = Merge; var pimScan = WantsPim; var otherScan = WantsOther; var archiveScan = WantsArchive; var rulesScan = WantsRules; var verify = Verify.IsChecked == true && !pimOnlyScan;
 
         // Walking every folder of every mailbox takes a while, so going Back and Next again, with nothing changed, keeps the estimate it already has.
         var parallelEst = Parallelism;
@@ -871,7 +901,7 @@ public partial class MainWindow : Window
         _scanCts = new CancellationTokenSource();
         var token = _scanCts.Token;
         var log = new RunLog(); log.Hide(sSecret, tSecret);
-        var batch = new BatchCopier(cfg, rows, () => pimOnlyScan ? new TreeOptions { MergeWellKnown = true, IncludePim = true, PimOnly = true, ScanOnly = true, AppOnly = true, MaxItems = int.MaxValue, LeaveOutPimNames = leaveOut0 } : new TreeOptions { TargetContainer = mergeScan ? "" : "scan", MergeWellKnown = mergeScan, IncludePim = pimScan, ScanOnly = true, AppOnly = true, MaxItems = int.MaxValue, ExcludeWellKnown = flt0.Exclude, ExcludeUserFolders = flt0.ExcludeUser, CreatedOnOrAfter = flt0.Since, MaxItemBytes = flt0.MaxBytes, LeaveOutPimNames = leaveOut0 }, log);
+        var batch = new BatchCopier(cfg, rows, () => pimOnlyScan ? new TreeOptions { MergeWellKnown = true, IncludePim = true, PimOnly = true, ScanOnly = true, AppOnly = true, MaxItems = int.MaxValue, LeaveOutPimNames = leaveOut0 } : new TreeOptions { TargetContainer = mergeScan ? "" : "scan", MergeWellKnown = mergeScan, IncludePim = pimScan, IncludeOther = otherScan, IncludeArchive = archiveScan, IncludeRules = rulesScan, ScanOnly = true, AppOnly = true, MaxItems = int.MaxValue, ExcludeWellKnown = flt0.Exclude, ExcludeUserFolders = flt0.ExcludeUser, CreatedOnOrAfter = flt0.Since, MaxItemBytes = flt0.MaxBytes, LeaveOutPimNames = leaveOut0 }, log);
         var done = 0;
         batch.MailboxChanged += p => { if (p.State != MailboxState.Running) Dispatcher.BeginInvoke(() => { if (gen == _scanGen) EstimateBar.Value = ++done / (double)rows.Count; }); };
         BatchOutcome? outcome = null; string? error = null;
@@ -1004,7 +1034,7 @@ public partial class MainWindow : Window
             SourceRegistration = AppRegistrationStore.KeyOf(SourcePanel.Selected), TargetRegistration = AppRegistrationStore.KeyOf(TargetPanel.Selected),
             Mailboxes = _map.Select(m => new MigrationRow { Source = m.Source, Target = m.Target.Trim() }).ToList(),
             PimOnly = PimOnlyOn, Merge = ModeMerge.IsChecked == true, ContainerName = ContainerName.Text.Trim(),
-            IncludePim = IncludePim.IsChecked == true, Dedupe = Dedupe.IsChecked == true, Verify = Verify.IsChecked == true, AllowNonEmpty = AllowNonEmpty.IsChecked == true,
+            IncludePim = IncludePim.IsChecked == true, IncludeOther = IncludeOther.IsChecked == true, IncludeArchive = IncludeArchive.IsChecked == true, IncludeRules = IncludeRules.IsChecked == true, Dedupe = Dedupe.IsChecked == true, Verify = Verify.IsChecked == true, AllowNonEmpty = AllowNonEmpty.IsChecked == true,
             Parallel = Parallelism, LeaveOutFolders = left, Since = f.Since?.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), MaxMb = f.MaxBytes > 0 ? (int)(f.MaxBytes / 1048576) : null,
         };
     }
@@ -1040,7 +1070,7 @@ public partial class MainWindow : Window
 
         PimOnly.IsChecked = m.PimOnly; ModeMerge.IsChecked = m.Merge; ModeContainer.IsChecked = !m.Merge;
         if (m.ContainerName != "") ContainerName.Text = m.ContainerName;
-        IncludePim.IsChecked = m.IncludePim; Dedupe.IsChecked = m.Dedupe; Verify.IsChecked = m.Verify; AllowNonEmpty.IsChecked = m.AllowNonEmpty;
+        IncludePim.IsChecked = m.IncludePim; IncludeOther.IsChecked = m.IncludeOther; IncludeArchive.IsChecked = m.IncludeArchive; IncludeRules.IsChecked = m.IncludeRules; Dedupe.IsChecked = m.Dedupe; Verify.IsChecked = m.Verify; AllowNonEmpty.IsChecked = m.AllowNonEmpty;
         bool Left(string k) => m.LeaveOutFolders.Contains(k, StringComparer.OrdinalIgnoreCase);
         FolderInbox.IsChecked = Left("inbox"); FolderSent.IsChecked = Left("sentitems"); FolderDrafts.IsChecked = Left("drafts"); FolderDeleted.IsChecked = Left("deleteditems");
         FolderJunk.IsChecked = Left("junkemail"); FolderArchive.IsChecked = Left("archive"); FolderUser.IsChecked = Left("user");

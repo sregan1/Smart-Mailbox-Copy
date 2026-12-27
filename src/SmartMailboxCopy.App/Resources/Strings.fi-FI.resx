@@ -402,4 +402,26 @@ Tämä vain unohtaa sen täällä. Microsoft Entrassa olevaan sovellusrekisterö
   <data name="Col_InTarget" xml:space="preserve"><value>Kohteessa</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Näytä kaikki rivit</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Yhdistetty automaattisesti ja piilotettu: {0}. Valitse Näytä kaikki rivit, niin näet ne.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Kopioi myös tehtävät, muistiinpanot ja päiväkirja</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Edellyttää kohdesovellukselta MailboxFolder.ReadWrite.All-käyttöoikeutta.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Kopioi myös arkistopostilaatikko</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Molemmissa postilaatikoissa on oltava arkisto. Käyttää Microsoftin esiversio-ohjelmointirajapintaa; kohteet lasketaan, ei verrata.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Kopioi myös Saapuneet-kansion säännöt</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Jokainen sääntö luodaan poistettuna käytöstä, jotta voit tarkistaa sen. Edellyttää MailboxSettings-käyttöoikeuksia.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>Kopioidaan myös: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Postilaatikon käyttöoikeudet…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>Kopioi täydet käyttöoikeudet, Lähetä nimissä- ja Lähetä puolesta -oikeudet sekä kalenterin ja Saapuneet-kansion oikeudet yhdistettyjen postilaatikoiden välillä. Kirjaudut kumpaankin vuokraajaan Exchange-järjestelmänvalvojana. Ensin näet, mitä myönnettäisiin; mikään ei muutu ennen kuin valitset Myönnä.</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>Lähteen järjestelmänvalvoja (valinnainen)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>Kohteen järjestelmänvalvoja (valinnainen)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>Tarkista oikeudet</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>Myönnä nämä</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>Exchange Online PowerShell -moduuli tarvitaan. Suorita PowerShellissä: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>Ryhmien postilaatikot…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Kopioi yhden Microsoft 365 -ryhmän postilaatikon toiseen. Luo kohderyhmä ensin. Kohteita lisätään; mitään ei muuteta eikä poisteta. Kirjaudu kumpaankin vuokraajaan Exchange-järjestelmänvalvojana ryhmien etsimiseksi. Kokeellinen: Microsoft ei dokumentoi ryhmäpostilaatikoiden kopiointia. Tiedostot ja Teams-keskustelut eivät sisälly.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>Lähderyhmä (sähköpostiosoite)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>Kohderyhmä (sähköpostiosoite)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>Etsi ryhmät</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>Kopioi ryhmä</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>Molemmat ryhmät löytyivät. Valitse Kopioi ryhmä lisätäksesi lähderyhmän kohteet kohderyhmään.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>Tuotu: {0}. Epäonnistui: {1}. Kansiot, joiden määrä poikkeaa: {2}.</value></data>
 </root>

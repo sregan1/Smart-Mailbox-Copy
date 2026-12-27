@@ -402,4 +402,26 @@ Esto solo lo olvida aquí. El registro de aplicaciones de Microsoft Entra no se 
   <data name="Col_InTarget" xml:space="preserve"><value>En el destino</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Mostrar todas las filas</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Emparejados automáticamente y ocultos: {0}. Marca «Mostrar todas las filas» para verlos.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Copiar también tareas, notas y diario</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Requiere el permiso MailboxFolder.ReadWrite.All en la aplicación de destino.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Copiar también el buzón de archivo local</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Ambos buzones necesitan un archivo. Usa una API en versión preliminar de Microsoft; los elementos se cuentan, no se comparan.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Copiar también las reglas de la bandeja de entrada</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Cada regla se crea desactivada para que pueda revisarla. Requiere los permisos MailboxSettings.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>También se copia: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Permisos de buzón…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>Copia Acceso total, Enviar como, Enviar en nombre de y los permisos de Calendario y Bandeja de entrada entre los buzones emparejados. Inicia sesión en cada inquilino como administrador de Exchange. Primero verá lo que se concedería; nada cambia hasta que elija Conceder.</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>Administrador de origen (opcional)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>Administrador de destino (opcional)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>Comprobar permisos</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>Conceder estos</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>Se necesita el módulo Exchange Online PowerShell. En PowerShell ejecute: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>Buzones de grupo…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Copia el buzón de un grupo de Microsoft 365 en otro. Cree primero el grupo de destino. Los elementos se agregan; no se cambia ni se quita nada. Inicie sesión en cada inquilino como administrador de Exchange para buscar los grupos. Es experimental: Microsoft no documenta la copia de buzones de grupo. No se incluyen archivos ni chats de Teams.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>Grupo de origen (dirección de correo)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>Grupo de destino (dirección de correo)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>Buscar grupos</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>Copiar grupo</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>Se encontraron ambos grupos. Elija Copiar grupo para agregar los elementos del grupo de origen al de destino.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>Importados: {0}. Con error: {1}. Carpetas con un recuento distinto: {2}.</value></data>
 </root>

@@ -402,4 +402,26 @@ Aceasta doar o uită aici. Înregistrarea de aplicație din Microsoft Entra nu e
   <data name="Col_InTarget" xml:space="preserve"><value>În destinație</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Afișează toate rândurile</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Potrivite automat și ascunse: {0}. Bifați Afișează toate rândurile pentru a le vedea.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Copiați și activitățile, notele și jurnalul</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Necesită permisiunea MailboxFolder.ReadWrite.All în aplicația țintă.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Copiați și cutia poștală de arhivă</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Ambele cutii poștale trebuie să aibă o arhivă. Folosește un API Microsoft în previzualizare; elementele sunt numărate, nu comparate.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Copiați și regulile din Inbox</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Fiecare regulă este creată dezactivată, ca să o puteți verifica. Necesită permisiunile MailboxSettings.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>Se copiază și: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Permisiuni cutie poștală…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>Copiază Acces complet, Trimitere ca, Trimitere în numele și permisiunile pentru Calendar și Inbox între cutiile poștale asociate. Vă conectați la fiecare entitate găzduită ca administrator Exchange. Mai întâi vedeți ce s-ar acorda; nimic nu se schimbă până nu alegeți Acordare.</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>Administrator sursă (opțional)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>Administrator țintă (opțional)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>Verificare permisiuni</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>Acordare</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>Este necesar modulul Exchange Online PowerShell. În PowerShell rulați: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>Cutii poștale de grup…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Copiază cutia poștală a unui grup Microsoft 365 în alta. Creați mai întâi grupul țintă. Elementele sunt adăugate; nimic nu este modificat sau eliminat. Vă conectați la fiecare entitate găzduită ca administrator Exchange pentru a găsi grupurile. Funcție experimentală: Microsoft nu documentează copierea cutiilor de grup. Fișierele și conversațiile Teams nu sunt incluse.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>Grup sursă (adresă de e-mail)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>Grup țintă (adresă de e-mail)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>Găsire grupuri</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>Copiere grup</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>Ambele grupuri au fost găsite. Alegeți Copiere grup pentru a adăuga elementele grupului sursă în grupul țintă.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>Importate: {0}. Nereușite: {1}. Foldere cu număr diferit: {2}.</value></data>
 </root>

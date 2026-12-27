@@ -402,4 +402,26 @@ Detta glömmer den bara här. Appregistreringen i Microsoft Entra påverkas inte
   <data name="Col_InTarget" xml:space="preserve"><value>I målet</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Visa alla rader</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Matchade automatiskt och dolda: {0}. Markera Visa alla rader för att se dem.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Kopiera även uppgifter, anteckningar och journal</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Kräver behörigheten MailboxFolder.ReadWrite.All för målappen.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Kopiera även arkivbrevlådan</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Båda brevlådorna måste ha ett arkiv. Använder ett förhandsversions-API från Microsoft; objekt räknas, men jämförs inte.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Kopiera även inkorgsregler</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Varje regel skapas avstängd så att du kan granska den. Kräver MailboxSettings-behörigheterna.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>Kopieras även: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Postlådebehörigheter…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>Kopierar Fullständig åtkomst, Skicka som, Skicka för någons räkning samt behörigheter för kalender och inkorg mellan de matchade postlådorna. Du loggar in i varje klientorganisation som Exchange-administratör. Först ser du vad som skulle beviljas; inget ändras förrän du väljer Bevilja.</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>Källadministratör (valfritt)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>Måladministratör (valfritt)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>Kontrollera behörigheter</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>Bevilja dessa</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>Modulen Exchange Online PowerShell krävs. Kör i PowerShell: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>Gruppostlådor…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Kopierar en Microsoft 365-grupps postlåda till en annan. Skapa målgruppen först. Objekt läggs till; inget ändras eller tas bort. Du loggar in i varje klientorganisation som Exchange-administratör för att hitta grupperna. Experimentellt: Microsoft dokumenterar inte kopiering av grupputrymmen. Filer och Teams-chattar ingår inte.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>Källgrupp (e-postadress)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>Målgrupp (e-postadress)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>Hitta grupper</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>Kopiera grupp</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>Båda grupperna hittades. Välj Kopiera grupp för att lägga till källgruppens objekt i målgruppen.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>Importerade: {0}. Misslyckade: {1}. Mappar med annat antal: {2}.</value></data>
 </root>

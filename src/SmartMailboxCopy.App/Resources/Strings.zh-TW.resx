@@ -402,4 +402,26 @@
   <data name="Col_InTarget" xml:space="preserve"><value>在目標中</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>顯示所有資料列</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>已自動比對並隱藏:{0}。勾選「顯示所有資料列」即可查看。</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>同時複製工作、記事與日誌</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>目標應用程式需要 MailboxFolder.ReadWrite.All 權限。</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>同時複製就地封存信箱</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>兩個信箱都需要有封存。使用 Microsoft 預覽版 API；項目只計數，不比對。</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>同時複製收件匣規則</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>所有規則建立後皆為停用狀態，方便您檢查。需要 MailboxSettings 權限。</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>另外複製：{0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>信箱權限…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>在已比對的信箱之間複製完整存取權、傳送為、代表傳送，以及行事曆和收件匣權限。您需以 Exchange 系統管理員身分登入每個租用戶。系統會先顯示將授與的內容；在您選擇授與之前不會進行任何變更。</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>來源系統管理員（選填）</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>目標系統管理員（選填）</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>檢查權限</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>授與這些權限</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>需要 Exchange Online PowerShell 模組。請在 PowerShell 中執行：{0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>群組信箱…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>將一個 Microsoft 365 群組的信箱複製到另一個群組。請先建立目標群組。項目只會新增，不會變更或移除任何內容。為了尋找群組，需以 Exchange 系統管理員身分登入每個租用戶。此為實驗性功能：Microsoft 未提供複製群組信箱的文件。不包含檔案和 Teams 聊天。</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>來源群組（電子郵件地址）</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>目標群組（電子郵件地址）</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>尋找群組</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>複製群組</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>已找到兩個群組。選擇「複製群組」即可將來源群組的項目新增到目標群組。</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>已匯入：{0}。失敗：{1}。數量不同的資料夾：{2}。</value></data>
 </root>

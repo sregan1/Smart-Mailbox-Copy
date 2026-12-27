@@ -17,6 +17,11 @@ const string Usage = """
           give on the command line overrides the file.
           Copies every mailbox in the map, each as a copy-tree run (one after another unless --parallel is given). Needs --app-only: a signed-in person can only reach their own mailbox.
 
+      SmartMailboxCopyCli copy-group --source-group <guid> --target-group <guid> --app-only [--allow-nonempty] [--max <n>] [--fresh]
+          Copies a Microsoft 365 group mailbox into another group's mailbox, folders matched by name. The guid is the group's
+          ExchangeGuid (Exchange Online PowerShell: Get-UnifiedGroup <name> | fl ExchangeGuid). Microsoft does not document group
+          mailboxes for this API. Items are only added; counts are compared, not fields. Files and Teams chats are not included.
+
     Options:
       --config <path>       Config file (default: smartmailboxcopy.config.json, searched upward from the current folder)
       --max <n>              Refuse a source folder or tree with more than n items (defaults: copy 100, copy-tree 500, copy-batch 100000)
@@ -30,6 +35,9 @@ const string Usage = """
       --allow-nonempty       (copy-tree --merge-wellknown) Add alongside mail that is already in the target's folders
       --include-pim          (copy-tree --merge-wellknown) Also copy the default Contacts and Calendar into the target's default ones, and additional
                              calendars and contact folders by name (counted and reconciled; not compared field by field). --no-extra-pim limits it to the defaults.
+      --include-other        (copy-tree --merge-wellknown) Also copy tasks, notes and journal folders
+      --include-archive      (copy-tree, copy-batch) Also copy the in-place archive into the target's archive (preview API; counted, not compared)
+      --include-rules        (copy-tree, copy-batch) Also copy Inbox rules; every one is created switched off for review
       --exclude-folders <list>  (copy-tree, copy-batch) Leave out top-level folders and everything under them: any of inbox, sentitems,
                              drafts, deleteditems, junkemail, archive, outbox, user (the person's own top-level folders). Comma separated.
       --exclude-folder-names <list>  (copy-tree, copy-batch) Leave out top-level folders by exact name (with everything under them), separated by
@@ -52,7 +60,7 @@ const string Usage = """
     """;
 
 if (args.Length == 0 || args[0] is "-h" or "--help" or "help") { Console.WriteLine(Usage); return args.Length == 0 ? 1 : 0; }
-if (args[0] is not ("copy" or "copy-tree" or "list-mailboxes" or "copy-batch")) { Console.WriteLine($"Unknown command '{args[0]}'.\n\n{Usage}"); return 1; }
+if (args[0] is not ("copy" or "copy-tree" or "list-mailboxes" or "copy-batch" or "copy-group")) { Console.WriteLine($"Unknown command '{args[0]}'.\n\n{Usage}"); return 1; }
 // A migration file saved by the app supplies the map and the options; whatever is also typed on the command line wins.
 string? migrationMap = null;
 if (args.Contains("--migration"))
@@ -83,6 +91,9 @@ if (args.Contains("--migration"))
             if (mergeM) Flag2("--merge-wellknown"); else Opt2("--target-container", Sv("ContainerName"));
         }
         if (pimOnlyM) { Flag2("--pim-only"); Flag2("--include-pim"); } else if (mergeM && Bv("IncludePim", true)) Flag2("--include-pim");
+        if (mergeM && Bv("IncludeOther", false)) Flag2("--include-other");
+        if (Bv("IncludeArchive", false)) Flag2("--include-archive");
+        if (Bv("IncludeRules", false)) Flag2("--include-rules");
         if (!Bv("Dedupe", true)) Flag2("--no-dedupe");
         if (!Bv("Verify", true)) Flag2("--no-verify");
         if (mergeM && Bv("AllowNonEmpty", false)) Flag2("--allow-nonempty");
@@ -95,7 +106,7 @@ if (args.Contains("--migration"))
     }
     catch (Exception ex) when (ex is System.Text.Json.JsonException or IOException) { Console.WriteLine($"The migration file could not be read: {ex.Message}"); return 1; }
 }
-var list = args[0] == "list-mailboxes"; var batch = args[0] == "copy-batch";
+var group = args[0] == "copy-group"; var list = args[0] == "list-mailboxes"; var batch = args[0] == "copy-batch";
 var tree = args[0] == "copy-tree" || batch;
 
 string? Opt(string name) { var i = Array.IndexOf(args, name); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
@@ -107,7 +118,10 @@ if (batch && !Flag("--app-only")) { Console.WriteLine($"copy-batch needs --app-o
 if (batch && string.IsNullOrWhiteSpace(Opt("--map"))) { Console.WriteLine($"copy-batch needs --map <file.csv> (source,target per line). Make one with list-mailboxes --map-to-domain.\n\n{Usage}"); return 1; }
 if (tree && merge == !string.IsNullOrWhiteSpace(container))
 { Console.WriteLine($"copy-tree needs exactly one of --target-container <name> or --merge-wellknown.\n\n{Usage}"); return 1; }
-if (!tree && !list && (string.IsNullOrWhiteSpace(sourceFolder) || string.IsNullOrWhiteSpace(targetFolder)))
+Guid sourceGroup = default, targetGroup = default;
+if (group && (!Flag("--app-only") || !Guid.TryParse(Opt("--source-group"), out sourceGroup) || !Guid.TryParse(Opt("--target-group"), out targetGroup)))
+{ Console.WriteLine($"copy-group needs --app-only, --source-group <guid> and --target-group <guid>.\n\n{Usage}"); return 1; }
+if (!tree && !list && !group && (string.IsNullOrWhiteSpace(sourceFolder) || string.IsNullOrWhiteSpace(targetFolder)))
 { Console.WriteLine($"--source-folder and --target-folder are required.\n\n{Usage}"); return 1; }
 
 var appOnly = Flag("--app-only");
@@ -132,7 +146,7 @@ var configPath = Opt("--config") ?? CopyConfig.Find(Directory.GetCurrentDirector
 if (configPath == null) { Console.WriteLine($"{CopyConfig.FileName} not found. Copy smartmailboxcopy.config.sample.json and fill it in."); return 1; }
 
 CopyConfig config;
-try { config = CopyConfig.Load(configPath, appOnly, needAccounts: !(appOnly && (list || batch))); }
+try { config = CopyConfig.Load(configPath, appOnly, needAccounts: !(appOnly && (list || batch || group))); }
 catch (Exception ex) { Console.WriteLine(ex.Message); return 1; }
 
 using var cts = new CancellationTokenSource();
@@ -171,12 +185,22 @@ var found = (await directory.ListAsync()).Where(filter.Matches).ToList();
             Console.WriteLine($"Wrote a map of {found.Count} rows to {outPath}. Review it, fix any names that differ in the target tenant, then run copy-batch.");
         }
     }
+    else if (group)
+    {
+        var gopts = new TreeOptions
+        {
+            MergeWellKnown = true, AppOnly = true, AllowNonEmpty = Flag("--allow-nonempty"), Fresh = Flag("--fresh"),
+            MaxItems = int.TryParse(Opt("--max"), out var gmax) ? gmax : 100000,
+        };
+        var g = await new GroupCopier(config, gopts, log).RunAsync(sourceGroup, targetGroup, cts.Token);
+        if (g.Failed > 0 || g.CountMismatches > 0) exitCode = 2;
+    }
     else if (batch)
     {
         var rows = MailboxMap.Load(Opt("--map")!);
         var bopts = () => new TreeOptions
         {
-            TargetContainer = container ?? "", MergeWellKnown = merge, AllowNonEmpty = Flag("--allow-nonempty"), Dedupe = !Flag("--no-dedupe"), IncludePim = Flag("--include-pim"), PimOnly = Flag("--pim-only"), ExtraPim = !Flag("--no-extra-pim"), LeaveOutPimNames = leaveOutPim, AppOnly = true,
+            TargetContainer = container ?? "", MergeWellKnown = merge, AllowNonEmpty = Flag("--allow-nonempty"), Dedupe = !Flag("--no-dedupe"), IncludePim = Flag("--include-pim"), IncludeOther = Flag("--include-other"), IncludeArchive = Flag("--include-archive"), IncludeRules = Flag("--include-rules"), PimOnly = Flag("--pim-only"), ExtraPim = !Flag("--no-extra-pim"), LeaveOutPimNames = leaveOutPim, AppOnly = true,
             MaxItems = int.TryParse(Opt("--max"), out var bmax) ? bmax : 100000,
             AllowExisting = Flag("--allow-existing"), Fresh = Flag("--fresh"), IncludeRooms = false, ScanOnly = Flag("--scan"), ExcludeWellKnown = exWk, ExcludeUserFolders = exUser, ExcludeFolderNames = exNames, CreatedOnOrAfter = since, MaxItemBytes = maxBytes, Verify = !Flag("--no-verify"),
         };
@@ -189,7 +213,7 @@ var found = (await directory.ListAsync()).Where(filter.Matches).ToList();
     {
         var topts = new TreeOptions
         {
-            TargetContainer = container ?? "", MergeWellKnown = merge, AllowNonEmpty = Flag("--allow-nonempty"), Dedupe = !Flag("--no-dedupe"), IncludePim = Flag("--include-pim"), PimOnly = Flag("--pim-only"), ExtraPim = !Flag("--no-extra-pim"), LeaveOutPimNames = leaveOutPim, AppOnly = appOnly,
+            TargetContainer = container ?? "", MergeWellKnown = merge, AllowNonEmpty = Flag("--allow-nonempty"), Dedupe = !Flag("--no-dedupe"), IncludePim = Flag("--include-pim"), IncludeOther = Flag("--include-other"), IncludeArchive = Flag("--include-archive"), IncludeRules = Flag("--include-rules"), PimOnly = Flag("--pim-only"), ExtraPim = !Flag("--no-extra-pim"), LeaveOutPimNames = leaveOutPim, AppOnly = appOnly,
             MaxItems = int.TryParse(Opt("--max"), out var tmax) ? tmax : 500,
             AllowExisting = Flag("--allow-existing"), Fresh = Flag("--fresh"), IncludeRooms = Flag("--include-rooms"),
             ScanOnly = Flag("--scan"), ExcludeWellKnown = exWk, ExcludeUserFolders = exUser, ExcludeFolderNames = exNames, CreatedOnOrAfter = since, MaxItemBytes = maxBytes, Verify = !Flag("--no-verify"),

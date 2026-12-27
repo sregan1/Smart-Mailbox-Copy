@@ -402,4 +402,26 @@ Questo la dimentica solo qui. La registrazione app in Microsoft Entra non viene 
   <data name="Col_InTarget" xml:space="preserve"><value>Nella destinazione</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Mostra tutte le righe</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Abbinate automaticamente e nascoste: {0}. Seleziona «Mostra tutte le righe» per vederle.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Copia anche attività, note e diario</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Richiede l’autorizzazione MailboxFolder.ReadWrite.All nell’app di destinazione.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Copia anche la cassetta postale di archiviazione</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Entrambe le cassette devono avere un archivio. Usa un’API Microsoft in anteprima; gli elementi vengono contati, non confrontati.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Copia anche le regole della Posta in arrivo</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Ogni regola viene creata disattivata, così puoi controllarla. Richiede le autorizzazioni MailboxSettings.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>Copiati anche: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Autorizzazioni cassette postali…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>Copia Accesso completo, Invia come, Invia per conto di e le autorizzazioni di Calendario e Posta in arrivo tra le cassette abbinate. Si accede a ogni tenant come amministratore di Exchange. Prima viene mostrato cosa verrebbe concesso; nulla cambia finché non si sceglie Concedi.</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>Amministratore di origine (facoltativo)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>Amministratore di destinazione (facoltativo)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>Controlla autorizzazioni</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>Concedi</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>È necessario il modulo Exchange Online PowerShell. In PowerShell eseguire: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>Cassette postali dei gruppi…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Copia la cassetta postale di un gruppo Microsoft 365 in un’altra. Creare prima il gruppo di destinazione. Gli elementi vengono aggiunti; nulla viene modificato o rimosso. Per trovare i gruppi si accede a ogni tenant come amministratore di Exchange. Funzione sperimentale: Microsoft non documenta la copia delle cassette dei gruppi. File e chat di Teams non sono inclusi.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>Gruppo di origine (indirizzo e-mail)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>Gruppo di destinazione (indirizzo e-mail)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>Trova gruppi</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>Copia gruppo</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>Entrambi i gruppi sono stati trovati. Scegliere Copia gruppo per aggiungere gli elementi del gruppo di origine a quello di destinazione.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>Importati: {0}. Non riusciti: {1}. Cartelle con conteggio diverso: {2}.</value></data>
 </root>

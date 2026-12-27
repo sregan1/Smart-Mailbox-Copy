@@ -402,4 +402,26 @@ Dette glemmer den kun her. Appregistreringen i Microsoft Entra berøres ikke.</v
   <data name="Col_InTarget" xml:space="preserve"><value>I målet</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Vis alle rækker</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Matchet automatisk og skjult: {0}. Markér Vis alle rækker for at se dem.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Kopiér også opgaver, noter og journal</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Kræver tilladelsen MailboxFolder.ReadWrite.All på målappen.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Kopiér også arkivpostkassen</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Begge postkasser skal have et arkiv. Bruger et Microsoft-API i prøveversion; elementer tælles, men sammenlignes ikke.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Kopiér også indbakkeregler</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Alle regler oprettes slået fra, så du kan gennemgå dem. Kræver MailboxSettings-tilladelserne.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>Kopieres også: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Postkassetilladelser…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>Kopierer Fuld adgang, Send som, Send på vegne af samt tilladelser til kalender og indbakke mellem de matchede postkasser. Du logger på hver lejer som Exchange-administrator. Først ser du, hvad der vil blive tildelt; intet ændres, før du vælger Tildel.</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>Kildeadministrator (valgfrit)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>Måladministrator (valgfrit)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>Kontrollér tilladelser</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>Tildel disse</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>Modulet Exchange Online PowerShell er nødvendigt. Kør i PowerShell: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>Gruppepostkasser…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Kopierer én Microsoft 365-gruppepostkasse til en anden. Opret målgruppen først. Elementer tilføjes; intet ændres eller fjernes. Du logger på hver lejer som Exchange-administrator for at finde grupperne. Funktionen er eksperimentel: Microsoft dokumenterer ikke kopiering af gruppepostkasser. Filer og Teams-chats er ikke med.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>Kildegruppe (mailadresse)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>Målgruppe (mailadresse)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>Find grupper</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>Kopiér gruppe</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>Begge grupper blev fundet. Vælg Kopiér gruppe for at føje kildegruppens elementer til målgruppen.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>Importeret: {0}. Mislykket: {1}. Mapper med et andet antal: {2}.</value></data>
 </root>

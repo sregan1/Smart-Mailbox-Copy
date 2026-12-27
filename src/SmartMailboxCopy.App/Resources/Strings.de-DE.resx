@@ -402,4 +402,26 @@ Dadurch wird sie nur hier vergessen. Die App-Registrierung in Microsoft Entra bl
   <data name="Col_InTarget" xml:space="preserve"><value>Im Ziel</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Alle Zeilen anzeigen</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Automatisch zugeordnet und ausgeblendet: {0}. Aktivieren Sie „Alle Zeilen anzeigen“, um sie zu sehen.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Auch Aufgaben, Notizen und Journal kopieren</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Erfordert die Berechtigung MailboxFolder.ReadWrite.All für die Ziel-App.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Auch das Compliance-Archivpostfach kopieren</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Beide Postfächer benötigen ein Archiv. Verwendet eine Vorschau-API von Microsoft; Elemente werden gezählt, nicht verglichen.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Auch Posteingangsregeln kopieren</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Jede Regel wird deaktiviert angelegt, damit Sie sie prüfen können. Erfordert die MailboxSettings-Berechtigungen.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>Außerdem kopiert: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Postfachberechtigungen…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>Kopiert Vollzugriff, „Senden als“, „Senden im Auftrag von“ sowie Kalender- und Posteingangsberechtigungen zwischen den zugeordneten Postfächern. Sie melden sich in jedem Mandanten als Exchange-Administrator an. Zuerst sehen Sie, was gewährt würde; nichts ändert sich, bis Sie „Gewähren“ wählen.</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>Quelladministrator (optional)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>Zieladministrator (optional)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>Berechtigungen prüfen</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>Diese gewähren</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>Das Exchange Online PowerShell-Modul ist erforderlich. Führen Sie in PowerShell aus: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>Gruppenpostfächer…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Kopiert das Postfach einer Microsoft 365-Gruppe in ein anderes. Erstellen Sie zuerst die Zielgruppe. Elemente werden hinzugefügt; nichts wird geändert oder entfernt. Zum Suchen der Gruppen melden Sie sich in jedem Mandanten als Exchange-Administrator an. Experimentell: Microsoft dokumentiert das Kopieren von Gruppenpostfächern nicht. Dateien und Teams-Chats sind nicht enthalten.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>Quellgruppe (E-Mail-Adresse)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>Zielgruppe (E-Mail-Adresse)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>Gruppen suchen</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>Gruppe kopieren</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>Beide Gruppen wurden gefunden. Wählen Sie „Gruppe kopieren“, um die Elemente der Quellgruppe zur Zielgruppe hinzuzufügen.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>Importiert: {0}. Fehlgeschlagen: {1}. Ordner mit abweichender Anzahl: {2}.</value></data>
 </root>

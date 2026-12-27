@@ -75,7 +75,12 @@ A nine-step wizard with a short explanation on every screen:
 | **Merged into the real folders** | Inbox into Inbox, Sent Items into Sent Items and so on, with other folders recreated beside them. Adds items permanently: the tool cannot remove them |
 
 **All modes:**
-- **Calendar events and contacts** — the default Calendar and Contacts, plus any additional calendars and contact folders (recreated in the target by name, reused if one already exists; specific ones such as a subscribed holiday calendar can be left out by name). In the merge mode, or on their own with *Calendar events and contacts only*. Tasks, notes and journal cannot be created through Graph and are not copied
+- **Calendar events and contacts** — the default Calendar and Contacts, plus any additional calendars and contact folders (recreated in the target by name, reused if one already exists; specific ones such as a subscribed holiday calendar can be left out by name). In the merge mode, or on their own with *Calendar events and contacts only*.
+- **Tasks, notes and journal** *(new, not yet tried against a live tenant)* — in the merge mode, into folders of the same type
+- **In-place archive** *(new, preview, not yet tried live)* — into the target's archive mailbox, through Microsoft's beta API. Items are counted, not compared
+- **Inbox rules** *(new, not yet tried live)* — every rule is created switched off for review
+- **Mailbox permissions** *(new, not yet tried live)* — **Mailbox permissions…** on the Results screen shows what would be granted, then grants it. Needs the ExchangeOnlineManagement PowerShell module and an Exchange administrator sign-in for each tenant (`tools/Copy-MailboxPermissions.ps1` does the same from a prompt)
+- **Group mailboxes** *(experimental)* — **Group mailboxes…** on the Choose mailboxes step, or `copy-group`, copies one Microsoft 365 group mailbox into another. Needs the ExchangeOnlineManagement module in the app, and Microsoft does not document this use of the API
 - **Limit what is copied (optional)** — leave out folders (with their subfolders), copy only mail created on or after a date, or skip messages over a size. Everything is copied unless you say otherwise
 - **Duplicate-safe re-runs** — mail already in the target (same internet message id) is skipped, and a resume journal remembers finished items, so an interrupted copy continues where it left off
 - **Field-by-field verification** — every copied message can be compared with its source afterward: dates, read state, flags, categories, importance, attachments, recipients and more
@@ -88,9 +93,9 @@ A nine-step wizard with a short explanation on every screen:
 - **Outbox is never copied**, because unsent mail landing in a live Outbox could be sent by Outlook
 - **Looks like the rest of the Smart Copy family** — a blue app bar, a step bar across the top, and light and dark themes. **Settings** in the app bar also switches the display language: 30 languages, including right-to-left layout for Arabic and Hebrew. The translations are machine-assisted and not yet reviewed by native speakers; logs and CSV files stay in English
 - **Saved app registrations** with each client secret encrypted for your Windows user (DPAPI), a **Test connection** button, and a permission check that shows ✓ or ✗ for every permission the app needs (with a button that copies the permission list)
-- **Command line** for scripting: `copy`, `copy-tree`, `list-mailboxes` and `copy-batch` (which can also run a plan saved from the app with `--migration`). Run it with no arguments for all options
+- **Command line** for scripting: `copy`, `copy-tree`, `list-mailboxes`, `copy-group` and `copy-batch` (which can also run a plan saved from the app with `--migration`). Run it with no arguments for all options
 
-**Not covered by this tool:** in-place archive, group and public-folder mailboxes (not in Microsoft's general release of the API yet), tasks, notes and journal folders, and Exchange settings such as mail rules and mailbox permissions. The [user guide](USER-GUIDE.md#12-other-things-to-migrate) has a checklist for moving those separately.
+**Not covered by this tool:** public folders, and other Exchange settings.  Microsoft 365 group mailboxes can be copied experimentally, one at a time (**Group mailboxes…** in the app, or `copy-group`). The [user guide](USER-GUIDE.md#12-other-things-to-migrate) has a checklist for moving those separately.
 
 ---
 
@@ -102,6 +107,7 @@ A nine-step wizard with a short explanation on every screen:
 | **.NET** | Nothing to install for the release download (the runtime is bundled). To build from source: the .NET 10 SDK |
 | **Microsoft 365** | Exchange Online mailboxes in the source tenant, and **existing, licensed mailboxes** in the target tenant to copy into |
 | **Entra ID** | An app registration in each tenant with **application** permissions and admin consent (see below), and a client secret. A global administrator sets this up once |
+| **Optional** | The ExchangeOnlineManagement PowerShell module and an Exchange administrator in each tenant, for mailbox permissions and group mailboxes |
 | **Cost** | Microsoft does not list these APIs as metered at the time of writing. The metered-API overview describes a "high-capacity" category that might be, so check Microsoft's current terms before relying on that |
 
 ---
@@ -137,6 +143,9 @@ Go to **API permissions** → **Add a permission** → **Microsoft Graph** → *
 | Mail (all modes), and calendar events and contacts in the **default** Calendar and Contacts | None beyond the table above |
 | **Additional calendars** in the target | `Calendars.ReadWrite` on the target registration |
 | **Additional contact folders** in the target | `Contacts.ReadWrite` on the target registration |
+| **Tasks, notes and journal** | `MailboxFolder.ReadWrite.All` on the target registration |
+| **In-place archive** | `MailboxFolder.ReadWrite.All` on the target registration |
+| **Inbox rules** | `MailboxSettings.Read` on the source, `MailboxSettings.ReadWrite` on the target |
 
 Nothing in the source is ever changed or deleted, and the tool never deletes from the target either.
 
@@ -184,7 +193,7 @@ See the [user guide](USER-GUIDE.md#6-copy-modes--detailed-reference) for filters
 
 ### Safety rules the code enforces
 
-- Every request is checked against a guard before it is sent. The source side is read-only (plus the export call, which only reads); the target side may only create folders under the destination, create an import session, and read back what the run created. It never deletes.
+- Every request is checked against a guard before it is sent. The source side is read-only (plus the export call, which only reads); the target side may only create folders under the destination, create calendars, contact folders and switched-off Inbox rules where chosen, create an import session, and read back what the run created. It never deletes. Mailbox permissions are granted only when you ask, through Exchange Online PowerShell.
 - A target on the *never write to* list is refused.
 - Logs and the readable reports hide addresses and secrets and never print subjects, sender names, folder names or attachment names. The Excel report names mailboxes and folders (it is for you to hand over) but never contains mail content.
 - The Outbox is never copied.

@@ -31,11 +31,11 @@ internal static class ImportExportApi
     }
 
     public static Task<List<JsonElement>> ListFoldersAsync(GraphHttp http, TenantSession s) =>
-        http.GetAllAsync(s, $"{G}/admin/exchange/mailboxes/{s.MailboxId}/folders?$top=100");
+        http.GetAllAsync(s, $"{s.ApiRoot}/admin/exchange/mailboxes/{s.MailboxId}/folders?$top=100");
 
     public static async Task<List<AdminItem>> ListItemsAsync(GraphHttp http, TenantSession s, string adminFolderId)
     {
-        var items = await http.GetAllAsync(s, $"{G}/admin/exchange/mailboxes/{s.MailboxId}/folders/{adminFolderId}/items?$top=100");
+        var items = await http.GetAllAsync(s, $"{s.ApiRoot}/admin/exchange/mailboxes/{s.MailboxId}/folders/{adminFolderId}/items?$top=100");
         return items.Select(i => new AdminItem(
             i.GetProperty("id").GetString()!,
             i.TryGetProperty("type", out var t) ? t.GetString() ?? "" : "",
@@ -49,7 +49,7 @@ internal static class ImportExportApi
     public static async Task<List<ExportedItem>> ExportAsync(GraphHttp http, TenantSession s, IReadOnlyList<string> ids, RunLog log)
     {
         var result = new List<ExportedItem>();
-        var url = $"{G}/admin/exchange/mailboxes/{s.MailboxId}/exportItems";
+        var url = $"{s.ApiRoot}/admin/exchange/mailboxes/{s.MailboxId}/exportItems";
         for (var offset = 0; offset < ids.Count; offset += 20)
         {
             var batch = ids.Skip(offset).Take(20).ToList();
@@ -90,11 +90,11 @@ internal static class ImportExportApi
 
     public static async Task<ImportSession> CreateSessionAsync(GraphHttp http, TenantSession target)
     {
-        var (status, json, body) = await http.JsonAsync(target, HttpMethod.Post, $"{G}/admin/exchange/mailboxes/{target.MailboxId}/createImportSession");
+        var (status, json, body) = await http.JsonAsync(target, HttpMethod.Post, $"{target.ApiRoot}/admin/exchange/mailboxes/{target.MailboxId}/createImportSession");
         if (status is not (200 or 201)) throw new InvalidOperationException($"createImportSession failed ({status}): {GraphHttp.Truncate(body)}");
         var url = json.GetProperty("importUrl").GetString()!;
         // The URL is pre-authenticated, so make sure it points at the target mailbox and nowhere else.
-        if (new Uri(url).Host != "outlook.office365.com" || !url.Contains(target.MailboxId))
+        if (new Uri(url).Host != "outlook.office365.com" || !Uri.UnescapeDataString(url).Contains(target.MailboxId))
             throw new InvalidOperationException("The import URL is not the target mailbox on outlook.office365.com. Stopping.");
         return new ImportSession { Url = url, ExpiresUtc = json.GetProperty("expirationDateTime").GetDateTime().ToUniversalTime(), Owner = target };
     }

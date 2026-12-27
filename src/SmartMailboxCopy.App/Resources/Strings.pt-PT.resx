@@ -402,4 +402,26 @@ Isto apenas o esquece aqui. O registo de aplicação no Microsoft Entra não é 
   <data name="Col_InTarget" xml:space="preserve"><value>No destino</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Mostrar todas as linhas</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Correspondidas automaticamente e ocultas: {0}. Assinale Mostrar todas as linhas para as ver.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Copiar também tarefas, notas e diário</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Requer a permissão MailboxFolder.ReadWrite.All na aplicação de destino.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Copiar também a caixa de correio de arquivo</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Ambas as caixas precisam de um arquivo. Utiliza uma API da Microsoft em pré-visualização; os itens são contados, não comparados.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Copiar também as regras da Caixa de Entrada</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Cada regra é criada desativada para a poder rever. Requer as permissões MailboxSettings.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>Também copiado: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Permissões de caixa de correio…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>Copia Acesso Total, Enviar Como, Enviar em Nome de e as permissões de Calendário e Caixa de Entrada entre as caixas correspondentes. Inicia sessão em cada inquilino como administrador do Exchange. Primeiro vê o que seria concedido; nada muda até escolher Conceder.</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>Administrador de origem (opcional)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>Administrador de destino (opcional)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>Verificar permissões</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>Conceder</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>É necessário o módulo Exchange Online PowerShell. No PowerShell, execute: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>Caixas de correio de grupo…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Copia a caixa de correio de um grupo do Microsoft 365 para outra. Crie primeiro o grupo de destino. Os itens são adicionados; nada é alterado nem removido. Inicia sessão em cada inquilino como administrador do Exchange para localizar os grupos. Funcionalidade experimental: a Microsoft não documenta a cópia de caixas de grupo. Os ficheiros e conversas do Teams não estão incluídos.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>Grupo de origem (endereço de e-mail)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>Grupo de destino (endereço de e-mail)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>Localizar grupos</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>Copiar grupo</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>Os dois grupos foram encontrados. Escolha Copiar grupo para adicionar os itens do grupo de origem ao de destino.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>Importados: {0}. Falhados: {1}. Pastas com contagem diferente: {2}.</value></data>
 </root>

@@ -20,9 +20,15 @@ public sealed class TreeOptions
     /// import/export path. Counted and reconciled, not yet compared field by field. Other contact/calendar folders are still skipped.
     /// </summary>
     public bool IncludePim { get; init; }
+    /// <summary>Merge mode only: also copy tasks, notes and journal folders. A folder of the same name is reused, otherwise one is created with the same type.</summary>
+    public bool IncludeOther { get; init; }
+    /// <summary>Also copy the in-place archive mailbox into the target's archive (preview API). See ArchiveCopier.</summary>
+    public bool IncludeArchive { get; init; }
+    /// <summary>Also copy Inbox rules. They are always created switched off, for someone to review.</summary>
+    public bool IncludeRules { get; init; }
     /// <summary>With IncludePim: copy only the default Contacts and Calendar and skip every mail folder (a safe way to test calendar copying on its own).</summary>
     public bool PimOnly { get; init; }
-    /// <summary>With IncludePim: also copy the person's additional calendars and contact folders (recreated in the target by name; an existing one of the same name is reused). Tasks, notes and journal cannot be created through Graph and are never copied.</summary>
+    /// <summary>With IncludePim: also copy the person's additional calendars and contact folders (recreated in the target by name; an existing one of the same name is reused). Tasks, notes and journal are covered by IncludeOther.</summary>
     public bool ExtraPim { get; init; } = true;
     /// <summary>Names of additional calendars or contact folders to leave out (for example a subscribed holiday calendar). Matched without regard to case; a contact folder takes its subfolders with it.</summary>
     public HashSet<string> LeaveOutPimNames { get; init; } = new(StringComparer.OrdinalIgnoreCase);
@@ -79,10 +85,10 @@ public sealed class TreeCopier
     /// <summary>Imports running at once into one target mailbox: about 4 is the measured sweet spot before throttling.</summary>
     private const int ImportParallelism = 4;
     /// <summary>An export batch holds at most 20 items and about this many bytes (each arrives as one base64 string, so memory use is a few times this; the export runs ahead of the imports, so two batches can be in memory at once).</summary>
-    private const long MaxBatchBytes = 25L * 1024 * 1024;
+    internal const long MaxBatchBytes = 25L * 1024 * 1024;
 
     /// <summary>Splits items into batches of at most maxCount items and maxBytes bytes. An item bigger than maxBytes travels alone.</summary>
-    private static IEnumerable<List<AdminItem>> BatchBySize(List<AdminItem> items, int maxCount, long maxBytes)
+    internal static IEnumerable<List<AdminItem>> BatchBySize(List<AdminItem> items, int maxCount, long maxBytes)
     {
         var cur = new List<AdminItem>(); long bytes = 0;
         foreach (var i in items)
@@ -95,6 +101,10 @@ public sealed class TreeCopier
 
     private readonly CopyConfig _cfg; private readonly TreeOptions _opt; private readonly RunLog _log;
     public TreeCopier(CopyConfig cfg, TreeOptions opt, RunLog log) { _cfg = cfg; _opt = opt; _log = log; }
+
+    // Offline tests only: an in-memory Graph and a token that needs no sign-in.
+    internal HttpMessageHandler? Handler { get; init; }
+    internal Func<Task<string>>? TokenOverride { get; init; }
 
     // Progress for a UI. Raised from the copy's thread; a subscriber must not throw or block.
     public event Action<string>? PhaseChanged;
@@ -122,17 +132,22 @@ public sealed class TreeCopier
             throw new InvalidOperationException("--pim-only needs --merge-wellknown and --include-pim.");
         if (_opt.IncludePim && !_opt.MergeWellKnown)
             throw new InvalidOperationException("--include-pim needs --merge-wellknown: contacts and calendar cannot be copied into a container folder; they go into the target's default Contacts and Calendar.");
+        if (_opt.IncludeOther && !_opt.MergeWellKnown)
+            throw new InvalidOperationException("--include-other needs --merge-wellknown: tasks, notes and journal go into the target's own folders.");
         if (!_opt.ScanOnly && _cfg.IsProtected(_cfg.Target.Upn))
             throw new InvalidOperationException("The target account is listed in protectedMailboxes. It is a real mailbox and is refused as a copy target.");
         _log.Hide(_cfg.Source.Upn, _cfg.Target.Upn, _cfg.Source.ClientSecret, _cfg.Target.ClientSecret);
         var started = DateTime.Now;
-        var http = new GraphHttp(_log) { Cancel = ct };   // Stop reaches every phase, including verification and the waits between retries
+        var http = new GraphHttp(_log, Handler) { Cancel = ct };   // Stop reaches every phase, including verification and the waits between retries
         _httpInUse = http;
         var issues = new List<ItemIssue>();
         void Issue(string folder, string id, string what, string detail) { lock (issues) if (issues.Count < 10000) issues.Add(new ItemIssue(folder, id, what, detail)); }
-        var src = new TenantSession(SessionRole.Source, _cfg.Source, _opt.AppOnly, _log, _cfg.MayRememberSignIn(SessionRole.Source, _cfg.Source));
-        var tgt = new TenantSession(SessionRole.Target, _cfg.Target, _opt.AppOnly, _log, _cfg.MayRememberSignIn(SessionRole.Target, _cfg.Target));
-        var ss = new SourceScope(); var ts = new TargetScope();
+        var src = new TenantSession(SessionRole.Source, _cfg.Source, _opt.AppOnly, _log, _cfg.MayRememberSignIn(SessionRole.Source, _cfg.Source),
+            _opt.IncludeRules ? new[] { "MailboxSettings.Read" } : null) { TokenOverride = TokenOverride };
+        var tgt = new TenantSession(SessionRole.Target, _cfg.Target, _opt.AppOnly, _log, _cfg.MayRememberSignIn(SessionRole.Target, _cfg.Target),
+            (_opt.IncludeRules ? new[] { "MailboxSettings.ReadWrite" } : Array.Empty<string>())
+                .Concat(_opt.IncludeOther || _opt.IncludeArchive ? new[] { "MailboxFolder.ReadWrite" } : Array.Empty<string>())) { TokenOverride = TokenOverride };
+        var ss = new SourceScope(); var ts = new TargetScope { TypedFolders = _opt.IncludeOther };
         Guards.ApplyTree(src, ss, tgt, ts);
         var resolver = new MailResolver(http, src, ss);
 
@@ -163,6 +178,8 @@ public sealed class TreeCopier
         if (_opt.ScanOnly)
         {
             var mb = folders.Sum(f => f.Items.Sum(i => i.Size)) / 1048576.0;
+            if (_opt.IncludeArchive) await new ArchiveCopier(http, src, tgt, _cfg, _opt, _log, Issue).ScanAsync(ct);
+            if (_opt.IncludeRules) await new RulesCopier(http, src, tgt, _log, Issue).ScanAsync();
             _log.Info($"\nScan complete in {(DateTime.Now - started).TotalMinutes:0.0} min: {folders.Count} folders, {total} items, about {mb:0.0} MB. Nothing was changed and the target was not contacted.");
             return new TreeOutcome(folders.Count, skipped.Count, total, 0, 0, 0, 0, null, folders.Sum(f => f.Items.Sum(i => i.Size)));
         }
@@ -185,6 +202,7 @@ public sealed class TreeCopier
             foreach (var f in folders.Where(x => x.ParentId == "" && x.WellKnown != ""))
             {
                 var hasDescendants = folders.Any(x => x.Path.StartsWith(f.Path + "."));
+                if (_opt.IncludeOther && OtherKind(f.Type) != "") continue;   // tasks, notes, journal: located or created in the copy phase
                 if (_opt.IncludePim && (string.Equals(f.WellKnown, "contacts", StringComparison.OrdinalIgnoreCase) || string.Equals(f.WellKnown, "calendar", StringComparison.OrdinalIgnoreCase)))
                 {
                     // contacts and calendar are not mail folders: only the import/export-API id exists (no mail-API id, no dedupe by message id)
@@ -303,6 +321,24 @@ public sealed class TreeCopier
                 catch (InvalidOperationException ex)
                 {
                     _log.Error($"folder {f.Path}: could not create the matching target {PimKind(f.Type)} folder, so its {f.ItemCount} items are not copied. {ex.Message}");
+                    failed += f.ItemCount; skippedIds.Add(f.Id);
+                    folderStats[f.Id] = (0, 0, f.ItemCount, "Not created");
+                    Issue(f.Path, "", "Folder not created", $"the matching target folder could not be created, so its {f.ItemCount} items were not copied");
+                    Raise(() => FolderChanged?.Invoke(new FolderProgress(f.Path, 0, 0, f.ItemCount, "Not created")));
+                    continue;
+                }
+            }
+            else if (_opt.IncludeOther && (OtherKind(f.Type) != "" || (map.TryGetValue(f.ParentId, out var op) && op.MailId == "")))
+            {
+                try
+                {
+                    var parent = map.TryGetValue(f.ParentId, out var pm) ? pm.AdminId : null;
+                    adminId = await EnsureTypedFolderAsync(http, tgt, parent, f.Name, f.Type, f.WellKnown); mailId = "";
+                    ts.AdminFolders.Add(adminId);
+                }
+                catch (InvalidOperationException ex)
+                {
+                    _log.Error($"folder {f.Path}: could not create the matching target folder of type {f.Type}, so its {f.ItemCount} items are not copied. {ex.Message}");
                     failed += f.ItemCount; skippedIds.Add(f.Id);
                     folderStats[f.Id] = (0, 0, f.ItemCount, "Not created");
                     Issue(f.Path, "", "Folder not created", $"the matching target folder could not be created, so its {f.ItemCount} items were not copied");
@@ -491,6 +527,32 @@ public sealed class TreeCopier
                 Issue("", "", "Comparison failed", $"{ex.GetType().Name}: {GraphHttp.Truncate(ex.Message, 200)}");
             }
         }
+        // ---- the parts that are not in the primary folder tree ----
+        var archiveResults = new List<FolderResult>(); var extraBytes = 0L;
+        if (_opt.IncludeArchive && !stopped)
+        {
+            try
+            {
+                var a = await new ArchiveCopier(http, src, tgt, _cfg, _opt, _log, Issue).CopyAsync(ct);
+                archiveResults.AddRange(a.Folders); total += a.Listed; already += a.AlreadyDone; imported += a.Imported; failed += a.Failed; mismatches += a.Mismatches; extraBytes += a.Bytes;
+            }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested) { stopped = true; }
+            catch (Exception ex)
+            {
+                mismatches++; _log.Error($"The archive was not copied completely: {ex.GetType().Name}: {ex.Message}", ex);
+                Issue("Archive", "", "Archive not copied", GraphHttp.Truncate(ex.Message, 200));
+            }
+        }
+        if (_opt.IncludeRules && !stopped)
+        {
+            try { mismatches += await new RulesCopier(http, src, tgt, _log, Issue).CopyAsync(_opt.MergeWellKnown ? "" : _opt.TargetContainer, ct); }
+            catch (OperationCanceledException) when (ct.IsCancellationRequested) { stopped = true; }
+            catch (Exception ex)
+            {
+                mismatches++; _log.Error($"Mail rules were not copied: {ex.GetType().Name}: {ex.Message}", ex);
+                Issue("Rules", "", "Rules not copied", GraphHttp.Truncate(ex.Message, 200));
+            }
+        }
         if (resolver.ById + resolver.ByName > 0) _log.Info($"Source mail-API folders located: {resolver.ById} by the same id as the import/export API, {resolver.ByName} by name.");
         _log.Info($"\nDone in {(DateTime.Now - started).TotalMinutes:0.0} min. Imported {imported}, failed {failed}. Throttle responses: {http.Throttles}, network retries: {http.NetworkRetries}. The source mailbox was only read.");
 
@@ -500,8 +562,8 @@ public sealed class TreeCopier
             folderStats.TryGetValue(f.Id, out var st);
             var status = folderStats.ContainsKey(f.Id) ? st.Status : skippedIds.Contains(f.Id) ? "Left out" : "Not copied";
             return new FolderResult(f.Path, f.Name, f.WellKnown, f.ItemCount, st.Copied, st.AlreadyDone, st.Failed, targetCounts.TryGetValue(f.Id, out var tc) ? tc : null, status);
-        }).ToList();
-        return new TreeOutcome(folders.Count, skipped.Count, total, already, imported, failed, mismatches, verification, folders.Sum(f => f.Items.Sum(i => i.Size)), results, issues.ToList(), skipped, stopped);
+        }).Concat(archiveResults).ToList();
+        return new TreeOutcome(folders.Count + archiveResults.Count, skipped.Count, total, already, imported, failed, mismatches, verification, folders.Sum(f => f.Items.Sum(i => i.Size)) + extraBytes, results, issues.ToList(), skipped, stopped);
     }
 
     // ---- source mail-API folders (verification and dedupe) ----
@@ -564,7 +626,7 @@ public sealed class TreeCopier
         var pairs = new List<(string Key, string SrcId, string DstId)>(); var unpaired = 0;
 
         var pimFolders = folders.Where(x => map.TryGetValue(x.Id, out var m) && m.MailId == "").ToList();
-        if (pimFolders.Count > 0) _log.Info($"{pimFolders.Count} contacts/calendar folders ({pimFolders.Sum(x => x.ItemCount)} items) are counted and reconciled but not yet compared field by field.");
+        if (pimFolders.Count > 0) _log.Info($"{pimFolders.Count} contacts, calendar, task, note or journal folders ({pimFolders.Sum(x => x.ItemCount)} items) are counted and reconciled but not yet compared field by field.");
         foreach (var f in folders.Where(x => map.TryGetValue(x.Id, out var m) && m.MailId != ""))
         {
             http.Cancel.ThrowIfCancellationRequested();
@@ -640,26 +702,27 @@ public sealed class TreeCopier
                 var extraPim = _opt.IncludePim && _opt.ExtraPim && !defaultPim && PimKind(type) != "";   // an additional calendar or contact folder
                 if (extraPim && _opt.LeaveOutPimNames.Contains(Str(f, "displayName")))
                 { skipped.Add($"{path} ({PimKind(type)}): left out by your list of calendars and contact folders to leave out"); continue; }
-                if (!defaultPim && !extraPim && type != "" && NonMailTypeHints.Any(h => type.Contains(h, StringComparison.OrdinalIgnoreCase)))
+                var other = _opt.IncludeOther && OtherKind(type) != "";
+                if (!defaultPim && !extraPim && !other && type != "" && NonMailTypeHints.Any(h => type.Contains(h, StringComparison.OrdinalIgnoreCase)))
                 {
                     // Not copied yet (M3), but listed read-only so a scan shows what is there: item counts and types, never content.
                     ss.TreeFolders.Add(id);
                     string what;
                     try
                     {
-                        var other = await ImportExportApi.ListItemsAsync(http, s, id);
-                        what = $"{other.Count} items" + (other.Count == 0 ? "" : " (" + string.Join(", ", other.GroupBy(i => i.Type).Select(g => $"{g.Key} x{g.Count()}")) + ")");
-                        foreach (var k in other.Take(1)) pimKeys.Add(k.Keys);
+                        var listed = await ImportExportApi.ListItemsAsync(http, s, id);
+                        what = $"{listed.Count} items" + (listed.Count == 0 ? "" : " (" + string.Join(", ", listed.GroupBy(i => i.Type).Select(g => $"{g.Key} x{g.Count()}")) + ")");
+                        foreach (var k in listed.Take(1)) pimKeys.Add(k.Keys);
                     }
                     catch (Exception ex) { what = $"could not be listed ({ex.GetType().Name})"; }
-                    skipped.Add($"{path} ({(wk == "" ? "user" : wk)}): type '{type}' is not copied ({(type.Contains(".Birthday", StringComparison.OrdinalIgnoreCase) ? "Outlook generates it from contact birthdays" : "tasks, notes and journal cannot be created in the target"+(_opt.IncludePim ? "" : "; calendars and contacts need --include-pim")) }); {what}");
+                    skipped.Add($"{path} ({(wk == "" ? "user" : wk)}): type '{type}' is not copied ({(type.Contains(".Birthday", StringComparison.OrdinalIgnoreCase) ? "Outlook generates it from contact birthdays" : "tasks, notes and journal need --include-other; calendars and contacts need --include-pim") }); {what}");
                     continue;
                 }
 
                 ss.TreeFolders.Add(id);
                 var items = await ImportExportApi.ListItemsAsync(http, s, id);
                 if (defaultPim || extraPim) _log.Info($"folder {path} [{type}{(defaultPim ? ", default" : ", additional")}]: {items.Count} items");   // position, type and count only; never the name
-                if (!defaultPim && !extraPim) items = ApplyItemFilters(items, ref byDate, ref bySize);
+                if (!defaultPim && !extraPim && !other) items = ApplyItemFilters(items, ref byDate, ref bySize);
                 result.Add(new SrcFolder(id, parentId, Str(f, "displayName"), wk, path, items.Count, items, type));
 
                 var hasCount = f.TryGetProperty("childFolderCount", out var cc) && cc.ValueKind == JsonValueKind.Number;
@@ -701,6 +764,28 @@ public sealed class TreeCopier
         var (status, json, body) = await http.JsonAsync(t, HttpMethod.Get, $"{G}{t.Me}/mailFolders/{name}?$select=id,totalItemCount");
         if (status != 200) throw new InvalidOperationException($"Could not locate the target's {name} folder ({status}): {GraphHttp.Truncate(body, 200)}");
         return (Str(json, "id"), json.TryGetProperty("totalItemCount", out var c) && c.ValueKind == JsonValueKind.Number ? c.GetInt32() : 0);
+    }
+
+    /// <summary>"task", "note" or "journal" for the folder types IPF.Task, IPF.StickyNote and IPF.Journal; empty for anything else.</summary>
+    internal static string OtherKind(string type) =>
+        type.StartsWith("IPF.Task", StringComparison.OrdinalIgnoreCase) ? "task" : type.StartsWith("IPF.StickyNote", StringComparison.OrdinalIgnoreCase) ? "note"
+        : type.StartsWith("IPF.Journal", StringComparison.OrdinalIgnoreCase) ? "journal" : "";
+
+    /// <summary>The target folder for a tasks, notes or journal folder: the same system folder, else the same name under the same parent, else a new one of the same type.</summary>
+    private async Task<string> EnsureTypedFolderAsync(GraphHttp http, TenantSession t, string? parentAdminId, string name, string type, string wellKnown)
+    {
+        var root = $"{G}/admin/exchange/mailboxes/{t.MailboxId}/folders";
+        var url = parentAdminId == null ? root + "?$top=100" : $"{root}/{parentAdminId}/childFolders?$top=100";
+        var kids = await http.GetAllAsync(t, url);
+        var match = wellKnown == "" ? new List<JsonElement>() : kids.Where(k => string.Equals(Str(k, "wellKnownName"), wellKnown, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (match.Count != 1) match = kids.Where(k => string.Equals(Str(k, "displayName"), name, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (match.Count > 1) throw new InvalidOperationException("More than one target folder has this name; cannot tell which to use.");
+        if (match.Count == 1) return Str(match[0], "id");
+        var (status, json, body) = await http.JsonAsync(t, HttpMethod.Post, parentAdminId == null ? root : $"{root}/{parentAdminId}/childFolders", new { displayName = name, type });
+        if (status is not (200 or 201))
+            throw new InvalidOperationException($"HTTP {status}" + (status == 403 ? ": the target app needs the MailboxFolder.ReadWrite.All application permission, with admin consent." : $": {GraphHttp.Truncate(body, 200)}"));
+        _adminKids.Remove(parentAdminId ?? "");
+        return Str(json, "id");
     }
 
     /// <summary>"calendar" or "contact" for an import/export folder type such as IPF.Appointment or IPF.Contact; empty for anything else (mail, tasks, notes, journal).</summary>

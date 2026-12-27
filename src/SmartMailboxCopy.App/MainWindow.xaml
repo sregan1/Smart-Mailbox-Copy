@@ -378,7 +378,8 @@
                         <Button Content="{loc:Loc Boxes_TickAll}" Click="SelectShown_Click" Margin="0,0,8,0"/>
                         <Button Content="{loc:Loc Boxes_UntickAll}" Click="UnselectShown_Click" Margin="0,0,8,0"/>
                         <Button Content="{loc:Loc Boxes_TickHighlighted}" Click="TickHighlighted_Click" Margin="0,0,8,0"/>
-                        <Button Content="{loc:Loc Boxes_Refresh}" Click="RefreshSource_Click" Margin="0,0,16,0"/>
+                        <Button Content="{loc:Loc Boxes_Refresh}" Click="RefreshSource_Click" Margin="0,0,8,0"/>
+                        <Button Content="{loc:Loc Grp_Button}" Click="Groups_Click" Margin="0,0,16,0"/>
                         <TextBlock x:Name="SelectionText" VerticalAlignment="Center" FontWeight="SemiBold"/>
                     </StackPanel>
                 </Grid>
@@ -445,6 +446,17 @@
                                     <TextBlock Style="{StaticResource Note}" Margin="26,0,0,8" Text="{loc:Loc Opt_MergeNote}"/>
                                     <CheckBox x:Name="IncludePim" IsChecked="True" Margin="26,3,0,0" Click="Option_Changed" IsEnabled="False" Content="{loc:Loc Opt_IncludePim}"/>
                                     <TextBlock Style="{StaticResource Note}" Margin="52,0,0,0" Text="{loc:Loc Opt_IncludePimNote}"/>
+                                    <CheckBox x:Name="IncludeOther" Margin="26,8,0,0" Click="Option_Changed" IsEnabled="False" Content="{loc:Loc Opt_IncludeOther}"/>
+                                    <TextBlock Style="{StaticResource Note}" Margin="52,0,0,0" Text="{loc:Loc Opt_IncludeOtherNote}"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource StackCard}">
+                                <StackPanel>
+                                    <CheckBox x:Name="IncludeArchive" Click="Option_Changed" Content="{loc:Loc Opt_IncludeArchive}"/>
+                                    <TextBlock Style="{StaticResource Note}" Margin="26,0,0,8" Text="{loc:Loc Opt_IncludeArchiveNote}"/>
+                                    <CheckBox x:Name="IncludeRules" Click="Option_Changed" Content="{loc:Loc Opt_IncludeRules}"/>
+                                    <TextBlock Style="{StaticResource Note}" Margin="26,0,0,0" Text="{loc:Loc Opt_IncludeRulesNote}"/>
                                 </StackPanel>
                             </Border>
 
@@ -551,6 +563,7 @@
                             <Button x:Name="OpenResultsButton" Content="{loc:Loc Btn_OpenResults}" Click="OpenResults_Click" Margin="0,0,8,8"/>
                             <Button x:Name="OpenItemsButton" Content="{loc:Loc Btn_OpenItems}" Click="OpenItems_Click" Margin="0,0,8,8"/>
                             <Button x:Name="OpenLogButton" Content="{loc:Loc Btn_OpenLog}" Click="OpenLog_Click" Margin="0,0,8,8"/>
+                            <Button x:Name="PermissionsButton" Content="{loc:Loc Perm_Button}" Click="Permissions_Click" Margin="0,0,8,8"/>
                         </WrapPanel>
                         <TextBlock Style="{StaticResource Heading}" Text="{loc:Loc Res_ByMailbox}"/>
                         <DataGrid x:Name="ResultGrid" MaxHeight="380" IsReadOnly="True" SelectionChanged="ResultGrid_SelectionChanged" RowStyle="{StaticResource ProblemRow}" AutomationProperties.Name="{loc:Loc Res_AutoGrid}">

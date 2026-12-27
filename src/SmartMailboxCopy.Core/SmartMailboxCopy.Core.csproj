@@ -13,4 +13,14 @@
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="8.0.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\tools\Copy-MailboxPermissions.ps1" LogicalName="Copy-MailboxPermissions.ps1" />
+    <EmbeddedResource Include="..\..\tools\Invoke-PermissionCopy.ps1" LogicalName="Invoke-PermissionCopy.ps1" />
+    <EmbeddedResource Include="..\..\tools\Get-GroupIds.ps1" LogicalName="Get-GroupIds.ps1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SmartMailboxCopy.Tests" />
+  </ItemGroup>
+
 </Project>

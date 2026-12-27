@@ -115,7 +115,7 @@ public sealed class BatchCopier
         if (o.Stopped) return new MailboxProgress(n, row, MailboxState.Skipped, o, "Stopped. Run again to resume; finished items are remembered.");
         var bad = o.Failed > 0 || o.CountMismatches > 0 || (o.Verification?.Different ?? 0) > 0 || (o.Verification?.Unpaired ?? 0) > 0;
         return new MailboxProgress(n, row, bad ? MailboxState.Problems : MailboxState.Done, o,
-            bad ? $"{o.Imported} imported, {o.Failed} failed, {o.CountMismatches} folders with different counts" + (o.Verification is { } v ? $", {v.Different} messages differ, {v.Unpaired} not compared" : "")
+            bad ? $"{o.Imported} imported, {o.Failed} failed, {o.CountMismatches} folders or settings needing a look" + (o.Verification is { } v ? $", {v.Different} messages differ, {v.Unpaired} not compared" : "")
                 : $"{o.Imported} imported, {o.AlreadyDone} already done" + (o.Verification is { } vv ? $", {vv.Identical} of {vv.Paired} identical" : ""));
     }
 

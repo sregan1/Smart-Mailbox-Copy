@@ -402,4 +402,26 @@
   <data name="Col_InTarget" xml:space="preserve"><value>У місці призначення</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Показати всі рядки</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Зіставлено автоматично й приховано: {0}. Установіть прапорець «Показати всі рядки», щоб побачити їх.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Також копіювати завдання, нотатки та щоденник</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Потрібен дозвіл MailboxFolder.ReadWrite.All для цільової програми.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Також копіювати архівну поштову скриньку</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Архів має бути в обох скриньках. Використовується попередня версія API Microsoft; елементи підраховуються, але не порівнюються.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Також копіювати правила папки «Вхідні»</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Кожне правило створюється вимкненим, щоб ви могли його перевірити. Потрібні дозволи MailboxSettings.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>Також копіюється: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Дозволи поштових скриньок…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>Копіює повний доступ, «Надіслати як», «Надіслати від імені» та дозволи на календар і папку «Вхідні» між зіставленими скриньками. До кожного клієнта ви входите як адміністратор Exchange. Спочатку показано, що буде надано; нічого не змінюється, доки ви не виберете «Надати».</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>Адміністратор джерела (необов’язково)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>Адміністратор призначення (необов’язково)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>Перевірити дозволи</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>Надати</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>Потрібен модуль Exchange Online PowerShell. Виконайте в PowerShell: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>Поштові скриньки груп…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Копіює поштову скриньку однієї групи Microsoft 365 в іншу. Спочатку створіть цільову групу. Елементи лише додаються; нічого не змінюється й не видаляється. Щоб знайти групи, увійдіть у кожен клієнт як адміністратор Exchange. Експериментальна функція: Microsoft не документує копіювання скриньок груп. Файли та чати Teams не входять.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>Вихідна група (адреса ел. пошти)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>Цільова група (адреса ел. пошти)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>Знайти групи</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>Копіювати групу</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>Обидві групи знайдено. Натисніть «Копіювати групу», щоб додати елементи вихідної групи до цільової.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>Імпортовано: {0}. Невдало: {1}. Папок з іншою кількістю: {2}.</value></data>
 </root>

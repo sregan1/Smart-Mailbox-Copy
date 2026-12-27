@@ -402,4 +402,26 @@
   <data name="Col_InTarget" xml:space="preserve"><value>В целевом</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Показать все строки</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Сопоставлено автоматически и скрыто: {0}. Установите флажок «Показать все строки», чтобы увидеть их.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Также копировать задачи, заметки и дневник</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Требуется разрешение MailboxFolder.ReadWrite.All для целевого приложения.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Также копировать архивный почтовый ящик</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Архив должен быть у обоих ящиков. Используется предварительная версия API Microsoft; элементы подсчитываются, но не сравниваются.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Также копировать правила для папки «Входящие»</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Каждое правило создаётся отключённым, чтобы вы могли его проверить. Требуются разрешения MailboxSettings.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>Также копируется: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Разрешения почтовых ящиков…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>Копирует полный доступ, «Отправить как», «Отправить от имени» и разрешения на календарь и папку «Входящие» между сопоставленными ящиками. В каждый клиент вы входите как администратор Exchange. Сначала показывается, что будет выдано; ничего не меняется, пока вы не выберете «Выдать».</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>Администратор источника (необязательно)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>Администратор назначения (необязательно)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>Проверить разрешения</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>Выдать</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>Требуется модуль Exchange Online PowerShell. Выполните в PowerShell: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>Почтовые ящики групп…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Копирует почтовый ящик одной группы Microsoft 365 в другой. Сначала создайте целевую группу. Элементы только добавляются; ничего не изменяется и не удаляется. Чтобы найти группы, войдите в каждый клиент как администратор Exchange. Экспериментальная функция: Microsoft не документирует копирование ящиков групп. Файлы и чаты Teams не входят.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>Исходная группа (адрес эл. почты)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>Целевая группа (адрес эл. почты)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>Найти группы</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>Копировать группу</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>Обе группы найдены. Нажмите «Копировать группу», чтобы добавить элементы исходной группы в целевую.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>Импортировано: {0}. Ошибок: {1}. Папок с другим количеством: {2}.</value></data>
 </root>

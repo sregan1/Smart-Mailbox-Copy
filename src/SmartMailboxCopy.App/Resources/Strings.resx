@@ -402,4 +402,26 @@ This only forgets it here. The app registration in Microsoft Entra is not touche
   <data name="Run_ExcelFailed" xml:space="preserve"><value>The Excel report could not be written: {0}</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Show all rows</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Matched automatically and hidden: {0}. Tick Show all rows to see them.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Also copy tasks, notes and journal</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Needs the MailboxFolder.ReadWrite.All permission on the target app.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Also copy the in-place archive mailbox</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Both mailboxes need an archive. Uses a Microsoft preview API; items are counted, not compared.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Also copy Inbox rules</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Every rule is created switched off, so you can review it. Needs the MailboxSettings permissions.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>Also copied: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Mailbox permissions…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>Copies Full Access, Send As, Send on Behalf, and Calendar and Inbox permissions between the matched mailboxes. You sign in to each tenant as an Exchange administrator. First you see what would be granted; nothing changes until you choose Grant.</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>Source administrator (optional)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>Target administrator (optional)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>Check permissions</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>Grant these</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>The Exchange Online PowerShell module is needed. In PowerShell run: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>Group mailboxes…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Copies one Microsoft 365 group mailbox into another. Create the target group first. Items are added; nothing is changed or removed. You sign in to each tenant as an Exchange administrator to find the groups. This is experimental: Microsoft does not document group mailboxes for copying. Files and Teams chats are not included.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>Source group (email address)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>Target group (email address)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>Find groups</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>Copy group</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>Both groups were found. Choose Copy group to add the source group’s items to the target group.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>Imported: {0}. Failed: {1}. Folders with a different count: {2}.</value></data>
 </root>

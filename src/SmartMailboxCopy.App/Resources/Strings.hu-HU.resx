@@ -402,4 +402,26 @@ Ezzel csak itt felejti el. A Microsoft Entrában lévő alkalmazásregisztráci�
   <data name="Col_InTarget" xml:space="preserve"><value>A célban</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Az összes sor megjelenítése</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Automatikusan párosítva és elrejtve: {0}. A megtekintésükhöz jelölje be az „Az összes sor megjelenítése” négyzetet.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>A feladatok, jegyzetek és a napló másolása is</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>A célalkalmazáson MailboxFolder.ReadWrite.All engedély szükséges.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>A helyi archív postaláda másolása is</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Mindkét postaládának rendelkeznie kell archívummal. A Microsoft előzetes verziójú API-ját használja; az elemeket megszámolja, nem hasonlítja össze.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>A Beérkezett üzenetek szabályainak másolása is</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Minden szabály kikapcsolva jön létre, hogy ellenőrizhesse. MailboxSettings engedélyek szükségesek.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>Ezek is másolódnak: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Postaláda-engedélyek…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>Átmásolja a Teljes hozzáférés, a Küldés másként, a Küldés a nevében, valamint a Naptár és a Beérkezett üzenetek engedélyeit a párosított postaládák között. Mindkét bérlőbe Exchange-rendszergazdaként jelentkezik be. Először látja, mit kapnának; semmi sem változik, amíg a Megadás lehetőséget nem választja.</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>Forrás rendszergazdája (nem kötelező)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>Cél rendszergazdája (nem kötelező)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>Engedélyek ellenőrzése</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>Megadás</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>Az Exchange Online PowerShell modul szükséges. A PowerShellben futtassa: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>Csoportpostaládák…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Egy Microsoft 365-csoport postaládáját másolja egy másikba. Először hozza létre a célcsoportot. Az elemek hozzáadódnak; semmi nem módosul és nem törlődik. A csoportok megkereséséhez mindkét bérlőbe Exchange-rendszergazdaként jelentkezik be. Kísérleti funkció: a Microsoft nem dokumentálja a csoportpostaládák másolását. A fájlok és a Teams-csevegések nem részei.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>Forráscsoport (e-mail-cím)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>Célcsoport (e-mail-cím)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>Csoportok keresése</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>Csoport másolása</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>Mindkét csoport megvan. A Csoport másolása gombbal a forráscsoport elemei a célcsoportba kerülnek.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>Importálva: {0}. Sikertelen: {1}. Eltérő darabszámú mappák: {2}.</value></data>
 </root>

@@ -402,4 +402,26 @@
   <data name="Col_InTarget" xml:space="preserve"><value>Στον προορισμό</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Εμφάνιση όλων των γραμμών</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Αντιστοιχίστηκαν αυτόματα και είναι κρυφά: {0}. Επιλέξτε «Εμφάνιση όλων των γραμμών» για να τα δείτε.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Αντιγραφή και εργασιών, σημειώσεων και ημερολογίου καταγραφής</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Απαιτεί το δικαίωμα MailboxFolder.ReadWrite.All στην εφαρμογή προορισμού.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Αντιγραφή και του γραμματοκιβωτίου αρχειοθέτησης</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Και τα δύο γραμματοκιβώτια χρειάζονται αρχείο. Χρησιμοποιεί API προεπισκόπησης της Microsoft· τα στοιχεία καταμετρώνται, δεν συγκρίνονται.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Αντιγραφή και των κανόνων εισερχομένων</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Κάθε κανόνας δημιουργείται απενεργοποιημένος, για να τον ελέγξετε. Απαιτεί τα δικαιώματα MailboxSettings.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>Αντιγράφονται επίσης: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Δικαιώματα γραμματοκιβωτίου…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>Αντιγράφει την πλήρη πρόσβαση, την αποστολή ως, την αποστολή εκ μέρους και τα δικαιώματα ημερολογίου και εισερχομένων μεταξύ των αντιστοιχισμένων γραμματοκιβωτίων. Συνδέεστε σε κάθε μισθωτή ως διαχειριστής Exchange. Πρώτα βλέπετε τι θα εκχωρηθεί· τίποτα δεν αλλάζει μέχρι να επιλέξετε Εκχώρηση.</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>Διαχειριστής προέλευσης (προαιρετικό)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>Διαχειριστής προορισμού (προαιρετικό)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>Έλεγχος δικαιωμάτων</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>Εκχώρηση αυτών</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>Απαιτείται η λειτουργική μονάδα Exchange Online PowerShell. Στο PowerShell εκτελέστε: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>Γραμματοκιβώτια ομάδων…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Αντιγράφει το γραμματοκιβώτιο μιας ομάδας Microsoft 365 σε άλλο. Δημιουργήστε πρώτα την ομάδα προορισμού. Τα στοιχεία προστίθενται· τίποτα δεν αλλάζει ούτε καταργείται. Συνδέεστε σε κάθε μισθωτή ως διαχειριστής Exchange για να βρεθούν οι ομάδες. Πειραματική λειτουργία: η Microsoft δεν τεκμηριώνει την αντιγραφή γραμματοκιβωτίων ομάδων. Δεν περιλαμβάνονται αρχεία και συνομιλίες Teams.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>Ομάδα προέλευσης (διεύθυνση email)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>Ομάδα προορισμού (διεύθυνση email)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>Εύρεση ομάδων</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>Αντιγραφή ομάδας</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>Βρέθηκαν και οι δύο ομάδες. Επιλέξτε Αντιγραφή ομάδας για να προστεθούν τα στοιχεία της ομάδας προέλευσης στην ομάδα προορισμού.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>Εισήχθησαν: {0}. Απέτυχαν: {1}. Φάκελοι με διαφορετικό πλήθος: {2}.</value></data>
 </root>

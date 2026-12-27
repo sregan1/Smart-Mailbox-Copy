@@ -19,7 +19,7 @@ const string Png = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk
 const string Usage = """
     Smart Mailbox Copy seeding harness (writes synthetic mail into a TEST mailbox).
 
-      SmartMailboxCopySeed seed    --confirm-test-mailbox <upn> [--size small|volume] [--count <bulk messages>] [--wellknown] [--pim] [--pim-extra] [--mailbox <shared upn>] [--config <path>]
+      SmartMailboxCopySeed seed    --confirm-test-mailbox <upn> [--size small|volume] [--count <bulk messages>] [--wellknown] [--pim] [--pim-extra] [--other] [--rules] [--mailbox <shared upn>] [--config <path>]
       SmartMailboxCopySeed cleanup --confirm-test-mailbox <upn> [--only <seed folder> | --keep <seed folder;seed folder>] [--mailbox <shared upn>] [--config <path>]
 
     seed     creates a ZZ-Seed-<timestamp> folder holding a nested tree (4 levels, special characters, a long name, the same
@@ -32,6 +32,9 @@ const string Usage = """
                     the Contacts.ReadWrite and Calendars.ReadWrite permissions on the seed app. Events have no outside attendees.
              --pim-extra: also creates an additional calendar (3 events, one a weekly series) and an additional contact folder (3 contacts)
                           with a nested contact subfolder (2 contacts), named ZZ-Seed-... (tests copying additional calendars and contact folders).
+             --other: also creates a task list with 3 tasks, and 1 task in the default list (tests copying tasks). Delegated Tasks.ReadWrite.
+                      Notes and journal entries cannot be created through Graph: add one of each by hand in Outlook to test them.
+             --rules: also creates 2 harmless Inbox rules (tests copying rules). Delegated MailboxSettings.ReadWrite.
              --mailbox <upn>: seed a SHARED test mailbox instead of the seed account's own. The seed account signs in and must have Full Access to
                           it; the seed app needs the delegated Mail.ReadWrite.Shared permission. Pass the shared address to --confirm-test-mailbox.
     cleanup  deletes every ZZ-Seed- top-level folder (and ZZ-Seed- folder under Inbox), and the well-known messages, contacts and
@@ -81,6 +84,10 @@ var pimMode = Flag("--pim") || pimExtra || (args[0] == "cleanup" && Directory.Ex
 var scopes = pimMode
     ? new[] { "https://graph.microsoft.com/Mail.ReadWrite", "https://graph.microsoft.com/Contacts.ReadWrite", "https://graph.microsoft.com/Calendars.ReadWrite" }
     : new[] { "https://graph.microsoft.com/Mail.ReadWrite" };
+var otherMode = Flag("--other"); var rulesMode = Flag("--rules");
+var recorded = Directory.Exists(seedsDirEarly) ? Directory.GetFiles(seedsDirEarly, "other-*.ids").SelectMany(File.ReadAllLines).ToList() : new List<string>();
+if (otherMode || (args[0] == "cleanup" && recorded.Any(l => l.StartsWith("task")))) scopes = scopes.Append("https://graph.microsoft.com/Tasks.ReadWrite").ToArray();
+if (rulesMode || (args[0] == "cleanup" && recorded.Any(l => l.StartsWith("rule")))) scopes = scopes.Append("https://graph.microsoft.com/MailboxSettings.ReadWrite").ToArray();
 if (mailbox != null) scopes = scopes.Append("https://graph.microsoft.com/Mail.ReadWrite.Shared").ToArray();
 IAccount? account = null;
 // Remember the seed sign-in between runs only when its tenant ID is on the config's rememberSignInTenants list (see SignInCache).
@@ -123,18 +130,21 @@ var ownedFolders = new ConcurrentDictionary<string, byte>(); var ownedMessages =
 var uploadUrls = new ConcurrentDictionary<string, byte>();
 var cleanupMode = args[0] == "cleanup"; var wellknownMode = Flag("--wellknown");
 var throttles = 0;
+var defaultList = "none";
 bool Owned(string url) => ownedFolders.Keys.Any(url.Contains) || ownedMessages.Keys.Any(url.Contains);
 bool Allowed(HttpMethod m, string url, bool auth)
 {
     if (!auth) return m == HttpMethod.Put && uploadUrls.ContainsKey(url);           // pre-authenticated upload URLs handed back by Graph
     if (m == HttpMethod.Get)
-        return url.StartsWith($"{Graph}/me?$select=") || (cleanupMode && (url.StartsWith($"{Graph}{Me}/mailFolders?") || url.StartsWith($"{Graph}{Me}/mailFolders/inbox/childFolders?"))) || Owned(url);
+        return url.StartsWith($"{Graph}/me?$select=") || (otherMode && url == $"{Graph}{Me}/todo/lists") || (cleanupMode && (url.StartsWith($"{Graph}{Me}/mailFolders?") || url.StartsWith($"{Graph}{Me}/mailFolders/inbox/childFolders?"))) || Owned(url);
     if (m == HttpMethod.Post)
     {
         if (url == $"{Graph}{Me}/mailFolders") return true;                           // the container (name checked at the call site)
         if (wellknownMode && WellKnown.Any(w => url == $"{Graph}{Me}/mailFolders/{w}/messages")) return true;
         if (wellknownMode && url == $"{Graph}{Me}/mailFolders/inbox/childFolders") return true;   // one ZZ-Seed- subfolder under the real Inbox
         if (pimMode && !cleanupMode && (url == $"{Graph}{Me}/contacts" || url == $"{Graph}{Me}/events" || url == $"{Graph}{Me}/calendars" || url == $"{Graph}{Me}/contactFolders")) return true;   // synthetic contacts and events only
+        if (otherMode && !cleanupMode && (url == $"{Graph}{Me}/todo/lists" || url == $"{Graph}{Me}/todo/lists/{defaultList}/tasks")) return true;
+        if (rulesMode && !cleanupMode && url == $"{Graph}{Me}/mailFolders/inbox/messageRules") return true;
         return Owned(url);                                                           // childFolders / messages / attachments in folders or messages we own
     }
     return m == HttpMethod.Delete && cleanupMode && Owned(url);
@@ -181,6 +191,18 @@ async Task<int> Cleanup()
     var only = Opt("--only");
     var keep = (Opt("--keep") ?? "").Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToHashSet(StringComparer.Ordinal);
     var deleted = 0;
+    foreach (var f in only != null ? Array.Empty<string>() : Directory.GetFiles(seedsDir, "other-*.ids"))
+    {
+        foreach (var line in File.ReadAllLines(f).Where(l => l.Contains('|')))
+        {
+            var p = line.Split('|');
+            var path = p[0] switch { "tasklist" => $"todo/lists/{p[1]}", "task" => $"todo/lists/{p[1]}/tasks/{p[2]}", _ => $"mailFolders/inbox/messageRules/{p[1]}" };
+            ownedMessages[p[^1]] = 1;
+            var (st, _, _) = await G(HttpMethod.Delete, $"{Graph}{Me}/{path}");
+            if (st is not (204 or 404)) Say($"  could not delete a seeded {p[0]} ({st})");
+        }
+        File.Delete(f);
+    }
     foreach (var f in only != null ? Array.Empty<string>() : Directory.GetFiles(seedsDir, "wellknown-*.ids"))
     {
         foreach (var id in File.ReadAllLines(f).Where(l => l.Length > 0))
@@ -441,6 +463,36 @@ async Task<int> Seed()
             Say("Additional calendar (3 events, one a weekly series) and contact folder (3 contacts, plus a nested folder with 2) seeded.");
         }
         Say("Contacts and calendar seeded: 5 contacts in the default Contacts folder, 5 events (one a 4-occurrence weekly series) in the default Calendar (recorded for cleanup).");
+    }
+
+    // ---- tasks and Inbox rules ----
+    void RecordOther(string line) { lock (seedsDir) File.AppendAllText(Path.Combine(seedsDir, $"other-{stamp}.ids"), line + Environment.NewLine); }
+    async Task<string> Make(string url, object body, string what)
+    {
+        var (st, j, b) = await G(HttpMethod.Post, url, body);
+        if (st != 201) throw new InvalidOperationException($"{what} failed: {st} {Trunc(b)}");
+        return Str(j, "id");
+    }
+    if (otherMode)
+    {
+        var (ls, lj, lb) = await G(HttpMethod.Get, $"{Graph}{Me}/todo/lists");
+        if (ls != 200) throw new InvalidOperationException($"Task lists could not be read: {ls} {Trunc(lb)}");
+        defaultList = lj.GetProperty("value").EnumerateArray().Where(x => Str(x, "wellknownListName") == "defaultList").Select(x => Str(x, "id")).First();
+        var own = await Make($"{Graph}{Me}/todo/lists", new { displayName = $"{Prefix}Tasks-{stamp}" }, "Task list"); ownedFolders[own] = 1; RecordOther($"tasklist|{own}");
+        for (var i = 1; i <= 3; i++) await Make($"{Graph}{Me}/todo/lists/{own}/tasks", new { title = $"Seed task {i} {stamp}" }, "Task");
+        var extra = await Make($"{Graph}{Me}/todo/lists/{defaultList}/tasks", new { title = $"Seed default task {stamp}" }, "Task");
+        ownedMessages[extra] = 1; RecordOther($"task|{defaultList}|{extra}");
+        Say("Tasks seeded: a task list with 3 tasks, and 1 task in the default list.");
+    }
+    if (rulesMode)
+    {
+        for (var i = 1; i <= 2; i++)
+        {
+            var id = await Make($"{Graph}{Me}/mailFolders/inbox/messageRules", new { displayName = $"{Prefix}Rule-{i}-{stamp}", sequence = i, isEnabled = true,
+                conditions = new { subjectContains = new[] { "zz-seed-never-matches" } }, actions = new { markAsRead = true } }, "Rule");
+            ownedMessages[id] = 1; RecordOther($"rule|{id}");
+        }
+        Say("Inbox rules seeded: 2 (they match nothing real).");
     }
 
     Say($"\nDone. {created} messages created, {failures} bulk failures, {throttles} throttle responses.");

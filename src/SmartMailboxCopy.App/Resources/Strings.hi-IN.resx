@@ -402,4 +402,26 @@
   <data name="Col_InTarget" xml:space="preserve"><value>लक्ष्य में</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>सभी पंक्तियाँ दिखाएँ</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>अपने आप मिलान हुए और छिपे हुए: {0}। उन्हें देखने के लिए “सभी पंक्तियाँ दिखाएँ” चुनें।</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>कार्य, नोट्स और जर्नल भी कॉपी करें</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>लक्ष्य ऐप पर MailboxFolder.ReadWrite.All अनुमति आवश्यक है।</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>इन-प्लेस आर्काइव मेलबॉक्स भी कॉपी करें</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>दोनों मेलबॉक्स में आर्काइव होना चाहिए। Microsoft के प्रीव्यू API का उपयोग होता है; आइटम गिने जाते हैं, तुलना नहीं होती।</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>इनबॉक्स नियम भी कॉपी करें</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>हर नियम बंद स्थिति में बनाया जाता है ताकि आप उसकी समीक्षा कर सकें। MailboxSettings अनुमतियाँ आवश्यक हैं।</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>यह भी कॉपी होगा: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>मेलबॉक्स अनुमतियाँ…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>मिलान किए गए मेलबॉक्स के बीच पूर्ण पहुँच, इस रूप में भेजें, की ओर से भेजें तथा कैलेंडर और इनबॉक्स अनुमतियाँ कॉपी करता है। आप हर टेनेंट में Exchange व्यवस्थापक के रूप में साइन इन करते हैं। पहले दिखाया जाता है कि क्या दिया जाएगा; जब तक आप अनुमति देना नहीं चुनते, कुछ नहीं बदलता।</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>स्रोत व्यवस्थापक (वैकल्पिक)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>लक्ष्य व्यवस्थापक (वैकल्पिक)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>अनुमतियाँ जाँचें</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>ये अनुमतियाँ दें</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>Exchange Online PowerShell मॉड्यूल आवश्यक है। PowerShell में चलाएँ: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>समूह मेलबॉक्स…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>एक Microsoft 365 समूह के मेलबॉक्स को दूसरे में कॉपी करता है। पहले लक्ष्य समूह बनाएँ। आइटम जोड़े जाते हैं; कुछ भी बदला या हटाया नहीं जाता। समूह खोजने के लिए आप हर टेनेंट में Exchange व्यवस्थापक के रूप में साइन इन करते हैं। यह प्रायोगिक है: Microsoft ने समूह मेलबॉक्स की कॉपी का दस्तावेज़ नहीं दिया है। फ़ाइलें और Teams चैट शामिल नहीं हैं।</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>स्रोत समूह (ईमेल पता)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>लक्ष्य समूह (ईमेल पता)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>समूह खोजें</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>समूह कॉपी करें</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>दोनों समूह मिल गए। स्रोत समूह के आइटम लक्ष्य समूह में जोड़ने के लिए समूह कॉपी करें चुनें।</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>आयात हुए: {0}। विफल: {1}। अलग गिनती वाले फ़ोल्डर: {2}।</value></data>
 </root>

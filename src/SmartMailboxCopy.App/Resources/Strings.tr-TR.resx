@@ -402,4 +402,26 @@ Bu yalnızca burada unutulmasını sağlar. Microsoft Entra'daki uygulama kaydı
   <data name="Col_InTarget" xml:space="preserve"><value>Hedefte</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Tüm satırları göster</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Otomatik eşleşti ve gizlendi: {0}. Görmek için Tüm satırları göster kutusunu işaretleyin.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Görevleri, notları ve günlüğü de kopyala</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Hedef uygulamada MailboxFolder.ReadWrite.All izni gerekir.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Yerinde arşiv posta kutusunu da kopyala</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Her iki posta kutusunda da arşiv olmalıdır. Microsoft’un önizleme API’sini kullanır; öğeler sayılır, karşılaştırılmaz.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Gelen Kutusu kurallarını da kopyala</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Her kural, gözden geçirebilmeniz için kapalı olarak oluşturulur. MailboxSettings izinleri gerekir.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>Ayrıca kopyalanan: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Posta kutusu izinleri…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>Eşleştirilen posta kutuları arasında Tam Erişim, Farklı Gönder, Adına Gönder ile Takvim ve Gelen Kutusu izinlerini kopyalar. Her kiracıda Exchange yöneticisi olarak oturum açarsınız. Önce neyin verileceğini görürsünüz; siz İzin Ver’i seçene kadar hiçbir şey değişmez.</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>Kaynak yöneticisi (isteğe bağlı)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>Hedef yöneticisi (isteğe bağlı)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>İzinleri denetle</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>Bunları ver</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>Exchange Online PowerShell modülü gereklidir. PowerShell’de çalıştırın: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>Grup posta kutuları…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Bir Microsoft 365 grubunun posta kutusunu başka birine kopyalar. Önce hedef grubu oluşturun. Öğeler eklenir; hiçbir şey değiştirilmez veya kaldırılmaz. Grupları bulmak için her kiracıda Exchange yöneticisi olarak oturum açarsınız. Deneyseldir: Microsoft grup posta kutularının kopyalanmasını belgelemez. Dosyalar ve Teams sohbetleri dahil değildir.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>Kaynak grup (e-posta adresi)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>Hedef grup (e-posta adresi)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>Grupları bul</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>Grubu kopyala</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>İki grup da bulundu. Kaynak grubun öğelerini hedef gruba eklemek için Grubu kopyala’yı seçin.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>İçeri aktarılan: {0}. Başarısız: {1}. Sayısı farklı klasörler: {2}.</value></data>
 </root>

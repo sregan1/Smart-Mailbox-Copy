@@ -9,11 +9,19 @@ public sealed class GraphHttp
 {
     public const string Graph = "https://graph.microsoft.com/v1.0";
 
-    private readonly HttpClient _http = new() { Timeout = TimeSpan.FromMinutes(10) };
+    private readonly HttpClient _http;
     private readonly RunLog _log;
     private int _throttles, _networkRetries;
 
-    public GraphHttp(RunLog log) => _log = log;
+    public GraphHttp(RunLog log) : this(log, null) { }
+
+    /// <summary>A handler is only passed by the offline tests.</summary>
+    internal GraphHttp(RunLog log, HttpMessageHandler? handler)
+    {
+        _log = log;
+        _http = handler == null ? new HttpClient() : new HttpClient(handler, disposeHandler: false);
+        _http.Timeout = TimeSpan.FromMinutes(10);
+    }
 
     public int Throttles => _throttles;
     /// <summary>Requests repeated after a dropped connection, timeout or 5xx (not throttling).</summary>

@@ -402,4 +402,26 @@
   <data name="Col_InTarget" xml:space="preserve"><value>ביעד</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>הצג את כל השורות</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>הותאמו אוטומטית ומוסתרות: {0}. סמנו ״הצג את כל השורות״ כדי לראות אותן.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>העתק גם משימות, פתקים ויומן</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>נדרשת ההרשאה MailboxFolder.ReadWrite.All באפליקציית היעד.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>העתק גם את תיבת הדואר לארכיון</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>לשתי תיבות הדואר צריך להיות ארכיון. נעשה שימוש ב-API בתצוגה מקדימה של Microsoft; הפריטים נספרים ואינם מושווים.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>העתק גם את כללי תיבת הדואר הנכנס</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>כל כלל נוצר במצב כבוי כדי שתוכל לבדוק אותו. נדרשות הרשאות MailboxSettings.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>מועתקים גם: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>הרשאות תיבת דואר…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>מעתיק הרשאות גישה מלאה, שליחה בשם, שליחה מטעם והרשאות לוח שנה ותיבת דואר נכנס בין תיבות הדואר המותאמות. מתחברים לכל דייר כמנהל Exchange. תחילה מוצג מה יוענק; שום דבר לא משתנה עד שבוחרים להעניק.</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>מנהל המקור (אופציונלי)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>מנהל היעד (אופציונלי)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>בדוק הרשאות</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>הענק</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>נדרש מודול Exchange Online PowerShell. הפעל ב-PowerShell: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>תיבות דואר של קבוצות…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>מעתיק תיבת דואר של קבוצת Microsoft 365 לאחרת. צור תחילה את קבוצת היעד. פריטים מתווספים; שום דבר לא משתנה ולא מוסר. כדי לאתר את הקבוצות נכנסים לכל דייר כמנהל Exchange. תכונה ניסיונית: Microsoft אינה מתעדת העתקה של תיבות דואר של קבוצות. קבצים וצ׳אטים של Teams אינם כלולים.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>קבוצת מקור (כתובת דואר אלקטרוני)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>קבוצת יעד (כתובת דואר אלקטרוני)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>איתור קבוצות</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>העתקת קבוצה</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>שתי הקבוצות נמצאו. בחר העתקת קבוצה כדי להוסיף את פריטי קבוצת המקור לקבוצת היעד.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>יובאו: {0}. נכשלו: {1}. תיקיות עם מספר שונה: {2}.</value></data>
 </root>

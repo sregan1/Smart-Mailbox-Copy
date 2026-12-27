@@ -4,6 +4,23 @@ All notable changes to Smart Mailbox Copy are documented here.
 
 ---
 
+## 1.4.0 — 2026-12-27
+
+### Added
+
+- **Tasks, notes and journal folders** (merge mode), the **in-place archive** (Microsoft preview API) and **Inbox rules** (created switched off): options in the app, and `--include-other`, `--include-archive`, `--include-rules` on the command line.
+- **Group mailboxes (experimental):** **Group mailboxes…** on Choose mailboxes, or `copy-group` on the command line, copies one Microsoft 365 group mailbox into another.  Microsoft does not document group mailboxes for this API.
+- **Mailbox permissions** on the Results screen: shows what would be granted, then grants it, through Exchange Online PowerShell (also `tools/Copy-MailboxPermissions.ps1`).
+- The new screens are translated into all 29 other display languages (machine-assisted, not reviewed by native speakers).
+- For developers: offline tests (`tests/`), live suite scenario S8, and `tools/Probe-GroupMailbox.ps1`.
+
+### Known limits
+
+- Tasks, notes, journal, archive, rules, mailbox permissions and the group window have been tested offline only, **not yet against a live tenant**.  `copy-group` has run live once, with one simple message.  Try each on test mailboxes first.
+- Public folders are not supported.
+
+---
+
 ## 1.3.0 — 2026-12-23
 
 ### Fixed

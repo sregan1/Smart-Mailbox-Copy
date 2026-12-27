@@ -402,4 +402,26 @@
   <data name="Col_InTarget" xml:space="preserve"><value>目标中</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>显示所有行</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>已自动匹配并隐藏:{0}。勾选“显示所有行”即可查看。</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>同时复制任务、便笺和日记</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>目标应用需要 MailboxFolder.ReadWrite.All 权限。</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>同时复制就地存档邮箱</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>两个邮箱都需要有存档。使用 Microsoft 预览版 API；项目只计数，不比较。</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>同时复制收件箱规则</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>所有规则创建后均为关闭状态，便于您检查。需要 MailboxSettings 权限。</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>另外复制：{0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>邮箱权限…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>在已匹配的邮箱之间复制完全访问、代理发送、代表发送以及日历和收件箱权限。您需以 Exchange 管理员身份登录每个租户。系统会先显示将授予的内容；在您选择授予之前不会做任何更改。</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>源管理员（可选）</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>目标管理员（可选）</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>检查权限</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>授予这些权限</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>需要 Exchange Online PowerShell 模块。请在 PowerShell 中运行：{0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>组邮箱…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>将一个 Microsoft 365 组的邮箱复制到另一个组。请先创建目标组。项目只会添加，不会更改或删除任何内容。为查找组，需以 Exchange 管理员身份登录每个租户。此为实验性功能：Microsoft 未提供复制组邮箱的文档。不包括文件和 Teams 聊天。</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>源组（电子邮件地址）</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>目标组（电子邮件地址）</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>查找组</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>复制组</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>已找到两个组。选择“复制组”将源组的项目添加到目标组。</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>已导入：{0}。失败：{1}。数量不同的文件夹：{2}。</value></data>
 </root>

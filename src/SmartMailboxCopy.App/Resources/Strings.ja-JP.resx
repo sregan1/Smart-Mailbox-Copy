@@ -402,4 +402,26 @@
   <data name="Col_InTarget" xml:space="preserve"><value>コピー先</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>すべての行を表示</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>自動で一致して非表示: {0}。表示するには「すべての行を表示」をオンにしてください。</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>タスク、メモ、履歴もコピーする</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>コピー先アプリに MailboxFolder.ReadWrite.All のアクセス許可が必要です。</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>インプレース アーカイブ メールボックスもコピーする</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>両方のメールボックスにアーカイブが必要です。Microsoft のプレビュー API を使用します。項目は件数の確認のみで、比較は行いません。</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>受信トレイのルールもコピーする</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>確認できるように、すべてのルールは無効の状態で作成されます。MailboxSettings のアクセス許可が必要です。</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>追加でコピー: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>メールボックスのアクセス許可…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>対応付けたメールボックス間で、フル アクセス、差出人として送信、代理人として送信、予定表と受信トレイのアクセス許可をコピーします。各テナントに Exchange 管理者としてサインインします。最初に付与される内容を表示し、「付与」を選ぶまで何も変更されません。</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>コピー元の管理者 (省略可)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>コピー先の管理者 (省略可)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>アクセス許可を確認</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>これらを付与</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>Exchange Online PowerShell モジュールが必要です。PowerShell で次を実行してください: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>グループ メールボックス…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Microsoft 365 グループのメールボックスを別のグループにコピーします。先にコピー先グループを作成してください。アイテムは追加されるだけで、変更や削除は行いません。グループを検索するため、各テナントに Exchange 管理者としてサインインします。試験的な機能です: Microsoft はグループ メールボックスのコピーを文書化していません。ファイルと Teams のチャットは含まれません。</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>コピー元グループ (メール アドレス)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>コピー先グループ (メール アドレス)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>グループを検索</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>グループをコピー</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>両方のグループが見つかりました。[グループをコピー] を選ぶと、コピー元のアイテムがコピー先に追加されます。</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>インポート: {0}。失敗: {1}。件数が異なるフォルダー: {2}。</value></data>
 </root>

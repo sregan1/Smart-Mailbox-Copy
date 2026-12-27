@@ -26,6 +26,9 @@ public sealed class MigrationFile
     public bool Merge { get; set; }
     public string ContainerName { get; set; } = "";
     public bool IncludePim { get; set; } = true;
+    public bool IncludeOther { get; set; }
+    public bool IncludeArchive { get; set; }
+    public bool IncludeRules { get; set; }
     public bool Dedupe { get; set; } = true;
     public bool Verify { get; set; } = true;
     public bool AllowNonEmpty { get; set; }

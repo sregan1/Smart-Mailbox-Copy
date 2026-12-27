@@ -402,4 +402,26 @@ Thao tác này chỉ quên nó tại đây. Đăng ký ứng dụng trong Micros
   <data name="Col_InTarget" xml:space="preserve"><value>Trong đích</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Hiện tất cả các hàng</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Đã khớp tự động và đang ẩn: {0}. Chọn Hiện tất cả các hàng để xem.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Sao chép cả tác vụ, ghi chú và nhật ký</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Cần quyền MailboxFolder.ReadWrite.All trên ứng dụng đích.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Sao chép cả hộp thư lưu trữ</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Cả hai hộp thư đều cần có kho lưu trữ. Dùng API bản xem trước của Microsoft; các mục được đếm, không được so sánh.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Sao chép cả quy tắc Hộp thư đến</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Mọi quy tắc được tạo ở trạng thái tắt để bạn xem lại. Cần các quyền MailboxSettings.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>Cũng được sao chép: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Quyền hộp thư…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>Sao chép quyền Toàn quyền truy cập, Gửi dưới dạng, Gửi thay mặt và quyền Lịch, Hộp thư đến giữa các hộp thư đã ghép. Bạn đăng nhập vào từng đối tượng thuê với tư cách quản trị viên Exchange. Trước tiên bạn thấy những gì sẽ được cấp; không có gì thay đổi cho đến khi bạn chọn Cấp.</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>Quản trị viên nguồn (không bắt buộc)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>Quản trị viên đích (không bắt buộc)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>Kiểm tra quyền</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>Cấp các quyền này</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>Cần mô-đun Exchange Online PowerShell. Trong PowerShell, chạy: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>Hộp thư nhóm…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Sao chép hộp thư của một nhóm Microsoft 365 sang nhóm khác. Hãy tạo nhóm đích trước. Các mục được thêm vào; không có gì bị thay đổi hoặc xóa. Bạn đăng nhập vào từng đối tượng thuê với tư cách quản trị viên Exchange để tìm các nhóm. Đây là tính năng thử nghiệm: Microsoft không công bố tài liệu về sao chép hộp thư nhóm. Không bao gồm tệp và trò chuyện Teams.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>Nhóm nguồn (địa chỉ email)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>Nhóm đích (địa chỉ email)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>Tìm nhóm</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>Sao chép nhóm</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>Đã tìm thấy cả hai nhóm. Chọn Sao chép nhóm để thêm các mục của nhóm nguồn vào nhóm đích.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>Đã nhập: {0}. Thất bại: {1}. Thư mục có số lượng khác: {2}.</value></data>
 </root>

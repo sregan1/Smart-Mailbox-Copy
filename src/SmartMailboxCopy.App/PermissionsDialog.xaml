@@ -1,0 +1,27 @@
+<Window x:Class="SmartMailboxCopy.App.PermissionsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="clr-namespace:SmartMailboxCopy.App.Localization"
+        Title="{loc:Loc Perm_Button}" Width="720" Height="560" MinWidth="560" MinHeight="420" ShowInTaskbar="False"
+        Background="{DynamicResource WindowBgBrush}" FlowDirection="{x:Static loc:Loc.FlowDirection}"
+        WindowStartupLocation="CenterOwner">
+    <Grid Background="{DynamicResource WindowBgBrush}" TextElement.Foreground="{DynamicResource TextPrimaryBrush}">
+        <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <DockPanel Margin="24,18">
+            <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,12" Text="{loc:Loc Perm_Intro}"/>
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource FieldLabel}" Text="{loc:Loc Perm_SourceAdmin}"/>
+            <TextBox DockPanel.Dock="Top" x:Name="SourceAdmin" Margin="0,2,0,8" FlowDirection="LeftToRight" AutomationProperties.Name="{loc:Loc Perm_SourceAdmin}"/>
+            <TextBlock DockPanel.Dock="Top" Style="{StaticResource FieldLabel}" Text="{loc:Loc Perm_TargetAdmin}"/>
+            <TextBox DockPanel.Dock="Top" x:Name="TargetAdmin" Margin="0,2,0,12" FlowDirection="LeftToRight" AutomationProperties.Name="{loc:Loc Perm_TargetAdmin}"/>
+            <TextBox x:Name="Output" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top"
+                     FontFamily="Consolas" FontSize="12" FlowDirection="LeftToRight" AutomationProperties.Name="{loc:Loc Perm_Button}"/>
+        </DockPanel>
+        <Border Grid.Row="1" Background="{DynamicResource FooterBgBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,1,0,0" Padding="24,12">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="CloseButton" Content="{loc:Loc Auto_Close}" IsCancel="True" Margin="0,0,8,0" MinWidth="88"/>
+                <Button x:Name="StartButton" Content="{loc:Loc Perm_Start}" Click="Start_Click" Margin="0,0,8,0" MinWidth="120"/>
+                <Button x:Name="GrantButton" Content="{loc:Loc Perm_Grant}" Style="{StaticResource PrimaryBtn}" Click="Grant_Click" IsEnabled="False" MinWidth="120"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

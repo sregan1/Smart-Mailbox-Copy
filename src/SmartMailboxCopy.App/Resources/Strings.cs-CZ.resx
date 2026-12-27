@@ -402,4 +402,26 @@ Tím se zde pouze zapomene. Registrace aplikace v Microsoft Entra zůstane nedot
   <data name="Col_InTarget" xml:space="preserve"><value>V cíli</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Zobrazit všechny řádky</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Automaticky spárováno a skryto: {0}. Zaškrtnutím možnosti Zobrazit všechny řádky je zobrazíte.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Kopírovat také úkoly, poznámky a deník</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Vyžaduje oprávnění MailboxFolder.ReadWrite.All v cílové aplikaci.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Kopírovat také místní archivní poštovní schránku</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Obě schránky musí mít archiv. Používá rozhraní API Microsoftu ve verzi Preview; položky se počítají, neporovnávají.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Kopírovat také pravidla doručené pošty</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Každé pravidlo se vytvoří vypnuté, abyste ho mohli zkontrolovat. Vyžaduje oprávnění MailboxSettings.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>Kopíruje se také: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Oprávnění schránek…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>Zkopíruje oprávnění Úplný přístup, Odeslat jako, Odeslat jménem a oprávnění ke kalendáři a doručené poště mezi spárovanými schránkami. Do každého tenanta se přihlásíte jako správce Exchange. Nejdřív uvidíte, co by se udělilo; nic se nezmění, dokud nezvolíte Udělit.</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>Správce zdroje (volitelné)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>Správce cíle (volitelné)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>Zkontrolovat oprávnění</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>Udělit</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>Je potřeba modul Exchange Online PowerShell. V PowerShellu spusťte: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>Poštovní schránky skupin…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Zkopíruje poštovní schránku jedné skupiny Microsoft 365 do jiné. Nejprve vytvořte cílovou skupinu. Položky se přidávají; nic se nemění ani neodstraňuje. K vyhledání skupin se v každém tenantovi přihlásíte jako správce Exchange. Jde o experimentální funkci: Microsoft kopírování schránek skupin nedokumentuje. Soubory a chaty Teams nejsou zahrnuty.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>Zdrojová skupina (e-mailová adresa)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>Cílová skupina (e-mailová adresa)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>Najít skupiny</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>Kopírovat skupinu</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>Obě skupiny byly nalezeny. Volbou Kopírovat skupinu přidáte položky zdrojové skupiny do cílové.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>Importováno: {0}. Selhalo: {1}. Složky s odlišným počtem: {2}.</value></data>
 </root>

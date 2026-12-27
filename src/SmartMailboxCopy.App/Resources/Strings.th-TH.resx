@@ -402,4 +402,26 @@
   <data name="Col_InTarget" xml:space="preserve"><value>ในปลายทาง</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>แสดงทุกแถว</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>จับคู่อัตโนมัติและซ่อนอยู่: {0} เลือก “แสดงทุกแถว” เพื่อดูรายการเหล่านั้น</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>คัดลอกงาน บันทึกย่อ และบันทึกประจำวันด้วย</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>ต้องมีสิทธิ์ MailboxFolder.ReadWrite.All ในแอปปลายทาง</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>คัดลอกกล่องจดหมายเก็บถาวรด้วย</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>ทั้งสองกล่องจดหมายต้องมีที่เก็บถาวร ใช้ API รุ่นตัวอย่างของ Microsoft โดยจะนับจำนวนรายการแต่ไม่เปรียบเทียบ</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>คัดลอกกฎกล่องขาเข้าด้วย</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>กฎทุกข้อจะถูกสร้างในสถานะปิด เพื่อให้คุณตรวจสอบได้ ต้องมีสิทธิ์ MailboxSettings</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>คัดลอกเพิ่มเติม: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>สิทธิ์ของกล่องจดหมาย…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>คัดลอกสิทธิ์เข้าถึงแบบเต็ม ส่งในนาม ส่งแทน และสิทธิ์ปฏิทินกับกล่องขาเข้าระหว่างกล่องจดหมายที่จับคู่กัน คุณลงชื่อเข้าใช้แต่ละผู้เช่าในฐานะผู้ดูแล Exchange ระบบจะแสดงสิ่งที่จะให้ก่อน และจะไม่มีการเปลี่ยนแปลงจนกว่าคุณจะเลือกให้สิทธิ์</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>ผู้ดูแลต้นทาง (ไม่บังคับ)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>ผู้ดูแลปลายทาง (ไม่บังคับ)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>ตรวจสอบสิทธิ์</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>ให้สิทธิ์เหล่านี้</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>ต้องใช้โมดูล Exchange Online PowerShell เรียกใช้ใน PowerShell: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>กล่องจดหมายกลุ่ม…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>คัดลอกกล่องจดหมายของกลุ่ม Microsoft 365 หนึ่งไปยังอีกกลุ่มหนึ่ง สร้างกลุ่มปลายทางก่อน รายการจะถูกเพิ่มเข้าไป ไม่มีการเปลี่ยนหรือลบสิ่งใด คุณลงชื่อเข้าใช้แต่ละผู้เช่าในฐานะผู้ดูแล Exchange เพื่อค้นหากลุ่ม ฟีเจอร์นี้อยู่ในขั้นทดลอง: Microsoft ไม่ได้จัดทำเอกสารการคัดลอกกล่องจดหมายกลุ่ม ไม่รวมไฟล์และแชท Teams</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>กลุ่มต้นทาง (ที่อยู่อีเมล)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>กลุ่มปลายทาง (ที่อยู่อีเมล)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>ค้นหากลุ่ม</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>คัดลอกกลุ่ม</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>พบทั้งสองกลุ่มแล้ว เลือก คัดลอกกลุ่ม เพื่อเพิ่มรายการของกลุ่มต้นทางไปยังกลุ่มปลายทาง</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>นำเข้าแล้ว: {0} ล้มเหลว: {1} โฟลเดอร์ที่จำนวนต่างกัน: {2}</value></data>
 </root>

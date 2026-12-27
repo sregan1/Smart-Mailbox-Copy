@@ -19,6 +19,10 @@
         counts; a second run imports nothing. This ADDS items to the target's default Calendar and Contacts, which the tool cannot remove.
         Counts and reconciliation only: events and contacts are not yet compared field by field.
     S7  Parallel mailboxes: copy-batch --parallel 2 over TWO test mailbox pairs (needs source2Upn and target2Upn in the config; the second source must already hold some synthetic mail, for example seeded with the seeder's --mailbox option). Checks both finish clean, the log lines are tagged [#1] and [#2], the two copies overlapped in time, and each mailbox's counts and field-by-field comparison are right.
+    S8  Tasks, notes, journal, the in-place archive and Inbox rules, app-only. Only with -Only S8: it needs extra permissions (target app:
+        MailboxFolder.ReadWrite.All, MailboxSettings.ReadWrite; source app: MailboxSettings.Read; seed app delegated: Tasks.ReadWrite,
+        MailboxSettings.ReadWrite). ADDS tasks and switched-off rules to the target, which you remove by hand. For the archive, turn on the
+        in-place archive for both test mailboxes and move a few test messages into the source's archive first.
     S6  Interruption: a copy is killed part-way, then run again: it must resume, end with exactly the source's counts (no duplicates) and identical messages.
 
   Target containers are named ZZ-Suite-<time>-<letter>; delete them in Outlook when finished (the tool has no delete on the target by design).
@@ -34,7 +38,7 @@
   Skip the confirmation prompt.
 #>
 param(
-    [ValidateSet('S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7')][string[]]$Only,
+    [ValidateSet('S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8')][string[]]$Only,
     [switch]$Reseed,
     [switch]$Cleanup,
     [switch]$Yes
@@ -63,7 +67,7 @@ if ($pair2) {
 }
 if ($Only -contains 'S7' -and -not $pair2) { throw 'S7 needs source2Upn and target2Upn (a second pair of TEST mailboxes) in smartmailboxcopy.config.json.' }
 
-function Want([string]$Id) { (-not $Only) -or ($Only -contains $Id) -or ($Id -eq 'S1' -and ($Only -contains 'S2')) }
+function Want([string]$Id) { ((-not $Only) -and $Id -ne 'S8') -or ($Only -contains $Id) -or ($Id -eq 'S1' -and ($Only -contains 'S2')) }
 
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
 $outDir = Join-Path $env:LOCALAPPDATA 'SmartMailboxCopy\test-runs'
@@ -367,6 +371,26 @@ if ($seedOk -and $pair2 -and (Want 'S7')) {
     } else { Check 'S7 the item list was written' $false }
     $thr = [regex]::Matches($r.Text, 'Throttle responses: (\d+)') | ForEach-Object { [int]$_.Groups[1].Value }
     Write-Host "  [info] Throttle responses per mailbox: $($thr -join ', ')  (a few are normal; many means use --parallel 1)" -ForegroundColor Yellow
+}
+
+# ---------------------------------------------------------------- S8
+if ($seedOk -and (Want 'S8')) {
+    $k = Run-Step 'S8 seed tasks and Inbox rules into the source' 'dotnet' @($seed, 'seed', '--confirm-test-mailbox', $seedUpn, '--count', '0', '--other', '--rules')
+    Check 'S8 seed finished' ($k.Code -eq 0)
+    $leaveOut = @($otherSeeds) + @([regex]::Matches($k.Text, 'ZZ-Seed-\d{8}-\d{6}') | ForEach-Object Value) + @($seedState['suite'].folder) | Where-Object { $_ } | Select-Object -Unique
+    $s8 = @($cli, 'copy-batch', '--map', $map, '--merge-wellknown', '--allow-nonempty', '--include-other', '--include-archive', '--include-rules',
+        '--exclude-folders', 'inbox,sentitems,drafts,deleteditems,junkemail,archive', '--app-only')
+    if ($leaveOut) { $s8 += @('--exclude-folder-names', ($leaveOut -join ';')) }
+    $r = Run-Step 'S8a tasks, notes, journal, archive and rules' 'dotnet' $s8
+    Check 'S8a exit code 0' ($r.Code -eq 0) "(exit $($r.Code))"
+    Check 'S8a no sign-in window was needed' ($r.Text -notmatch 'SIGN IN NOW')
+    Check 'S8a rules were created switched off' ($r.Text -match 'created, switched off' -or $r.Text -match 'already in the target')
+    Check 'S8a the archive was handled' ($r.Text -match '=== Archive mailbox')
+    if ($r.Text -match 'the source mailbox has no in-place archive') { Write-Host '  [info] No archive on the source: the archive copy itself was NOT tested.' -ForegroundColor Yellow }
+    $r = Run-Step 'S8b the same again: nothing may be copied twice' 'dotnet' $s8
+    Check 'S8b imported nothing' (([regex]::Matches($r.Text, 'Imported [1-9]\d*, failed')).Count -eq 0)
+    Check 'S8b rules left as they are' ($r.Text -notmatch 'created, switched off')
+    Write-Host "  Check by hand in $($cfg.targetUpn): the tasks in To Do/Outlook, and two ZZ-Seed- Inbox rules that are OFF." -ForegroundColor Yellow
 }
 
 # ---------------------------------------------------------------- cleanup and verdict

@@ -402,4 +402,26 @@ Ini hanya melupakannya di sini. Pendaftaran aplikasi di Microsoft Entra tidak di
   <data name="Col_InTarget" xml:space="preserve"><value>Di target</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Tampilkan semua baris</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Dicocokkan otomatis dan disembunyikan: {0}. Centang Tampilkan semua baris untuk melihatnya.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Salin juga tugas, catatan, dan jurnal</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Memerlukan izin MailboxFolder.ReadWrite.All pada aplikasi tujuan.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Salin juga kotak surat arsip</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Kedua kotak surat memerlukan arsip. Menggunakan API pratinjau Microsoft; item dihitung, tidak dibandingkan.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Salin juga aturan Kotak Masuk</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Setiap aturan dibuat dalam keadaan nonaktif agar dapat Anda tinjau. Memerlukan izin MailboxSettings.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>Juga disalin: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Izin kotak surat…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>Menyalin Akses Penuh, Kirim Sebagai, Kirim Atas Nama, serta izin Kalender dan Kotak Masuk antar kotak surat yang dipasangkan. Anda masuk ke setiap penyewa sebagai administrator Exchange. Anda melihat dulu apa yang akan diberikan; tidak ada yang berubah sampai Anda memilih Berikan.</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>Administrator sumber (opsional)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>Administrator tujuan (opsional)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>Periksa izin</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>Berikan izin ini</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>Modul Exchange Online PowerShell diperlukan. Di PowerShell jalankan: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>Kotak surat grup…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Menyalin satu kotak surat grup Microsoft 365 ke yang lain. Buat grup tujuan terlebih dahulu. Item ditambahkan; tidak ada yang diubah atau dihapus. Anda masuk ke setiap penyewa sebagai administrator Exchange untuk mencari grup. Masih eksperimental: Microsoft tidak mendokumentasikan penyalinan kotak surat grup. File dan obrolan Teams tidak disertakan.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>Grup sumber (alamat email)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>Grup tujuan (alamat email)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>Cari grup</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>Salin grup</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>Kedua grup ditemukan. Pilih Salin grup untuk menambahkan item grup sumber ke grup tujuan.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>Diimpor: {0}. Gagal: {1}. Folder dengan jumlah berbeda: {2}.</value></data>
 </root>

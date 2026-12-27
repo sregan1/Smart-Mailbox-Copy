@@ -19,6 +19,20 @@ public sealed class TenantSession
     public string Upn { get; }
     public string Domain => Upn.Contains('@') ? Upn[(Upn.IndexOf('@') + 1)..] : Upn;
     public string MailboxId { get; set; } = "";
+    /// <summary>The Graph root for import/export calls. Archive mailboxes are only documented on the beta endpoint.</summary>
+    public string ApiRoot { get; init; } = GraphHttp.Graph;
+    /// <summary>Offline tests only: supplies the token so nothing signs in.</summary>
+    internal Func<Task<string>>? TokenOverride { get; init; }
+    private TenantSession? _parent;
+
+    /// <summary>A second view of the same sign-in with its own guard and mailbox id (used for the archive and for mail rules).</summary>
+    internal TenantSession Fork(string mailboxId, string apiRoot = GraphHttp.Graph) => new(this) { MailboxId = mailboxId, ApiRoot = apiRoot };
+
+    private TenantSession(TenantSession parent)
+    {
+        _parent = parent; Role = parent.Role; Upn = parent.Upn; _log = parent._log; _tenantId = parent._tenantId;
+        _app = parent._app; _capp = parent._capp; _scopes = parent._scopes; TokenOverride = parent.TokenOverride;
+    }
     public bool AppOnly => _capp != null;
     /// <summary>"/me" for a signed-in user, "/users/{address}" for app-only.</summary>
     public string Me => AppOnly ? $"/users/{Uri.EscapeDataString(Upn).Replace("%40", "@")}" : "/me";   // '@' stays as is; '#', an apostrophe or a space in an address would otherwise break the URL
@@ -38,10 +52,10 @@ public sealed class TenantSession
 
     /// <param name="rememberSignIn">Keep the interactive sign-in between runs (encrypted for this Windows user). The caller decides with
     /// <see cref="CopyConfig.MayRememberSignIn"/>, which allows it only for tenants listed in rememberSignInTenants. Ignored for app-only.</param>
-    public TenantSession(SessionRole role, SideConfig cfg, bool appOnly, RunLog log, bool rememberSignIn = false)
+    public TenantSession(SessionRole role, SideConfig cfg, bool appOnly, RunLog log, bool rememberSignIn = false, IEnumerable<string>? extraScopes = null)
     {
         Role = role; Upn = cfg.Upn; _log = log; _tenantId = cfg.Tenant;
-        _scopes = (role == SessionRole.Source ? SourceScopes : TargetScopes).Select(s => "https://graph.microsoft.com/" + s).ToArray();
+        _scopes = (role == SessionRole.Source ? SourceScopes : TargetScopes).Concat(extraScopes ?? Array.Empty<string>()).Select(s => "https://graph.microsoft.com/" + s).ToArray();
         var authority = $"https://login.microsoftonline.com/{cfg.Tenant}";
         if (appOnly)
             _capp = ConfidentialClientApplicationBuilder.Create(cfg.AppClientId).WithClientSecret(cfg.ClientSecret).WithAuthority(authority).Build();
@@ -71,6 +85,8 @@ public sealed class TenantSession
 
     public async Task<string> GetTokenAsync()
     {
+        if (_parent != null) return await _parent.GetTokenAsync();
+        if (TokenOverride != null) return await TokenOverride();
         if (_capp != null)   // app-only: the token comes from the client secret, no sign-in
             return (await _capp.AcquireTokenForClient(new[] { "https://graph.microsoft.com/.default" }).ExecuteAsync()).AccessToken;
 

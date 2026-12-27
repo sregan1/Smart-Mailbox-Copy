@@ -4,6 +4,9 @@
     <Project Path="src/SmartMailboxCopy.Cli/SmartMailboxCopy.Cli.csproj" />
     <Project Path="src/SmartMailboxCopy.Core/SmartMailboxCopy.Core.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SmartMailboxCopy.Tests/SmartMailboxCopy.Tests.csproj" />
+  </Folder>
   <Folder Name="/tools/">
     <Project Path="tools/SmartMailboxCopy.Seed/SmartMailboxCopy.Seed.csproj" />
     <Project Path="tools/SmartMailboxCopy.TargetCleanup/SmartMailboxCopy.TargetCleanup.csproj" />

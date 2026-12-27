@@ -402,4 +402,26 @@
   <data name="Col_InTarget" xml:space="preserve"><value>في الهدف</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>عرض كل الصفوف</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>صناديق البريد المطابقة تلقائياً والمخفية: {0}. حدّد «عرض كل الصفوف» لإظهارها.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>نسخ المهام والملاحظات ودفتر اليومية أيضًا</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>يتطلب الإذن MailboxFolder.ReadWrite.All في تطبيق الوجهة.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>نسخ صندوق بريد الأرشيف الموضعي أيضًا</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>يحتاج كلا صندوقي البريد إلى أرشيف. يستخدم واجهة برمجة تطبيقات تجريبية من Microsoft؛ تُحصى العناصر ولا تُقارن.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>نسخ قواعد علبة الوارد أيضًا</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>تُنشأ كل قاعدة وهي متوقفة حتى تتمكن من مراجعتها. يتطلب أذونات MailboxSettings.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>يُنسخ أيضًا: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>أذونات صندوق البريد…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>ينسخ أذونات الوصول الكامل والإرسال باسم والإرسال بالنيابة وأذونات التقويم وعلبة الوارد بين صناديق البريد المتطابقة. تسجّل الدخول إلى كل مستأجر كمسؤول Exchange. ترى أولاً ما سيُمنح، ولا يتغير شيء حتى تختار المنح.</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>مسؤول المصدر (اختياري)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>مسؤول الوجهة (اختياري)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>فحص الأذونات</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>منح هذه الأذونات</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>يلزم وحدة Exchange Online PowerShell. شغّل في PowerShell: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>صناديق بريد المجموعات…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>ينسخ صندوق بريد إحدى مجموعات Microsoft 365 إلى صندوق آخر. أنشئ المجموعة الهدف أولاً. تتم إضافة العناصر ولا يتم تغيير أو إزالة أي شيء. تسجّل الدخول إلى كل مستأجر كمسؤول Exchange للعثور على المجموعات. هذه ميزة تجريبية: لا توثّق Microsoft نسخ صناديق بريد المجموعات. لا تشمل الملفات ودردشات Teams.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>المجموعة المصدر (عنوان البريد الإلكتروني)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>المجموعة الهدف (عنوان البريد الإلكتروني)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>البحث عن المجموعات</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>نسخ المجموعة</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>تم العثور على المجموعتين. اختر نسخ المجموعة لإضافة عناصر المجموعة المصدر إلى المجموعة الهدف.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>تم الاستيراد: {0}. فشل: {1}. مجلدات بعدد مختلف: {2}.</value></data>
 </root>

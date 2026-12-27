@@ -402,4 +402,26 @@ Spowoduje to tylko zapomnienie jej tutaj. Rejestracja aplikacji w Microsoft Entr
   <data name="Col_InTarget" xml:space="preserve"><value>W miejscu docelowym</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Pokaż wszystkie wiersze</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Dopasowane automatycznie i ukryte: {0}. Zaznacz Pokaż wszystkie wiersze, aby je zobaczyć.</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Kopiuj także zadania, notatki i dziennik</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Wymaga uprawnienia MailboxFolder.ReadWrite.All w aplikacji docelowej.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Kopiuj także archiwalną skrzynkę pocztową</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Obie skrzynki muszą mieć archiwum. Używa interfejsu API firmy Microsoft w wersji zapoznawczej; elementy są liczone, nie porównywane.</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Kopiuj także reguły skrzynki odbiorczej</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Każda reguła jest tworzona jako wyłączona, aby można ją było sprawdzić. Wymaga uprawnień MailboxSettings.</value></data>
+  <data name="Rev_Also" xml:space="preserve"><value>Kopiowane także: {0}</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Uprawnienia skrzynek…</value></data>
+  <data name="Perm_Intro" xml:space="preserve"><value>Kopiuje pełny dostęp, Wyślij jako, Wyślij w imieniu oraz uprawnienia do kalendarza i skrzynki odbiorczej między dopasowanymi skrzynkami. Logujesz się do każdej dzierżawy jako administrator Exchange. Najpierw widzisz, co zostanie przyznane; nic się nie zmieni, dopóki nie wybierzesz Przyznaj.</value></data>
+  <data name="Perm_SourceAdmin" xml:space="preserve"><value>Administrator źródła (opcjonalnie)</value></data>
+  <data name="Perm_TargetAdmin" xml:space="preserve"><value>Administrator celu (opcjonalnie)</value></data>
+  <data name="Perm_Start" xml:space="preserve"><value>Sprawdź uprawnienia</value></data>
+  <data name="Perm_Grant" xml:space="preserve"><value>Przyznaj</value></data>
+  <data name="Perm_NoModule" xml:space="preserve"><value>Wymagany jest moduł Exchange Online PowerShell. W programie PowerShell uruchom: {0}</value></data>
+  <data name="Grp_Button" xml:space="preserve"><value>Skrzynki pocztowe grup…</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Kopiuje skrzynkę jednej grupy Microsoft 365 do innej. Najpierw utwórz grupę docelową. Elementy są dodawane; nic nie jest zmieniane ani usuwane. Aby znaleźć grupy, logujesz się do każdej dzierżawy jako administrator Exchange. Funkcja eksperymentalna: Microsoft nie dokumentuje kopiowania skrzynek grup. Pliki i czaty Teams nie są uwzględnione.</value></data>
+  <data name="Grp_SourceGroup" xml:space="preserve"><value>Grupa źródłowa (adres e-mail)</value></data>
+  <data name="Grp_TargetGroup" xml:space="preserve"><value>Grupa docelowa (adres e-mail)</value></data>
+  <data name="Grp_Find" xml:space="preserve"><value>Znajdź grupy</value></data>
+  <data name="Grp_Copy" xml:space="preserve"><value>Kopiuj grupę</value></data>
+  <data name="Grp_Found" xml:space="preserve"><value>Znaleziono obie grupy. Wybierz Kopiuj grupę, aby dodać elementy grupy źródłowej do docelowej.</value></data>
+  <data name="Grp_Done" xml:space="preserve"><value>Zaimportowano: {0}. Niepowodzenia: {1}. Foldery z inną liczbą: {2}.</value></data>
 </root>
