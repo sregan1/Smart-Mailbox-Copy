@@ -135,7 +135,7 @@ public sealed class TreeCopier
         if (_opt.IncludeOther && !_opt.MergeWellKnown)
             throw new InvalidOperationException("--include-other needs --merge-wellknown: tasks, notes and journal go into the target's own folders.");
         if (!_opt.ScanOnly && _cfg.IsProtected(_cfg.Target.Upn))
-            throw new InvalidOperationException("The target account is listed in protectedMailboxes. It is a real mailbox and is refused as a copy target.");
+            throw new RefusalException(ProtectedCheck.Message);
         _log.Hide(_cfg.Source.Upn, _cfg.Target.Upn, _cfg.Source.ClientSecret, _cfg.Target.ClientSecret);
         var started = DateTime.Now;
         var http = new GraphHttp(_log, Handler) { Cancel = ct };   // Stop reaches every phase, including verification and the waits between retries
@@ -153,13 +153,14 @@ public sealed class TreeCopier
 
         Phase(1, "Sign in and verify the accounts", started);
         await VerifyIdentityAsync(http, src);
-        if (!_opt.ScanOnly) await VerifyIdentityAsync(http, tgt);
+        if (!_opt.ScanOnly) ProtectedCheck.Refuse(_cfg, await VerifyIdentityAsync(http, tgt));
 
         // ---- source: read-only discovery of the tree and its items ----
         Phase(2, "Source (read-only): walk the folder tree and list items", started);
         src.MailboxId = await ImportExportApi.GetMailboxIdAsync(http, src);
         var skipped = new List<string>();
-        var folders = await EnumerateAsync(http, src, ss, skipped);
+        var unlisted = new HashSet<string>();
+        var folders = await EnumerateAsync(http, src, ss, skipped, unlisted);
         if (_opt.PimOnly)
         {
             var mailFolders = folders.Count;
@@ -196,7 +197,7 @@ public sealed class TreeCopier
         {
             Phase(3, "Target: locate the real well-known folders (merge mode)", started);
             tgt.MailboxId = await ImportExportApi.GetMailboxIdAsync(http, tgt);
-            rootMailId = (await GetWellKnownAsync(http, tgt, "msgfolderroot")).Id; rootAdminId = null;
+            rootMailId = (await GetWellKnownAsync(http, tgt, "msgfolderroot") ?? throw new InvalidOperationException("Could not locate the top of the target mailbox.")).Id; rootAdminId = null;
             ts.Folders.Add(rootMailId);
             var tooFull = new List<string>();
             foreach (var f in folders.Where(x => x.ParentId == "" && x.WellKnown != ""))
@@ -223,7 +224,11 @@ public sealed class TreeCopier
                     continue;
                 }
                 if (f.ItemCount == 0 && !hasDescendants) { skippedIds.Add(f.Id); _log.Info($"folder {f.Path} [{f.WellKnown}]: empty, left out."); continue; }
-                var (mid, existing) = await GetWellKnownAsync(http, tgt, f.WellKnown.ToLowerInvariant());
+                if (await GetWellKnownAsync(http, tgt, f.WellKnown.ToLowerInvariant()) is not var (mid, existing))
+                {
+                    _log.Warn($"folder {f.Path} [{f.WellKnown}]: the target has no {f.WellKnown} folder of its own; it is copied as an ordinary folder.");
+                    continue;
+                }
                 ts.Folders.Add(mid);
                 var aid = await FindAdminWellKnownAsync(http, tgt, f.WellKnown);
                 ts.AdminFolders.Add(aid);
@@ -232,7 +237,7 @@ public sealed class TreeCopier
                 if (freshRun && f.ItemCount > 0 && existing > 0) tooFull.Add($"{f.WellKnown} ({existing} items)");
             }
             if (tooFull.Count > 0 && !_opt.AllowNonEmpty)
-                throw new InvalidOperationException($"These target folders already hold mail: {string.Join(", ", tooFull)}. Nothing was written. To add the source's mail alongside it, tick \"add alongside mail that is already there\" on the Options step (command line: --allow-nonempty). Existing mail is never changed or deleted. This also applies after \"Start over\", because the earlier copy's mail is now in those folders.");
+                throw new RefusalException($"These target folders already hold mail: {string.Join(", ", tooFull)}. Nothing was written. To add the source's mail alongside it, tick \"add alongside mail that is already there\" on the Options step (command line: --allow-nonempty). Existing mail is never changed or deleted. This also applies after \"Start over\", because the earlier copy's mail is now in those folders.");
         }
         else
         {
@@ -295,10 +300,25 @@ public sealed class TreeCopier
         var stopped = false;   // Stop was pressed: what was copied so far is still reported
         try
         {
+        var broken = new HashSet<string>();   // source folders that could not be created in the target; nothing below them can be placed
+        var inARow = 0;
+        void NotCopied(SrcFolder f, int count, string why)
+        {
+            failed += count; if (count == 0) mismatches++;
+            folderStats[f.Id] = (0, 0, count, "Not copied");
+            Issue(f.Path, "", "Folder not copied", why);
+            Raise(() => FolderChanged?.Invoke(new FolderProgress(f.Path, 0, 0, count, "Not copied")));
+        }
         foreach (var f in folders)
         {
             ct.ThrowIfCancellationRequested();
             if (skippedIds.Contains(f.Id) || (f.ParentId != "" && skippedIds.Contains(f.ParentId))) { skippedIds.Add(f.Id); continue; }
+            if (f.ParentId != "" && broken.Contains(f.ParentId))
+            { broken.Add(f.Id); NotCopied(f, f.Items.Count, $"the folder above it could not be copied, so its {f.Items.Count} items were not copied"); continue; }
+            var listFailed = unlisted.Contains(f.Id);
+            if (listFailed) { mismatches++; Issue(f.Path, "", "Not listed", "the source folder or its subfolders could not be listed; run again"); }
+            try
+            {
             string mailId, adminId;
             if (_opt.MergeWellKnown && f.ParentId == "" && wkTargets.TryGetValue(f.WellKnown, out var real)) (mailId, adminId) = real;
             else if (_opt.IncludePim && PimKind(f.Type) != "")
@@ -359,7 +379,7 @@ public sealed class TreeCopier
             if (_opt.MergeWellKnown && freshRun && !_opt.AllowNonEmpty && f.ItemCount > 0 && !wkTargets.ContainsValue(map[f.Id]))
             {
                 var existingCount = (await ImportExportApi.ListItemsAsync(http, tgt, adminId)).Count;
-                if (existingCount > 0) throw new InvalidOperationException($"Target folder for source folder {f.Path} already holds {existingCount} items. Stopped before importing into it. Tick \"add alongside mail that is already there\" on the Options step to continue (command line: --allow-nonempty).");
+                if (existingCount > 0) throw new RefusalException($"Target folder for source folder {f.Path} already holds {existingCount} items. Stopped before importing into it. Tick \"add alongside mail that is already there\" on the Options step to continue (command line: --allow-nonempty).");
             }
 
             var pending = f.Items.Where(i => !journal.IsDone(i.Id)).ToList();
@@ -433,7 +453,7 @@ public sealed class TreeCopier
                     {
                         pipeCts.Token.ThrowIfCancellationRequested();
                         var batch = batchItems.Select(i => i.Id).ToList();
-                        if (batch.Any(id => !ss.AdminItemIds.Has(id))) throw new InvalidOperationException("Refusing to export an item that was not listed from the source tree.");
+                        if (batch.Any(id => !ss.AdminItemIds.Has(id))) throw new RefusalException("Refusing to export an item that was not listed from the source tree.");
                         var exported = await ImportExportApi.ExportAsync(http, src, batch, _log);
                         var exportedIds = exported.Select(x => x.Id).ToHashSet();
                         var lostIds = batch.Where(id => !exportedIds.Contains(id)).ToList();
@@ -487,6 +507,29 @@ public sealed class TreeCopier
             Report(fFailed > 0 ? $"{fFailed} failed" : "Done");
             var line = $"  folder {f.Path} [{(f.WellKnown == "" ? "user" : f.WellKnown)}]: {f.ItemCount} items, {fImported} imported, {f.Items.Count - pending.Count} already done, {fFailed} failed   (running total {imported + failed}/{total - already})";
             if (fFailed > 0) _log.Warn(line); else _log.Info(line);
+            inARow = 0;
+            }
+            catch (Exception ex) when (IsFolderProblem(ex, http))
+            {
+                _log.Error($"folder {f.Path}: could not be copied: {ex.GetType().Name}: {ex.Message}", ex);
+                var reason = $"{ex.GetType().Name}: {GraphHttp.Truncate(ex.Message, 200)}";
+                if (!map.ContainsKey(f.Id)) { broken.Add(f.Id); NotCopied(f, f.Items.Count, reason); }
+                else
+                {
+                    // part of the folder may be in: count what was neither copied, already there nor already counted as failed
+                    var (copied, done, bad, _) = folderStats.GetValueOrDefault(f.Id);
+                    var rest = Math.Max(0, f.Items.Count - copied - done - bad - (folderStats.ContainsKey(f.Id) ? 0 : f.Items.Count(i => journal.IsDone(i.Id))));
+                    failed += rest; mismatches++;
+                    folderStats[f.Id] = (copied, done, bad + rest, "Not complete");
+                    Issue(f.Path, "", "Folder not complete", reason);
+                }
+                if (++inARow >= MaxFoldersFailingInARow)
+                {
+                    mismatches++; _log.Error($"{inARow} folders failed one after another, so the copy of this mailbox ends here. What was copied is kept; run again to resume.");
+                    Issue("", "", "Copy ended early", $"{inARow} folders failed one after another; run again to resume");
+                    break;
+                }
+            }
         }
 
         }
@@ -496,10 +539,17 @@ public sealed class TreeCopier
         if (!stopped) Phase(5, "Reconcile: compare item counts per folder", started);
         try
         {
-        foreach (var f in folders.Where(x => !stopped && map.ContainsKey(x.Id)))
+        foreach (var f in folders.Where(x => !stopped && map.ContainsKey(x.Id) && !unlisted.Contains(x.Id)))
         {
             ct.ThrowIfCancellationRequested();
-            var targetCount = (await ImportExportApi.ListItemsAsync(http, tgt, map[f.Id].AdminId)).Count;
+            int targetCount;
+            try { targetCount = (await ImportExportApi.ListItemsAsync(http, tgt, map[f.Id].AdminId)).Count; }
+            catch (Exception ex) when (IsFolderProblem(ex, http))
+            {
+                mismatches++; _log.Error($"folder {f.Path}: the target's item count could not be checked: {ex.Message}");
+                Issue(f.Path, "", "Counts not checked", $"{ex.GetType().Name}: {GraphHttp.Truncate(ex.Message, 200)}");
+                continue;
+            }
             targetCounts[f.Id] = targetCount;
             // merge mode can land in folders that already held mail, so the target may hold more than the source, never fewer
             if (_opt.MergeWellKnown && targetCount > f.ItemCount) _log.Info($"folder {f.Path}: the target holds {targetCount - f.ItemCount} more items than the source (mail that was already there).");
@@ -565,6 +615,13 @@ public sealed class TreeCopier
         }).Concat(archiveResults).ToList();
         return new TreeOutcome(folders.Count + archiveResults.Count, skipped.Count, total, already, imported, failed, mismatches, verification, folders.Sum(f => f.Items.Sum(i => i.Size)) + extraBytes, results, issues.ToList(), skipped, stopped);
     }
+
+    /// <summary>This many folders failing one after another means something bigger is wrong than one folder.</summary>
+    private const int MaxFoldersFailingInARow = 3;
+
+    /// <summary>A failure that belongs to one folder. Stop, safety refusals and sign-in problems are not: they end the mailbox.</summary>
+    private static bool IsFolderProblem(Exception ex, GraphHttp http) =>
+        !http.Cancel.IsCancellationRequested && ex is not (RefusalException or Microsoft.Identity.Client.MsalException or TimeoutException);
 
     // ---- source mail-API folders (verification and dedupe) ----
 
@@ -673,9 +730,9 @@ public sealed class TreeCopier
 
     // ---- source tree ----
 
-    private async Task<List<SrcFolder>> EnumerateAsync(GraphHttp http, TenantSession s, SourceScope ss, List<string> skipped)
+    private async Task<List<SrcFolder>> EnumerateAsync(GraphHttp http, TenantSession s, SourceScope ss, List<string> skipped, HashSet<string> unlisted)
     {
-        int byDate = 0, bySize = 0;
+        int byDate = 0, bySize = 0, failedInARow = 0;
         var result = new List<SrcFolder>(); var seen = new HashSet<string>(); var types = new SortedSet<string>(); var pimKeys = new SortedSet<string>();
         var rootUrl = $"{G}/admin/exchange/mailboxes/{s.MailboxId}/folders?$top=100";
         var topLevel = await http.GetAllAsync(s, rootUrl);
@@ -720,14 +777,26 @@ public sealed class TreeCopier
                 }
 
                 ss.TreeFolders.Add(id);
-                var items = await ImportExportApi.ListItemsAsync(http, s, id);
+                List<AdminItem> items;
+                try { items = await ImportExportApi.ListItemsAsync(http, s, id); failedInARow = 0; }
+                catch (Exception ex) when (IsFolderProblem(ex, http) && ++failedInARow < MaxFoldersFailingInARow)
+                {
+                    _log.Error($"folder {path}: its items could not be listed, so they are not copied this time: {ex.Message}");
+                    unlisted.Add(id); items = new();
+                }
                 if (defaultPim || extraPim) _log.Info($"folder {path} [{type}{(defaultPim ? ", default" : ", additional")}]: {items.Count} items");   // position, type and count only; never the name
                 if (!defaultPim && !extraPim && !other) items = ApplyItemFilters(items, ref byDate, ref bySize);
                 result.Add(new SrcFolder(id, parentId, Str(f, "displayName"), wk, path, items.Count, items, type));
 
                 var hasCount = f.TryGetProperty("childFolderCount", out var cc) && cc.ValueKind == JsonValueKind.Number;
                 if (hasCount && cc.GetInt32() == 0) continue;
-                var kids = await http.GetAllAsync(s, $"{G}/admin/exchange/mailboxes/{s.MailboxId}/folders/{id}/childFolders?$top=100");
+                List<JsonElement> kids;
+                try { kids = await http.GetAllAsync(s, $"{G}/admin/exchange/mailboxes/{s.MailboxId}/folders/{id}/childFolders?$top=100"); }
+                catch (Exception ex) when (IsFolderProblem(ex, http) && ++failedInARow < MaxFoldersFailingInARow)
+                {
+                    _log.Error($"folder {path}: its subfolders could not be listed, so they are not copied this time: {ex.Message}");
+                    unlisted.Add(id); continue;
+                }
                 await WalkAsync(kids, id, path, label);
             }
         }
@@ -759,9 +828,10 @@ public sealed class TreeCopier
     // ---- target folders ----
 
     /// <summary>A real, well-known target folder by its Graph name (inbox, sentitems, msgfolderroot...): its mail-API id and current item count.</summary>
-    private static async Task<(string Id, int Count)> GetWellKnownAsync(GraphHttp http, TenantSession t, string name)
+    private static async Task<(string Id, int Count)?> GetWellKnownAsync(GraphHttp http, TenantSession t, string name)
     {
         var (status, json, body) = await http.JsonAsync(t, HttpMethod.Get, $"{G}{t.Me}/mailFolders/{name}?$select=id,totalItemCount");
+        if (status == 404) return null;
         if (status != 200) throw new InvalidOperationException($"Could not locate the target's {name} folder ({status}): {GraphHttp.Truncate(body, 200)}");
         return (Str(json, "id"), json.TryGetProperty("totalItemCount", out var c) && c.ValueKind == JsonValueKind.Number ? c.GetInt32() : 0);
     }
@@ -810,7 +880,14 @@ public sealed class TreeCopier
         if (existed) id = Str(found[0], "id");
         else
         {
-            var (st, json, body) = await http.JsonAsync(t, HttpMethod.Post, createUrl, kind == "calendar" ? new { name } : new { displayName = name });
+            int st; JsonElement json; string body;
+            try { (st, json, body) = await http.JsonAsync(t, HttpMethod.Post, createUrl, kind == "calendar" ? new { name } : new { displayName = name }, idempotent: false); }
+            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException && !http.Cancel.IsCancellationRequested) { (st, json, body) = (0, default, $"no answer ({ex.GetType().Name})"); }
+            if (st is not (200 or 201) && st != 403)   // the create may have gone through anyway: use the folder if it is there now
+            {
+                var now = (await http.GetAllAsync(t, listUrl)).Where(x => string.Equals(Str(x, nameProp), name, StringComparison.OrdinalIgnoreCase)).ToList();
+                if (now.Count == 1) (st, json) = (201, now[0]);
+            }
             if (st is not (200 or 201))
                 throw new InvalidOperationException($"HTTP {st}" + (st == 403 ? $": the target app needs the {(kind == "calendar" ? "Calendars.ReadWrite" : "Contacts.ReadWrite")} application permission, with admin consent." : $": {GraphHttp.Truncate(body, 200)}"));
             id = Str(json, "id");
@@ -885,11 +962,12 @@ public sealed class TreeCopier
         Raise(() => PhaseStep?.Invoke(n));
     }
 
-    private static async Task VerifyIdentityAsync(GraphHttp http, TenantSession s)
+    private static async Task<JsonElement> VerifyIdentityAsync(GraphHttp http, TenantSession s)
     {
-        var (status, json, _) = await http.JsonAsync(s, HttpMethod.Get, $"{G}{s.Me}?$select=userPrincipalName");
+        var (status, json, _) = await http.JsonAsync(s, HttpMethod.Get, $"{G}{s.Me}?$select={ProtectedCheck.Select}");
         if (status != 200) throw new InvalidOperationException($"The {s.Role} sign-in check failed ({status}).");
         if (!string.Equals(json.GetProperty("userPrincipalName").GetString(), s.Upn, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException($"The {s.Role} is signed in as a different account than configured. Stopping.");
+            throw new RefusalException($"The {s.Role} is signed in as a different account than configured. Stopping.");
+        return json;
     }
 }

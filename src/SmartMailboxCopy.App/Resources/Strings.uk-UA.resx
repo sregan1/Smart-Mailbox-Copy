@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Цей ідентифікатор клієнта-організації не знайдено. Перевірте його в розділі Керувати.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>Застосунку бракує дозволу програми User.Read.All або не надано згоду адміністратора.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Дозволи програми, надані цьому застосунку:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (імпорт/експорт і читання)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>читання пошти</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>створення папок у цілі</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>експорт та імпорт елементів пошти</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>показу списку скриньок</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>лише для копіювання додаткових календарів</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>лише для копіювання додаткових папок контактів</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>лише для копіювання завдань, нотаток, щоденника та архіву</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>лише для копіювання правил папки «Вхідні»</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  ВІДСУТНІЙ: потрібен для {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  не надано ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Додайте відсутні дозволи як Дозволи програми й надайте згоду адміністратора. Вони можуть з’явитися лише за кілька хвилин.</value></data>

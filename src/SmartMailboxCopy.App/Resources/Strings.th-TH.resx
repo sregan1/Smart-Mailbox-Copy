@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>ไม่พบ ID ผู้เช่านั้น ตรวจสอบในจัดการ</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>แอปไม่มีสิทธิ์ของแอปพลิเคชัน User.Read.All หรือยังไม่ได้ให้ความยินยอมของผู้ดูแลระบบ</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>สิทธิ์ของแอปพลิเคชันที่ให้แก่แอปนี้:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (นำเข้า/ส่งออกและอ่าน)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>อ่านอีเมล</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>สร้างโฟลเดอร์ในปลายทาง</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>ส่งออกและนำเข้ารายการอีเมล</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>แสดงรายการกล่องจดหมาย</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>เฉพาะเมื่อคัดลอกปฏิทินเพิ่มเติม</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>เฉพาะเมื่อคัดลอกโฟลเดอร์ผู้ติดต่อเพิ่มเติม</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>เฉพาะเมื่อคัดลอกงาน บันทึกย่อ สมุดรายวัน และที่เก็บถาวร</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>เฉพาะเมื่อคัดลอกกฎกล่องขาเข้า</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  ขาดหาย: จำเป็นสำหรับ {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  ไม่ได้รับสิทธิ์ ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>เพิ่มสิทธิ์ที่ขาดหายเป็นสิทธิ์ของแอปพลิเคชัน และให้ความยินยอมของผู้ดูแลระบบ อาจใช้เวลาสองสามนาทีจึงจะแสดง</value></data>

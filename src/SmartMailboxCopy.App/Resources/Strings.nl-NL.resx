@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Die tenant-ID is niet gevonden. Controleer deze onder Beheren.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>De app mist de toepassingsmachtiging User.Read.All, of er is geen beheerderstoestemming verleend.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Toepassingsmachtigingen die aan deze app zijn verleend:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (importeren/exporteren en lezen)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>e-mail te lezen</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>mappen in het doel te maken</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>e-mailitems te exporteren en te importeren</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>postvakken weer te geven</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>alleen om extra agenda's te kopiëren</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>alleen om extra contactpersonenmappen te kopiëren</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>alleen om taken, notities, logboek en archief te kopiëren</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>alleen om regels voor Postvak IN te kopiëren</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  ONTBREEKT: nodig om {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  niet verleend ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Voeg de ontbrekende machtigingen toe als toepassingsmachtigingen en verleen beheerderstoestemming. Het kan een paar minuten duren voordat ze verschijnen.</value></data>

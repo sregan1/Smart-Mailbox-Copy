@@ -116,7 +116,7 @@ public sealed class GraphHttp
     public async Task<(int Status, string Body)> SendAsync(TenantSession? session, HttpMethod method, string url, HttpContent? content = null, bool idempotent = true, TenantSession? limitAs = null)
     {
         if (session != null && !(session.Allowed?.Invoke(method, url) ?? false))
-            throw new InvalidOperationException($"Refusing [{session.Role}] {method} {url}");
+            throw new RefusalException($"Refusing [{session.Role}] {method} {url}");
         return await SendCoreAsync(session, method, url, content, idempotent, limitAs);
     }
 
@@ -195,10 +195,11 @@ public sealed class GraphHttp
         return wait > TimeSpan.FromMinutes(5) ? TimeSpan.FromMinutes(5) : wait;
     }
 
-    public async Task<(int Status, JsonElement Json, string Body)> JsonAsync(TenantSession session, HttpMethod method, string url, object? body = null)
+    /// <param name="idempotent">False for a create that must not be sent twice (see <see cref="SendAsync"/>).</param>
+    public async Task<(int Status, JsonElement Json, string Body)> JsonAsync(TenantSession session, HttpMethod method, string url, object? body = null, bool idempotent = true)
     {
         var content = body == null ? null : new StringContent(JsonSerializer.Serialize(body), Encoding.UTF8, "application/json");
-        var (status, text) = await SendAsync(session, method, url, content);
+        var (status, text) = await SendAsync(session, method, url, content, idempotent);
         JsonElement el = default;
         try { if (text.Length > 0) { using var doc = JsonDocument.Parse(text); el = doc.RootElement.Clone(); } } catch { }
         return (status, el, text);
@@ -220,7 +221,7 @@ public sealed class GraphHttp
         if (n == 0) return new();
         if (n > MaxBatch) throw new ArgumentException($"A $batch call holds at most {MaxBatch} requests.");
         foreach (var u in relativeUrls)
-            if (!(session.Allowed?.Invoke(HttpMethod.Get, Graph + u) ?? false)) throw new InvalidOperationException($"Refusing [{session.Role}] GET {u}");
+            if (!(session.Allowed?.Invoke(HttpMethod.Get, Graph + u) ?? false)) throw new RefusalException($"Refusing [{session.Role}] GET {u}");
 
         var results = new (int Status, JsonElement Json)[n];
         var pending = Enumerable.Range(0, n).ToList();

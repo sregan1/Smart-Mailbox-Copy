@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>ID tenanta nebylo nalezeno. Zkontrolujte jej v části Spravovat.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>Aplikaci chybí oprávnění aplikace User.Read.All nebo nebyl udělen souhlas správce.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Oprávnění aplikace udělená této aplikaci:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (import/export a čtení)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>čtení pošty</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>vytváření složek v cíli</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>export a import položek pošty</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>výpis schránek</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>pouze pro kopírování dalších kalendářů</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>pouze pro kopírování dalších složek kontaktů</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>pouze pro kopírování úkolů, poznámek, deníku a archivu</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>pouze pro kopírování pravidel Doručené pošty</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  CHYBÍ: potřebné pro {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  neuděleno ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Přidejte chybějící oprávnění jako Oprávnění aplikace a udělte souhlas správce. Zobrazení může trvat několik minut.</value></data>

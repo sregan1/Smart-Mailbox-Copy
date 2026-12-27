@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Denne leietaker-ID-en ble ikke funnet. Kontroller den under Administrer.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>Appen mangler programtillatelsen User.Read.All, eller administratorsamtykke er ikke gitt.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Programtillatelser gitt til denne appen:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (import/eksport og lesing)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>lese e-post</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>opprette mapper i målet</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>eksportere og importere e-postelementer</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>vise postbokser</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>bare for å kopiere flere kalendere</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>bare for å kopiere flere kontaktmapper</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>bare for å kopiere oppgaver, notater, journal og arkiv</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>bare for å kopiere innboksregler</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  MANGLER: nødvendig for å {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  ikke gitt ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Legg til de manglende tillatelsene som programtillatelser, og gi administratorsamtykke. Det kan ta noen minutter før de vises.</value></data>

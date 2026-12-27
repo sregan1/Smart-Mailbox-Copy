@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Cet ID de tenant est introuvable. Vérifiez-le sous Gérer.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>L'autorisation d'application User.Read.All manque à l'application, ou le consentement administrateur n'a pas été accordé.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Autorisations d'application accordées à cette application :</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (importation/exportation et lecture)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>lire les e-mails</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>créer des dossiers dans la cible</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>exporter et importer des éléments de messagerie</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>lister les boîtes aux lettres</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>uniquement pour copier les calendriers supplémentaires</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>uniquement pour copier les dossiers de contacts supplémentaires</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>uniquement pour copier les tâches, les notes, le journal et l'archive</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>uniquement pour copier les règles de la boîte de réception</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  MANQUANTE : nécessaire pour {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  non accordée ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Ajoutez les autorisations manquantes en tant qu'autorisations d'application et accordez le consentement administrateur. Elles peuvent mettre quelques minutes à apparaître.</value></data>

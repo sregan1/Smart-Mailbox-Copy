@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>That tenant ID was not found. Check it under Manage.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>The app is missing the User.Read.All application permission, or admin consent has not been granted.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Application permissions granted to this app:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (import/export and read)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>read mail</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>create folders in the target</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>export and import mail items</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>list mailboxes</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>only to copy additional calendars</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>only to copy additional contact folders</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>only to copy tasks, notes, journal and the archive</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>only to copy Inbox rules</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  MISSING: needed to {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  not granted ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Add the missing permissions as Application permissions and grant admin consent. They can take a few minutes to appear.</value></data>

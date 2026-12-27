@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Diese Tenant-ID wurde nicht gefunden. Prüfen Sie sie unter „Verwalten“.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>Der App fehlt die Anwendungsberechtigung User.Read.All, oder die Administratorzustimmung wurde nicht erteilt.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Dieser App erteilte Anwendungsberechtigungen:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (Import/Export und Lesen)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>E-Mails zu lesen</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>Ordner im Ziel zu erstellen</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>E-Mail-Elemente zu exportieren und zu importieren</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>Postfächer aufzulisten</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>nur zum Kopieren zusätzlicher Kalender</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>nur zum Kopieren zusätzlicher Kontaktordner</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>nur zum Kopieren von Aufgaben, Notizen, Journal und Archiv</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>nur zum Kopieren von Posteingangsregeln</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  FEHLT: erforderlich, um {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  nicht erteilt ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Fügen Sie die fehlenden Berechtigungen als Anwendungsberechtigungen hinzu, und erteilen Sie die Administratorzustimmung. Es kann einige Minuten dauern, bis sie angezeigt werden.</value></data>

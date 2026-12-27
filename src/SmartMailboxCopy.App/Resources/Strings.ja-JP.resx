@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>そのテナント ID が見つかりません。[管理] で確認してください。</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>アプリに User.Read.All アプリケーションのアクセス許可がないか、管理者の同意が付与されていません。</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>このアプリに付与されているアプリケーションのアクセス許可:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (インポート/エクスポートと読み取り)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>メールの読み取り</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>コピー先でのフォルダーの作成</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>メール アイテムのエクスポートとインポート</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>メールボックスの一覧表示</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>追加の予定表をコピーする場合のみ</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>追加の連絡先フォルダーをコピーする場合のみ</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>タスク、メモ、履歴、アーカイブをコピーする場合のみ</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>受信トレイのルールをコピーする場合のみ</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  不足: {1}に必要です</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  未付与 ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>不足しているアクセス許可をアプリケーションのアクセス許可として追加し、管理者の同意を与えてください。反映まで数分かかることがあります。</value></data>

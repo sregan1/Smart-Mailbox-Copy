@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>ID-ul de tenant nu a fost găsit. Verificați-l în Gestionare.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>Aplicației îi lipsește permisiunea de aplicație User.Read.All sau consimțământul administratorului nu a fost acordat.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Permisiuni de aplicație acordate acestei aplicații:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (import/export și citire)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>citirea mesajelor</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>crearea de foldere în destinație</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>exportul și importul elementelor de e-mail</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>listarea căsuțelor poștale</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>numai pentru copierea calendarelor suplimentare</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>numai pentru copierea folderelor de contacte suplimentare</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>numai pentru copierea activităților, notelor, jurnalului și arhivei</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>numai pentru copierea regulilor din Inbox</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  LIPSEȘTE: necesară pentru {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  neacordată ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Adăugați permisiunile lipsă ca Permisiuni de aplicație și acordați consimțământul administratorului. Pot dura câteva minute până apar.</value></data>

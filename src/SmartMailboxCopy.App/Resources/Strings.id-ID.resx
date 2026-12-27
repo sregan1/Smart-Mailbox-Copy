@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>ID tenant tersebut tidak ditemukan. Periksa di Kelola.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>Aplikasi tidak memiliki izin aplikasi User.Read.All, atau persetujuan admin belum diberikan.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Izin aplikasi yang diberikan kepada aplikasi ini:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (impor/ekspor dan baca)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>membaca email</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>membuat folder di target</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>mengekspor dan mengimpor item email</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>mendaftar kotak surat</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>hanya untuk menyalin kalender tambahan</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>hanya untuk menyalin folder kontak tambahan</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>hanya untuk menyalin tugas, catatan, jurnal, dan arsip</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>hanya untuk menyalin aturan Kotak Masuk</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  HILANG: diperlukan untuk {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  tidak diberikan ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Tambahkan izin yang hilang sebagai Izin aplikasi dan berikan persetujuan admin. Izin dapat membutuhkan beberapa menit untuk muncul.</value></data>

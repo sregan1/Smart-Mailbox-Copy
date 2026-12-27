@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Det lejer-ID blev ikke fundet. Kontrollér det under Administrer.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>Appen mangler programtilladelsen User.Read.All, eller der er ikke givet administratorsamtykke.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Programtilladelser givet til denne app:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (import/eksport og læsning)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>læse mail</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>oprette mapper i målet</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>eksportere og importere mailelementer</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>vise postkasser</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>kun for at kopiere yderligere kalendere</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>kun for at kopiere yderligere kontaktmapper</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>kun for at kopiere opgaver, noter, journal og arkiv</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>kun for at kopiere indbakkeregler</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  MANGLER: nødvendig for at {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  ikke givet ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Tilføj de manglende tilladelser som programtilladelser, og giv administratorsamtykke. Det kan tage et par minutter, før de vises.</value></data>

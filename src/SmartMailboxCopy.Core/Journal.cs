@@ -15,6 +15,7 @@ internal sealed class Journal : IDisposable
     private readonly HashSet<string> _done = new(StringComparer.Ordinal);
     private readonly object _lock = new();
     private StreamWriter? _writer;
+    private readonly FileStream _inUse;
 
     public Journal(string sourceUpn, string sourceFolder, string targetUpn, string targetFolder, bool fresh)
     {
@@ -22,6 +23,9 @@ internal sealed class Journal : IDisposable
         Directory.CreateDirectory(dir);
         var key = Convert.ToHexString(SHA1.HashData(Encoding.UTF8.GetBytes($"{sourceUpn}|{sourceFolder}|{targetUpn}|{targetFolder}".ToLowerInvariant())));
         _path = Path.Combine(dir, key + ".jsonl");
+        // one run at a time per source and target: a second one (the app and the command line, say) would copy the same items twice
+        try { _inUse = new FileStream(_path + ".lock", FileMode.OpenOrCreate, FileAccess.Write, FileShare.None, 1, FileOptions.DeleteOnClose); }
+        catch (IOException) { throw new RefusalException("Another copy of this source and target is running on this computer. Wait for it to finish."); }
         if (fresh && File.Exists(_path)) File.Delete(_path);
         if (File.Exists(_path))
         {
@@ -44,5 +48,5 @@ internal sealed class Journal : IDisposable
         }
     }
 
-    public void Dispose() { lock (_lock) { _writer?.Dispose(); _writer = null; } }
+    public void Dispose() { lock (_lock) { _writer?.Dispose(); _writer = null; _inUse.Dispose(); } }
 }

@@ -37,12 +37,22 @@ public sealed class GroupCopier
     private async Task RefuseProtectedAsync(GraphHttp http, TenantSession tgt, Guid targetGroup)
     {
         var view = tgt.Fork("");
-        view.Allowed = (m, u) => m == HttpMethod.Get && u.StartsWith($"{GraphHttp.Graph}/users/") && u.EndsWith("/settings/exchange");
+        view.Allowed = (m, u) => m == HttpMethod.Get && ((u.StartsWith($"{GraphHttp.Graph}/users/") && u.EndsWith("/settings/exchange")) || u.StartsWith($"{GraphHttp.Graph}/users?$filter="));
         foreach (var upn in _cfg.Protected ?? Enumerable.Empty<string>())
         {
             _log.Hide(upn);
             var (status, json, _) = await http.JsonAsync(view, HttpMethod.Get, $"{GraphHttp.Graph}/users/{Uri.EscapeDataString(upn).Replace("%40", "@")}/settings/exchange");
-            if (status == 404) continue;   // not a user in the target tenant
+            if (status == 404)
+            {
+                // the entry may be a mail address or alias that differs from the sign-in name: find the user who has it
+                var q = Uri.EscapeDataString($"proxyAddresses/any(a:a eq 'smtp:{upn.Replace("'", "''")}')").Replace("%40", "@");
+                var (fs, found, _) = await http.JsonAsync(view, HttpMethod.Get, $"{GraphHttp.Graph}/users?$filter={q}&$select=id");
+                if (fs != 200) throw new InvalidOperationException($"Could not check a protected mailbox ({fs}), so nothing was copied.");
+                var ids = found.GetProperty("value").EnumerateArray().Select(u => u.GetProperty("id").GetString()!).ToList();
+                if (ids.Count == 0) continue;   // no user in the target tenant answers to this address
+                (status, json, _) = await http.JsonAsync(view, HttpMethod.Get, $"{GraphHttp.Graph}/users/{ids[0]}/settings/exchange");
+                if (status == 404) continue;   // that user has no mailbox
+            }
             if (status != 200) throw new InvalidOperationException($"Could not check a protected mailbox ({status}), so nothing was copied.");
             if (json.GetProperty("primaryMailboxId").GetString()!.Contains(targetGroup.ToString(), StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException("The target id belongs to a mailbox listed in protectedMailboxes. It is refused as a copy target.");

@@ -187,18 +187,24 @@ public partial class MainWindow : Window
     internal static (string Text, bool AllRequiredOk) CheckRoles(SessionRole role, IReadOnlyList<string> granted)
     {
         bool Has(string name) => granted.Contains(name, StringComparer.OrdinalIgnoreCase);
-        bool Any(string prefix) => granted.Any(g => g.StartsWith(prefix, StringComparison.OrdinalIgnoreCase));
         var rows = new List<(string Label, bool Ok, bool Required, string Why)>();
         if (role == SessionRole.Source) rows.Add(("Mail.Read", Has("Mail.Read") || Has("Mail.ReadWrite"), true, Loc.T("Chk_WhyReadMail")));
         else rows.Add(("Mail.ReadWrite", Has("Mail.ReadWrite"), true, Loc.T("Chk_WhyCreateFolders")));
-        rows.Add((Loc.T("Chk_LabelMailboxItem"), Any("MailboxItem."), true, Loc.T("Chk_WhyImportExport")));
-        rows.Add(("MailboxFolder.Read.All", Any("MailboxFolder."), true, Loc.T("Chk_WhyFolderTree")));
+        // reading items and moving them are separate permissions; ImportExport.All covers both reading and export
+        var moves = Has("MailboxItem.ImportExport.All");
+        if (role == SessionRole.Source) rows.Add(("MailboxItem.Export.All", moves || Has("MailboxItem.Export.All"), true, Loc.T("Chk_WhyImportExport")));
+        else rows.Add(("MailboxItem.ImportExport.All", moves, true, Loc.T("Chk_WhyImportExport")));
+        rows.Add(("MailboxItem.Read.All", moves || Has("MailboxItem.Read.All"), true, Loc.T("Chk_WhyImportExport")));
+        rows.Add(("MailboxFolder.Read.All", Has("MailboxFolder.Read.All") || Has("MailboxFolder.ReadWrite.All"), true, Loc.T("Chk_WhyFolderTree")));
         rows.Add(("User.Read.All", Has("User.Read.All"), true, Loc.T("Chk_WhyListMailboxes")));
         if (role == SessionRole.Target)
         {
             rows.Add(("Calendars.ReadWrite", Has("Calendars.ReadWrite"), false, Loc.T("Chk_WhyCalendars")));
             rows.Add(("Contacts.ReadWrite", Has("Contacts.ReadWrite"), false, Loc.T("Chk_WhyContacts")));
+            rows.Add(("MailboxFolder.ReadWrite.All", Has("MailboxFolder.ReadWrite.All"), false, Loc.T("Chk_WhyTasksArchive")));
+            rows.Add(("MailboxSettings.ReadWrite", Has("MailboxSettings.ReadWrite"), false, Loc.T("Chk_WhyRules")));
         }
+        else rows.Add(("MailboxSettings.Read", Has("MailboxSettings.Read") || Has("MailboxSettings.ReadWrite"), false, Loc.T("Chk_WhyRules")));
         var sb = new StringBuilder(Loc.T("Chk_Header") + "\n");
         foreach (var r in rows) sb.AppendLine(r.Ok ? $"  ✓ {r.Label}" : r.Required ? "  ✗ " + Loc.T("Chk_Missing", r.Label, r.Why) : "  – " + Loc.T("Chk_NotGranted", r.Label, r.Why));
         if (rows.Any(r => !r.Ok && r.Required)) sb.Append(Loc.T("Chk_AddMissing"));
@@ -473,7 +479,7 @@ public partial class MainWindow : Window
                 if (box.IsChecked == true) omitted.Add(FolderName(name));
             if (FolderUser.IsChecked == true) omitted.Add(Loc.T("Folder_User"));
             if (omitted.Count > 0) sb.AppendLine(Loc.T("Rev_LeftOut", string.Join(", ", omitted)));
-            if (f.Since is { } sd) sb.AppendLine(Loc.T("Rev_Since", sd.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)));
+            if (f.Since != null && SinceDate.SelectedDate is { } sd) sb.AppendLine(Loc.T("Rev_Since", sd.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)));
             if (f.MaxBytes > 0) sb.AppendLine(Loc.T("Rev_MaxSize", f.MaxBytes / 1048576));
         }
         if (!PimOnlyOn) sb.AppendLine(Loc.T(Verify.IsChecked == true ? "Rev_VerifyOn" : "Rev_VerifyOff"));
@@ -591,7 +597,18 @@ public partial class MainWindow : Window
 
     // =============================== the run ===============================
 
+    private bool _starting;
+
+    /// <summary>A second click on Start (while the estimate is still stopping) must not start a second run.</summary>
     private async Task StartRunAsync()
+    {
+        if (_starting || _running) return;
+        _starting = true;
+        try { await RunCopyAsync(); }
+        finally { _starting = false; }
+    }
+
+    private async Task RunCopyAsync()
     {
         var ready = ReadyRows();
         var sReg = SourcePanel.Selected!; var tReg = TargetPanel.Selected!;
@@ -612,6 +629,7 @@ public partial class MainWindow : Window
         // an estimate still running is only a read-only look: stop it and wait for it to let go before the copy starts
         if (_scanning) { _scanCts?.Cancel(); while (_scanning) await Task.Delay(50); }
         SaveSettings();
+        Fresh.IsChecked = false;   // "Start over" is for this run only: "Run again" and "Retry" must resume, or contacts and events would be copied twice
         _log.Clear(); _warnings = _errors = 0; UpdateCounts(); _folders.Clear(); _sets.Clear(); _viewing = -1; _pinned = false; _runRows.Clear();
         for (var i = 0; i < rows.Count; i++) _runRows.Add(new RunRow { Index = i + 1, Source = rows[i].Source, Target = rows[i].Target });
         _verifyOn = verify; _runStart = DateTime.Now; var parallel = Parallelism;
@@ -890,7 +908,7 @@ public partial class MainWindow : Window
 
         // Walking every folder of every mailbox takes a while, so going Back and Next again, with nothing changed, keeps the estimate it already has.
         var parallelEst = Parallelism;
-        var key = string.Join("|", rows.Select(r => r.Source + ">" + r.Target)) + $"#{parallelEst}#{pimOnlyScan}{mergeScan}{pimScan}{verify}#{string.Join(",", flt0.Exclude.OrderBy(x => x))}{flt0.ExcludeUser}{flt0.Since:O}{flt0.MaxBytes}#{string.Join(",", leaveOut0.OrderBy(x => x))}#{sReg.ClientId}{tReg.ClientId}";
+        var key = string.Join("|", rows.Select(r => r.Source + ">" + r.Target)) + $"#{parallelEst}#{pimOnlyScan}{mergeScan}{pimScan}{verify}{otherScan}{archiveScan}{rulesScan}#{string.Join(",", flt0.Exclude.OrderBy(x => x))}{flt0.ExcludeUser}{flt0.Since:O}{flt0.MaxBytes}#{string.Join(",", leaveOut0.OrderBy(x => x))}#{sReg.ClientId}{tReg.ClientId}";
         if (key == _estKey && _est.Count > 0) return;
         _scanCts?.Cancel();
         var gen = ++_scanGen;   // an older scan that is still winding down must not touch the screen any more
@@ -972,7 +990,7 @@ public partial class MainWindow : Window
     private void NewMigration()
     {
         _finished = false; _runRows.Clear(); _folders.Clear(); _sets.Clear(); _viewing = -1; _pinned = false; _log.Clear();
-        _skipSources.Clear(); _lastResults = null; _estKey = "";
+        _skipSources.Clear(); _lastResults = null; _estKey = ""; Fresh.IsChecked = false;
         FileButtons.Visibility = Visibility.Collapsed; StopButton.IsEnabled = true;
         GoTo(3);
     }
@@ -1035,7 +1053,7 @@ public partial class MainWindow : Window
             Mailboxes = _map.Select(m => new MigrationRow { Source = m.Source, Target = m.Target.Trim() }).ToList(),
             PimOnly = PimOnlyOn, Merge = ModeMerge.IsChecked == true, ContainerName = ContainerName.Text.Trim(),
             IncludePim = IncludePim.IsChecked == true, IncludeOther = IncludeOther.IsChecked == true, IncludeArchive = IncludeArchive.IsChecked == true, IncludeRules = IncludeRules.IsChecked == true, Dedupe = Dedupe.IsChecked == true, Verify = Verify.IsChecked == true, AllowNonEmpty = AllowNonEmpty.IsChecked == true,
-            Parallel = Parallelism, LeaveOutFolders = left, Since = f.Since?.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture), MaxMb = f.MaxBytes > 0 ? (int)(f.MaxBytes / 1048576) : null,
+            Parallel = Parallelism, LeaveOutFolders = left, Since = f.Since != null ? SinceDate.SelectedDate?.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) : null, LeaveOutCalendars = LeaveOutList(), ProtectedMailboxes = ProtectedList(), MaxMb = f.MaxBytes > 0 ? (int)(f.MaxBytes / 1048576) : null,
         };
     }
 
@@ -1078,6 +1096,9 @@ public partial class MainWindow : Window
         SinceDate.SelectedDate = DateFilter.IsChecked == true ? since : null;
         ParallelBox.SelectedIndex = Math.Clamp(m.Parallel, 1, BatchCopier.MaxParallelism) - 1;
         SizeFilter.IsChecked = m.MaxMb is > 0; if (m.MaxMb is > 0) MaxMb.Text = m.MaxMb.Value.ToString();
+        if (m.LeaveOutCalendars.Count > 0) LeaveOutCal.Text = string.Join(Environment.NewLine, m.LeaveOutCalendars);
+        Protected.Text = string.Join(Environment.NewLine, ProtectedList().Union(m.ProtectedMailboxes, StringComparer.OrdinalIgnoreCase));
+        Fresh.IsChecked = false;
         Mode_Changed(this, null!); Option_Changed(this, (RoutedEventArgs)null!);
         UpdateNav();
     }

@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Nie znaleziono tego identyfikatora dzierżawy. Sprawdź go w obszarze Zarządzaj.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>Aplikacji brakuje uprawnienia aplikacji User.Read.All lub nie udzielono zgody administratora.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Uprawnienia aplikacji przyznane tej aplikacji:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (import/eksport i odczyt)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>odczytywania poczty</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>tworzenia folderów w skrzynce docelowej</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>eksportowania i importowania elementów poczty</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>wyświetlania listy skrzynek</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>tylko do kopiowania dodatkowych kalendarzy</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>tylko do kopiowania dodatkowych folderów kontaktów</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>tylko do kopiowania zadań, notatek, dziennika i archiwum</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>tylko do kopiowania reguł Skrzynki odbiorczej</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  BRAK: wymagane do {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  nie przyznano ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Dodaj brakujące uprawnienia jako Uprawnienia aplikacji i udziel zgody administratora. Ich wyświetlenie może potrwać kilka minut.</value></data>

@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Ez a bérlőazonosító nem található. Ellenőrizze a Kezelés alatt.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>Az alkalmazásból hiányzik a User.Read.All alkalmazásengedély, vagy nem lett megadva a rendszergazdai jóváhagyás.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Az alkalmazásnak megadott alkalmazásengedélyek:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (importálás/exportálás és olvasás)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>levelek olvasásához</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>mappák létrehozásához a célban</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>levélelemek exportálásához és importálásához</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>postaládák listázásához</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>csak további naptárak másolásához</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>csak további névjegymappák másolásához</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>csak feladatok, feljegyzések, napló és archívum másolásához</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>csak a Beérkezett üzenetek szabályainak másolásához</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  HIÁNYZIK: szükséges {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  nincs megadva ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Adja hozzá a hiányzó engedélyeket alkalmazásengedélyként, és adja meg a rendszergazdai jóváhagyást. Megjelenésük eltarthat néhány percig.</value></data>

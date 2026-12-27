@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>لم يتم العثور على معرّف المستأجر هذا. تحقق منه ضمن إدارة.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>إذن التطبيق User.Read.All غير موجود في التطبيق، أو لم تتم الموافقة من المسؤول.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>أذونات التطبيق الممنوحة لهذا التطبيق:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (الاستيراد/التصدير والقراءة)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>قراءة البريد</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>إنشاء المجلدات في الهدف</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>تصدير عناصر البريد واستيرادها</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>سرد صناديق البريد</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>فقط لنسخ التقاويم الإضافية</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>فقط لنسخ مجلدات جهات الاتصال الإضافية</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>فقط لنسخ المهام والملاحظات ودفتر اليومية والأرشيف</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>فقط لنسخ قواعد علبة الوارد</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  مفقود: مطلوب من أجل {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  غير ممنوح ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>أضف الأذونات المفقودة كأذونات تطبيق وامنح موافقة المسؤول. قد يستغرق ظهورها بضع دقائق.</value></data>

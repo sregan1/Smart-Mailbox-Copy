@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Το αναγνωριστικό μισθωτή δεν βρέθηκε. Ελέγξτε το στη Διαχείριση.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>Η εφαρμογή δεν έχει το δικαίωμα εφαρμογής User.Read.All ή δεν έχει παρασχεθεί συγκατάθεση διαχειριστή.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Δικαιώματα εφαρμογής που έχουν παραχωρηθεί σε αυτήν την εφαρμογή:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (εισαγωγή/εξαγωγή και ανάγνωση)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>ανάγνωση αλληλογραφίας</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>δημιουργία φακέλων στον προορισμό</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>εξαγωγή και εισαγωγή στοιχείων αλληλογραφίας</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>εμφάνιση λίστας γραμματοκιβωτίων</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>μόνο για αντιγραφή πρόσθετων ημερολογίων</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>μόνο για αντιγραφή πρόσθετων φακέλων επαφών</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>μόνο για αντιγραφή εργασιών, σημειώσεων, ημερολογίου καταγραφής και αρχείου</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>μόνο για αντιγραφή κανόνων Εισερχομένων</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  ΛΕΙΠΕΙ: απαιτείται για {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  δεν έχει παραχωρηθεί ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Προσθέστε τα δικαιώματα που λείπουν ως Δικαιώματα εφαρμογής και παράσχετε συγκατάθεση διαχειριστή. Μπορεί να χρειαστούν μερικά λεπτά για να εμφανιστούν.</value></data>

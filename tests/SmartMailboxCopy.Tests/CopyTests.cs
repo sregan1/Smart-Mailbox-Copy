@@ -180,12 +180,12 @@ public sealed class CopyTests
         var http = new GraphHttp(new RunLog(), g);
         var src = Session(g, SessionRole.Source); var tgt = Session(g, SessionRole.Target);
         Guards.ApplyRules(src, tgt);
-        await Assert.ThrowsAsync<InvalidOperationException>(() => http.SendAsync(src, HttpMethod.Post, $"{GraphHttp.Graph}{src.Me}/mailFolders/inbox/messageRules"));
-        await Assert.ThrowsAsync<InvalidOperationException>(() => http.SendAsync(tgt, HttpMethod.Delete, $"{GraphHttp.Graph}{tgt.Me}/mailFolders/inbox/messageRules/1"));
+        await Assert.ThrowsAsync<RefusalException>(() => http.SendAsync(src, HttpMethod.Post, $"{GraphHttp.Graph}{src.Me}/mailFolders/inbox/messageRules"));
+        await Assert.ThrowsAsync<RefusalException>(() => http.SendAsync(tgt, HttpMethod.Delete, $"{GraphHttp.Graph}{tgt.Me}/mailFolders/inbox/messageRules/1"));
         var a = src.Fork("MBX-a", "https://graph.microsoft.com/beta"); var b = tgt.Fork("MBX-b", "https://graph.microsoft.com/beta");
         Guards.ApplyArchive(a, new SourceScope(), b, new TargetScope());
-        await Assert.ThrowsAsync<InvalidOperationException>(() => http.SendAsync(a, HttpMethod.Post, "https://graph.microsoft.com/beta/admin/exchange/mailboxes/MBX-a/createImportSession"));
-        await Assert.ThrowsAsync<InvalidOperationException>(() => http.SendAsync(b, HttpMethod.Delete, "https://graph.microsoft.com/beta/admin/exchange/mailboxes/MBX-b/folders/1"));
+        await Assert.ThrowsAsync<RefusalException>(() => http.SendAsync(a, HttpMethod.Post, "https://graph.microsoft.com/beta/admin/exchange/mailboxes/MBX-a/createImportSession"));
+        await Assert.ThrowsAsync<RefusalException>(() => http.SendAsync(b, HttpMethod.Delete, "https://graph.microsoft.com/beta/admin/exchange/mailboxes/MBX-b/folders/1"));
         Assert.Empty(g.Requests);
     }
 }

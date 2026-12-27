@@ -63,6 +63,7 @@ if (args.Length == 0 || args[0] is "-h" or "--help" or "help") { Console.WriteLi
 if (args[0] is not ("copy" or "copy-tree" or "list-mailboxes" or "copy-batch" or "copy-group")) { Console.WriteLine($"Unknown command '{args[0]}'.\n\n{Usage}"); return 1; }
 // A migration file saved by the app supplies the map and the options; whatever is also typed on the command line wins.
 string? migrationMap = null;
+var migrationProtected = new List<string>();
 if (args.Contains("--migration"))
 {
     var mp = args[Array.IndexOf(args, "--migration") is var mi && mi + 1 < args.Length ? mi + 1 : 0];
@@ -99,6 +100,9 @@ if (args.Contains("--migration"))
         if (mergeM && Bv("AllowNonEmpty", false)) Flag2("--allow-nonempty");
         if (m.TryGetProperty("LeaveOutFolders", out var lf) && lf.ValueKind == System.Text.Json.JsonValueKind.Array) Opt2("--exclude-folders", string.Join(",", lf.EnumerateArray().Select(x => x.GetString() ?? "").Where(x => x != "")));
         Opt2("--since", Sv("Since"));
+        string[] List2(string n) => m.TryGetProperty(n, out var v) && v.ValueKind == System.Text.Json.JsonValueKind.Array ? v.EnumerateArray().Select(x => x.GetString() ?? "").Where(x => x != "").ToArray() : Array.Empty<string>();
+        Opt2("--exclude-calendars", string.Join(";", List2("LeaveOutCalendars")));
+        migrationProtected.AddRange(List2("ProtectedMailboxes"));   // added to the config's own list, never replacing it
         if (m.TryGetProperty("MaxMb", out var mmv) && mmv.ValueKind == System.Text.Json.JsonValueKind.Number) Opt2("--max-item-mb", mmv.GetInt32().ToString());
         if (m.TryGetProperty("Parallel", out var pv) && pv.ValueKind == System.Text.Json.JsonValueKind.Number) Opt2("--parallel", pv.GetInt32().ToString());
         args = args.Concat(extra).ToArray();
@@ -138,7 +142,7 @@ var exUser = exTokens.Contains("user"); var exWk = exTokens.Where(x => x != "use
 DateTime? since = null;
 if (Opt("--since") is { } sinceText)
 {
-    if (!DateTime.TryParse(sinceText, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AssumeUniversal | System.Globalization.DateTimeStyles.AdjustToUniversal, out var sd)) { Console.WriteLine("--since needs a date such as 2025-01-01."); return 1; }
+    if (!DateTime.TryParse(sinceText, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.AssumeLocal | System.Globalization.DateTimeStyles.AdjustToUniversal, out var sd)) { Console.WriteLine("--since needs a date such as 2025-01-01."); return 1; }
     since = sd;
 }
 long maxBytes = long.TryParse(Opt("--max-item-mb"), out var mm) && mm > 0 ? mm * 1048576 : 0;
@@ -148,6 +152,7 @@ if (configPath == null) { Console.WriteLine($"{CopyConfig.FileName} not found. C
 CopyConfig config;
 try { config = CopyConfig.Load(configPath, appOnly, needAccounts: !(appOnly && (list || batch || group))); }
 catch (Exception ex) { Console.WriteLine(ex.Message); return 1; }
+if (migrationProtected.Count > 0) config = config with { Protected = (config.Protected ?? Array.Empty<string>()).Union(migrationProtected, StringComparer.OrdinalIgnoreCase).ToList() };
 
 using var cts = new CancellationTokenSource();
 Console.CancelKeyPress += (_, e) => { e.Cancel = true; cts.Cancel(); };

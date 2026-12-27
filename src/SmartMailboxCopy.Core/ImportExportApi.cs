@@ -95,7 +95,7 @@ internal static class ImportExportApi
         var url = json.GetProperty("importUrl").GetString()!;
         // The URL is pre-authenticated, so make sure it points at the target mailbox and nowhere else.
         if (new Uri(url).Host != "outlook.office365.com" || !Uri.UnescapeDataString(url).Contains(target.MailboxId))
-            throw new InvalidOperationException("The import URL is not the target mailbox on outlook.office365.com. Stopping.");
+            throw new RefusalException("The import URL is not the target mailbox on outlook.office365.com. Stopping.");
         return new ImportSession { Url = url, ExpiresUtc = json.GetProperty("expirationDateTime").GetDateTime().ToUniversalTime(), Owner = target };
     }
 

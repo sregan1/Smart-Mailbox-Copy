@@ -34,7 +34,7 @@ public static class ResultsReport
             s.Add(("Compare every message afterwards", Yes(o.Verify)));
             var left = o.ExcludeWellKnown.OrderBy(x => x).ToList(); if (o.ExcludeUserFolders) left.Add("folders the person created");
             s.Add(("Folders left out", left.Count == 0 ? "None" : string.Join(", ", left)));
-            s.Add(("Only mail created on or after", o.CreatedOnOrAfter is { } d ? d.ToString("yyyy-MM-dd") : "No date limit"));
+            s.Add(("Only mail created on or after", o.CreatedOnOrAfter is { } d ? d.ToLocalTime().ToString("yyyy-MM-dd") : "No date limit"));
             s.Add(("Largest message copied", o.MaxItemBytes > 0 ? $"{o.MaxItemBytes / 1048576} MB" : "No size limit"));
             if (o.ExcludeFolderNames.Count > 0) s.Add(("Folders left out by name", string.Join("; ", o.ExcludeFolderNames.OrderBy(x => x))));
             if (o.Fresh) s.Add(("Started over", "Yes: the earlier resume record was ignored"));

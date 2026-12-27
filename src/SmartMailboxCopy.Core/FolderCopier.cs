@@ -31,6 +31,7 @@ public sealed class FolderCopier
 
     public async Task<CopyOutcome> RunAsync(CancellationToken ct = default)
     {
+        if (_cfg.IsProtected(_cfg.Target.Upn)) throw new RefusalException(ProtectedCheck.Message);
         _log.Hide(_cfg.Source.Upn, _cfg.Target.Upn, _cfg.Source.ClientSecret, _cfg.Target.ClientSecret);
         var started = DateTime.Now;
         var http = new GraphHttp(_log) { Cancel = ct };
@@ -41,7 +42,7 @@ public sealed class FolderCopier
 
         Phase(1, "Sign in and verify the accounts", started);
         await VerifyIdentityAsync(http, src);
-        await VerifyIdentityAsync(http, tgt);
+        ProtectedCheck.Refuse(_cfg, await VerifyIdentityAsync(http, tgt));
 
         // ---- source: read-only discovery ----
         Phase(2, "Source (read-only): find the folder and list its items", started);
@@ -151,11 +152,12 @@ public sealed class FolderCopier
     private void Phase(int n, string name, DateTime started) =>
         _log.Info($"\n=== [{n}/5] {name}   (elapsed {(DateTime.Now - started).TotalMinutes:0.0} min)");
 
-    private static async Task VerifyIdentityAsync(GraphHttp http, TenantSession s)
+    private static async Task<System.Text.Json.JsonElement> VerifyIdentityAsync(GraphHttp http, TenantSession s)
     {
-        var (status, json, _) = await http.JsonAsync(s, HttpMethod.Get, $"{G}{s.Me}?$select=userPrincipalName");
+        var (status, json, _) = await http.JsonAsync(s, HttpMethod.Get, $"{G}{s.Me}?$select={ProtectedCheck.Select}");
         if (status != 200) throw new InvalidOperationException($"The {s.Role} sign-in check failed ({status}).");
         if (!string.Equals(json.GetProperty("userPrincipalName").GetString(), s.Upn, StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException($"The {s.Role} is signed in as a different account than configured. Stopping.");
+        return json;
     }
 }

@@ -6,6 +6,19 @@ All notable changes to Smart Mailbox Copy are documented here.
 
 ## 1.4.0 — 2026-12-27
 
+### Fixed
+
+- **Start over** is now cleared once a run begins, so **Run again** and **Retry** resume instead of copying contacts and events a second time.
+- The **never write to** list now also matches the target's mail address and aliases, not only the address you typed.
+- The field-by-field comparison now covers the whole message body, not just its first few hundred characters.
+- A folder that cannot be listed, created or copied no longer ends the whole mailbox or loses the other folders' results.  Three such folders in a row end that mailbox, keeping what was copied.
+- A second copy of the same source and target on the same computer is refused while the first is running.
+- Merging into a target without an Archive (or other system) folder copies it as an ordinary folder.
+- Saved migration files keep the calendar leave-out list and the never-write-to list, and the "only mail since" date no longer moves a day.
+- The connection check lists each import/export permission separately, so read-only permission no longer shows as enough.
+- Creating a calendar, contact folder or rule is no longer repeated after a lost answer.
+- The size estimate refreshes when the tasks, archive or rules options change.
+
 ### Added
 
 - **Tasks, notes and journal folders** (merge mode), the **in-place archive** (Microsoft preview API) and **Inbox rules** (created switched off): options in the app, and `--include-other`, `--include-archive`, `--include-rules` on the command line.

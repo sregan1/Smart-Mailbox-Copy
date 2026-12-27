@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Không tìm thấy ID tenant đó. Hãy kiểm tra trong Quản lý.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>Ứng dụng thiếu quyền ứng dụng User.Read.All, hoặc chưa được cấp sự đồng ý của quản trị viên.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Các quyền ứng dụng đã cấp cho ứng dụng này:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (nhập/xuất và đọc)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>đọc thư</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>tạo thư mục trong đích</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>xuất và nhập các mục thư</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>liệt kê hộp thư</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>chỉ để sao chép lịch bổ sung</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>chỉ để sao chép thư mục liên hệ bổ sung</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>chỉ để sao chép tác vụ, ghi chú, nhật ký và kho lưu trữ</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>chỉ để sao chép quy tắc Hộp thư đến</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  THIẾU: cần để {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  chưa được cấp ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Hãy thêm các quyền còn thiếu dưới dạng Quyền ứng dụng và cấp sự đồng ý của quản trị viên. Chúng có thể mất vài phút mới hiển thị.</value></data>

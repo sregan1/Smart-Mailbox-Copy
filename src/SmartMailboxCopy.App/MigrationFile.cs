@@ -36,6 +36,10 @@ public sealed class MigrationFile
     public List<string> LeaveOutFolders { get; set; } = new();
     public string? Since { get; set; }
     public int? MaxMb { get; set; }
+    /// <summary>Additional calendars and contact folders left out, by name.</summary>
+    public List<string> LeaveOutCalendars { get; set; } = new();
+    /// <summary>Mailboxes that must never be written to. Opening a file adds these to the list; it never removes any.</summary>
+    public List<string> ProtectedMailboxes { get; set; } = new();
     /// <summary>Mailboxes copied at the same time (1 to 4).</summary>
     public int Parallel { get; set; } = 1;
 

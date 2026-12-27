@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>L'ID tenant non è stato trovato. Controllalo in Gestisci.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>All'app manca l'autorizzazione dell'applicazione User.Read.All, oppure il consenso amministratore non è stato concesso.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Autorizzazioni dell'applicazione concesse a questa app:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (importazione/esportazione e lettura)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>leggere la posta</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>creare cartelle nella destinazione</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>esportare e importare elementi di posta</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>elencare le caselle di posta</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>solo per copiare calendari aggiuntivi</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>solo per copiare cartelle di contatti aggiuntive</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>solo per copiare attività, note, diario e archivio</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>solo per copiare le regole della posta in arrivo</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  MANCANTE: necessaria per {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  non concessa ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Aggiungi le autorizzazioni mancanti come Autorizzazioni dell'applicazione e concedi il consenso amministratore. Possono impiegare qualche minuto a comparire.</value></data>

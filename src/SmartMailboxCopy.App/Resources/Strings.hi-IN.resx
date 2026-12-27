@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>यह टेनेंट ID नहीं मिली। प्रबंधित करें में इसे जाँचें।</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>ऐप में User.Read.All एप्लिकेशन अनुमति नहीं है, या एडमिन सहमति नहीं दी गई है।</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>इस ऐप को दी गई एप्लिकेशन अनुमतियाँ:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (आयात/निर्यात और पढ़ना)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>मेल पढ़ने के लिए</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>लक्ष्य में फ़ोल्डर बनाने के लिए</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>मेल आइटम निर्यात और आयात करने के लिए</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>मेलबॉक्स सूचीबद्ध करने के लिए</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>केवल अतिरिक्त कैलेंडर कॉपी करने के लिए</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>केवल अतिरिक्त संपर्क फ़ोल्डर कॉपी करने के लिए</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>केवल कार्य, नोट, जर्नल और संग्रह कॉपी करने के लिए</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>केवल इनबॉक्स नियम कॉपी करने के लिए</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  अनुपलब्ध: इसके लिए आवश्यक: {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  नहीं दी गई ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>अनुपलब्ध अनुमतियों को एप्लिकेशन अनुमतियों के रूप में जोड़ें और एडमिन सहमति दें। उन्हें दिखने में कुछ मिनट लग सकते हैं।</value></data>

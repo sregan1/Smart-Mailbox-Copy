@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>מזהה הדייר הזה לא נמצא. בדקו אותו תחת ניהול.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>לאפליקציה חסרה הרשאת האפליקציה User.Read.All, או שלא ניתנה הסכמת מנהל.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>הרשאות אפליקציה שניתנו לאפליקציה זו:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (ייבוא/ייצוא וקריאה)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>קריאת דואר</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>יצירת תיקיות ביעד</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>ייצוא וייבוא של פריטי דואר</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>הצגת רשימת תיבות דואר</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>רק להעתקת לוחות שנה נוספים</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>רק להעתקת תיקיות אנשי קשר נוספות</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>רק להעתקת משימות, פתקים, יומן פעילות וארכיון</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>רק להעתקת כללי תיבת הדואר הנכנס</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  חסר: נדרש כדי {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  לא ניתן ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>הוסיפו את ההרשאות החסרות כהרשאות אפליקציה ותנו הסכמת מנהל. ייתכן שיחלפו כמה דקות עד שיופיעו.</value></data>

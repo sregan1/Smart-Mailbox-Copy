@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Det klientorganisations-ID:t hittades inte. Kontrollera det under Hantera.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>Appen saknar programbehörigheten User.Read.All, eller så har administratörsmedgivande inte beviljats.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Programbehörigheter som beviljats den här appen:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (import/export och läsning)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>läsa e-post</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>skapa mappar i målet</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>exportera och importera e-postobjekt</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>lista postlådor</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>endast för att kopiera ytterligare kalendrar</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>endast för att kopiera ytterligare kontaktmappar</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>endast för att kopiera uppgifter, anteckningar, journal och arkiv</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>endast för att kopiera inkorgsregler</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  SAKNAS: behövs för att {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  inte beviljad ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Lägg till de saknade behörigheterna som programbehörigheter och bevilja administratörsmedgivande. Det kan ta några minuter innan de visas.</value></data>

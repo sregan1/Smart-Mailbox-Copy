@@ -14,7 +14,7 @@ internal sealed class FidelityVerifier
 {
     private const string G = GraphHttp.Graph;
     private const string PrTime = "SystemTime 0x0E06", PrSubmit = "SystemTime 0x0039", PrFlags = "Integer 0x0E07";
-    private const string Select = "id,subject,body,bodyPreview,isDraft,isRead,receivedDateTime,sentDateTime,importance,categories,flag,from,toRecipients,ccRecipients,bccRecipients,internetMessageId,internetMessageHeaders";
+    private const string Select = "id,subject,body,isDraft,isRead,receivedDateTime,sentDateTime,importance,categories,flag,from,toRecipients,ccRecipients,bccRecipients,internetMessageId,internetMessageHeaders";
     private static readonly string Expand =
         $"attachments($select=name,size,isInline),singleValueExtendedProperties($filter=id eq '{PrTime}' or id eq '{PrFlags}' or id eq '{PrSubmit}')";
     private static readonly HashSet<string> ShownValues = new() { "isDraft", "isRead", "received", "sent", "importance", "flag", "body.type" };
@@ -124,10 +124,11 @@ internal sealed class FidelityVerifier
             ? string.Join(";", v.EnumerateArray().Select(Addr).OrderBy(x => x, StringComparer.Ordinal)) : "";
         string Prop(JsonElement e, string n) => e.ValueKind == JsonValueKind.Object && e.TryGetProperty(n, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() ?? "" : "";
         string Addr(JsonElement e) => e.ValueKind == JsonValueKind.Object && e.TryGetProperty("emailAddress", out var ea) ? Prop(ea, "address").ToLowerInvariant() : "";
-        var preview = Regex.Replace(Prop(j, "bodyPreview"), @"\s+", " ").Trim();
+        // the whole body, not just Graph's short preview; line endings and runs of spaces are evened out
+        var bodyText = Regex.Replace(j.TryGetProperty("body", out var full) ? Prop(full, "content") : "", @"\s+", " ").Trim();
         d["subject"] = S("subject");
         d["body.type"] = j.TryGetProperty("body", out var bd) ? Prop(bd, "contentType") : "";
-        d["body.text"] = Convert.ToHexString(SHA1.HashData(System.Text.Encoding.UTF8.GetBytes(preview)))[..10];
+        d["body.text"] = Convert.ToHexString(SHA1.HashData(System.Text.Encoding.UTF8.GetBytes(bodyText)))[..10];
         d["isDraft"] = S("isDraft"); d["isRead"] = S("isRead");
         d["received"] = S("receivedDateTime"); d["sent"] = S("sentDateTime"); d["importance"] = S("importance");
         d["categories"] = j.TryGetProperty("categories", out var c) ? string.Join(",", c.EnumerateArray().Select(x => x.GetString())) : "";

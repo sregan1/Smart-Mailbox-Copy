@@ -67,7 +67,11 @@ internal sealed class RulesCopier
             if (folderMissing) { Problem("the folder it moves or copies to is not in the target"); continue; }
 
             var forwards = actions.ContainsKey("forwardTo") || actions.ContainsKey("redirectTo") || actions.ContainsKey("forwardAsAttachmentTo");
-            var (status, _, text) = await _http.JsonAsync(_tgt, HttpMethod.Post, $"{G}{_tgt.Me}/mailFolders/inbox/messageRules", body);
+            int status;
+            try { (status, _, _) = await _http.JsonAsync(_tgt, HttpMethod.Post, $"{G}{_tgt.Me}/mailFolders/inbox/messageRules", body, idempotent: false); }
+            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException && !_http.Cancel.IsCancellationRequested) { status = 0; }
+            // no clear answer: the rule may have been created anyway, so look before reporting it
+            if (status is not (200 or 201 or 403) && (await ReadRulesAsync(_tgt)).Any(r => string.Equals(Str(r, "displayName"), name, StringComparison.OrdinalIgnoreCase))) status = 201;
             if (status is not (200 or 201)) { Problem(status == 403 ? "the target app needs the MailboxSettings.ReadWrite permission" : $"the target refused it (HTTP {status})"); continue; }
             created++;
             _log.Info($"{label}: created, switched off." + (forwards ? " It forwards or redirects mail: check the addresses before turning it on." : ""));

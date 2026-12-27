@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Bu kiracı kimliği bulunamadı. Yönet altında denetleyin.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>Uygulamada User.Read.All uygulama izni yok veya yönetici onayı verilmemiş.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Bu uygulamaya verilen uygulama izinleri:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (içeri/dışarı aktarma ve okuma)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>postayı okumak</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>hedefte klasör oluşturmak</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>posta öğelerini dışarı ve içeri aktarmak</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>posta kutularını listelemek</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>yalnızca ek takvimleri kopyalamak</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>yalnızca ek kişi klasörlerini kopyalamak</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>yalnızca görevleri, notları, günlüğü ve arşivi kopyalamak için</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>yalnızca Gelen Kutusu kurallarını kopyalamak için</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  EKSİK: şunun için gerekli: {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  verilmedi ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Eksik izinleri Uygulama izinleri olarak ekleyin ve yönetici onayı verin. Görünmeleri birkaç dakika sürebilir.</value></data>

@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>No se encontró ese identificador de inquilino. Compruébalo en Administrar.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>A la aplicación le falta el permiso de aplicación User.Read.All, o no se ha concedido el consentimiento de administrador.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Permisos de aplicación concedidos a esta aplicación:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (importar/exportar y leer)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>leer correo</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>crear carpetas en el destino</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>exportar e importar elementos de correo</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>enumerar buzones</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>solo para copiar calendarios adicionales</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>solo para copiar carpetas de contactos adicionales</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>solo para copiar tareas, notas, diario y archivo</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>solo para copiar reglas de la bandeja de entrada</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  FALTA: necesario para {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  no concedido ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Agrega los permisos que faltan como permisos de aplicación y concede el consentimiento de administrador. Pueden tardar unos minutos en aparecer.</value></data>

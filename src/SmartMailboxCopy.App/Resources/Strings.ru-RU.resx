@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Идентификатор клиента (tenant) не найден. Проверьте его в разделе "Управление".</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>У приложения нет разрешения приложения User.Read.All либо не предоставлено согласие администратора.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Разрешения приложения, предоставленные этому приложению:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (импорт/экспорт и чтение)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>чтения почты</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>создания папок в целевом клиенте</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>экспорта и импорта элементов почты</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>получения списка почтовых ящиков</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>только для копирования дополнительных календарей</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>только для копирования дополнительных папок контактов</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>только для копирования задач, заметок, дневника и архива</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>только для копирования правил папки «Входящие»</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  ОТСУТСТВУЕТ: необходимо для {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  не предоставлено ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Добавьте недостающие разрешения как разрешения приложения и предоставьте согласие администратора. Их появление может занять несколько минут.</value></data>

@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>找不到该租户 ID。请在“管理”中检查。</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>该应用缺少 User.Read.All 应用程序权限,或尚未授予管理员同意。</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>已授予此应用的应用程序权限:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.*(导入/导出和读取)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>读取邮件</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>在目标中创建文件夹</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>导出和导入邮件项目</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>列出邮箱</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>仅用于复制其他日历</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>仅用于复制其他联系人文件夹</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>仅用于复制任务、便笺、日记和存档</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>仅用于复制收件箱规则</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  缺失:需要用于{1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  未授予 ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>请将缺失的权限添加为应用程序权限并授予管理员同意。它们可能需要几分钟才会显示。</value></data>

@@ -98,7 +98,6 @@
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Vuokraajan tunnusta ei löytynyt. Tarkista se kohdassa Hallitse.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>Sovellukselta puuttuu sovellusoikeus User.Read.All tai järjestelmänvalvojan suostumusta ei ole myönnetty.</value></data>
   <data name="Chk_Header" xml:space="preserve"><value>Tälle sovellukselle myönnetyt sovellusoikeudet:</value></data>
-  <data name="Chk_LabelMailboxItem" xml:space="preserve"><value>MailboxItem.* (tuonti/vienti ja luku)</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>lukea sähköpostia</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>luoda kansioita kohteeseen</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>viedä ja tuoda sähköpostikohteita</value></data>
@@ -106,6 +105,8 @@
   <data name="Chk_WhyListMailboxes" xml:space="preserve"><value>luetteloida postilaatikot</value></data>
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>vain lisäkalenterien kopiointiin</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>vain lisäyhteystietokansioiden kopiointiin</value></data>
+  <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>vain tehtävien, muistiinpanojen, päiväkirjan ja arkiston kopiointiin</value></data>
+  <data name="Chk_WhyRules" xml:space="preserve"><value>vain Saapuneet-kansion sääntöjen kopiointiin</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  PUUTTUU: tarvitaan, jotta voidaan {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  ei myönnetty ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Lisää puuttuvat käyttöoikeudet sovellusoikeuksina ja myönnä järjestelmänvalvojan suostumus. Niiden näkyminen voi kestää muutaman minuutin.</value></data>
