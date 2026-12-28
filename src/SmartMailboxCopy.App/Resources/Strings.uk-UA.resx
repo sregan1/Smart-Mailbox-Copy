@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>лише для копіювання додаткових календарів</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>лише для копіювання додаткових папок контактів</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>лише для копіювання завдань, нотаток, щоденника та архіву</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>лише для копіювання правил папки «Вхідні»</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  ВІДСУТНІЙ: потрібен для {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  не надано ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Додайте відсутні дозволи як Дозволи програми й надайте згоду адміністратора. Вони можуть з’явитися лише за кілька хвилин.</value></data>
@@ -410,7 +409,6 @@
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Також копіювати правила папки «Вхідні»</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Кожне правило створюється вимкненим, щоб ви могли його перевірити. Потрібні дозволи MailboxSettings.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>Також копіюється: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>Дозволи поштових скриньок…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Копіює повний доступ, «Надіслати як», «Надіслати від імені» та дозволи на календар і папку «Вхідні» між зіставленими скриньками. До кожного клієнта ви входите як адміністратор Exchange. Спочатку показано, що буде надано; нічого не змінюється, доки ви не виберете «Надати».</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Адміністратор джерела (необов’язково)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Адміністратор призначення (необов’язково)</value></data>
@@ -425,4 +423,23 @@
   <data name="Grp_Copy" xml:space="preserve"><value>Копіювати групу</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Обидві групи знайдено. Натисніть «Копіювати групу», щоб додати елементи вихідної групи до цільової.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Імпортовано: {0}. Невдало: {1}. Папок з іншою кількістю: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Також копіювати кольори категорій і параметри скриньки (часовий пояс, робочі години, «Пріоритетні»; автовідповіді залишаються вимкненими)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>Оновлювати копії листів, змінених у джерелі після минулого запуску</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>Порівняти всі листи знову, зокрема вже порівняні</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>Видаляти файли журналів, старші за</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>Зберігати всі</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>Днів: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>Сертифікат (замість секрету клієнта)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>Немає</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>Якщо ви обмежили програму вибраними скриньками засобами Exchange, ці дозволи тут не відображаються; копіювання все одно може працювати.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>копіювання правил «Вхідних» і параметрів скриньки</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>Перевірка готовності</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>Проблем не знайдено.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>Недоступні цільові скриньки: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>Цільові скриньки, де у «Вхідних» уже є листи: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>Цільові скриньки без архіву: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>Спільні скриньки, кімнати або обладнання: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Також додає стару внутрішню адресу як псевдонім для відповідей (X500), копіює правила бронювання кімнат і обладнання та списки надійних і заблокованих відправників, а про переспрямування лише повідомляє, не вмикаючи його. Переконайтеся, що політики зберігання в цільовому клієнті не архівують і не видаляють старі листи невдовзі після їх надходження.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Дозволи та параметри…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Копіювати також видалені листи, які ще можна відновити, до папки Recovered items</value></data>
 </root>

@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>추가 일정을 복사하는 경우에만</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>추가 연락처 폴더를 복사하는 경우에만</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>작업, 메모, 업무 일지, 보관 사서함을 복사하는 경우에만</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>받은 편지함 규칙을 복사하는 경우에만</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  누락됨: {1}에 필요함</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  부여되지 않음({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>누락된 권한을 애플리케이션 권한으로 추가하고 관리자 동의를 허용하세요. 표시되기까지 몇 분 걸릴 수 있습니다.</value></data>
@@ -410,7 +409,6 @@
   <data name="Opt_IncludeRules" xml:space="preserve"><value>받은 편지함 규칙도 복사</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>검토할 수 있도록 모든 규칙은 꺼진 상태로 만들어집니다. MailboxSettings 권한이 필요합니다.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>추가로 복사: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>사서함 권한…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>연결된 사서함 간에 모든 권한, 다른 이름으로 보내기, 대신 보내기, 일정 및 받은 편지함 권한을 복사합니다. 각 테넌트에 Exchange 관리자로 로그인합니다. 먼저 부여될 내용이 표시되며, 부여를 선택하기 전에는 아무것도 변경되지 않습니다.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>원본 관리자(선택 사항)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>대상 관리자(선택 사항)</value></data>
@@ -425,4 +423,23 @@
   <data name="Grp_Copy" xml:space="preserve"><value>그룹 복사</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>두 그룹을 모두 찾았습니다. 그룹 복사를 선택하면 원본 그룹의 항목이 대상 그룹에 추가됩니다.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>가져옴: {0}. 실패: {1}. 개수가 다른 폴더: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>범주 색과 사서함 설정도 복사 (표준 시간대, 근무 시간, 중요 받은 편지함, 자동 회신은 꺼진 상태 유지)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>마지막 실행 이후 원본에서 변경된 메시지의 복사본 업데이트</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>이미 비교한 것을 포함해 모든 메시지 다시 비교</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>다음보다 오래된 로그 파일 삭제</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>모두 보관</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>일수: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>인증서 (클라이언트 암호 대신 사용)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>없음</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>Exchange에서 앱을 선택한 사서함으로 제한한 경우 해당 권한은 여기에 표시되지 않지만 복사는 작동할 수 있습니다.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>받은 편지함 규칙과 사서함 설정 복사</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>준비 상태 확인</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>문제가 없습니다.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>연결할 수 없는 대상 사서함: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>받은 편지함에 이미 메일이 있는 대상 사서함: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>보관 사서함이 없는 대상 사서함: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>공유, 회의실 또는 장비 사서함: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>이전 내부 주소를 회신 별칭(X500)으로 추가하고, 회의실 및 장비 예약 규칙과 수신 허용 및 차단 목록을 복사하며, 전달은 설정하지 않고 보고만 합니다. 대상의 보존 정책이 오래된 메일을 도착 직후 보관하거나 삭제하지 않는지 확인하세요.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>권한 및 설정…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>아직 복구할 수 있는 삭제된 메일(복구 가능한 항목)도 Recovered items 폴더에 복사</value></data>
 </root>

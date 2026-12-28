@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>bare for å kopiere flere kalendere</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>bare for å kopiere flere kontaktmapper</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>bare for å kopiere oppgaver, notater, journal og arkiv</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>bare for å kopiere innboksregler</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  MANGLER: nødvendig for å {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  ikke gitt ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Legg til de manglende tillatelsene som programtillatelser, og gi administratorsamtykke. Det kan ta noen minutter før de vises.</value></data>
@@ -410,7 +409,6 @@ Dette glemmer den bare her. Appregistreringen i Microsoft Entra berøres ikke.</
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Kopier også innboksregler</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Hver regel opprettes avslått, slik at du kan gå gjennom den. Krever MailboxSettings-tillatelsene.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>Kopieres også: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>Postbokstillatelser…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Kopierer Full tilgang, Send som, Send på vegne av og tillatelser for kalender og innboks mellom de sammenkoblede postboksene. Du logger på hver leietaker som Exchange-administrator. Først ser du hva som ville blitt gitt; ingenting endres før du velger Gi.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Kildeadministrator (valgfritt)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Måladministrator (valgfritt)</value></data>
@@ -425,4 +423,23 @@ Dette glemmer den bare her. Appregistreringen i Microsoft Entra berøres ikke.</
   <data name="Grp_Copy" xml:space="preserve"><value>Kopier gruppe</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Begge gruppene ble funnet. Velg Kopier gruppe for å legge kildegruppens elementer til i målgruppen.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Importert: {0}. Mislyktes: {1}. Mapper med annet antall: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Kopier også kategorifarger og postboksinnstillinger (tidssone, arbeidstid, Prioritert innboks; automatiske svar forblir av)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>Oppdater kopier av meldinger som er endret i kilden siden forrige kjøring</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>Sammenlign alle meldinger på nytt, også de som allerede er sammenlignet</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>Slett loggfiler eldre enn</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>Behold alle</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>Dager: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>Sertifikat (i stedet for en klienthemmelighet)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>Ingen</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>Hvis du har begrenset appen til utvalgte postbokser i Exchange, vises ikke disse tillatelsene her; kopieringen kan likevel virke.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>kopiere innboksregler og postboksinnstillinger</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>Klargjøringskontroll</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>Ingen problemer ble funnet.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>Målpostbokser som ikke kan nås: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>Målpostbokser som allerede har e-post i innboksen: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>Målpostbokser uten arkiv: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>Delte postbokser, rom eller utstyr: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Den legger også til den gamle interne adressen som svaralias (X500), kopierer bestillingsregler for rom og utstyr og listene over klarerte og blokkerte avsendere, og rapporterer videresending uten å slå den på. Kontroller at ingen oppbevaringspolicy i målet arkiverer eller sletter eldre e-post kort tid etter at den kommer.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Tillatelser og innstillinger…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Kopier også slettet e-post som fortsatt kan gjenopprettes (gjenopprettbare elementer) til mappen Recovered items</value></data>
 </root>

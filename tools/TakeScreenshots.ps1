@@ -33,7 +33,9 @@ $shots = @(
     @('8', '',         '11-results-needs-a-look'),
     @('8', 'clean',    '12-results-complete'),
     @('registrations', '', '13-app-registrations'),
-    @('settings', '', '14-settings')
+    @('settings', '', '14-settings'),
+    @('permissions', '', '15-permissions-and-settings'),
+    @('groups', '', '16-group-mailboxes')
 )
 
 foreach ($s in $shots) {

@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>רק להעתקת לוחות שנה נוספים</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>רק להעתקת תיקיות אנשי קשר נוספות</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>רק להעתקת משימות, פתקים, יומן פעילות וארכיון</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>רק להעתקת כללי תיבת הדואר הנכנס</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  חסר: נדרש כדי {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  לא ניתן ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>הוסיפו את ההרשאות החסרות כהרשאות אפליקציה ותנו הסכמת מנהל. ייתכן שיחלפו כמה דקות עד שיופיעו.</value></data>
@@ -410,7 +409,6 @@
   <data name="Opt_IncludeRules" xml:space="preserve"><value>העתק גם את כללי תיבת הדואר הנכנס</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>כל כלל נוצר במצב כבוי כדי שתוכל לבדוק אותו. נדרשות הרשאות MailboxSettings.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>מועתקים גם: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>הרשאות תיבת דואר…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>מעתיק הרשאות גישה מלאה, שליחה בשם, שליחה מטעם והרשאות לוח שנה ותיבת דואר נכנס בין תיבות הדואר המותאמות. מתחברים לכל דייר כמנהל Exchange. תחילה מוצג מה יוענק; שום דבר לא משתנה עד שבוחרים להעניק.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>מנהל המקור (אופציונלי)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>מנהל היעד (אופציונלי)</value></data>
@@ -425,4 +423,23 @@
   <data name="Grp_Copy" xml:space="preserve"><value>העתקת קבוצה</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>שתי הקבוצות נמצאו. בחר העתקת קבוצה כדי להוסיף את פריטי קבוצת המקור לקבוצת היעד.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>יובאו: {0}. נכשלו: {1}. תיקיות עם מספר שונה: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>להעתיק גם את צבעי הקטגוריות ואת הגדרות תיבת הדואר (אזור זמן, שעות עבודה, תיבת דואר ממוקדת; תשובות אוטומטיות נשארות כבויות)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>לעדכן עותקים של הודעות שהשתנו במקור מאז ההרצה האחרונה</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>להשוות שוב את כל ההודעות, כולל אלה שכבר הושוו</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>למחוק קובצי יומן שגילם יותר מ-</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>לשמור הכול</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>ימים: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>אישור (במקום סוד לקוח)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>ללא</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>אם הגבלתם את היישום לתיבות דואר נבחרות באמצעות Exchange, ההרשאות האלה אינן מוצגות כאן; ייתכן שההעתקה עדיין תעבוד.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>להעתיק כללי תיבת דואר נכנס והגדרות תיבת דואר</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>בדיקת מוכנות</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>לא נמצאו בעיות.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>תיבות יעד שלא ניתן להגיע אליהן: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>תיבות יעד שכבר יש בהן דואר בתיבת הדואר הנכנס: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>תיבות יעד ללא ארכיון: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>תיבות משותפות, חדרים או ציוד: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>מוסיף גם את הכתובת הפנימית הישנה ככינוי להשבה (X500), מעתיק כללי הזמנה של חדרים וציוד ואת רשימות השולחים הבטוחים והחסומים, ומדווח על העברה אוטומטית בלי להגדיר אותה. ודאו שאף מדיניות שמירה ביעד לא תעביר לארכיון או תמחק דואר ישן זמן קצר לאחר הגעתו.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>הרשאות והגדרות…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>להעתיק גם דואר שנמחק ועדיין ניתן לשחזר (פריטים הניתנים לשחזור) לתיקייה בשם Recovered items</value></data>
 </root>

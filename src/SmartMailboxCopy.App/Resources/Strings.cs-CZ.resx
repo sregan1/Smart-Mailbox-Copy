@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>pouze pro kopírování dalších kalendářů</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>pouze pro kopírování dalších složek kontaktů</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>pouze pro kopírování úkolů, poznámek, deníku a archivu</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>pouze pro kopírování pravidel Doručené pošty</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  CHYBÍ: potřebné pro {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  neuděleno ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Přidejte chybějící oprávnění jako Oprávnění aplikace a udělte souhlas správce. Zobrazení může trvat několik minut.</value></data>
@@ -410,7 +409,6 @@ Tím se zde pouze zapomene. Registrace aplikace v Microsoft Entra zůstane nedot
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Kopírovat také pravidla doručené pošty</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Každé pravidlo se vytvoří vypnuté, abyste ho mohli zkontrolovat. Vyžaduje oprávnění MailboxSettings.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>Kopíruje se také: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>Oprávnění schránek…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Zkopíruje oprávnění Úplný přístup, Odeslat jako, Odeslat jménem a oprávnění ke kalendáři a doručené poště mezi spárovanými schránkami. Do každého tenanta se přihlásíte jako správce Exchange. Nejdřív uvidíte, co by se udělilo; nic se nezmění, dokud nezvolíte Udělit.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Správce zdroje (volitelné)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Správce cíle (volitelné)</value></data>
@@ -425,4 +423,23 @@ Tím se zde pouze zapomene. Registrace aplikace v Microsoft Entra zůstane nedot
   <data name="Grp_Copy" xml:space="preserve"><value>Kopírovat skupinu</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Obě skupiny byly nalezeny. Volbou Kopírovat skupinu přidáte položky zdrojové skupiny do cílové.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Importováno: {0}. Selhalo: {1}. Složky s odlišným počtem: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Kopírovat také barvy kategorií a nastavení schránky (časové pásmo, pracovní dobu, prioritní poštu; automatické odpovědi zůstanou vypnuté)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>Aktualizovat kopie zpráv, které se od posledního spuštění ve zdroji změnily</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>Znovu porovnat všechny zprávy, i ty už porovnané</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>Odstraňovat soubory protokolu starší než</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>Ponechat vše</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>Dny: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>Certifikát (místo tajného klíče klienta)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>Žádný</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>Pokud jste aplikaci v Exchange omezili na vybrané schránky, tato oprávnění se zde nezobrazí; kopírování přesto může fungovat.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>kopírovat pravidla doručené pošty a nastavení schránky</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>Kontrola připravenosti</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>Nebyly nalezeny žádné problémy.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>Nedostupné cílové schránky: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>Cílové schránky, které už mají poštu v doručené poště: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>Cílové schránky bez archivu: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>Sdílené schránky, místnosti nebo vybavení: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Také přidá starou interní adresu jako alias pro odpovědi (X500), zkopíruje pravidla rezervací místností a vybavení a seznamy bezpečných a blokovaných odesílatelů a přeposílání jen nahlásí, nenastaví ho. Ověřte, že žádné zásady uchovávání v cíli starší poštu brzy po doručení nearchivují ani neodstraní.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Oprávnění a nastavení…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Kopírovat také smazanou poštu, kterou lze ještě obnovit (Obnovitelné položky), do složky Recovered items</value></data>
 </root>

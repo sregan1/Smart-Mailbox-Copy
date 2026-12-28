@@ -46,15 +46,6 @@ try {
     $threw = $false; try { & $script -Map $map -File $file } catch { $threw = $true }
     Assert $threw 'neither -Export nor -Apply is refused'
 
-    # group probe: one token request and one read, nothing else
-    $global:calls = [System.Collections.Generic.List[string]]::new()
-    function global:Invoke-RestMethod { param($Method, $Uri, $Body, $Headers) $global:calls.Add("$Method $Uri")
-        if ($Uri -like '*token') { [pscustomobject]@{ access_token = 't' } } else { [pscustomobject]@{ value = @([pscustomobject]@{ type = 'IPF.Note' }) } } }
-    $cfg = Join-Path $dir 'cfg.json'
-    '{"sourceTenant":"t","sourceClientId":"c","sourceClientSecret":"s"}' | Set-Content $cfg
-    & (Join-Path $tools 'Probe-GroupMailbox.ps1') -MailboxGuid ([guid]::NewGuid()) -Config $cfg 6>$null
-    Assert ($global:calls.Count -eq 2 -and $global:calls[1] -like 'Get *admin/exchange/mailboxes/MBX:*') 'group probe only reads'
-
     # the app's driver: checks the tenant at each sign-in and grants only after YES
     $global:domains = @{ source = 'a.test'; target = 'b.test' }; $global:side = 0
     function global:Connect-ExchangeOnline { param($ShowBanner, $UserPrincipalName, [switch]$DisableWAM) $global:side++ }

@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>only to copy additional calendars</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>only to copy additional contact folders</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>only to copy tasks, notes, journal and the archive</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>only to copy Inbox rules</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  MISSING: needed to {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  not granted ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Add the missing permissions as Application permissions and grant admin consent. They can take a few minutes to appear.</value></data>
@@ -410,7 +409,6 @@ This only forgets it here. The app registration in Microsoft Entra is not touche
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Also copy Inbox rules</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Every rule is created switched off, so you can review it. Needs the MailboxSettings permissions.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>Also copied: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>Mailbox permissions…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Copies Full Access, Send As, Send on Behalf, and Calendar and Inbox permissions between the matched mailboxes. You sign in to each tenant as an Exchange administrator. First you see what would be granted; nothing changes until you choose Grant.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Source administrator (optional)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Target administrator (optional)</value></data>
@@ -425,4 +423,23 @@ This only forgets it here. The app registration in Microsoft Entra is not touche
   <data name="Grp_Copy" xml:space="preserve"><value>Copy group</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Both groups were found. Choose Copy group to add the source group’s items to the target group.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Imported: {0}. Failed: {1}. Folders with a different count: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Also copy category colors and mailbox settings (time zone, working hours, Focused Inbox; automatic replies stay off)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>Update copies of messages that changed in the source since the last run</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>Compare every message again, including those already compared</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>Delete log files older than</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>Keep all</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>Days: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>Certificate (used instead of a client secret)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>None</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>If you limited the app to chosen mailboxes with Exchange, those permissions do not show here; the copy can still work.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>copy Inbox rules and mailbox settings</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>Readiness check</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>No problems were found.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>Target mailboxes that cannot be reached: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>Target mailboxes that already have mail in the Inbox: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>Target mailboxes without an archive: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>Shared, room or equipment mailboxes: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>It also adds the old internal address as a reply alias (X500), copies room and equipment booking rules and the safe and blocked sender lists, and reports forwarding without setting it. Check that no retention policy in the target will archive or delete older mail soon after it arrives.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Permissions and settings…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Also copy deleted mail that can still be recovered (Recoverable Items), into a folder named Recovered items</value></data>
 </root>

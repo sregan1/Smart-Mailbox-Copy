@@ -20,6 +20,7 @@ public sealed class GroupCopier
         if (sourceGroup == targetGroup) throw new InvalidOperationException("The source and target group are the same mailbox.");
         _log.Hide(_cfg.Source.ClientSecret, _cfg.Target.ClientSecret);
         var sourceId = $"MBX:{sourceGroup}@{_cfg.Source.Tenant}"; var targetId = $"MBX:{targetGroup}@{_cfg.Target.Tenant}";
+        using var awake = new KeepAwake();
         var http = new GraphHttp(_log, Handler) { Cancel = ct };
         var src = new TenantSession(SessionRole.Source, _cfg.Source, true, _log) { TokenOverride = TokenOverride };
         var tgt = new TenantSession(SessionRole.Target, _cfg.Target, true, _log) { TokenOverride = TokenOverride };
@@ -30,7 +31,7 @@ public sealed class GroupCopier
         var copier = new ArchiveCopier(http, src, tgt, _cfg, _opt, _log, (f, i, w, d) => issues.Add(new ItemIssue(f, i, w, d))) { Group = (sourceId, targetId) };
         var r = await copier.CopyAsync(ct);
         _log.Info($"Group: {r.Imported} imported, {r.AlreadyDone} already done, {r.Failed} failed, {r.Mismatches} folders with a different count.");
-        return new TreeOutcome(r.Folders.Count, 0, r.Listed, r.AlreadyDone, r.Imported, r.Failed, r.Mismatches, null, r.Bytes, r.Folders, issues);
+        return new TreeOutcome(r.Folders.Count, 0, r.Listed, r.AlreadyDone, r.Imported, r.Failed, r.Mismatches, null, r.Bytes, r.Folders, issues, Changes: r.Changes);
     }
 
     /// <summary>A mistyped guid could name a person's mailbox, so the target is compared with every protected mailbox first.</summary>

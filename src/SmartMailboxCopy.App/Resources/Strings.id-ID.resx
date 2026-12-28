@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>hanya untuk menyalin kalender tambahan</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>hanya untuk menyalin folder kontak tambahan</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>hanya untuk menyalin tugas, catatan, jurnal, dan arsip</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>hanya untuk menyalin aturan Kotak Masuk</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  HILANG: diperlukan untuk {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  tidak diberikan ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Tambahkan izin yang hilang sebagai Izin aplikasi dan berikan persetujuan admin. Izin dapat membutuhkan beberapa menit untuk muncul.</value></data>
@@ -410,7 +409,6 @@ Ini hanya melupakannya di sini. Pendaftaran aplikasi di Microsoft Entra tidak di
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Salin juga aturan Kotak Masuk</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Setiap aturan dibuat dalam keadaan nonaktif agar dapat Anda tinjau. Memerlukan izin MailboxSettings.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>Juga disalin: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>Izin kotak surat…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Menyalin Akses Penuh, Kirim Sebagai, Kirim Atas Nama, serta izin Kalender dan Kotak Masuk antar kotak surat yang dipasangkan. Anda masuk ke setiap penyewa sebagai administrator Exchange. Anda melihat dulu apa yang akan diberikan; tidak ada yang berubah sampai Anda memilih Berikan.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Administrator sumber (opsional)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Administrator tujuan (opsional)</value></data>
@@ -425,4 +423,23 @@ Ini hanya melupakannya di sini. Pendaftaran aplikasi di Microsoft Entra tidak di
   <data name="Grp_Copy" xml:space="preserve"><value>Salin grup</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Kedua grup ditemukan. Pilih Salin grup untuk menambahkan item grup sumber ke grup tujuan.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Diimpor: {0}. Gagal: {1}. Folder dengan jumlah berbeda: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Salin juga warna kategori dan pengaturan kotak surat (zona waktu, jam kerja, Kotak Masuk Terfokus; balasan otomatis tetap nonaktif)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>Perbarui salinan pesan yang berubah di sumber sejak proses terakhir</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>Bandingkan lagi semua pesan, termasuk yang sudah dibandingkan</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>Hapus berkas log yang lebih lama dari</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>Simpan semua</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>Hari: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>Sertifikat (sebagai pengganti rahasia klien)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>Tidak ada</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>Jika Anda membatasi aplikasi ke kotak surat tertentu dengan Exchange, izin tersebut tidak muncul di sini; penyalinan tetap bisa berjalan.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>menyalin aturan Kotak Masuk dan pengaturan kotak surat</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>Pemeriksaan kesiapan</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>Tidak ada masalah yang ditemukan.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>Kotak surat target yang tidak dapat dijangkau: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>Kotak surat target yang Kotak Masuknya sudah berisi email: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>Kotak surat target tanpa arsip: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>Kotak surat bersama, ruangan, atau peralatan: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Juga menambahkan alamat internal lama sebagai alias balasan (X500), menyalin aturan pemesanan ruangan dan peralatan serta daftar pengirim aman dan diblokir, dan melaporkan penerusan tanpa mengaturnya. Pastikan tidak ada kebijakan retensi di target yang mengarsipkan atau menghapus email lama segera setelah tiba.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Izin dan pengaturan…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Salin juga email terhapus yang masih bisa dipulihkan (Item yang Dapat Dipulihkan) ke folder bernama Recovered items</value></data>
 </root>

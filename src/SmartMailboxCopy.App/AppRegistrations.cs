@@ -21,6 +21,8 @@ public sealed class AppRegistration : INotifyPropertyChanged
     public string TenantId { get => _tenantId; set { _tenantId = value; Changed(); } }
     public string ClientId { get => _clientId; set { _clientId = value; Changed(); } }
     public string ProtectedClientSecret { get; set; } = "";
+    /// <summary>A certificate in the Windows store, used instead of a client secret when set.</summary>
+    public string CertificateThumbprint { get; set; } = "";
 
     [JsonIgnore] public bool HasClientSecret => ProtectedClientSecret.Length > 0;
     [JsonIgnore] public string DisplayName => string.IsNullOrWhiteSpace(Name) ? Loc.T("Reg_Unnamed") : Name;
@@ -35,6 +37,8 @@ public sealed class AppRegistration : INotifyPropertyChanged
     /// <summary>Null when there is none, or it cannot be decrypted (copied from another account or PC): the user enters it again.</summary>
     public string? GetClientSecret()
     {
+        // where a secret is expected, the engine takes "cert:<thumbprint>" to mean this certificate
+        if (CertificateThumbprint.Length > 0) return Certificates.Prefix + CertificateThumbprint;
         if (ProtectedClientSecret.Length == 0) return null;
         try { return Encoding.UTF8.GetString(ProtectedData.Unprotect(Convert.FromBase64String(ProtectedClientSecret), null, DataProtectionScope.CurrentUser)); }
         catch (Exception ex) when (ex is CryptographicException or FormatException) { return null; }
@@ -54,6 +58,8 @@ public sealed class AppRegistrationStore
     /// <summary>Mailboxes the tool must never write to, even if they are mapped as a target by mistake.</summary>
     public List<string> ProtectedMailboxes { get; set; } = new();
     public string LastContainer { get; set; } = "";
+    /// <summary>Delete log files older than this many days when the app starts; 0 keeps them all.</summary>
+    public int KeepLogDays { get; set; }
     /// <summary>The registrations last used as source and target, as "tenantId|clientId", so the next start picks them again.</summary>
     public string LastSource { get; set; } = "";
     public string LastTarget { get; set; } = "";

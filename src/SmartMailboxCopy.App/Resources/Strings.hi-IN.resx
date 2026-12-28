@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>केवल अतिरिक्त कैलेंडर कॉपी करने के लिए</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>केवल अतिरिक्त संपर्क फ़ोल्डर कॉपी करने के लिए</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>केवल कार्य, नोट, जर्नल और संग्रह कॉपी करने के लिए</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>केवल इनबॉक्स नियम कॉपी करने के लिए</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  अनुपलब्ध: इसके लिए आवश्यक: {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  नहीं दी गई ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>अनुपलब्ध अनुमतियों को एप्लिकेशन अनुमतियों के रूप में जोड़ें और एडमिन सहमति दें। उन्हें दिखने में कुछ मिनट लग सकते हैं।</value></data>
@@ -410,7 +409,6 @@
   <data name="Opt_IncludeRules" xml:space="preserve"><value>इनबॉक्स नियम भी कॉपी करें</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>हर नियम बंद स्थिति में बनाया जाता है ताकि आप उसकी समीक्षा कर सकें। MailboxSettings अनुमतियाँ आवश्यक हैं।</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>यह भी कॉपी होगा: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>मेलबॉक्स अनुमतियाँ…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>मिलान किए गए मेलबॉक्स के बीच पूर्ण पहुँच, इस रूप में भेजें, की ओर से भेजें तथा कैलेंडर और इनबॉक्स अनुमतियाँ कॉपी करता है। आप हर टेनेंट में Exchange व्यवस्थापक के रूप में साइन इन करते हैं। पहले दिखाया जाता है कि क्या दिया जाएगा; जब तक आप अनुमति देना नहीं चुनते, कुछ नहीं बदलता।</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>स्रोत व्यवस्थापक (वैकल्पिक)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>लक्ष्य व्यवस्थापक (वैकल्पिक)</value></data>
@@ -425,4 +423,23 @@
   <data name="Grp_Copy" xml:space="preserve"><value>समूह कॉपी करें</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>दोनों समूह मिल गए। स्रोत समूह के आइटम लक्ष्य समूह में जोड़ने के लिए समूह कॉपी करें चुनें।</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>आयात हुए: {0}। विफल: {1}। अलग गिनती वाले फ़ोल्डर: {2}।</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>श्रेणी के रंग और मेलबॉक्स सेटिंग भी कॉपी करें (समय क्षेत्र, कार्य समय, फ़ोकस्ड इनबॉक्स; स्वचालित उत्तर बंद रहते हैं)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>पिछली बार के बाद स्रोत में बदले संदेशों की प्रतियाँ अपडेट करें</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>सभी संदेशों की फिर से तुलना करें, पहले से तुलना किए गए भी</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>इससे पुरानी लॉग फ़ाइलें हटाएँ</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>सभी रखें</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>दिन: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>प्रमाणपत्र (क्लाइंट सीक्रेट के बजाय)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>कोई नहीं</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>यदि आपने Exchange से ऐप को चुने हुए मेलबॉक्स तक सीमित किया है, तो वे अनुमतियाँ यहाँ नहीं दिखतीं; कॉपी फिर भी काम कर सकती है।</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>इनबॉक्स नियम और मेलबॉक्स सेटिंग कॉपी करना</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>तैयारी जाँच</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>कोई समस्या नहीं मिली।</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>जिन लक्ष्य मेलबॉक्स तक नहीं पहुँचा जा सकता: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>जिन लक्ष्य मेलबॉक्स के इनबॉक्स में पहले से मेल है: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>बिना आर्काइव वाले लक्ष्य मेलबॉक्स: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>साझा, कक्ष या उपकरण मेलबॉक्स: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>यह पुराने आंतरिक पते को उत्तर उपनाम (X500) के रूप में भी जोड़ता है, कक्ष और उपकरण बुकिंग नियम तथा सुरक्षित और अवरुद्ध प्रेषक सूचियाँ कॉपी करता है, और अग्रेषण को सेट किए बिना केवल बताता है। जाँचें कि लक्ष्य की कोई प्रतिधारण नीति पुराने मेल को आते ही आर्काइव या डिलीट न करे।</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>अनुमतियाँ और सेटिंग…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>हटाया गया वह मेल भी कॉपी करें जिसे अभी भी वापस पाया जा सकता है, Recovered items नाम के फ़ोल्डर में</value></data>
 </root>

@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>nur zum Kopieren zusätzlicher Kalender</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>nur zum Kopieren zusätzlicher Kontaktordner</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>nur zum Kopieren von Aufgaben, Notizen, Journal und Archiv</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>nur zum Kopieren von Posteingangsregeln</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  FEHLT: erforderlich, um {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  nicht erteilt ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Fügen Sie die fehlenden Berechtigungen als Anwendungsberechtigungen hinzu, und erteilen Sie die Administratorzustimmung. Es kann einige Minuten dauern, bis sie angezeigt werden.</value></data>
@@ -410,7 +409,6 @@ Dadurch wird sie nur hier vergessen. Die App-Registrierung in Microsoft Entra bl
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Auch Posteingangsregeln kopieren</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Jede Regel wird deaktiviert angelegt, damit Sie sie prüfen können. Erfordert die MailboxSettings-Berechtigungen.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>Außerdem kopiert: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>Postfachberechtigungen…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Kopiert Vollzugriff, „Senden als“, „Senden im Auftrag von“ sowie Kalender- und Posteingangsberechtigungen zwischen den zugeordneten Postfächern. Sie melden sich in jedem Mandanten als Exchange-Administrator an. Zuerst sehen Sie, was gewährt würde; nichts ändert sich, bis Sie „Gewähren“ wählen.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Quelladministrator (optional)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Zieladministrator (optional)</value></data>
@@ -425,4 +423,23 @@ Dadurch wird sie nur hier vergessen. Die App-Registrierung in Microsoft Entra bl
   <data name="Grp_Copy" xml:space="preserve"><value>Gruppe kopieren</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Beide Gruppen wurden gefunden. Wählen Sie „Gruppe kopieren“, um die Elemente der Quellgruppe zur Zielgruppe hinzuzufügen.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Importiert: {0}. Fehlgeschlagen: {1}. Ordner mit abweichender Anzahl: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Auch Kategoriefarben und Postfacheinstellungen kopieren (Zeitzone, Arbeitszeiten, Posteingang mit Relevanz; automatische Antworten bleiben aus)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>Kopien von Nachrichten aktualisieren, die sich seit dem letzten Lauf in der Quelle geändert haben</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>Alle Nachrichten erneut vergleichen, auch bereits verglichene</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>Protokolldateien löschen, die älter sind als</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>Alle behalten</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>Tage: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>Zertifikat (anstelle eines geheimen Clientschlüssels)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>Keines</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>Wenn Sie die App in Exchange auf ausgewählte Postfächer beschränkt haben, werden diese Berechtigungen hier nicht angezeigt; das Kopieren kann trotzdem funktionieren.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>Posteingangsregeln und Postfacheinstellungen kopieren</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>Bereitschaftsprüfung</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>Es wurden keine Probleme gefunden.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>Nicht erreichbare Zielpostfächer: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>Zielpostfächer, die bereits E-Mails im Posteingang haben: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>Zielpostfächer ohne Archiv: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>Freigegebene Postfächer, Räume oder Geräte: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Außerdem wird die alte interne Adresse als Antwortalias (X500) hinzugefügt, Buchungsregeln für Räume und Geräte sowie die Listen sicherer und blockierter Absender werden kopiert, und Weiterleitungen werden nur gemeldet, nicht eingerichtet. Prüfen Sie, dass keine Aufbewahrungsrichtlinie im Ziel ältere E-Mails kurz nach dem Eintreffen archiviert oder löscht.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Berechtigungen und Einstellungen…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Auch gelöschte E-Mails kopieren, die noch wiederherstellbar sind (wiederherstellbare Elemente), in den Ordner „Recovered items“</value></data>
 </root>

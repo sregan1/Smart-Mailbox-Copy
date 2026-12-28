@@ -94,6 +94,18 @@ internal static class Guards
         };
     }
 
+    /// <summary>Categories and mailbox settings: the source is read only; the target may add categories and sender choices and update mailboxSettings.
+    /// That update is the only change to anything existing the tool ever makes, and only to those settings.</summary>
+    public static void ApplySettings(TenantSession src, TenantSession tgt)
+    {
+        static bool Read(TenantSession s, HttpMethod m, string url) => m == HttpMethod.Get &&
+            (url == $"{G}{s.Me}/mailboxSettings" || url.StartsWith($"{G}{s.Me}/outlook/masterCategories") || url.StartsWith($"{G}{s.Me}/inferenceClassification/overrides"));
+        src.Allowed = (method, url) => Read(src, method, url);
+        tgt.Allowed = (method, url) => Read(tgt, method, url)
+            || (method == HttpMethod.Post && (url == $"{G}{tgt.Me}/outlook/masterCategories" || url == $"{G}{tgt.Me}/inferenceClassification/overrides"))
+            || (method == HttpMethod.Patch && url == $"{G}{tgt.Me}/mailboxSettings");
+    }
+
     /// <summary>Mail rules: the source is read only; the target may look up folders by name and add Inbox rules. No update, no delete.</summary>
     public static void ApplyRules(TenantSession src, TenantSession tgt)
     {

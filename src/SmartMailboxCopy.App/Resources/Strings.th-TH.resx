@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>เฉพาะเมื่อคัดลอกปฏิทินเพิ่มเติม</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>เฉพาะเมื่อคัดลอกโฟลเดอร์ผู้ติดต่อเพิ่มเติม</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>เฉพาะเมื่อคัดลอกงาน บันทึกย่อ สมุดรายวัน และที่เก็บถาวร</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>เฉพาะเมื่อคัดลอกกฎกล่องขาเข้า</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  ขาดหาย: จำเป็นสำหรับ {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  ไม่ได้รับสิทธิ์ ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>เพิ่มสิทธิ์ที่ขาดหายเป็นสิทธิ์ของแอปพลิเคชัน และให้ความยินยอมของผู้ดูแลระบบ อาจใช้เวลาสองสามนาทีจึงจะแสดง</value></data>
@@ -410,7 +409,6 @@
   <data name="Opt_IncludeRules" xml:space="preserve"><value>คัดลอกกฎกล่องขาเข้าด้วย</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>กฎทุกข้อจะถูกสร้างในสถานะปิด เพื่อให้คุณตรวจสอบได้ ต้องมีสิทธิ์ MailboxSettings</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>คัดลอกเพิ่มเติม: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>สิทธิ์ของกล่องจดหมาย…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>คัดลอกสิทธิ์เข้าถึงแบบเต็ม ส่งในนาม ส่งแทน และสิทธิ์ปฏิทินกับกล่องขาเข้าระหว่างกล่องจดหมายที่จับคู่กัน คุณลงชื่อเข้าใช้แต่ละผู้เช่าในฐานะผู้ดูแล Exchange ระบบจะแสดงสิ่งที่จะให้ก่อน และจะไม่มีการเปลี่ยนแปลงจนกว่าคุณจะเลือกให้สิทธิ์</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>ผู้ดูแลต้นทาง (ไม่บังคับ)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>ผู้ดูแลปลายทาง (ไม่บังคับ)</value></data>
@@ -425,4 +423,23 @@
   <data name="Grp_Copy" xml:space="preserve"><value>คัดลอกกลุ่ม</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>พบทั้งสองกลุ่มแล้ว เลือก คัดลอกกลุ่ม เพื่อเพิ่มรายการของกลุ่มต้นทางไปยังกลุ่มปลายทาง</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>นำเข้าแล้ว: {0} ล้มเหลว: {1} โฟลเดอร์ที่จำนวนต่างกัน: {2}</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>คัดลอกสีของประเภทและการตั้งค่ากล่องจดหมายด้วย (โซนเวลา ชั่วโมงทำงาน กล่องขาเข้าที่โฟกัส การตอบกลับอัตโนมัติยังคงปิดอยู่)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>อัปเดตสำเนาของข้อความที่เปลี่ยนแปลงในต้นทางตั้งแต่การทำงานครั้งล่าสุด</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>เปรียบเทียบข้อความทั้งหมดอีกครั้ง รวมถึงที่เปรียบเทียบแล้ว</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>ลบไฟล์บันทึกที่เก่ากว่า</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>เก็บทั้งหมด</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>จำนวนวัน: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>ใบรับรอง (ใช้แทนข้อมูลลับของไคลเอ็นต์)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>ไม่มี</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>หากคุณจำกัดแอปไว้เฉพาะกล่องจดหมายที่เลือกด้วย Exchange สิทธิ์เหล่านั้นจะไม่แสดงที่นี่ แต่การคัดลอกยังอาจทำงานได้</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>คัดลอกกฎกล่องขาเข้าและการตั้งค่ากล่องจดหมาย</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>ตรวจสอบความพร้อม</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>ไม่พบปัญหา</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>กล่องจดหมายปลายทางที่เข้าถึงไม่ได้: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>กล่องจดหมายปลายทางที่มีอีเมลในกล่องขาเข้าอยู่แล้ว: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>กล่องจดหมายปลายทางที่ไม่มีที่เก็บถาวร: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>กล่องจดหมายที่ใช้ร่วมกัน ห้อง หรืออุปกรณ์: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>เพิ่มที่อยู่ภายในเดิมเป็นนามแฝงสำหรับการตอบกลับ (X500) คัดลอกกฎการจองห้องและอุปกรณ์ รวมถึงรายการผู้ส่งที่ปลอดภัยและที่ถูกบล็อก และรายงานการส่งต่อโดยไม่ตั้งค่าให้ ตรวจสอบว่าไม่มีนโยบายการเก็บรักษาในปลายทางที่จะเก็บถาวรหรือลบอีเมลเก่าหลังจากมาถึงไม่นาน</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>สิทธิ์และการตั้งค่า…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>คัดลอกอีเมลที่ลบแล้วแต่ยังกู้คืนได้ด้วย ไปยังโฟลเดอร์ชื่อ Recovered items</value></data>
 </root>

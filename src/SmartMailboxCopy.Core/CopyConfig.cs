@@ -39,9 +39,13 @@ public sealed record CopyConfig(SideConfig Source, SideConfig Target, IReadOnlyL
         var root = JsonDocument.Parse(File.ReadAllText(path)).RootElement;
         string C(string name) => root.TryGetProperty(name, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() ?? "" : "";
 
+        string Cert(string side) => C(side + "CertThumbprint") is { Length: > 0 } t && !t.StartsWith('<') ? t : "";
+        // a certificate in the Windows store takes the place of the secret
+        string Credential(string side) => Cert(side) != "" ? Certificates.Prefix + Cert(side) : C(side + "ClientSecret");
+
         var required = new List<string> { "sourceTenant", "sourceClientId", "targetTenant", "targetClientId" };
         if (needAccounts) required.AddRange(new[] { "sourceUpn", "targetUpn" });
-        if (appOnly) required.AddRange(new[] { "sourceClientSecret", "targetClientSecret" });
+        if (appOnly) required.AddRange(new[] { "source", "target" }.Where(side => Cert(side) == "").Select(side => side + "ClientSecret"));
         foreach (var name in required)
             if (C(name) == "" || C(name).StartsWith('<'))
                 throw new InvalidOperationException($"{FileName}: '{name}' is not filled in.");
@@ -52,8 +56,8 @@ public sealed record CopyConfig(SideConfig Source, SideConfig Target, IReadOnlyL
         var remember = root.TryGetProperty("rememberSignInTenants", out var rt) && rt.ValueKind == JsonValueKind.Array
             ? rt.EnumerateArray().Select(x => x.GetString() ?? "").Where(x => x != "" && !x.StartsWith('<')).ToList() : new List<string>();
         return new CopyConfig(
-            new SideConfig(C("sourceTenant"), C("sourceClientId"), C("sourceUpn"), App("source"), C("sourceClientSecret")),
-            new SideConfig(C("targetTenant"), C("targetClientId"), C("targetUpn"), App("target"), C("targetClientSecret")),
+            new SideConfig(C("sourceTenant"), C("sourceClientId"), C("sourceUpn"), App("source"), Credential("source")),
+            new SideConfig(C("targetTenant"), C("targetClientId"), C("targetUpn"), App("target"), Credential("target")),
             prot, remember);
     }
 }

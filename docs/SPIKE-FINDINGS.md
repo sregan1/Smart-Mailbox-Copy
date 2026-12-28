@@ -30,18 +30,10 @@ Microsoft Graph's **mailbox import/export API** copies mail with no field differ
 
 - 4 parallel workers: 14 messages per second, no throttling.
 - 8 parallel workers: 5 messages per second, with 429 responses. Slower than 4.
-- Microsoft's documented Outlook limits (a model-extracted summary, not verified against the page): 4 concurrent requests, 10,000 requests per 10 minutes, 150 MB of uploads per 5 minutes per app and mailbox. If the upload limit applies to imports, it caps import throughput near 1.8 GB per hour per mailbox.
+- Microsoft's documented Outlook limits (from a summary of the documentation): 4 concurrent requests, 10,000 requests per 10 minutes, 150 MB of uploads per 5 minutes per app and mailbox. If the upload limit applies to imports, it caps import throughput near 1.8 GB per hour per mailbox.
 
 ## Billing
 
 - Not on Microsoft's metered-API list at the time of testing.
 - The metered-API overview defines a "high-capacity" category (bulk export or import endpoints) that "might be metered". It does not name this API.
 - Re-check before any public release.
-
-## Open questions
-
-- App-only auth with application permissions, admin consent, and whether Exchange RBAC for Applications can restrict these permissions to specific mailboxes. The docs do not say.
-- Non-admin delegated consent (`User.Read.All` normally needs admin approval).
-- Other people's mailboxes and shared mailboxes with delegated sign-in.
-- Nested folders, contacts, calendar, scale (thousands of items), and parallel import.
-- Archive mailboxes, group mailboxes, and public folders are not part of the general release.

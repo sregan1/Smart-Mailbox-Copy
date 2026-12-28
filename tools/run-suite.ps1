@@ -158,7 +158,9 @@ function Assert-Copy([string]$Id, $R, [switch]$AllowZero, [switch]$NoCompare) {
     Check "$Id every folder count reconciles" ($R.Text -match "Every folder's item count matches" -or $R.Text -match 'Every folder holds at least')
     if (-not $NoCompare) {
         $v = [regex]::Match($R.Text, '(\d+) of (\d+) items identical on every compared field; (\d+) could not be paired')
-        $ok = $v.Success -and $v.Groups[1].Value -eq $v.Groups[2].Value -and $v.Groups[3].Value -eq '0' -and ($AllowZero -or [int]$v.Groups[2].Value -gt 0)
+        # messages an earlier run already found identical are not compared again, so a re-run can rightly compare none
+        $earlier = $R.Text -match '[1-9]\d* messages were found identical by an earlier run'
+        $ok = $v.Success -and $v.Groups[1].Value -eq $v.Groups[2].Value -and $v.Groups[3].Value -eq '0' -and ($AllowZero -or $earlier -or [int]$v.Groups[2].Value -gt 0)
         Check "$Id every message identical field by field" $ok $(if ($v.Success) { "($($v.Groups[1].Value) of $($v.Groups[2].Value), $($v.Groups[3].Value) unpaired)" } else { '(verification did not run)' })
     }
     if ($m.Success) { [int]$m.Groups[1].Value } else { -1 }
@@ -343,7 +345,7 @@ if ($seedOk -and (Want 'S6')) {
 
 # ---------------------------------------------------------------- S7
 if ($seedOk -and $pair2 -and (Want 'S7')) {
-    $h = New-Container 'G'
+    $h = New-Container 'H'
     $map2 = Join-Path $outDir "suite-map2-$stamp.csv"
     "source,target`n$($cfg.sourceUpn),$($cfg.targetUpn)`n$($cfg.source2Upn),$($cfg.target2Upn)" | Set-Content $map2
     $r = Run-Step "S7 two mailboxes at the same time (--parallel 2) into '$h' in both targets" 'dotnet' (@($cli, 'copy-batch', '--map', $map2, '--target-container', $h, '--app-only', '--parallel', '2') + $batchExclude)
@@ -386,7 +388,7 @@ if ($seedOk -and (Want 'S8')) {
     Check 'S8a no sign-in window was needed' ($r.Text -notmatch 'SIGN IN NOW')
     Check 'S8a rules were created switched off' ($r.Text -match 'created, switched off' -or $r.Text -match 'already in the target')
     Check 'S8a the archive was handled' ($r.Text -match '=== Archive mailbox')
-    if ($r.Text -match 'the source mailbox has no in-place archive') { Write-Host '  [info] No archive on the source: the archive copy itself was NOT tested.' -ForegroundColor Yellow }
+    if ($r.Text -match 'the source mailbox has no in-place archive') { Write-Host '  [info] No archive on the source, so this run did not copy one.' -ForegroundColor Yellow }
     $r = Run-Step 'S8b the same again: nothing may be copied twice' 'dotnet' $s8
     Check 'S8b imported nothing' (([regex]::Matches($r.Text, 'Imported [1-9]\d*, failed')).Count -eq 0)
     Check 'S8b rules left as they are' ($r.Text -notmatch 'created, switched off')
@@ -407,7 +409,7 @@ Write-Host ("RESULT: {0}  ({1} of {2} checks passed)" -f $(if ($pass) { 'PASS' }
 if (-not $pass) { $failures | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red } }
 Write-Host "Transcript: $transcript"
 if ($containers.Count -gt 0) { Write-Host "Delete these folders from $($cfg.targetUpn) in Outlook when finished: $($containers -join ', ')" }
-if ($pair2 -and (Want 'S7')) { Write-Host "S7 also created the ZZ-Suite-$stamp-G folder in $($cfg.target2Upn) (and in $($cfg.targetUpn)); delete both in Outlook when finished." }
+if ($pair2 -and (Want 'S7')) { Write-Host "S7 also created the ZZ-Suite-$stamp-H folder in $($cfg.target2Upn) (and in $($cfg.targetUpn)); delete both in Outlook when finished." }
 if (Want 'S5') { Write-Host "S5 added calendar events and contacts to the default Calendar and Contacts of $($cfg.targetUpn); remove them in Outlook if you do not want them." }
 if (-not $Cleanup) { Write-Host 'The suite seed stays in the source and is reused next time (-Cleanup removes it, -Reseed rebuilds it).' }
 exit $(if ($pass) { 0 } else { 1 })

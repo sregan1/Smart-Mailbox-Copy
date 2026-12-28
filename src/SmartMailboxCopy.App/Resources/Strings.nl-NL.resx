@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>alleen om extra agenda's te kopiëren</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>alleen om extra contactpersonenmappen te kopiëren</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>alleen om taken, notities, logboek en archief te kopiëren</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>alleen om regels voor Postvak IN te kopiëren</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  ONTBREEKT: nodig om {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  niet verleend ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Voeg de ontbrekende machtigingen toe als toepassingsmachtigingen en verleen beheerderstoestemming. Het kan een paar minuten duren voordat ze verschijnen.</value></data>
@@ -410,7 +409,6 @@ Dit vergeet de registratie alleen hier. De app-registratie in Microsoft Entra wo
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Ook regels voor Postvak IN kopiëren</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Elke regel wordt uitgeschakeld aangemaakt, zodat u deze kunt controleren. Vereist de MailboxSettings-machtigingen.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>Ook gekopieerd: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>Postvakmachtigingen…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Kopieert Volledige toegang, Verzenden als, Verzenden namens en de machtigingen voor Agenda en Postvak IN tussen de gekoppelde postvakken. U meldt zich bij elke tenant aan als Exchange-beheerder. Eerst ziet u wat zou worden verleend; er verandert niets totdat u Verlenen kiest.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Bronbeheerder (optioneel)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Doelbeheerder (optioneel)</value></data>
@@ -425,4 +423,23 @@ Dit vergeet de registratie alleen hier. De app-registratie in Microsoft Entra wo
   <data name="Grp_Copy" xml:space="preserve"><value>Groep kopiëren</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Beide groepen zijn gevonden. Kies Groep kopiëren om de items van de brongroep aan de doelgroep toe te voegen.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Geïmporteerd: {0}. Mislukt: {1}. Mappen met een ander aantal: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Ook categoriekleuren en postvakinstellingen kopiëren (tijdzone, werktijden, Postvak IN met prioriteit; automatische antwoorden blijven uit)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>Kopieën bijwerken van berichten die sinds de vorige uitvoering in de bron zijn gewijzigd</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>Alle berichten opnieuw vergelijken, ook de al vergeleken</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>Logbestanden verwijderen die ouder zijn dan</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>Alles bewaren</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>Dagen: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>Certificaat (in plaats van een clientgeheim)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>Geen</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>Als u de app in Exchange tot bepaalde postvakken hebt beperkt, worden die machtigingen hier niet getoond; kopiëren kan toch werken.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>Postvak IN-regels en postvakinstellingen kopiëren</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>Gereedheidscontrole</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>Geen problemen gevonden.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>Doelpostvakken die niet bereikbaar zijn: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>Doelpostvakken die al e-mail in Postvak IN hebben: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>Doelpostvakken zonder archief: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>Gedeelde postvakken, ruimten of apparatuur: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Voegt ook het oude interne adres toe als antwoordalias (X500), kopieert boekingsregels van ruimten en apparatuur en de lijsten met veilige en geblokkeerde afzenders, en meldt doorsturen zonder het in te stellen. Controleer dat geen bewaarbeleid in het doel oudere e-mail kort na aankomst archiveert of verwijdert.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Machtigingen en instellingen…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Ook verwijderde e-mail die nog te herstellen is (herstelbare items) kopiëren naar de map Recovered items</value></data>
 </root>

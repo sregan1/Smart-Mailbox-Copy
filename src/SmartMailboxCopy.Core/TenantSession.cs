@@ -58,7 +58,12 @@ public sealed class TenantSession
         _scopes = (role == SessionRole.Source ? SourceScopes : TargetScopes).Concat(extraScopes ?? Array.Empty<string>()).Select(s => "https://graph.microsoft.com/" + s).ToArray();
         var authority = $"https://login.microsoftonline.com/{cfg.Tenant}";
         if (appOnly)
-            _capp = ConfidentialClientApplicationBuilder.Create(cfg.AppClientId).WithClientSecret(cfg.ClientSecret).WithAuthority(authority).Build();
+        {
+            var builder = ConfidentialClientApplicationBuilder.Create(cfg.AppClientId).WithAuthority(authority);
+            _capp = (cfg.ClientSecret.StartsWith(Certificates.Prefix, StringComparison.Ordinal)
+                ? builder.WithCertificate(Certificates.Find(cfg.ClientSecret[Certificates.Prefix.Length..]))
+                : builder.WithClientSecret(cfg.ClientSecret)).Build();
+        }
         else
         {
             _app = PublicClientApplicationBuilder.Create(cfg.ClientId).WithAuthority(authority).WithRedirectUri("http://localhost").Build();
@@ -83,12 +88,19 @@ public sealed class TenantSession
             : new();
     }
 
+    private volatile bool _forceRefresh;
+    /// <summary>Makes the next token request ask Microsoft for a new token instead of using the cached one.</summary>
+    internal void RefreshToken() { if (_parent != null) _parent.RefreshToken(); else _forceRefresh = true; }
+
     public async Task<string> GetTokenAsync()
     {
         if (_parent != null) return await _parent.GetTokenAsync();
         if (TokenOverride != null) return await TokenOverride();
         if (_capp != null)   // app-only: the token comes from the client secret, no sign-in
-            return (await _capp.AcquireTokenForClient(new[] { "https://graph.microsoft.com/.default" }).ExecuteAsync()).AccessToken;
+        {
+            var force = _forceRefresh; _forceRefresh = false;
+            return (await _capp.AcquireTokenForClient(new[] { "https://graph.microsoft.com/.default" }).WithForceRefresh(force).ExecuteAsync()).AccessToken;
+        }
 
         await _gate.WaitAsync();
         try
@@ -105,7 +117,8 @@ public sealed class TenantSession
             {
                 try
                 {
-                    var t = (await _app!.AcquireTokenSilent(_scopes, _account).ExecuteAsync()).AccessToken;
+                    var t = (await _app!.AcquireTokenSilent(_scopes, _account).WithForceRefresh(_forceRefresh).ExecuteAsync()).AccessToken;
+                    _forceRefresh = false;
                     if (fromCache) _log.Info($">>> using the remembered sign-in: {who} (@{Domain}).");
                     return t;
                 }

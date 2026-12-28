@@ -18,7 +18,7 @@ public sealed class PermissionCopy
     public event Action<string>? Line;
 
     /// <summary>Writes the scripts and the source,target map into the folder. Protected target mailboxes are left out.</summary>
-    public static string Prepare(string folder, IEnumerable<MapRow> rows, Func<string, bool> isProtected)
+    public static string Prepare(string folder, IEnumerable<MapRow> rows, Func<string, bool> isProtected, IEnumerable<string>? protectedMailboxes = null)
     {
         var use = rows.Where(r => r.Source != "" && r.Target != "" && !isProtected(r.Target)).ToList();
         if (use.Count == 0) throw new InvalidOperationException("There are no mailboxes to copy permissions for.");
@@ -30,6 +30,8 @@ public sealed class PermissionCopy
             from.CopyTo(to);
         }
         MailboxMap.Save(Path.Combine(folder, "map.csv"), use);
+        // the script also compares these with every address each target mailbox has, so an alias cannot slip past
+        File.WriteAllLines(Path.Combine(folder, "protected.txt"), protectedMailboxes ?? Array.Empty<string>());
         return Path.Combine(folder, "Invoke-PermissionCopy.ps1");
     }
 

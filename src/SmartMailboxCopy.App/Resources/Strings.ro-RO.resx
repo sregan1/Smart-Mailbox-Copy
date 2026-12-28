@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>numai pentru copierea calendarelor suplimentare</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>numai pentru copierea folderelor de contacte suplimentare</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>numai pentru copierea activităților, notelor, jurnalului și arhivei</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>numai pentru copierea regulilor din Inbox</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  LIPSEȘTE: necesară pentru {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  neacordată ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Adăugați permisiunile lipsă ca Permisiuni de aplicație și acordați consimțământul administratorului. Pot dura câteva minute până apar.</value></data>
@@ -410,7 +409,6 @@ Aceasta doar o uită aici. Înregistrarea de aplicație din Microsoft Entra nu e
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Copiați și regulile din Inbox</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Fiecare regulă este creată dezactivată, ca să o puteți verifica. Necesită permisiunile MailboxSettings.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>Se copiază și: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>Permisiuni cutie poștală…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Copiază Acces complet, Trimitere ca, Trimitere în numele și permisiunile pentru Calendar și Inbox între cutiile poștale asociate. Vă conectați la fiecare entitate găzduită ca administrator Exchange. Mai întâi vedeți ce s-ar acorda; nimic nu se schimbă până nu alegeți Acordare.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Administrator sursă (opțional)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Administrator țintă (opțional)</value></data>
@@ -425,4 +423,23 @@ Aceasta doar o uită aici. Înregistrarea de aplicație din Microsoft Entra nu e
   <data name="Grp_Copy" xml:space="preserve"><value>Copiere grup</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Ambele grupuri au fost găsite. Alegeți Copiere grup pentru a adăuga elementele grupului sursă în grupul țintă.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Importate: {0}. Nereușite: {1}. Foldere cu număr diferit: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Copiază și culorile categoriilor și setările cutiei poștale (fus orar, program de lucru, Inbox prioritizat; răspunsurile automate rămân dezactivate)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>Actualizează copiile mesajelor modificate în sursă de la ultima rulare</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>Compară din nou toate mesajele, inclusiv pe cele deja comparate</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>Șterge fișierele jurnal mai vechi de</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>Păstrează tot</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>Zile: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>Certificat (în locul unui secret de client)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>Niciunul</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>Dacă ați limitat aplicația la anumite cutii poștale din Exchange, aceste permisiuni nu apar aici; copierea poate funcționa totuși.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>copierea regulilor din Inbox și a setărilor cutiei poștale</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>Verificare a pregătirii</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>Nu s-au găsit probleme.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>Cutii poștale țintă inaccesibile: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>Cutii poștale țintă care au deja mesaje în Inbox: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>Cutii poștale țintă fără arhivă: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>Cutii poștale partajate, de săli sau de echipamente: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Adaugă și vechea adresă internă ca alias de răspuns (X500), copiază regulile de rezervare pentru săli și echipamente și listele de expeditori siguri și blocați și raportează redirecționarea fără a o configura. Verificați că nicio politică de păstrare din țintă nu arhivează sau șterge mesajele vechi imediat după sosire.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Permisiuni și setări…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Copiază și mesajele șterse care mai pot fi recuperate (elemente recuperabile) într-un folder Recovered items</value></data>
 </root>

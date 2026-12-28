@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>chỉ để sao chép lịch bổ sung</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>chỉ để sao chép thư mục liên hệ bổ sung</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>chỉ để sao chép tác vụ, ghi chú, nhật ký và kho lưu trữ</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>chỉ để sao chép quy tắc Hộp thư đến</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  THIẾU: cần để {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  chưa được cấp ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Hãy thêm các quyền còn thiếu dưới dạng Quyền ứng dụng và cấp sự đồng ý của quản trị viên. Chúng có thể mất vài phút mới hiển thị.</value></data>
@@ -410,7 +409,6 @@ Thao tác này chỉ quên nó tại đây. Đăng ký ứng dụng trong Micros
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Sao chép cả quy tắc Hộp thư đến</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Mọi quy tắc được tạo ở trạng thái tắt để bạn xem lại. Cần các quyền MailboxSettings.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>Cũng được sao chép: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>Quyền hộp thư…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Sao chép quyền Toàn quyền truy cập, Gửi dưới dạng, Gửi thay mặt và quyền Lịch, Hộp thư đến giữa các hộp thư đã ghép. Bạn đăng nhập vào từng đối tượng thuê với tư cách quản trị viên Exchange. Trước tiên bạn thấy những gì sẽ được cấp; không có gì thay đổi cho đến khi bạn chọn Cấp.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Quản trị viên nguồn (không bắt buộc)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Quản trị viên đích (không bắt buộc)</value></data>
@@ -425,4 +423,23 @@ Thao tác này chỉ quên nó tại đây. Đăng ký ứng dụng trong Micros
   <data name="Grp_Copy" xml:space="preserve"><value>Sao chép nhóm</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Đã tìm thấy cả hai nhóm. Chọn Sao chép nhóm để thêm các mục của nhóm nguồn vào nhóm đích.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Đã nhập: {0}. Thất bại: {1}. Thư mục có số lượng khác: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Sao chép cả màu danh mục và cài đặt hộp thư (múi giờ, giờ làm việc, Hộp thư đến Ưu tiên; trả lời tự động vẫn tắt)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>Cập nhật bản sao của các thư đã thay đổi ở nguồn kể từ lần chạy trước</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>So sánh lại mọi thư, kể cả những thư đã so sánh</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>Xóa tệp nhật ký cũ hơn</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>Giữ tất cả</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>Số ngày: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>Chứng chỉ (dùng thay cho khóa bí mật của ứng dụng)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>Không có</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>Nếu bạn đã giới hạn ứng dụng ở các hộp thư được chọn bằng Exchange, các quyền đó không hiển thị ở đây; việc sao chép vẫn có thể hoạt động.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>sao chép quy tắc Hộp thư đến và cài đặt hộp thư</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>Kiểm tra sẵn sàng</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>Không tìm thấy vấn đề nào.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>Hộp thư đích không truy cập được: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>Hộp thư đích đã có thư trong Hộp thư đến: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>Hộp thư đích không có kho lưu trữ: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>Hộp thư dùng chung, phòng hoặc thiết bị: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Đồng thời thêm địa chỉ nội bộ cũ làm bí danh trả lời (X500), sao chép quy tắc đặt phòng và thiết bị cùng danh sách người gửi an toàn và bị chặn, và chỉ báo cáo chuyển tiếp mà không thiết lập. Hãy kiểm tra để không có chính sách lưu giữ nào ở đích lưu trữ hoặc xóa thư cũ ngay sau khi đến.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Quyền và cài đặt…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Sao chép cả thư đã xóa vẫn còn khôi phục được (Mục Có thể Khôi phục) vào thư mục Recovered items</value></data>
 </root>

@@ -7,13 +7,13 @@ namespace SmartMailboxCopy.App;
 /// <summary>Copies mailbox permissions for the matched mailboxes: shows what would be granted, then grants only when asked.</summary>
 public partial class PermissionsDialog : Window
 {
-    private readonly IReadOnlyList<MapRow> _rows; private readonly Func<string, bool> _isProtected;
+    private readonly IReadOnlyList<MapRow> _rows; private readonly Func<string, bool> _isProtected; private readonly IReadOnlyList<string> _protected;
     private CancellationTokenSource? _cts; private TaskCompletionSource<bool>? _answer;
 
-    public PermissionsDialog(IReadOnlyList<MapRow> rows, Func<string, bool> isProtected)
+    public PermissionsDialog(IReadOnlyList<MapRow> rows, Func<string, bool> isProtected, IReadOnlyList<string> protectedMailboxes)
     {
         InitializeComponent();
-        _rows = rows; _isProtected = isProtected;
+        _rows = rows; _isProtected = isProtected; _protected = protectedMailboxes;
         Closed += (_, _) => { _answer?.TrySetResult(false); _cts?.Cancel(); };
     }
 
@@ -26,7 +26,7 @@ public partial class PermissionsDialog : Window
         var folder = Path.Combine(Path.GetTempPath(), "SmartMailboxCopy-permissions-" + Guid.NewGuid().ToString("N"));
         try
         {
-            var script = PermissionCopy.Prepare(folder, _rows, _isProtected);
+            var script = PermissionCopy.Prepare(folder, _rows, _isProtected, _protected);
             var run = new PermissionCopy();
             run.Line += Add;
             var source = SourceAdmin.Text.Trim(); var target = TargetAdmin.Text.Trim(); var token = _cts.Token;

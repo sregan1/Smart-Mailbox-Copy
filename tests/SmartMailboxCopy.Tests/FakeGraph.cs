@@ -22,6 +22,13 @@ public sealed class FakeMailbox
     public string PrimaryId => "MBX-" + Upn.Split('@')[0];
 }
 
+/// <summary>Keeps the tests' journals and logs out of the real folder.</summary>
+internal static class TestData
+{
+    [System.Runtime.CompilerServices.ModuleInitializer]
+    internal static void Redirect() => Environment.SetEnvironmentVariable("SMARTMAILBOXCOPY_DATA", Path.Combine(Path.GetTempPath(), "SmartMailboxCopy-tests"));
+}
+
 /// <summary>A small in-memory Microsoft Graph: just the calls the copier makes. Anything else answers 404 so a surprise call is noticed.</summary>
 public sealed class FakeGraph : HttpMessageHandler
 {

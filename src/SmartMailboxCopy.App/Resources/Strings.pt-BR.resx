@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>somente para copiar calendários adicionais</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>somente para copiar pastas de contatos adicionais</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>somente para copiar tarefas, anotações, diário e arquivo morto</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>somente para copiar regras da Caixa de Entrada</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  AUSENTE: necessária para {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  não concedida ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Adicione as permissões ausentes como Permissões de aplicativo e conceda o consentimento do administrador. Elas podem levar alguns minutos para aparecer.</value></data>
@@ -410,7 +409,6 @@ Isso apenas o esquece aqui. O registro de aplicativo no Microsoft Entra não é 
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Copiar também as regras da Caixa de Entrada</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Cada regra é criada desativada para você revisar. Requer as permissões MailboxSettings.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>Também copiado: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>Permissões de caixa de correio…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Copia Acesso Total, Enviar Como, Enviar em Nome de e as permissões de Calendário e Caixa de Entrada entre as caixas correspondentes. Você entra em cada locatário como administrador do Exchange. Primeiro você vê o que seria concedido; nada muda até escolher Conceder.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Administrador de origem (opcional)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Administrador de destino (opcional)</value></data>
@@ -425,4 +423,23 @@ Isso apenas o esquece aqui. O registro de aplicativo no Microsoft Entra não é 
   <data name="Grp_Copy" xml:space="preserve"><value>Copiar grupo</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Os dois grupos foram encontrados. Escolha Copiar grupo para adicionar os itens do grupo de origem ao de destino.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Importados: {0}. Com falha: {1}. Pastas com contagem diferente: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Copiar também as cores das categorias e as configurações da caixa de correio (fuso horário, horário de trabalho, Caixa de Entrada Destaques; as respostas automáticas continuam desligadas)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>Atualizar as cópias das mensagens alteradas na origem desde a última execução</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>Comparar novamente todas as mensagens, inclusive as já comparadas</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>Excluir arquivos de log com mais de</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>Manter todos</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>Dias: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>Certificado (no lugar de um segredo do cliente)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>Nenhum</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>Se você limitou o aplicativo a caixas específicas com o Exchange, essas permissões não aparecem aqui; a cópia ainda pode funcionar.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>copiar regras da Caixa de Entrada e configurações da caixa de correio</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>Verificação de prontidão</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>Nenhum problema encontrado.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>Caixas de destino inacessíveis: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>Caixas de destino que já têm e-mail na Caixa de Entrada: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>Caixas de destino sem arquivo morto: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>Caixas compartilhadas, de salas ou de equipamentos: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Também adiciona o endereço interno antigo como alias de resposta (X500), copia as regras de reserva de salas e equipamentos e as listas de remetentes confiáveis e bloqueados e informa o encaminhamento sem configurá-lo. Verifique se nenhuma política de retenção no destino arquivará ou excluirá e-mails antigos logo após a chegada.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Permissões e configurações…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Copiar também e-mails excluídos que ainda podem ser recuperados (itens recuperáveis) para uma pasta Recovered items</value></data>
 </root>

@@ -12,7 +12,7 @@ public static class ResultsReport
 {
     public static string DefaultPath()
     {
-        var dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SmartMailboxCopy", "reports");
+        var dir = Path.Combine(AppData.Root, "reports");
         Directory.CreateDirectory(dir);
         return Path.Combine(dir, $"migration-report-{DateTime.Now:yyyyMMdd-HHmmss}.xlsx");
     }
@@ -29,9 +29,12 @@ public static class ResultsReport
             s.Add(("Calendar events and contacts", o.IncludePim ? "Copied" : "Not copied"));
             s.Add(("Tasks, notes and journal", o.IncludeOther ? "Copied" : "Not copied"));
             s.Add(("In-place archive", o.IncludeArchive ? "Copied (preview API; counted, not compared)" : "Not copied"));
+            s.Add(("Categories and mailbox settings", o.IncludeSettings ? "Copied; automatic replies left switched off" : "Not copied"));
+            s.Add(("Recoverable Items (deleted mail)", o.IncludeRecoverable ? $"Copied into the '{TreeCopier.RecoveredFolderName}' folder" : "Not copied"));
             s.Add(("Inbox rules", o.IncludeRules ? "Copied, switched off for review" : "Not copied"));
             s.Add(("Skip mail already in the target", Yes(o.Dedupe)));
-            s.Add(("Compare every message afterwards", Yes(o.Verify)));
+            s.Add(("Compare every message afterwards", o.Verify && o.ReverifyAll ? "Yes, including those compared before" : Yes(o.Verify)));
+            s.Add(("Update copies of items changed in the source", Yes(o.UpdateChanged)));
             var left = o.ExcludeWellKnown.OrderBy(x => x).ToList(); if (o.ExcludeUserFolders) left.Add("folders the person created");
             s.Add(("Folders left out", left.Count == 0 ? "None" : string.Join(", ", left)));
             s.Add(("Only mail created on or after", o.CreatedOnOrAfter is { } d ? d.ToLocalTime().ToString("yyyy-MM-dd") : "No date limit"));
@@ -50,7 +53,7 @@ public static class ResultsReport
     public static string SaveExcel(IReadOnlyList<MailboxProgress> results, ReportInfo info, string? path = null)
     {
         path ??= DefaultPath();
-        var sheets = new List<XlsxSheet> { Summary(results, info), Mailboxes(results), Folders(results), Problems(results, info), LeftOut(results) };
+        var sheets = new List<XlsxSheet> { Summary(results, info), Mailboxes(results), Folders(results), Problems(results, info), Changes(results), LeftOut(results) };
         XlsxWriter.Save(path, sheets);
         return path;
     }
@@ -113,6 +116,7 @@ public static class ResultsReport
             sh.Add(T("Identical on every compared field", XlsxStyle.Label), N(v.Sum(x => x.Identical)));
             sh.Add(T("Different in at least one field", XlsxStyle.Label), N(v.Sum(x => x.Different)));
             sh.Add(T("Could not be compared", XlsxStyle.Label), N(v.Sum(x => x.Unpaired)));
+            sh.Add(T("Compared by an earlier run and unchanged", XlsxStyle.Label), N(v.Sum(x => x.Earlier)));
         }
         sh.Add();
         sh.Add(T("Settings used", XlsxStyle.Title));
@@ -162,6 +166,16 @@ public static class ResultsReport
             foreach (var i in r.Outcome?.Issues ?? Array.Empty<ItemIssue>()) { sh.Add(N(r.Index), T(r.Row.Source), T(i.Folder), T(i.ItemId), T(i.What, XlsxStyle.Bad), T(i.Detail, XlsxStyle.Wrap)); any = true; }
         }
         if (!any) sh.Add(T(""), T(""), T(""), T(""), T("Nothing", XlsxStyle.Good), T("No item failed, no folder count differed and nothing was left uncompared."));
+        return sh;
+    }
+
+    private static XlsxSheet Changes(IReadOnlyList<MailboxProgress> results)
+    {
+        var sh = new XlsxSheet("Changes") { ColumnWidths = new[] { 5.0, 34, 9, 52, 12, 90 } };
+        sh.Add(HeaderRow("#", "Source mailbox", "Folder position", "Item id (opaque)", "What", "Detail"));
+        foreach (var r in results)
+            foreach (var c in r.Outcome?.Changes ?? Array.Empty<SourceChange>()) sh.Add(N(r.Index), T(r.Row.Source), T(c.Folder), T(c.ItemId), T(c.What), T(c.Detail, XlsxStyle.Wrap));
+        if (sh.Rows.Count == 1) sh.Add(T(""), T(""), T(""), T(""), T("Nothing"), T("No already copied item had changed, moved or been deleted in the source, and no mailbox setting was changed."));
         return sh;
     }
 

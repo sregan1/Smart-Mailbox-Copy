@@ -34,6 +34,13 @@ public sealed class GraphHttp
     public CancellationToken Cancel { get; set; }
 
     private const int MaxAttempts = 7;
+    /// <summary>How long a lost connection is waited for before the request (and so the mailbox) fails.</summary>
+    public TimeSpan OutageLimit { get; set; } = TimeSpan.FromMinutes(30);
+
+    /// <summary>The request never reached the server (no network, no DNS, no connection), so it is safe to send again, even a create or an import.</summary>
+    internal static bool NeverSent(Exception ex) =>
+        ex is HttpRequestException { HttpRequestError: HttpRequestError.NameResolutionError or HttpRequestError.ConnectionError or HttpRequestError.SecureConnectionError }
+        || (ex is Microsoft.Identity.Client.MsalException && ex.InnerException is HttpRequestException);
 
     // ---- adaptive throttling ----
     // One controller PER MAILBOX (keyed by the account's address), because Microsoft throttles each mailbox on its own: the source and the target
@@ -131,6 +138,7 @@ public sealed class GraphHttp
         var side = session?.Role.ToString() ?? "Import";
         var path = RunLog.RedactUrl(session == null ? new Uri(url).GetLeftPart(UriPartial.Path) : url.Replace(Graph, ""));
 
+        DateTime? offlineSince = null; var refreshed = false;
         for (var attempt = 0; ; attempt++)
         {
             ct.ThrowIfCancellationRequested();
@@ -141,7 +149,6 @@ public sealed class GraphHttp
                 foreach (var h in payloadHeaders!) body.Headers.TryAddWithoutValidation(h.Key, h.Value);
                 req.Content = body;
             }
-            if (session != null) req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", await session.GetTokenAsync());
             var clock = System.Diagnostics.Stopwatch.StartNew();
             HttpResponseMessage resp; string text;
             await gate.EnterAsync(ct);   // waits while a throttle pause is on or the allowed number of requests is already in flight
@@ -149,12 +156,22 @@ public sealed class GraphHttp
             void Release() { if (held) { held = false; gate.Exit(); } }   // never held across a retry wait, so a waiting request does not block others
             try
             {
+                if (session != null) req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", await session.GetTokenAsync());   // a lost connection can show up here first
                 resp = await _http.SendAsync(req, ct);
                 text = await resp.Content.ReadAsStringAsync(ct);
                 Release();
             }
             catch (OperationCanceledException) when (ct.IsCancellationRequested) { Release(); throw; }
-            catch (Exception ex) when (idempotent && (ex is HttpRequestException or TaskCanceledException or IOException) && attempt < MaxAttempts - 1)
+            catch (Exception ex) when (NeverSent(ex) && DateTime.UtcNow - (offlineSince ??= DateTime.UtcNow) < OutageLimit)
+            {
+                Release();
+                Interlocked.Increment(ref _networkRetries);
+                var wait = TimeSpan.FromSeconds(Math.Min(60, 5 * (attempt + 1)));
+                _log.Warn($"[{side}] no connection ({ex.GetType().Name}: {ex.Message}) — waiting {wait.TotalSeconds:0}s, then trying again (for up to {OutageLimit.TotalMinutes:0} minutes)");
+                await Task.Delay(wait, ct);
+                continue;
+            }
+            catch (Exception ex) when (idempotent && !NeverSent(ex) && (ex is HttpRequestException or TaskCanceledException or IOException) && attempt < MaxAttempts - 1)
             {
                 Release();
                 // a dropped connection, a DNS hiccup or a timeout: wait and try again instead of failing the whole mailbox
@@ -168,6 +185,14 @@ public sealed class GraphHttp
             finally { Release(); }
             using var _ = resp;
             var code = (int)resp.StatusCode;
+            offlineSince = null;
+            if (code == 401 && session != null && !refreshed)   // the token was refused mid-run: get a new one and try once more
+            {
+                refreshed = true;
+                session.RefreshToken();
+                _log.Warn($"[{side}] 401 on {method} {path} — getting a new token and trying once more");
+                continue;
+            }
             _log.Debug($"[{side}] {method} {path} -> {code} in {clock.ElapsedMilliseconds} ms, {text.Length} bytes{(attempt > 0 ? $" (attempt {attempt + 1})" : "")}");
             if ((code is 429 or 503 || (idempotent && code is 500 or 502 or 504)) && attempt < MaxAttempts - 1)
             {

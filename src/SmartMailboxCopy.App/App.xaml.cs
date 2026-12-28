@@ -17,13 +17,19 @@ public partial class App : Application
         Loc.Apply(demoMode ? Opt("--lang") ?? "en-US" : settings.Language);
         ThemeManager.Apply(demoMode ? ThemeManager.Parse(Opt("--theme") ?? "Light") : ThemeManager.Parse(settings.Theme));
 
-        if (!demoMode) { new MainWindow().Show(); return; }
+        if (!demoMode) { RunLog.Prune(settings.KeepLogDays); new MainWindow().Show(); return; }
 
         // Demo mode: fictional data, no network, nothing saved. See Demo.cs.
         var demo = new DemoOptions(Opt("--step") ?? "0", Opt("--variant") ?? "", Opt("--screenshot"));
-        if (demo.Step == "registrations" || demo.Step == "settings")
+        if (demo.Step is "registrations" or "settings" or "permissions" or "groups")
         {
-            Window dlg = demo.Step == "settings" ? new SettingsDialog(new AppRegistrationStore()) : new RegistrationsDialog(DemoData.Store());
+            Window dlg = demo.Step switch
+            {
+                "settings" => new SettingsDialog(new AppRegistrationStore()),
+                "permissions" => new PermissionsDialog(Array.Empty<MapRow>(), _ => false, Array.Empty<string>()) { ShowInTaskbar = true },
+                "groups" => new GroupsDialog((_, _) => throw new InvalidOperationException("Demo mode does not sign in.")) { ShowInTaskbar = true },
+                _ => new RegistrationsDialog(DemoData.Store())
+            };
             MainWindow = dlg; dlg.Show();
             if (demo.ScreenshotPath != null)
                 dlg.ContentRendered += async (_, _) =>

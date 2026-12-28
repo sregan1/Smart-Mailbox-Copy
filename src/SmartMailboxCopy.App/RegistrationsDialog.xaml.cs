@@ -14,6 +14,9 @@ public partial class RegistrationsDialog : Window
         InitializeComponent();
         _store = store;
         SetupHelp.Text = Loc.T("Reg_SetupHelp");
+        var certificates = new List<CertificateChoice> { new("", Loc.T("Reg_CertNone")) };
+        certificates.AddRange(Certificates.List().Select(c => new CertificateChoice(c.Thumbprint, $"{c.Name}  ({c.Expires:yyyy-MM-dd}, {c.Thumbprint[..8]}…)")));
+        CertBox.ItemsSource = certificates;
         List.ItemsSource = _store.Registrations;
         if (_store.Registrations.Count > 0) List.SelectedIndex = 0;
     }
@@ -28,6 +31,10 @@ public partial class RegistrationsDialog : Window
         NameBox.Text = r?.Name ?? ""; TenantBox.Text = r?.TenantId ?? ""; ClientBox.Text = r?.ClientId ?? "";
         SecretBox.Password = ""; SecretSaved.Visibility = r?.HasClientSecret == true ? Visibility.Visible : Visibility.Collapsed;
         TestResult.Text = "";
+        var list = (List<CertificateChoice>)CertBox.ItemsSource;
+        var chosen = r?.CertificateThumbprint ?? "";
+        if (chosen != "" && list.All(c => c.Thumbprint != chosen)) { list.Add(new CertificateChoice(chosen, chosen)); CertBox.Items.Refresh(); }   // saved, but not in this PC's store
+        CertBox.SelectedItem = list.First(c => c.Thumbprint == chosen);
         _loading = false;
     }
 
@@ -64,6 +71,14 @@ public partial class RegistrationsDialog : Window
         if (_loading || Current is not { } r || SecretBox.Password == "") return;
         r.SetClientSecret(SecretBox.Password);
         SecretSaved.Visibility = Visibility.Visible;
+    }
+
+    private sealed record CertificateChoice(string Thumbprint, string Text);
+
+    private void Cert_Changed(object s, SelectionChangedEventArgs e)
+    {
+        if (_loading || Current is not { } r) return;
+        r.CertificateThumbprint = (CertBox.SelectedItem as CertificateChoice)?.Thumbprint ?? "";
     }
 
     private void ClearSecret_Click(object s, RoutedEventArgs e)

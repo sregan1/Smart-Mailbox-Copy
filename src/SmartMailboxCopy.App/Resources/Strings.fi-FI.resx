@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>vain lisäkalenterien kopiointiin</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>vain lisäyhteystietokansioiden kopiointiin</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>vain tehtävien, muistiinpanojen, päiväkirjan ja arkiston kopiointiin</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>vain Saapuneet-kansion sääntöjen kopiointiin</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  PUUTTUU: tarvitaan, jotta voidaan {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  ei myönnetty ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Lisää puuttuvat käyttöoikeudet sovellusoikeuksina ja myönnä järjestelmänvalvojan suostumus. Niiden näkyminen voi kestää muutaman minuutin.</value></data>
@@ -410,7 +409,6 @@ Tämä vain unohtaa sen täällä. Microsoft Entrassa olevaan sovellusrekisterö
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Kopioi myös Saapuneet-kansion säännöt</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Jokainen sääntö luodaan poistettuna käytöstä, jotta voit tarkistaa sen. Edellyttää MailboxSettings-käyttöoikeuksia.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>Kopioidaan myös: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>Postilaatikon käyttöoikeudet…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Kopioi täydet käyttöoikeudet, Lähetä nimissä- ja Lähetä puolesta -oikeudet sekä kalenterin ja Saapuneet-kansion oikeudet yhdistettyjen postilaatikoiden välillä. Kirjaudut kumpaankin vuokraajaan Exchange-järjestelmänvalvojana. Ensin näet, mitä myönnettäisiin; mikään ei muutu ennen kuin valitset Myönnä.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Lähteen järjestelmänvalvoja (valinnainen)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Kohteen järjestelmänvalvoja (valinnainen)</value></data>
@@ -425,4 +423,23 @@ Tämä vain unohtaa sen täällä. Microsoft Entrassa olevaan sovellusrekisterö
   <data name="Grp_Copy" xml:space="preserve"><value>Kopioi ryhmä</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Molemmat ryhmät löytyivät. Valitse Kopioi ryhmä lisätäksesi lähderyhmän kohteet kohderyhmään.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Tuotu: {0}. Epäonnistui: {1}. Kansiot, joiden määrä poikkeaa: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Kopioi myös luokkien värit ja postilaatikon asetukset (aikavyöhyke, työajat, Tärkeät-postilaatikko; automaattiset vastaukset pysyvät pois käytöstä)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>Päivitä niiden viestien kopiot, jotka ovat muuttuneet lähteessä edellisen ajon jälkeen</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>Vertaa kaikki viestit uudelleen, myös jo verratut</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>Poista lokitiedostot, jotka ovat vanhempia kuin</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>Säilytä kaikki</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>Päiviä: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>Varmenne (asiakassalaisuuden sijaan)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>Ei mitään</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>Jos olet rajannut sovelluksen Exchangessa valittuihin postilaatikoihin, kyseisiä käyttöoikeuksia ei näy tässä; kopiointi voi silti toimia.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>kopioida Saapuneet-kansion säännöt ja postilaatikon asetukset</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>Valmiustarkistus</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>Ongelmia ei löytynyt.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>Kohdepostilaatikot, joihin ei saada yhteyttä: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>Kohdepostilaatikot, joiden Saapuneet-kansiossa on jo postia: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>Kohdepostilaatikot ilman arkistoa: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>Jaetut postilaatikot, huoneet tai laitteet: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Lisäksi vanha sisäinen osoite lisätään vastausaliakseksi (X500), huoneiden ja laitteiden varaussäännöt sekä turvallisten ja estettyjen lähettäjien luettelot kopioidaan ja edelleenlähetys vain raportoidaan, ei määritetä. Varmista, ettei mikään kohteen säilytyskäytäntö arkistoi tai poista vanhaa postia pian sen saapumisen jälkeen.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Käyttöoikeudet ja asetukset…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Kopioi myös poistettu posti, joka voidaan vielä palauttaa (palautettavat kohteet), kansioon Recovered items</value></data>
 </root>

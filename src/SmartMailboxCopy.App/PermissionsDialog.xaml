@@ -9,6 +9,7 @@
         <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
         <DockPanel Margin="24,18">
             <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,12" Text="{loc:Loc Perm_Intro}"/>
+            <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,12" Text="{loc:Loc Perm_Extras}"/>
             <TextBlock DockPanel.Dock="Top" Style="{StaticResource FieldLabel}" Text="{loc:Loc Perm_SourceAdmin}"/>
             <TextBox DockPanel.Dock="Top" x:Name="SourceAdmin" Margin="0,2,0,8" FlowDirection="LeftToRight" AutomationProperties.Name="{loc:Loc Perm_SourceAdmin}"/>
             <TextBlock DockPanel.Dock="Top" Style="{StaticResource FieldLabel}" Text="{loc:Loc Perm_TargetAdmin}"/>

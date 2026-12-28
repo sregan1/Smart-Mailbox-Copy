@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>yalnızca ek takvimleri kopyalamak</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>yalnızca ek kişi klasörlerini kopyalamak</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>yalnızca görevleri, notları, günlüğü ve arşivi kopyalamak için</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>yalnızca Gelen Kutusu kurallarını kopyalamak için</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  EKSİK: şunun için gerekli: {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  verilmedi ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Eksik izinleri Uygulama izinleri olarak ekleyin ve yönetici onayı verin. Görünmeleri birkaç dakika sürebilir.</value></data>
@@ -410,7 +409,6 @@ Bu yalnızca burada unutulmasını sağlar. Microsoft Entra'daki uygulama kaydı
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Gelen Kutusu kurallarını da kopyala</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Her kural, gözden geçirebilmeniz için kapalı olarak oluşturulur. MailboxSettings izinleri gerekir.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>Ayrıca kopyalanan: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>Posta kutusu izinleri…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Eşleştirilen posta kutuları arasında Tam Erişim, Farklı Gönder, Adına Gönder ile Takvim ve Gelen Kutusu izinlerini kopyalar. Her kiracıda Exchange yöneticisi olarak oturum açarsınız. Önce neyin verileceğini görürsünüz; siz İzin Ver’i seçene kadar hiçbir şey değişmez.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Kaynak yöneticisi (isteğe bağlı)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Hedef yöneticisi (isteğe bağlı)</value></data>
@@ -425,4 +423,23 @@ Bu yalnızca burada unutulmasını sağlar. Microsoft Entra'daki uygulama kaydı
   <data name="Grp_Copy" xml:space="preserve"><value>Grubu kopyala</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>İki grup da bulundu. Kaynak grubun öğelerini hedef gruba eklemek için Grubu kopyala’yı seçin.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>İçeri aktarılan: {0}. Başarısız: {1}. Sayısı farklı klasörler: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Kategori renklerini ve posta kutusu ayarlarını da kopyala (saat dilimi, çalışma saatleri, Odaklanmış Gelen Kutusu; otomatik yanıtlar kapalı kalır)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>Son çalıştırmadan beri kaynakta değişen iletilerin kopyalarını güncelle</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>Daha önce karşılaştırılanlar dahil tüm iletileri yeniden karşılaştır</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>Şundan eski günlük dosyalarını sil</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>Tümünü sakla</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>Gün: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>Sertifika (istemci gizli anahtarı yerine)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>Yok</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>Uygulamayı Exchange ile seçili posta kutularıyla sınırladıysanız bu izinler burada görünmez; kopyalama yine de çalışabilir.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>Gelen Kutusu kurallarını ve posta kutusu ayarlarını kopyalamak</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>Hazırlık denetimi</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>Sorun bulunmadı.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>Erişilemeyen hedef posta kutuları: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>Gelen Kutusunda zaten posta olan hedef posta kutuları: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>Arşivi olmayan hedef posta kutuları: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>Paylaşılan, oda veya ekipman posta kutuları: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Ayrıca eski iç adresi yanıt diğer adı (X500) olarak ekler, oda ve ekipman ayırma kurallarını ve güvenilir ile engellenen gönderen listelerini kopyalar, iletmeyi ayarlamadan yalnızca bildirir. Hedefteki hiçbir bekletme ilkesinin eski postaları geldikten kısa süre sonra arşivlemeyeceğini veya silmeyeceğini denetleyin.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>İzinler ve ayarlar…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Hâlâ kurtarılabilen silinmiş postaları da (Kurtarılabilir Öğeler) Recovered items klasörüne kopyala</value></data>
 </root>

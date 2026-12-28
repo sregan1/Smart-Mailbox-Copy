@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>μόνο για αντιγραφή πρόσθετων ημερολογίων</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>μόνο για αντιγραφή πρόσθετων φακέλων επαφών</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>μόνο για αντιγραφή εργασιών, σημειώσεων, ημερολογίου καταγραφής και αρχείου</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>μόνο για αντιγραφή κανόνων Εισερχομένων</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  ΛΕΙΠΕΙ: απαιτείται για {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  δεν έχει παραχωρηθεί ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Προσθέστε τα δικαιώματα που λείπουν ως Δικαιώματα εφαρμογής και παράσχετε συγκατάθεση διαχειριστή. Μπορεί να χρειαστούν μερικά λεπτά για να εμφανιστούν.</value></data>
@@ -410,7 +409,6 @@
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Αντιγραφή και των κανόνων εισερχομένων</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Κάθε κανόνας δημιουργείται απενεργοποιημένος, για να τον ελέγξετε. Απαιτεί τα δικαιώματα MailboxSettings.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>Αντιγράφονται επίσης: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>Δικαιώματα γραμματοκιβωτίου…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Αντιγράφει την πλήρη πρόσβαση, την αποστολή ως, την αποστολή εκ μέρους και τα δικαιώματα ημερολογίου και εισερχομένων μεταξύ των αντιστοιχισμένων γραμματοκιβωτίων. Συνδέεστε σε κάθε μισθωτή ως διαχειριστής Exchange. Πρώτα βλέπετε τι θα εκχωρηθεί· τίποτα δεν αλλάζει μέχρι να επιλέξετε Εκχώρηση.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Διαχειριστής προέλευσης (προαιρετικό)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Διαχειριστής προορισμού (προαιρετικό)</value></data>
@@ -425,4 +423,23 @@
   <data name="Grp_Copy" xml:space="preserve"><value>Αντιγραφή ομάδας</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Βρέθηκαν και οι δύο ομάδες. Επιλέξτε Αντιγραφή ομάδας για να προστεθούν τα στοιχεία της ομάδας προέλευσης στην ομάδα προορισμού.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Εισήχθησαν: {0}. Απέτυχαν: {1}. Φάκελοι με διαφορετικό πλήθος: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Αντιγραφή και των χρωμάτων κατηγοριών και των ρυθμίσεων γραμματοκιβωτίου (ζώνη ώρας, ώρες εργασίας, Εστιασμένα εισερχόμενα· οι αυτόματες απαντήσεις μένουν ανενεργές)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>Ενημέρωση αντιγράφων μηνυμάτων που άλλαξαν στην προέλευση από την τελευταία εκτέλεση</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>Νέα σύγκριση όλων των μηνυμάτων, και όσων έχουν ήδη συγκριθεί</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>Διαγραφή αρχείων καταγραφής παλαιότερων από</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>Διατήρηση όλων</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>Ημέρες: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>Πιστοποιητικό (αντί για μυστικό προγράμματος-πελάτη)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>Κανένα</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>Αν περιορίσατε την εφαρμογή σε επιλεγμένα γραμματοκιβώτια μέσω του Exchange, αυτά τα δικαιώματα δεν εμφανίζονται εδώ· η αντιγραφή μπορεί και πάλι να λειτουργεί.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>αντιγραφή κανόνων εισερχομένων και ρυθμίσεων γραμματοκιβωτίου</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>Έλεγχος ετοιμότητας</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>Δεν βρέθηκαν προβλήματα.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>Γραμματοκιβώτια προορισμού που δεν είναι προσβάσιμα: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>Γραμματοκιβώτια προορισμού που έχουν ήδη αλληλογραφία στα εισερχόμενα: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>Γραμματοκιβώτια προορισμού χωρίς αρχείο: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>Κοινόχρηστα γραμματοκιβώτια, αίθουσες ή εξοπλισμός: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Προσθέτει επίσης την παλιά εσωτερική διεύθυνση ως ψευδώνυμο απάντησης (X500), αντιγράφει τους κανόνες κράτησης αιθουσών και εξοπλισμού και τις λίστες ασφαλών και αποκλεισμένων αποστολέων και αναφέρει την προώθηση χωρίς να την ορίζει. Βεβαιωθείτε ότι καμία πολιτική διατήρησης στον προορισμό δεν θα αρχειοθετήσει ή διαγράψει την παλαιότερη αλληλογραφία λίγο μετά την άφιξή της.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Δικαιώματα και ρυθμίσεις…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Αντιγραφή και της διαγραμμένης αλληλογραφίας που μπορεί ακόμη να ανακτηθεί, σε φάκελο με όνομα Recovered items</value></data>
 </root>

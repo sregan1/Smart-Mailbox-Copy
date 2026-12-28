@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>solo para copiar calendarios adicionales</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>solo para copiar carpetas de contactos adicionales</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>solo para copiar tareas, notas, diario y archivo</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>solo para copiar reglas de la bandeja de entrada</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  FALTA: necesario para {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  no concedido ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Agrega los permisos que faltan como permisos de aplicación y concede el consentimiento de administrador. Pueden tardar unos minutos en aparecer.</value></data>
@@ -410,7 +409,6 @@ Esto solo lo olvida aquí. El registro de aplicaciones de Microsoft Entra no se 
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Copiar también las reglas de la bandeja de entrada</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Cada regla se crea desactivada para que pueda revisarla. Requiere los permisos MailboxSettings.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>También se copia: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>Permisos de buzón…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Copia Acceso total, Enviar como, Enviar en nombre de y los permisos de Calendario y Bandeja de entrada entre los buzones emparejados. Inicia sesión en cada inquilino como administrador de Exchange. Primero verá lo que se concedería; nada cambia hasta que elija Conceder.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Administrador de origen (opcional)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Administrador de destino (opcional)</value></data>
@@ -425,4 +423,23 @@ Esto solo lo olvida aquí. El registro de aplicaciones de Microsoft Entra no se 
   <data name="Grp_Copy" xml:space="preserve"><value>Copiar grupo</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Se encontraron ambos grupos. Elija Copiar grupo para agregar los elementos del grupo de origen al de destino.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Importados: {0}. Con error: {1}. Carpetas con un recuento distinto: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Copiar también los colores de categorías y la configuración del buzón (zona horaria, horario laboral, Bandeja de entrada Prioritaria; las respuestas automáticas quedan desactivadas)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>Actualizar las copias de los mensajes que cambiaron en el origen desde la última ejecución</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>Volver a comparar todos los mensajes, incluidos los ya comparados</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>Eliminar los archivos de registro de más de</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>Conservar todos</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>Días: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>Certificado (en lugar de un secreto de cliente)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>Ninguno</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>Si ha limitado la aplicación a buzones concretos con Exchange, esos permisos no aparecen aquí; la copia puede funcionar igualmente.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>copiar las reglas de la Bandeja de entrada y la configuración del buzón</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>Comprobación previa</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>No se encontraron problemas.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>Buzones de destino a los que no se puede acceder: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>Buzones de destino que ya tienen correo en la Bandeja de entrada: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>Buzones de destino sin archivo: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>Buzones compartidos, de salas o de equipos: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>También añade la antigua dirección interna como alias de respuesta (X500), copia las reglas de reserva de salas y equipos y las listas de remitentes seguros y bloqueados, e informa del reenvío sin configurarlo. Compruebe que ninguna directiva de retención del destino archive o elimine el correo antiguo poco después de llegar.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Permisos y configuración…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Copiar también el correo eliminado que aún se puede recuperar (Elementos recuperables) en la carpeta Recovered items</value></data>
 </root>

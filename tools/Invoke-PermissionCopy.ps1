@@ -29,9 +29,10 @@ try {
     Disconnect-ExchangeOnline -Confirm:$false; $connected = $false
     if (-not (Test-Path $File) -or -not @(Import-Csv $File)) { Write-Host 'There are no permissions to copy.'; return }
     Connect-Side $TargetAdmin 'target'; $connected = $true
-    & $copy -Apply -Map $Map -File $File
+    $protected = Join-Path (Split-Path $Map) 'protected.txt'
+    & $copy -Apply -Map $Map -File $File -ProtectedFile $protected
     Write-Host '::CONFIRM::'
-    if ([Console]::In.ReadLine() -eq 'YES') { & $copy -Apply -Map $Map -File $File -Commit }
+    if ([Console]::In.ReadLine() -eq 'YES') { & $copy -Apply -Map $Map -File $File -ProtectedFile $protected -Commit }
     else { Write-Host 'Nothing was granted.' }
 }
 finally { if ($connected) { Disconnect-ExchangeOnline -Confirm:$false } }

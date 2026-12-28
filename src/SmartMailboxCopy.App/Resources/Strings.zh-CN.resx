@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>仅用于复制其他日历</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>仅用于复制其他联系人文件夹</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>仅用于复制任务、便笺、日记和存档</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>仅用于复制收件箱规则</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  缺失:需要用于{1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  未授予 ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>请将缺失的权限添加为应用程序权限并授予管理员同意。它们可能需要几分钟才会显示。</value></data>
@@ -410,7 +409,6 @@
   <data name="Opt_IncludeRules" xml:space="preserve"><value>同时复制收件箱规则</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>所有规则创建后均为关闭状态，便于您检查。需要 MailboxSettings 权限。</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>另外复制：{0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>邮箱权限…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>在已匹配的邮箱之间复制完全访问、代理发送、代表发送以及日历和收件箱权限。您需以 Exchange 管理员身份登录每个租户。系统会先显示将授予的内容；在您选择授予之前不会做任何更改。</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>源管理员（可选）</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>目标管理员（可选）</value></data>
@@ -425,4 +423,23 @@
   <data name="Grp_Copy" xml:space="preserve"><value>复制组</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>已找到两个组。选择“复制组”将源组的项目添加到目标组。</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>已导入：{0}。失败：{1}。数量不同的文件夹：{2}。</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>同时复制类别颜色和邮箱设置（时区、工作时间、重点收件箱；自动答复保持关闭）</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>更新自上次运行以来在源中更改过的邮件副本</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>重新比较所有邮件，包括已比较过的</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>删除早于以下天数的日志文件</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>全部保留</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>天数：{0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>证书（代替客户端密码）</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>无</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>如果你已通过 Exchange 将应用限制为特定邮箱，这些权限不会显示在此处；复制仍可能正常进行。</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>复制收件箱规则和邮箱设置</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>就绪检查</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>未发现问题。</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>无法访问的目标邮箱：{0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>收件箱中已有邮件的目标邮箱：{0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>没有存档的目标邮箱：{0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>共享、会议室或设备邮箱：{0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>还会将旧的内部地址添加为回复别名 (X500)，复制会议室和设备预订规则以及安全和阻止发件人列表，对转发仅作报告而不设置。请确认目标中没有保留策略会在旧邮件到达后不久就将其存档或删除。</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>权限和设置…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>同时将仍可恢复的已删除邮件（可恢复的项目）复制到 Recovered items 文件夹</value></data>
 </root>

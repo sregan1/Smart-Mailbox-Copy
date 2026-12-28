@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>uniquement pour copier les calendriers supplémentaires</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>uniquement pour copier les dossiers de contacts supplémentaires</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>uniquement pour copier les tâches, les notes, le journal et l'archive</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>uniquement pour copier les règles de la boîte de réception</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  MANQUANTE : nécessaire pour {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  non accordée ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Ajoutez les autorisations manquantes en tant qu'autorisations d'application et accordez le consentement administrateur. Elles peuvent mettre quelques minutes à apparaître.</value></data>
@@ -410,7 +409,6 @@ Cela ne fait que l'oublier ici. L'inscription d'application dans Microsoft Entra
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Copier aussi les règles de la boîte de réception</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Chaque règle est créée désactivée pour que vous puissiez la vérifier. Nécessite les autorisations MailboxSettings.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>Également copié : {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>Autorisations de boîte aux lettres…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Copie l’accès total, Envoyer en tant que, Envoyer de la part de et les autorisations Calendrier et Boîte de réception entre les boîtes associées. Vous vous connectez à chaque locataire en tant qu’administrateur Exchange. Vous voyez d’abord ce qui serait accordé ; rien ne change tant que vous n’avez pas choisi Accorder.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Administrateur source (facultatif)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Administrateur cible (facultatif)</value></data>
@@ -425,4 +423,23 @@ Cela ne fait que l'oublier ici. L'inscription d'application dans Microsoft Entra
   <data name="Grp_Copy" xml:space="preserve"><value>Copier le groupe</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Les deux groupes ont été trouvés. Choisissez Copier le groupe pour ajouter les éléments du groupe source au groupe cible.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Importés : {0}. En échec : {1}. Dossiers avec un nombre différent : {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Copier aussi les couleurs de catégories et les paramètres de la boîte (fuseau horaire, heures de travail, boîte de réception Prioritaire ; les réponses automatiques restent désactivées)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>Mettre à jour les copies des messages modifiés dans la source depuis la dernière exécution</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>Comparer de nouveau tous les messages, y compris ceux déjà comparés</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>Supprimer les fichiers journaux datant de plus de</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>Tout conserver</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>Jours : {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>Certificat (à la place d’un secret client)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>Aucun</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>Si vous avez limité l’application à certaines boîtes avec Exchange, ces autorisations n’apparaissent pas ici ; la copie peut tout de même fonctionner.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>copier les règles de la boîte de réception et les paramètres de la boîte</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>Vérification préalable</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>Aucun problème détecté.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>Boîtes cibles inaccessibles : {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>Boîtes cibles dont la boîte de réception contient déjà du courrier : {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>Boîtes cibles sans archive : {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>Boîtes partagées, de salles ou d’équipements : {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Ajoute aussi l’ancienne adresse interne comme alias de réponse (X500), copie les règles de réservation des salles et équipements ainsi que les listes d’expéditeurs approuvés et bloqués, et signale les transferts sans les configurer. Vérifiez qu’aucune stratégie de rétention de la cible n’archive ou ne supprime le courrier ancien peu après son arrivée.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Autorisations et paramètres…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Copier aussi le courrier supprimé encore récupérable (éléments récupérables) dans un dossier « Recovered items »</value></data>
 </root>

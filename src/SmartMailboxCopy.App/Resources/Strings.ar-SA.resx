@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>فقط لنسخ التقاويم الإضافية</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>فقط لنسخ مجلدات جهات الاتصال الإضافية</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>فقط لنسخ المهام والملاحظات ودفتر اليومية والأرشيف</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>فقط لنسخ قواعد علبة الوارد</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  مفقود: مطلوب من أجل {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  غير ممنوح ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>أضف الأذونات المفقودة كأذونات تطبيق وامنح موافقة المسؤول. قد يستغرق ظهورها بضع دقائق.</value></data>
@@ -410,7 +409,6 @@
   <data name="Opt_IncludeRules" xml:space="preserve"><value>نسخ قواعد علبة الوارد أيضًا</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>تُنشأ كل قاعدة وهي متوقفة حتى تتمكن من مراجعتها. يتطلب أذونات MailboxSettings.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>يُنسخ أيضًا: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>أذونات صندوق البريد…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>ينسخ أذونات الوصول الكامل والإرسال باسم والإرسال بالنيابة وأذونات التقويم وعلبة الوارد بين صناديق البريد المتطابقة. تسجّل الدخول إلى كل مستأجر كمسؤول Exchange. ترى أولاً ما سيُمنح، ولا يتغير شيء حتى تختار المنح.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>مسؤول المصدر (اختياري)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>مسؤول الوجهة (اختياري)</value></data>
@@ -425,4 +423,23 @@
   <data name="Grp_Copy" xml:space="preserve"><value>نسخ المجموعة</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>تم العثور على المجموعتين. اختر نسخ المجموعة لإضافة عناصر المجموعة المصدر إلى المجموعة الهدف.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>تم الاستيراد: {0}. فشل: {1}. مجلدات بعدد مختلف: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>نسخ ألوان الفئات وإعدادات صندوق البريد أيضًا (المنطقة الزمنية وساعات العمل وعلبة الوارد المركز عليها؛ تبقى الردود التلقائية متوقفة)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>تحديث نسخ الرسائل التي تغيّرت في المصدر منذ التشغيل الأخير</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>مقارنة كل الرسائل من جديد، بما فيها التي سبقت مقارنتها</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>حذف ملفات السجل الأقدم من</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>الاحتفاظ بالكل</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>الأيام: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>شهادة (تُستخدم بدلًا من سر العميل)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>بلا</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>إذا قصرت التطبيق على صناديق بريد محددة عبر Exchange، فلن تظهر تلك الأذونات هنا، وقد يعمل النسخ مع ذلك.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>نسخ قواعد علبة الوارد وإعدادات صندوق البريد</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>فحص الجاهزية</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>لم يُعثر على مشكلات.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>صناديق البريد الهدف التي يتعذر الوصول إليها: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>صناديق البريد الهدف التي تحتوي علبة واردها على بريد: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>صناديق البريد الهدف بلا أرشيف: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>صناديق البريد المشتركة أو صناديق الغرف أو المعدات: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>يضيف أيضًا العنوان الداخلي القديم كاسم مستعار للرد (X500)، وينسخ قواعد حجز الغرف والمعدات وقوائم المرسلين الآمنين والمحظورين، ويُبلغ عن إعادة التوجيه دون ضبطها. تأكد من أن أي سياسة استبقاء في الهدف لن تؤرشف البريد الأقدم أو تحذفه بعد وصوله بوقت قصير.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>الأذونات والإعدادات…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>نسخ البريد المحذوف الذي لا يزال بالإمكان استرداده (العناصر القابلة للاسترداد) أيضًا إلى مجلد باسم Recovered items</value></data>
 </root>

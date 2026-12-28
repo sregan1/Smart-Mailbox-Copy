@@ -23,9 +23,22 @@ internal sealed class RulesCopier
 
     private static readonly string[] WellKnown = { "inbox", "sentitems", "drafts", "deleteditems", "junkemail", "archive" };
 
-    private Task<List<JsonElement>> ReadRulesAsync(TenantSession s) => _http.GetAllAsync(s, $"{G}{s.Me}/mailFolders/inbox/messageRules");
+    private async Task<List<JsonElement>> ReadRulesAsync(TenantSession s)
+    {
+        try { return await _http.GetAllAsync(s, $"{G}{s.Me}/mailFolders/inbox/messageRules"); }
+        catch (InvalidOperationException ex) when (ex.Message.StartsWith("GET failed (403)"))
+        {
+            var (side, permission) = s.Role == SessionRole.Source ? ("source", "MailboxSettings.Read") : ("target", "MailboxSettings.ReadWrite");
+            throw new InvalidOperationException($"the {side} app needs the {permission} permission, with admin consent");
+        }
+    }
 
-    public async Task ScanAsync() => _log.Info($"Mail rules (source, read only): {(await ReadRulesAsync(_src)).Count} Inbox rules.");
+    /// <summary>Counts the source's rules. A problem is only a warning here: it must not spoil the estimate for the mail.</summary>
+    public async Task ScanAsync()
+    {
+        try { _log.Info($"Mail rules (source, read only): {(await ReadRulesAsync(_src)).Count} Inbox rules."); }
+        catch (InvalidOperationException ex) { _log.Warn($"Mail rules could not be counted: {ex.Message}"); }
+    }
 
     /// <returns>How many rules need a look (not copied).</returns>
     public async Task<int> CopyAsync(string container, CancellationToken ct)

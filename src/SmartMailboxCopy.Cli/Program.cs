@@ -38,6 +38,13 @@ const string Usage = """
       --include-other        (copy-tree --merge-wellknown) Also copy tasks, notes and journal folders
       --include-archive      (copy-tree, copy-batch) Also copy the in-place archive into the target's archive (preview API; counted, not compared)
       --include-rules        (copy-tree, copy-batch) Also copy Inbox rules; every one is created switched off for review
+      --include-settings     (copy-tree, copy-batch) Also copy category colors, time zone, language, working hours, Focused Inbox choices and automatic
+                             reply texts (left switched off)
+      --include-recoverable  (copy-tree, copy-batch) Also copy mail in Recoverable Items (deleted and purged) into a "Recovered items" folder
+      --update-changed       (copy-tree, copy-batch) On a later run, overwrite copies this tool made when the source item has changed. Refused when the
+                             target copy was changed too.
+      --verify-all           (copy-tree, copy-batch) Compare every message again, including those an earlier run found identical
+      --keep-logs-days <n>   Delete log files older than n days before starting (default: keep everything)
       --exclude-folders <list>  (copy-tree, copy-batch) Leave out top-level folders and everything under them: any of inbox, sentitems,
                              drafts, deleteditems, junkemail, archive, outbox, user (the person's own top-level folders). Comma separated.
       --exclude-folder-names <list>  (copy-tree, copy-batch) Leave out top-level folders by exact name (with everything under them), separated by
@@ -95,6 +102,10 @@ if (args.Contains("--migration"))
         if (mergeM && Bv("IncludeOther", false)) Flag2("--include-other");
         if (Bv("IncludeArchive", false)) Flag2("--include-archive");
         if (Bv("IncludeRules", false)) Flag2("--include-rules");
+        if (Bv("IncludeSettings", false)) Flag2("--include-settings");
+        if (Bv("IncludeRecoverable", false)) Flag2("--include-recoverable");
+        if (Bv("UpdateChanged", false)) Flag2("--update-changed");
+        if (Bv("ReverifyAll", false)) Flag2("--verify-all");
         if (!Bv("Dedupe", true)) Flag2("--no-dedupe");
         if (!Bv("Verify", true)) Flag2("--no-verify");
         if (mergeM && Bv("AllowNonEmpty", false)) Flag2("--allow-nonempty");
@@ -157,6 +168,7 @@ if (migrationProtected.Count > 0) config = config with { Protected = (config.Pro
 using var cts = new CancellationTokenSource();
 Console.CancelKeyPress += (_, e) => { e.Cancel = true; cts.Cancel(); };
 
+if (int.TryParse(Opt("--keep-logs-days"), out var keepDays)) RunLog.Prune(keepDays);
 var log = new RunLog(verbose: Flag("--verbose"));
 log.Info($"Smart Mailbox Copy: {args[0]}. Full log: {log.FullLogPath}");
 log.Info($"Errors and warnings only: {log.ErrorLogPath}");
@@ -205,7 +217,7 @@ var found = (await directory.ListAsync()).Where(filter.Matches).ToList();
         var rows = MailboxMap.Load(Opt("--map")!);
         var bopts = () => new TreeOptions
         {
-            TargetContainer = container ?? "", MergeWellKnown = merge, AllowNonEmpty = Flag("--allow-nonempty"), Dedupe = !Flag("--no-dedupe"), IncludePim = Flag("--include-pim"), IncludeOther = Flag("--include-other"), IncludeArchive = Flag("--include-archive"), IncludeRules = Flag("--include-rules"), PimOnly = Flag("--pim-only"), ExtraPim = !Flag("--no-extra-pim"), LeaveOutPimNames = leaveOutPim, AppOnly = true,
+            TargetContainer = container ?? "", MergeWellKnown = merge, AllowNonEmpty = Flag("--allow-nonempty"), Dedupe = !Flag("--no-dedupe"), IncludePim = Flag("--include-pim"), IncludeOther = Flag("--include-other"), IncludeArchive = Flag("--include-archive"), IncludeRules = Flag("--include-rules"), IncludeSettings = Flag("--include-settings"), IncludeRecoverable = Flag("--include-recoverable"), UpdateChanged = Flag("--update-changed"), ReverifyAll = Flag("--verify-all"), PimOnly = Flag("--pim-only"), ExtraPim = !Flag("--no-extra-pim"), LeaveOutPimNames = leaveOutPim, AppOnly = true,
             MaxItems = int.TryParse(Opt("--max"), out var bmax) ? bmax : 100000,
             AllowExisting = Flag("--allow-existing"), Fresh = Flag("--fresh"), IncludeRooms = false, ScanOnly = Flag("--scan"), ExcludeWellKnown = exWk, ExcludeUserFolders = exUser, ExcludeFolderNames = exNames, CreatedOnOrAfter = since, MaxItemBytes = maxBytes, Verify = !Flag("--no-verify"),
         };
@@ -218,7 +230,7 @@ var found = (await directory.ListAsync()).Where(filter.Matches).ToList();
     {
         var topts = new TreeOptions
         {
-            TargetContainer = container ?? "", MergeWellKnown = merge, AllowNonEmpty = Flag("--allow-nonempty"), Dedupe = !Flag("--no-dedupe"), IncludePim = Flag("--include-pim"), IncludeOther = Flag("--include-other"), IncludeArchive = Flag("--include-archive"), IncludeRules = Flag("--include-rules"), PimOnly = Flag("--pim-only"), ExtraPim = !Flag("--no-extra-pim"), LeaveOutPimNames = leaveOutPim, AppOnly = appOnly,
+            TargetContainer = container ?? "", MergeWellKnown = merge, AllowNonEmpty = Flag("--allow-nonempty"), Dedupe = !Flag("--no-dedupe"), IncludePim = Flag("--include-pim"), IncludeOther = Flag("--include-other"), IncludeArchive = Flag("--include-archive"), IncludeRules = Flag("--include-rules"), IncludeSettings = Flag("--include-settings"), IncludeRecoverable = Flag("--include-recoverable"), UpdateChanged = Flag("--update-changed"), ReverifyAll = Flag("--verify-all"), PimOnly = Flag("--pim-only"), ExtraPim = !Flag("--no-extra-pim"), LeaveOutPimNames = leaveOutPim, AppOnly = appOnly,
             MaxItems = int.TryParse(Opt("--max"), out var tmax) ? tmax : 500,
             AllowExisting = Flag("--allow-existing"), Fresh = Flag("--fresh"), IncludeRooms = Flag("--include-rooms"),
             ScanOnly = Flag("--scan"), ExcludeWellKnown = exWk, ExcludeUserFolders = exUser, ExcludeFolderNames = exNames, CreatedOnOrAfter = since, MaxItemBytes = maxBytes, Verify = !Flag("--no-verify"),

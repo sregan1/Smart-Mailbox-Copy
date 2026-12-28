@@ -83,7 +83,7 @@ Every request is checked by a guard before it is sent. On the source side only r
 
 The tool can create folders (and, where you choose them, calendars, contact folders and switched-off Inbox rules), create an import session, and read back what it created. It has no delete.
 
-Two optional windows are different: **Mailbox permissions…** and **Group mailboxes…** sign you in to Exchange Online PowerShell as an Exchange administrator. The permissions window grants permissions in the target, only after you select **Grant these**; the group window only looks up the two groups.
+Two optional windows are different: **Permissions and settings…** and **Group mailboxes…** sign you in to Exchange Online PowerShell as an Exchange administrator. The permissions window grants permissions in the target, only after you select **Grant these**; the group window only looks up the two groups.
 
 ### Logs Contain No Mail Content
 
@@ -106,7 +106,7 @@ Mail travels from the source tenant to your computer and on to the target tenant
 | **Administrator** | A **global administrator** (or someone who can grant admin consent) in each tenant, to set up the app registrations once |
 | **Network** | Internet access to Microsoft 365 from the computer that runs the copy. Keep the computer awake and connected for the whole run |
 | **Target mailboxes** | They must already exist, with licenses, before you copy into them |
-| **Optional** | For **Mailbox permissions…** and **Group mailboxes…** only: the ExchangeOnlineManagement PowerShell module (`Install-Module ExchangeOnlineManagement -Scope CurrentUser`) and an Exchange administrator in each tenant |
+| **Optional** | For **Permissions and settings…** and **Group mailboxes…** only: the ExchangeOnlineManagement PowerShell module (`Install-Module ExchangeOnlineManagement -Scope CurrentUser`) and an Exchange administrator in each tenant |
 
 ---
 
@@ -126,7 +126,7 @@ Open **API permissions** → **Add a permission** → **Microsoft Graph** → **
 
 | Registration | Application permissions |
 |---|---|
-| **Source** (read and export only) | `Mail.Read`, `MailboxItem.ImportExport.All` (export), `MailboxItem.Read.All`, `MailboxFolder.Read.All`, `User.Read.All` |
+| **Source** (read and export only) | `Mail.Read`, `MailboxItem.Export.All` (export), `MailboxItem.Read.All`, `MailboxFolder.Read.All`, `User.Read.All` |
 | **Target** (import only) | `Mail.ReadWrite`, `MailboxItem.ImportExport.All`, `MailboxItem.Read.All`, `MailboxFolder.Read.All`, `User.Read.All` |
 
 > **Optional — only for additional calendars and contact folders:** to copy a person's additional calendars and contact folders, also add `Calendars.ReadWrite` and `Contacts.ReadWrite` as **Application** permissions on the **target** registration.
@@ -136,6 +136,8 @@ Open **API permissions** → **Add a permission** → **Microsoft Graph** → **
 Make sure each shows **Granted for your organization** with a green check. If you choose *Delegated* instead of *Application* by mistake, the copy will be refused.
 
 > **Important — admin consent is per-tenant:** Consenting in one Microsoft 365 tenant has no effect on any other tenant. Repeat the setup, including a fresh admin consent, in each tenant.
+
+A **certificate** can replace the client secret: upload its public key under **Certificates & secrets**, install it with its private key in your Windows certificate store (Personal), and choose it when you save the registration.  To limit an app to a group of mailboxes, an Exchange administrator can run `tools/Limit-AppToMailboxes.ps1`; permissions limited that way show as missing on the connection check although the copy works.
 
 ### Step 3 — Create a Client Secret
 
@@ -323,7 +325,7 @@ When the copy finishes, the Results screen opens.
 - **Mailbox by mailbox** lists each mailbox's result with counts. The **Notes** column explains anything that needs a look; select its text to copy it, or select a row and press Ctrl+C. Select a row to open **Folders of the selected mailbox**, which shows how each of its folders went (items in the source, copied, already there, failed, and the count in the target).
 - **What to do next** gives steps that fit what happened.
 - **Open Excel report** opens the report written at the end of the copy (see [section 7](#7-results-logs-and-files)); use Save As in Excel to keep a copy wherever you like. **Open results (CSV)**, **Open item list (CSV)** and **Open log** open the other files described there. **Copy this summary** puts a plain-text summary on the clipboard.
-- **Mailbox permissions…** shows the Full Access, Send As, Send on Behalf, Calendar and Inbox permissions that would be granted in the target, and grants them only when you select **Grant these**.
+- **Permissions and settings…** shows the Full Access, Send As, Send on Behalf, Calendar and Inbox permissions that would be granted in the target, and grants them only when you select **Grant these**.
 - **Retry only mailboxes that need a look** (shown when any mailbox did not finish cleanly) returns to Review with just those mailboxes. The clean ones are not read, copied or compared again.
 - **Run again (resume)** returns to Review with every mailbox; finished items are skipped. **New migration** returns to Choose mailboxes.
 
@@ -367,7 +369,7 @@ Calendars you merely subscribe to (such as a holiday calendar) cannot be told ap
 
 ### Tasks, Notes, Journal, Archive and Rules
 
-These are new and have not yet been tried against a live tenant. Try each on a test mailbox first.
+These are new. Try each on a test mailbox first.
 
 - **Also copy tasks, notes and journal** (merge mode only; `--include-other`): each goes into a target folder of the same name and type, created if missing.
 - **Also copy the in-place archive mailbox** (`--include-archive`): both mailboxes need an archive. It uses Microsoft's preview (beta) API. Items are counted, not compared, and the only duplicate protection is the resume record. Do not tick *Start over* for an archive that was already copied. Auto-expanded (auxiliary) archives are not followed: what they hold is reported as failed or missing.
@@ -381,6 +383,16 @@ These are new and have not yet been tried against a live tenant. Try each on a t
 
 - **Duplicate check** — before copying a folder, the tool reads the message ids already in the target folder and skips any source message with the same internet message id
 - **Verification** — after copying, each message is compared with its source on every field the API exposes (dates, read state, flags, categories, importance, attachments, recipients and more). The one known harmless difference is the "unmodified" flag bit, which clears on import. A mailbox is marked **Needs a look** if any message differs or cannot be paired
+
+---
+
+### Categories, Mailbox Settings and Exchange Settings
+
+**Also copy deleted mail that can still be recovered** (`--include-recoverable`) copies what is in the mailbox's Recoverable Items (deleted or purged, and kept by Exchange) into an ordinary folder named **Recovered items** in the target.  It goes where people can see it, so check that is what you want, particularly for mailboxes under a legal hold.  Microsoft does not document this use of the API.
+
+**Also copy category colors and mailbox settings** adds the source's categories and Focused Inbox choices, and sets the time zone, language, working hours, date and time formats and automatic reply texts.  Automatic replies are never switched on; if they are on in the target, their text is left alone.  The values replaced are listed in the report.  Needs the `MailboxSettings` permissions.
+
+**Permissions and settings…** on Results handles what only Exchange PowerShell can: mailbox permissions, the old address as an X500 reply alias, room and equipment booking rules, safe and blocked senders.  Forwarding is reported, never set.  Before cutting over, check that no retention policy in the target will archive or delete old mail soon after it arrives.
 
 ---
 
@@ -429,6 +441,20 @@ The report lists mailbox addresses and folder names, so keep it as private as th
 Choosing mailboxes and matching them can take a while for a large tenant. On the Review step, **Save this migration…** writes a `.smcmigration` file holding the two registrations (by tenant and client ID), every mailbox match and every option. It holds mailbox addresses but no secrets. To carry on later, select **Open a saved migration…** on the Welcome screen: the options are set at once, then connect to the source and target and the mailboxes and matches you saved are filled in. Mailboxes that are no longer in the source tenant are left out, and you are told how many.
 
 > **Note:** Because the tool cannot delete, resetting a test target is a manual job in Outlook: delete the folders and items the copy added, and tick **Start over** before the next run.
+
+---
+
+### Catching Up Later
+
+Run the same mailboxes again (same mode and folder) to bring the target up to date before you cut over:
+
+- New items are copied.  Items already copied are not copied again, including ones **moved** to another source folder.
+- A message that only changed between **read and unread** is not noticed: Exchange does not mark it as changed.
+- Items **changed** or **deleted** in the source are listed on the **Changes** sheet of the Excel report.  Nothing is ever deleted from the target.
+- Tick **Update copies of messages that changed in the source** to overwrite the copies of changed items.  Only copies this tool made can be updated, and Exchange refuses if the target copy was changed too; that is reported, not forced.
+- Messages found identical earlier are not compared again.  Tick **Compare every message again** under Advanced to re-check everything.
+
+Items copied by version 1.3.0 or earlier are tracked for changes from their next run on.
 
 ---
 
@@ -533,9 +559,7 @@ If something fails and the message is not clear, open the errors log (`run-<time
 - Two mailboxes copied at the same time (`--parallel 2`), a test user and a shared mailbox, each into its own target mailbox: 326 messages, all identical on every compared field, no failures and no throttling.
 - A group mailbox copied into a group in another tenant from the command line (experimental): one simple message, which then showed in Outlook.
 
-**Not yet run against a live tenant:** tasks, notes and journal, the in-place archive, Inbox rules, mailbox permissions, and the **Group mailboxes…** window.
-
-**Not supported:** public folders, group mailboxes other than experimentally (see section 12), and the Exchange settings listed in [section 12](#12-other-things-to-migrate). Shared, room and equipment mailboxes: mail from a shared mailbox, as the source and as the target, is proven; the default calendar should copy the same way as a user's (untested); booking policies and other resource settings are not copied.
+**Not supported:** public folders, group mailboxes other than experimentally (see section 12), and the Exchange settings listed in [section 12](#12-other-things-to-migrate). Shared, room and equipment mailboxes: mail from a shared mailbox, as the source and as the target, is proven; booking policies and other resource settings are not copied.
 
 > **Note:** Do a small trial first (one mailbox, into a new folder) and check the result in Outlook before you copy at scale.
 
@@ -548,7 +572,7 @@ Smart Mailbox Copy copies mailbox *items*. Some things people expect in a migrat
 | What | Why it is not copied | How to move it |
 |---|---|---|
 | **Auto-expanded archives** | The extra archive mailboxes are not followed by this tool | The primary archive is copied with **Also copy the in-place archive mailbox**; move the rest with another tool |
-| **Mailbox and folder permissions** (Full Access, Send As, Send on behalf, Calendar, Inbox) | Exchange setting, not an item | Select **Mailbox permissions…** on the Results screen, then **Check permissions**, read the list, and select **Grant these**. You need the module (`Install-Module ExchangeOnlineManagement -Scope CurrentUser`) and an Exchange administrator in each tenant. People who have access but are not among the copied mailboxes are skipped and listed |
+| **Mailbox and folder permissions** (Full Access, Send As, Send on behalf, Calendar, Inbox) | Exchange setting, not an item | Select **Permissions and settings…** on the Results screen, then **Check permissions**, read the list, and select **Grant these**. You need the module (`Install-Module ExchangeOnlineManagement -Scope CurrentUser`) and an Exchange administrator in each tenant. People who have access but are not among the copied mailboxes are skipped and listed |
 | **Room and equipment settings** (booking policy, capacity, delegates) | Exchange setting | `Get-CalendarProcessing -Identity <room> \| Format-List` in the source, then `Set-CalendarProcessing` and `Set-Place` in the target |
 | **Microsoft 365 Groups and Teams** | Microsoft does not document group mailboxes for this API | **Group mailboxes…** on the Choose mailboxes screen copies one experimentally: create the target group, enter both addresses, then **Find groups** (Exchange administrator sign-in, needs the ExchangeOnlineManagement module) and **Copy group**.  On the command line use `copy-group` (create the target group first; get each ID with `Get-UnifiedGroup <name> \| fl ExchangeGuid`; add `--allow-nonempty`, as a new group already holds a welcome message).  Otherwise use a tool for groups and Teams. The group's SharePoint site content can be copied with a SharePoint copy tool |
 | **Public folders** | No public folder support available in Microsoft Graph at present | Use Microsoft's public folder migration, or a dedicated tool |

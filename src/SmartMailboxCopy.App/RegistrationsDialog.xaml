@@ -48,6 +48,9 @@
                             <Button Content="{loc:Loc Reg_Clear}" Style="{StaticResource LinkBtn}" Click="ClearSecret_Click" Margin="8,0,0,0"/>
                         </StackPanel>
 
+                        <TextBlock Text="{loc:Loc Reg_Cert}" Style="{StaticResource FieldLabel}" Margin="0,12,0,0"/>
+                        <ComboBox x:Name="CertBox" Margin="0,4,0,0" FlowDirection="LeftToRight" DisplayMemberPath="Text" SelectionChanged="Cert_Changed" AutomationProperties.Name="{loc:Loc Reg_Cert}"/>
+
                         <Button x:Name="TestButton" Content="{loc:Loc Reg_Test}" Click="Test_Click" HorizontalAlignment="Left" Margin="0,14,0,0"/>
                         <TextBlock x:Name="TestResult" TextWrapping="Wrap" FontSize="12" Margin="0,8,0,0"/>
 

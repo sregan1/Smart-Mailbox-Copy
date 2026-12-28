@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>endast för att kopiera ytterligare kalendrar</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>endast för att kopiera ytterligare kontaktmappar</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>endast för att kopiera uppgifter, anteckningar, journal och arkiv</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>endast för att kopiera inkorgsregler</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  SAKNAS: behövs för att {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  inte beviljad ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Lägg till de saknade behörigheterna som programbehörigheter och bevilja administratörsmedgivande. Det kan ta några minuter innan de visas.</value></data>
@@ -410,7 +409,6 @@ Detta glömmer den bara här. Appregistreringen i Microsoft Entra påverkas inte
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Kopiera även inkorgsregler</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Varje regel skapas avstängd så att du kan granska den. Kräver MailboxSettings-behörigheterna.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>Kopieras även: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>Postlådebehörigheter…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Kopierar Fullständig åtkomst, Skicka som, Skicka för någons räkning samt behörigheter för kalender och inkorg mellan de matchade postlådorna. Du loggar in i varje klientorganisation som Exchange-administratör. Först ser du vad som skulle beviljas; inget ändras förrän du väljer Bevilja.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Källadministratör (valfritt)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Måladministratör (valfritt)</value></data>
@@ -425,4 +423,23 @@ Detta glömmer den bara här. Appregistreringen i Microsoft Entra påverkas inte
   <data name="Grp_Copy" xml:space="preserve"><value>Kopiera grupp</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Båda grupperna hittades. Välj Kopiera grupp för att lägga till källgruppens objekt i målgruppen.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Importerade: {0}. Misslyckade: {1}. Mappar med annat antal: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Kopiera även kategorifärger och brevlådeinställningar (tidszon, arbetstid, Prioriterad inkorg; automatiska svar förblir avstängda)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>Uppdatera kopior av meddelanden som ändrats i källan sedan förra körningen</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>Jämför alla meddelanden igen, även redan jämförda</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>Ta bort loggfiler som är äldre än</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>Behåll alla</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>Dagar: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>Certifikat (i stället för en klienthemlighet)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>Inget</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>Om du har begränsat appen till valda brevlådor i Exchange visas inte de behörigheterna här; kopieringen kan ändå fungera.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>kopiera inkorgsregler och brevlådeinställningar</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>Beredskapskontroll</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>Inga problem hittades.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>Målbrevlådor som inte går att nå: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>Målbrevlådor som redan har e-post i inkorgen: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>Målbrevlådor utan arkiv: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>Delade brevlådor, rum eller utrustning: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Lägger också till den gamla interna adressen som svarsalias (X500), kopierar bokningsregler för rum och utrustning samt listorna över betrodda och blockerade avsändare och rapporterar vidarebefordran utan att ställa in den. Kontrollera att ingen bevarandeprincip i målet arkiverar eller tar bort äldre e-post kort efter att den kommit.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Behörigheter och inställningar…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Kopiera även borttagen e-post som fortfarande kan återställas (återställningsbara objekt) till mappen Recovered items</value></data>
 </root>

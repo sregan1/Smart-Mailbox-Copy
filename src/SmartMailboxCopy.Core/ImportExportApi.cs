@@ -17,6 +17,9 @@ internal sealed class ImportSession
     public bool NearlyExpired => ExpiresUtc - DateTime.UtcNow < TimeSpan.FromSeconds(60);
 }
 
+/// <summary>ItemId and ChangeKey are those of the target item, when the import answered with them.</summary>
+internal sealed record ImportResult(bool Ok, string Detail, int Status, string ItemId = "", string ChangeKey = "");
+
 /// <summary>Thin wrappers over Microsoft Graph's mailbox import/export API (/admin/exchange/mailboxes/...).</summary>
 internal static class ImportExportApi
 {
@@ -33,14 +36,25 @@ internal static class ImportExportApi
     public static Task<List<JsonElement>> ListFoldersAsync(GraphHttp http, TenantSession s) =>
         http.GetAllAsync(s, $"{s.ApiRoot}/admin/exchange/mailboxes/{s.MailboxId}/folders?$top=100");
 
+    /// <summary>Set once a request for larger, trimmed pages is refused; from then on the plain 100 per page is asked for.</summary>
+    private static volatile bool _plainPages;
+
     public static async Task<List<AdminItem>> ListItemsAsync(GraphHttp http, TenantSession s, string adminFolderId)
     {
-        var items = await http.GetAllAsync(s, $"{s.ApiRoot}/admin/exchange/mailboxes/{s.MailboxId}/folders/{adminFolderId}/items?$top=100");
+        var url = $"{s.ApiRoot}/admin/exchange/mailboxes/{s.MailboxId}/folders/{adminFolderId}/items";
+        List<JsonElement>? items = null;
+        if (!_plainPages)
+        {
+            // large folders: ask for big pages holding only what is used. Not documented, so fall back if it is refused.
+            try { items = await http.GetAllAsync(s, url + "?$top=1000&$select=id,type,size,changeKey,createdDateTime"); }
+            catch (InvalidOperationException ex) when (ex.Message.StartsWith("GET failed (400)")) { _plainPages = true; }
+        }
+        items ??= await http.GetAllAsync(s, url + "?$top=100");
         return items.Select(i => new AdminItem(
             i.GetProperty("id").GetString()!,
             i.TryGetProperty("type", out var t) ? t.GetString() ?? "" : "",
             i.TryGetProperty("size", out var z) ? z.GetInt64() : 0,
-            string.Join(",", i.EnumerateObject().Select(p => p.Name)),
+            string.Intern(string.Join(",", i.EnumerateObject().Select(p => p.Name))),
             i.TryGetProperty("changeKey", out var ck) && ck.ValueKind == JsonValueKind.String ? ck.GetString() ?? "" : "",
             i.TryGetProperty("createdDateTime", out var cd) && cd.ValueKind == JsonValueKind.String ? cd.GetString() ?? "" : "")).ToList();
     }
@@ -100,19 +114,32 @@ internal static class ImportExportApi
     }
 
     /// <summary>Status is the HTTP status; 401 or 403 usually means the import URL expired and a new session is needed.</summary>
-    public static async Task<(bool Ok, string Detail, int Status)> ImportAsync(GraphHttp http, ImportSession session, string adminFolderId, string data)
+    /// <param name="updateItemId">Set, with the change key the item had when this tool created it, to overwrite that target item instead of creating one.
+    /// Exchange refuses the update when the item has changed in the target since.</param>
+    public static async Task<ImportResult> ImportAsync(GraphHttp http, ImportSession session, string adminFolderId, string data, string updateItemId = "", string changeKey = "")
     {
         // Relaxed escaping keeps '+' in the base64 as it is (the default writes \u002B, about 8% more to upload); base64 holds nothing that needs escaping.
-        var content = new StringContent(JsonSerializer.Serialize(new { FolderId = adminFolderId, Mode = "create", Data = data }, ImportJson), Encoding.UTF8, "application/json");
+        object request = updateItemId == "" ? new { FolderId = adminFolderId, Mode = "create", Data = data }
+            : new { FolderId = adminFolderId, Mode = "update", ItemId = updateItemId, ChangeKey = changeKey, Data = data };
+        var content = new StringContent(JsonSerializer.Serialize(request, ImportJson), Encoding.UTF8, "application/json");
         try
         {
             // not idempotent: after a timeout or a dropped connection the item may already be in the target, and sending it again would duplicate it
             var (status, body) = await http.SendAsync(null, HttpMethod.Post, session.Url, content, idempotent: false, limitAs: session.Owner);   // no Authorization header, by design
-            return (status == 200, status == 200 ? "" : $"{status}: {GraphHttp.Truncate(body, 300)}", status);
+            if (status != 200) return new ImportResult(false, $"{status}: {GraphHttp.Truncate(body, 300)}", status);
+            string newId = "", newKey = "";
+            try
+            {
+                using var doc = JsonDocument.Parse(body);
+                if (doc.RootElement.TryGetProperty("itemId", out var i)) newId = i.GetString() ?? "";
+                if (doc.RootElement.TryGetProperty("changeKey", out var k)) newKey = k.GetString() ?? "";
+            }
+            catch (JsonException) { /* the import worked; only the id is unknown */ }
+            return new ImportResult(true, "", status, newId, newKey);
         }
         catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or IOException && !http.Cancel.IsCancellationRequested)
         {
-            return (false, $"no answer ({ex.GetType().Name}); the item may or may not have been imported. Run again: the duplicate check skips it if it arrived", 0);
+            return new ImportResult(false, $"no answer ({ex.GetType().Name}); the item may or may not have been imported. Run again: the duplicate check skips it if it arrived", 0);
         }
     }
 }

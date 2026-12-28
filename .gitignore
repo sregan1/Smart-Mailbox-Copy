@@ -35,8 +35,5 @@ test-map.csv
 .claude/
 .env
 
-# Throwaway feasibility test programs: kept on this machine, not published
-spike/
-
 # Maintainer working notes: kept on this machine, not published
 INTERNAL-NOTES.md

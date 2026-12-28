@@ -4,7 +4,31 @@ All notable changes to Smart Mailbox Copy are documented here.
 
 ---
 
-## 1.4.0 — 2026-12-27
+## 1.4.0 — 2026-12-28
+
+### Added
+
+- **Tasks, notes and journal folders** (merge mode), the **in-place archive** (Microsoft preview API) and **Inbox rules** (created switched off): options in the app, and `--include-other`, `--include-archive`, `--include-rules` on the command line.
+- **Group mailboxes (experimental):** **Group mailboxes…** on Choose mailboxes, or `copy-group` on the command line, copies one Microsoft 365 group mailbox into another.  Microsoft does not document group mailboxes for this API.
+- **Permissions and settings** on the Results screen: shows what would be granted, then grants it, through Exchange Online PowerShell (also `tools/Copy-MailboxPermissions.ps1`).  Covers mailbox and folder permissions, the old address as an X500 reply alias, room and equipment booking rules, and safe and blocked senders, and reports forwarding.
+- **Catch-up runs.**  A re-run reports items changed, moved or deleted in the source since the earlier copy (new **Changes** sheet in the Excel report).  A moved item is not copied a second time.
+- **Update copies of changed messages** (option, `--update-changed`): overwrites only copies this tool made, and only if the target copy has not been changed since.
+- **Recoverable Items** (option, `--include-recoverable`): deleted and purged mail that Exchange can still recover is copied into a "Recovered items" folder.  Microsoft does not document this use of the API.
+- The log and report say how many hidden folders were left out.
+- **Categories and mailbox settings** (option, `--include-settings`): category colors, time zone, language, working hours, date and time formats, Focused Inbox choices, and automatic reply texts, which stay switched off.  The values replaced are listed in the report.
+- **Certificate sign-in** from the Windows certificate store (app registrations; `sourceCertThumbprint` / `targetCertThumbprint` in the config).
+- **Readiness check** on Review: unreachable targets, targets already holding mail, missing archives, shared and room mailboxes, and a missing `MailboxSettings` permission when rules or settings are chosen.
+- `tools/Limit-AppToMailboxes.ps1` limits an app registration to a group of mailboxes.
+- Setting to delete old log files (`--keep-logs-days`); `--verify-all`.
+- The new screens are translated into all 29 other display languages (machine-assisted, not reviewed by native speakers).
+- For developers: offline tests (`tests/`) and live suite scenario S8.
+
+### Changed
+
+- A re-run compares only new messages; ones already found identical and unchanged are not compared again.
+- A lost connection is waited out for up to 30 minutes, a refused token is renewed once, and a mailbox that failed for a passing reason is tried once more at the end.  Windows is kept awake during a copy.
+- Large folders are listed in bigger pages, and ticking or matching thousands of mailboxes no longer stalls the window.
+- The source registration now needs only `MailboxItem.Export.All` rather than `MailboxItem.ImportExport.All`.
 
 ### Fixed
 
@@ -17,19 +41,13 @@ All notable changes to Smart Mailbox Copy are documented here.
 - Saved migration files keep the calendar leave-out list and the never-write-to list, and the "only mail since" date no longer moves a day.
 - The connection check lists each import/export permission separately, so read-only permission no longer shows as enough.
 - Creating a calendar, contact folder or rule is no longer repeated after a lost answer.
-- The size estimate refreshes when the tasks, archive or rules options change.
-
-### Added
-
-- **Tasks, notes and journal folders** (merge mode), the **in-place archive** (Microsoft preview API) and **Inbox rules** (created switched off): options in the app, and `--include-other`, `--include-archive`, `--include-rules` on the command line.
-- **Group mailboxes (experimental):** **Group mailboxes…** on Choose mailboxes, or `copy-group` on the command line, copies one Microsoft 365 group mailbox into another.  Microsoft does not document group mailboxes for this API.
-- **Mailbox permissions** on the Results screen: shows what would be granted, then grants it, through Exchange Online PowerShell (also `tools/Copy-MailboxPermissions.ps1`).
-- The new screens are translated into all 29 other display languages (machine-assisted, not reviewed by native speakers).
-- For developers: offline tests (`tests/`), live suite scenario S8, and `tools/Probe-GroupMailbox.ps1`.
+- A copy into a new folder that copied nothing can be run again with the same folder name.  A same-named folder the tool did not create is still refused.
+- The time estimate on Review was several times too long for large mailboxes.
+- A refused app sign-in is logged as one message, without pages of technical response details.
 
 ### Known limits
 
-- Tasks, notes, journal, archive, rules, mailbox permissions and the group window have been tested offline only, **not yet against a live tenant**.  `copy-group` has run live once, with one simple message.  Try each on test mailboxes first.
+- Tasks, notes, journal, archive, rules, mailbox settings, Recoverable Items, mailbox permissions and group mailboxes are new.  Try each on test mailboxes first.
 - Public folders are not supported.
 
 ---

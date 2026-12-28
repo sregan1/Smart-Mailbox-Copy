@@ -29,6 +29,10 @@ public sealed class MigrationFile
     public bool IncludeOther { get; set; }
     public bool IncludeArchive { get; set; }
     public bool IncludeRules { get; set; }
+    public bool IncludeSettings { get; set; }
+    public bool IncludeRecoverable { get; set; }
+    public bool UpdateChanged { get; set; }
+    public bool ReverifyAll { get; set; }
     public bool Dedupe { get; set; } = true;
     public bool Verify { get; set; } = true;
     public bool AllowNonEmpty { get; set; }

@@ -4,7 +4,8 @@ using System.Text.RegularExpressions;
 
 namespace SmartMailboxCopy;
 
-public sealed record VerifyOutcome(int Paired, int Identical, int Different, int Unpaired);
+/// <param name="Earlier">Messages not compared again because an earlier run found them identical and they have not changed since.</param>
+public sealed record VerifyOutcome(int Paired, int Identical, int Different, int Unpaired, int Earlier = 0);
 
 /// <summary>
 /// Compares every copied message with its source (paired by internet message id) field by field.
@@ -34,7 +35,7 @@ internal sealed class FidelityVerifier
     }
 
     /// <summary>Compares already-paired messages (key is a label for the log, never content). Used directly by tree mode, which pairs per folder.</summary>
-    public async Task<VerifyOutcome> CompareAsync(IReadOnlyList<(string Key, string SrcId, string DstId)> pairs, int unpaired, Action<int, int>? progress = null)
+    public async Task<VerifyOutcome> CompareAsync(IReadOnlyList<(string Key, string SrcId, string DstId)> pairs, int unpaired, Action<int, int>? progress = null, Action<string>? identicalSource = null)
     {
         int identical = 0, failedPairs = 0; var perField = new SortedDictionary<string, int>(); var info = new SortedDictionary<string, int>(); var i = 0;
         var gate = new object();
@@ -71,7 +72,7 @@ internal sealed class FidelityVerifier
                     n = ++i;
                     foreach (var k in infoDiffs) info[k] = info.GetValueOrDefault(k) + 1;
                     foreach (var k in diffs) perField[k] = perField.GetValueOrDefault(k) + 1;
-                    if (diffs.Count == 0) identical++;
+                    if (diffs.Count == 0) { identical++; identicalSource?.Invoke(group[g].SrcId); }
                 }
                 if (n % 25 == 0) _log.Info($"  …compared {n}/{pairs.Count}");
                 if (n % 5 == 0 || n == pairs.Count) progress?.Invoke(n, pairs.Count);   // for a screen; never parsed out of the log

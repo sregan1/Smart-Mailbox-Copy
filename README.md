@@ -76,10 +76,13 @@ A nine-step wizard with a short explanation on every screen:
 
 **All modes:**
 - **Calendar events and contacts** — the default Calendar and Contacts, plus any additional calendars and contact folders (recreated in the target by name, reused if one already exists; specific ones such as a subscribed holiday calendar can be left out by name). In the merge mode, or on their own with *Calendar events and contacts only*.
-- **Tasks, notes and journal** *(new, not yet tried against a live tenant)* — in the merge mode, into folders of the same type
-- **In-place archive** *(new, preview, not yet tried live)* — into the target's archive mailbox, through Microsoft's beta API. Items are counted, not compared
-- **Inbox rules** *(new, not yet tried live)* — every rule is created switched off for review
-- **Mailbox permissions** *(new, not yet tried live)* — **Mailbox permissions…** on the Results screen shows what would be granted, then grants it. Needs the ExchangeOnlineManagement PowerShell module and an Exchange administrator sign-in for each tenant (`tools/Copy-MailboxPermissions.ps1` does the same from a prompt)
+- **Tasks, notes and journal** *(new)* — in the merge mode, into folders of the same type
+- **In-place archive** *(new, preview)* — into the target's archive mailbox, through Microsoft's beta API. Items are counted, not compared
+- **Inbox rules** *(new)* — every rule is created switched off for review
+- **Categories and mailbox settings** *(new)* — category colors, time zone, language, working hours, Focused Inbox choices and automatic reply texts (left switched off)
+- **Recoverable Items** *(new)* — optionally copies deleted mail that can still be recovered into a "Recovered items" folder
+- **Catch-up runs** *(new)* — a re-run copies what is new, reports what changed, moved or was deleted in the source, and can update the copies of changed messages
+- **Permissions and settings** *(new)* — **Permissions and settings…** on the Results screen shows what would be granted, then grants it: mailbox permissions, the old address as an X500 reply alias, room and equipment booking rules, and safe and blocked senders; forwarding is only reported. Needs the ExchangeOnlineManagement PowerShell module and an Exchange administrator sign-in for each tenant (`tools/Copy-MailboxPermissions.ps1` does the same from a prompt)
 - **Group mailboxes** *(experimental)* — **Group mailboxes…** on the Choose mailboxes step, or `copy-group`, copies one Microsoft 365 group mailbox into another. Needs the ExchangeOnlineManagement module in the app, and Microsoft does not document this use of the API
 - **Limit what is copied (optional)** — leave out folders (with their subfolders), copy only mail created on or after a date, or skip messages over a size. Everything is copied unless you say otherwise
 - **Duplicate-safe re-runs** — mail already in the target (same internet message id) is skipped, and a resume journal remembers finished items, so an interrupted copy continues where it left off
@@ -95,7 +98,7 @@ A nine-step wizard with a short explanation on every screen:
 - **Saved app registrations** with each client secret encrypted for your Windows user (DPAPI), a **Test connection** button, and a permission check that shows ✓ or ✗ for every permission the app needs (with a button that copies the permission list)
 - **Command line** for scripting: `copy`, `copy-tree`, `list-mailboxes`, `copy-group` and `copy-batch` (which can also run a plan saved from the app with `--migration`). Run it with no arguments for all options
 
-**Not covered by this tool:** public folders, and other Exchange settings.  Microsoft 365 group mailboxes can be copied experimentally, one at a time (**Group mailboxes…** in the app, or `copy-group`). The [user guide](USER-GUIDE.md#12-other-things-to-migrate) has a checklist for moving those separately.
+**Not covered by this tool:** public folders, hidden folders (only counted in the report), and other Exchange settings.  Microsoft 365 group mailboxes can be copied experimentally, one at a time (**Group mailboxes…** in the app, or `copy-group`). The [user guide](USER-GUIDE.md#12-other-things-to-migrate) has a checklist for moving those separately.
 
 ---
 
@@ -133,7 +136,7 @@ Go to **API permissions** → **Add a permission** → **Microsoft Graph** → *
 
 | Registration | Application permissions |
 |---|---|
-| **Source** (read and export only) | `Mail.Read`, `MailboxItem.ImportExport.All` (export), `MailboxItem.Read.All`, `MailboxFolder.Read.All`, `User.Read.All` |
+| **Source** (read and export only) | `Mail.Read`, `MailboxItem.Export.All`, `MailboxItem.Read.All`, `MailboxFolder.Read.All`, `User.Read.All` |
 | **Target** (import only) | `Mail.ReadWrite`, `MailboxItem.ImportExport.All`, `MailboxItem.Read.All`, `MailboxFolder.Read.All`, `User.Read.All` |
 
 #### Which permissions does each feature need?
@@ -145,7 +148,7 @@ Go to **API permissions** → **Add a permission** → **Microsoft Graph** → *
 | **Additional contact folders** in the target | `Contacts.ReadWrite` on the target registration |
 | **Tasks, notes and journal** | `MailboxFolder.ReadWrite.All` on the target registration |
 | **In-place archive** | `MailboxFolder.ReadWrite.All` on the target registration |
-| **Inbox rules** | `MailboxSettings.Read` on the source, `MailboxSettings.ReadWrite` on the target |
+| **Inbox rules**, and **categories and mailbox settings** | `MailboxSettings.Read` on the source, `MailboxSettings.ReadWrite` on the target |
 
 Nothing in the source is ever changed or deleted, and the tool never deletes from the target either.
 
@@ -156,6 +159,10 @@ Click **Grant admin consent for [organization]** on the API permissions page. Ea
 ### 4. Create a client secret
 
 Open **Certificates & secrets** → **New client secret**. Copy the secret's **Value** immediately; Microsoft shows it only once. (Do not copy the *Secret ID*; that is a different string and will be rejected.)
+
+A **certificate** can be used instead: upload its public key on the same page, install it with its private key in your Windows certificate store (Personal), and choose it in **App registrations…**.
+
+To limit an app to chosen mailboxes, see [tools/Limit-AppToMailboxes.ps1](tools/Limit-AppToMailboxes.ps1).
 
 ### 5. Save it in the app
 

@@ -117,14 +117,14 @@ public sealed class FolderCopier
             {
                 ct.ThrowIfCancellationRequested();
                 if (session.NearlyExpired) session = await ImportExportApi.CreateSessionAsync(http, tgt);
-                var (ok, detail, status) = await ImportExportApi.ImportAsync(http, session, targetAdminFolderId, item.Data);
-                if (!ok && status is 401 or 403)   // the import URL expired early: get a new one and try this item once more
+                var r = await ImportExportApi.ImportAsync(http, session, targetAdminFolderId, item.Data);
+                if (!r.Ok && r.Status is 401 or 403)   // the import URL expired early: get a new one and try this item once more
                 {
                     session = await ImportExportApi.CreateSessionAsync(http, tgt);
-                    (ok, detail, _) = await ImportExportApi.ImportAsync(http, session, targetAdminFolderId, item.Data);
+                    r = await ImportExportApi.ImportAsync(http, session, targetAdminFolderId, item.Data);
                 }
-                if (ok) { imported++; journal.MarkDone(item.Id); }
-                else { failed++; _log.Error($"IMPORT FAILED for source item id {item.Id}: {detail}"); }
+                if (r.Ok) { imported++; journal.MarkDone(item.Id); }
+                else { failed++; _log.Error($"IMPORT FAILED for source item id {item.Id}: {r.Detail}"); }
                 if ((imported + failed) % 10 == 0) _log.Info($"  imported {imported}/{exported.Count} (failed {failed})");
             }
             failed += pending.Count - exported.Count;   // items that could not even be exported

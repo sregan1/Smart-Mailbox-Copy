@@ -22,6 +22,8 @@ const string Usage = """
       SmartMailboxCopySeed seed    --confirm-test-mailbox <upn> [--size small|volume] [--count <bulk messages>] [--wellknown] [--pim] [--pim-extra] [--other] [--rules] [--mailbox <shared upn>] [--config <path>]
       SmartMailboxCopySeed cleanup --confirm-test-mailbox <upn> [--only <seed folder> | --keep <seed folder;seed folder>] [--mailbox <shared upn>] [--config <path>]
 
+    change   (--only <seed folder>) makes the changes a catch-up test needs, inside that seeded folder only: marks one message
+             read/unread, gives one a category, moves one to another subfolder, deletes one, and adds one.
     seed     creates a ZZ-Seed-<timestamp> folder holding a nested tree (4 levels, special characters, a long name, the same
              name under two parents, an empty folder), 9 designed messages (attachments incl. 8 MB, inline image, attached
              message, genuine draft, cc/bcc, flags, categories, a 5-year-old date) and bulk messages spread over the tree.
@@ -45,7 +47,7 @@ const string Usage = """
     """;
 
 if (args.Length == 0 || args[0] is "-h" or "--help") { Console.WriteLine(Usage); return args.Length == 0 ? 1 : 0; }
-if (args[0] is not ("seed" or "cleanup")) { Console.WriteLine(Usage); return 1; }
+if (args[0] is not ("seed" or "cleanup" or "change")) { Console.WriteLine(Usage); return 1; }
 string? Opt(string n) { var i = Array.IndexOf(args, n); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
 bool Flag(string n) => args.Contains(n);
 
@@ -128,6 +130,7 @@ async Task<string> Token()
 var http = new HttpClient { Timeout = TimeSpan.FromMinutes(10) };
 var ownedFolders = new ConcurrentDictionary<string, byte>(); var ownedMessages = new ConcurrentDictionary<string, byte>();
 var uploadUrls = new ConcurrentDictionary<string, byte>();
+var changeMode = args[0] == "change";
 var cleanupMode = args[0] == "cleanup"; var wellknownMode = Flag("--wellknown");
 var throttles = 0;
 var defaultList = "none";
@@ -136,7 +139,7 @@ bool Allowed(HttpMethod m, string url, bool auth)
 {
     if (!auth) return m == HttpMethod.Put && uploadUrls.ContainsKey(url);           // pre-authenticated upload URLs handed back by Graph
     if (m == HttpMethod.Get)
-        return url.StartsWith($"{Graph}/me?$select=") || (otherMode && url == $"{Graph}{Me}/todo/lists") || (cleanupMode && (url.StartsWith($"{Graph}{Me}/mailFolders?") || url.StartsWith($"{Graph}{Me}/mailFolders/inbox/childFolders?"))) || Owned(url);
+        return url.StartsWith($"{Graph}/me?$select=") || (otherMode && url == $"{Graph}{Me}/todo/lists") || ((cleanupMode || changeMode) && (url.StartsWith($"{Graph}{Me}/mailFolders?") || url.StartsWith($"{Graph}{Me}/mailFolders/inbox/childFolders?"))) || Owned(url);
     if (m == HttpMethod.Post)
     {
         if (url == $"{Graph}{Me}/mailFolders") return true;                           // the container (name checked at the call site)
@@ -147,7 +150,7 @@ bool Allowed(HttpMethod m, string url, bool auth)
         if (rulesMode && !cleanupMode && url == $"{Graph}{Me}/mailFolders/inbox/messageRules") return true;
         return Owned(url);                                                           // childFolders / messages / attachments in folders or messages we own
     }
-    return m == HttpMethod.Delete && cleanupMode && Owned(url);
+    return (m == HttpMethod.Delete && (cleanupMode || changeMode) && Owned(url)) || (m == HttpMethod.Patch && changeMode && Owned(url));
 }
 async Task<(int Status, JsonElement Json, string Body)> G(HttpMethod m, string url, object? body = null)
 {
@@ -181,6 +184,7 @@ Directory.CreateDirectory(seedsDir);
 }
 
 if (cleanupMode) return await Cleanup();
+if (changeMode) return await Change();
 return await Seed();
 
 // =====================================================================================
@@ -253,6 +257,35 @@ async Task<int> Cleanup()
     }
     Say($"Cleanup done ({tops.Count} seed folders).");
     return 0;
+}
+
+async Task<int> Change()
+{
+    var only = Opt("--only");
+    if (only == null || !only.StartsWith(Prefix, StringComparison.Ordinal)) { Say("change needs --only <ZZ-Seed-... folder>."); return 1; }
+    async Task<List<JsonElement>> List(string url)
+    {
+        var (st, j, b) = await G(HttpMethod.Get, url);
+        if (st != 200) throw new InvalidOperationException($"List failed ({st}): {Trunc(b)}");
+        return j.GetProperty("value").EnumerateArray().ToList();
+    }
+    var top = (await List($"{Graph}{Me}/mailFolders?$top=100&$select=id,displayName")).Where(f => Str(f, "displayName") == only).ToList();
+    if (top.Count != 1) { Say("The seeded folder was not found."); return 1; }
+    var containerId = Str(top[0], "id"); ownedFolders[containerId] = 1;
+    var kids = await List($"{Graph}{Me}/mailFolders/{containerId}/childFolders?$top=100&$select=id,displayName");
+    string Folder(string name) { var id = Str(kids.First(k => Str(k, "displayName") == name), "id"); ownedFolders[id] = 1; return id; }
+    var from = Folder("Alpha"); var to = Folder("Empty Folder");
+    var messages = (await List($"{Graph}{Me}/mailFolders/{from}/messages?$top=50&$select=id,isRead,isDraft")).Where(m => m.GetProperty("isDraft").ValueKind == JsonValueKind.False).ToList();
+    if (messages.Count < 4) { Say("Not enough messages in the seeded folder to change."); return 1; }
+    foreach (var m in messages) ownedMessages[Str(m, "id")] = 1;
+    var (s1, _, b1) = await G(HttpMethod.Patch, $"{Graph}{Me}/messages/{Str(messages[0], "id")}", new { isRead = messages[0].GetProperty("isRead").ValueKind != JsonValueKind.True });
+    var (s2, _, b2) = await G(HttpMethod.Post, $"{Graph}{Me}/messages/{Str(messages[1], "id")}/move", new { destinationId = to });
+    var (s3, _, b3) = await G(HttpMethod.Delete, $"{Graph}{Me}/messages/{Str(messages[2], "id")}");
+    var (s4, _, b4) = await G(HttpMethod.Post, $"{Graph}{Me}/mailFolders/{from}/messages", new { subject = "Seed: added later", body = new { contentType = "text", content = "synthetic" }, isRead = true,
+        singleValueExtendedProperties = new[] { new { id = PrFlags, value = "1" } } });
+    var (s5, _, b5) = await G(HttpMethod.Patch, $"{Graph}{Me}/messages/{Str(messages[3], "id")}", new { categories = new[] { $"Seed edit {DateTime.Now:HHmmss}" } });
+    Say($"changed: read state {s1}, move {s2}, delete {s3}, add {s4}, category {s5}");
+    return s1 == 200 && s2 == 201 && s3 == 204 && s4 == 201 && s5 == 200 ? 0 : 1;
 }
 
 async Task<int> Seed()

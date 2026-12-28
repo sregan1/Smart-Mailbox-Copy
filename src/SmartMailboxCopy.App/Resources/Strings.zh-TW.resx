@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>僅用於複製其他行事曆</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>僅用於複製其他連絡人資料夾</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>僅用於複製工作、記事、日誌和封存</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>僅用於複製收件匣規則</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  缺少:需要用於{1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  未授與 ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>請將缺少的權限新增為應用程式權限,並授與管理員同意。它們可能需要幾分鐘才會顯示。</value></data>
@@ -410,7 +409,6 @@
   <data name="Opt_IncludeRules" xml:space="preserve"><value>同時複製收件匣規則</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>所有規則建立後皆為停用狀態，方便您檢查。需要 MailboxSettings 權限。</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>另外複製：{0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>信箱權限…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>在已比對的信箱之間複製完整存取權、傳送為、代表傳送，以及行事曆和收件匣權限。您需以 Exchange 系統管理員身分登入每個租用戶。系統會先顯示將授與的內容；在您選擇授與之前不會進行任何變更。</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>來源系統管理員（選填）</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>目標系統管理員（選填）</value></data>
@@ -425,4 +423,23 @@
   <data name="Grp_Copy" xml:space="preserve"><value>複製群組</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>已找到兩個群組。選擇「複製群組」即可將來源群組的項目新增到目標群組。</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>已匯入：{0}。失敗：{1}。數量不同的資料夾：{2}。</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>同時複製類別色彩和信箱設定（時區、工作時間、焦點收件匣；自動回覆保持關閉）</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>更新自上次執行以來在來源中變更過的郵件複本</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>重新比較所有郵件，包括已比較過的</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>刪除早於下列天數的記錄檔</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>全部保留</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>天數：{0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>憑證（取代用戶端密碼）</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>無</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>如果您已透過 Exchange 將應用程式限制為特定信箱，這些權限不會顯示在此處；複製仍可能正常運作。</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>複製收件匣規則和信箱設定</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>就緒檢查</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>未發現問題。</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>無法存取的目標信箱：{0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>收件匣中已有郵件的目標信箱：{0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>沒有封存的目標信箱：{0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>共用、會議室或設備信箱：{0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>也會將舊的內部位址新增為回覆別名 (X500)，複製會議室和設備預約規則以及安全和封鎖寄件者清單，轉寄僅回報而不設定。請確認目標中沒有保留原則會在舊郵件抵達後不久就將其封存或刪除。</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>權限和設定…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>同時將仍可復原的已刪除郵件（可復原的項目）複製到 Recovered items 資料夾</value></data>
 </root>

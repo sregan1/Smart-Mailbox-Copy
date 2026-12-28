@@ -22,3 +22,10 @@ jobs:
 
       - name: Build
         run: dotnet build SmartMailboxCopy.slnx --no-restore -c Release
+
+      - name: Offline tests
+        run: dotnet test tests/SmartMailboxCopy.Tests -c Release
+
+      - name: Script tests
+        shell: pwsh
+        run: ./tests/Test-Scripts.ps1

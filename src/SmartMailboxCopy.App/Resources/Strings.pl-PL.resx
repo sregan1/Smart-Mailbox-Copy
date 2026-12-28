@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>tylko do kopiowania dodatkowych kalendarzy</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>tylko do kopiowania dodatkowych folderów kontaktów</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>tylko do kopiowania zadań, notatek, dziennika i archiwum</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>tylko do kopiowania reguł Skrzynki odbiorczej</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  BRAK: wymagane do {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  nie przyznano ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Dodaj brakujące uprawnienia jako Uprawnienia aplikacji i udziel zgody administratora. Ich wyświetlenie może potrwać kilka minut.</value></data>
@@ -410,7 +409,6 @@ Spowoduje to tylko zapomnienie jej tutaj. Rejestracja aplikacji w Microsoft Entr
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Kopiuj także reguły skrzynki odbiorczej</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Każda reguła jest tworzona jako wyłączona, aby można ją było sprawdzić. Wymaga uprawnień MailboxSettings.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>Kopiowane także: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>Uprawnienia skrzynek…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Kopiuje pełny dostęp, Wyślij jako, Wyślij w imieniu oraz uprawnienia do kalendarza i skrzynki odbiorczej między dopasowanymi skrzynkami. Logujesz się do każdej dzierżawy jako administrator Exchange. Najpierw widzisz, co zostanie przyznane; nic się nie zmieni, dopóki nie wybierzesz Przyznaj.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Administrator źródła (opcjonalnie)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Administrator celu (opcjonalnie)</value></data>
@@ -425,4 +423,23 @@ Spowoduje to tylko zapomnienie jej tutaj. Rejestracja aplikacji w Microsoft Entr
   <data name="Grp_Copy" xml:space="preserve"><value>Kopiuj grupę</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Znaleziono obie grupy. Wybierz Kopiuj grupę, aby dodać elementy grupy źródłowej do docelowej.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Zaimportowano: {0}. Niepowodzenia: {1}. Foldery z inną liczbą: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Kopiuj także kolory kategorii i ustawienia skrzynki (strefę czasową, godziny pracy, Priorytetową skrzynkę odbiorczą; odpowiedzi automatyczne pozostają wyłączone)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>Aktualizuj kopie wiadomości zmienionych w źródle od ostatniego uruchomienia</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>Porównaj ponownie wszystkie wiadomości, także już porównane</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>Usuwaj pliki dziennika starsze niż</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>Zachowaj wszystkie</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>Dni: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>Certyfikat (zamiast klucza tajnego klienta)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>Brak</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>Jeśli ograniczono aplikację w Exchange do wybranych skrzynek, te uprawnienia nie są tu widoczne; kopiowanie może mimo to działać.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>kopiowanie reguł skrzynki odbiorczej i ustawień skrzynki</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>Sprawdzenie gotowości</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>Nie znaleziono problemów.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>Nieosiągalne skrzynki docelowe: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>Skrzynki docelowe, które mają już pocztę w skrzynce odbiorczej: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>Skrzynki docelowe bez archiwum: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>Skrzynki współdzielone, sal lub sprzętu: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Dodaje też stary adres wewnętrzny jako alias odpowiedzi (X500), kopiuje reguły rezerwacji sal i sprzętu oraz listy bezpiecznych i zablokowanych nadawców, a przekazywanie tylko zgłasza, nie włącza go. Upewnij się, że żadne zasady przechowywania w celu nie zarchiwizują ani nie usuną starszej poczty wkrótce po jej dotarciu.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Uprawnienia i ustawienia…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Kopiuj także usuniętą pocztę, którą można jeszcze odzyskać (elementy możliwe do odzyskania), do folderu Recovered items</value></data>
 </root>

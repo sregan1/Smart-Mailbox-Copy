@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>только для копирования дополнительных календарей</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>только для копирования дополнительных папок контактов</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>только для копирования задач, заметок, дневника и архива</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>только для копирования правил папки «Входящие»</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  ОТСУТСТВУЕТ: необходимо для {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  не предоставлено ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Добавьте недостающие разрешения как разрешения приложения и предоставьте согласие администратора. Их появление может занять несколько минут.</value></data>
@@ -410,7 +409,6 @@
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Также копировать правила для папки «Входящие»</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Каждое правило создаётся отключённым, чтобы вы могли его проверить. Требуются разрешения MailboxSettings.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>Также копируется: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>Разрешения почтовых ящиков…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Копирует полный доступ, «Отправить как», «Отправить от имени» и разрешения на календарь и папку «Входящие» между сопоставленными ящиками. В каждый клиент вы входите как администратор Exchange. Сначала показывается, что будет выдано; ничего не меняется, пока вы не выберете «Выдать».</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Администратор источника (необязательно)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Администратор назначения (необязательно)</value></data>
@@ -425,4 +423,23 @@
   <data name="Grp_Copy" xml:space="preserve"><value>Копировать группу</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Обе группы найдены. Нажмите «Копировать группу», чтобы добавить элементы исходной группы в целевую.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Импортировано: {0}. Ошибок: {1}. Папок с другим количеством: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Копировать также цвета категорий и параметры ящика (часовой пояс, рабочие часы, «Сортировка»; автоответы остаются выключенными)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>Обновлять копии писем, изменившихся в источнике после прошлого запуска</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>Сравнить все письма заново, включая уже сравненные</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>Удалять файлы журналов старше</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>Хранить все</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>Дней: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>Сертификат (вместо секрета клиента)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>Нет</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>Если вы ограничили приложение выбранными ящиками средствами Exchange, эти разрешения здесь не отображаются; копирование всё равно может работать.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>копирование правил папки «Входящие» и параметров ящика</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>Проверка готовности</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>Проблем не найдено.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>Недоступные целевые ящики: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>Целевые ящики, где во «Входящих» уже есть письма: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>Целевые ящики без архива: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>Общие ящики, переговорные или оборудование: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Также добавляет старый внутренний адрес как псевдоним для ответов (X500), копирует правила бронирования переговорных и оборудования и списки надежных и заблокированных отправителей, а о пересылке только сообщает, не включая ее. Убедитесь, что политики хранения в целевом клиенте не архивируют и не удаляют старые письма вскоре после их поступления.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Разрешения и параметры…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Копировать также удаленные письма, которые еще можно восстановить, в папку Recovered items</value></data>
 </root>

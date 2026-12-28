@@ -15,9 +15,16 @@ var prefixes = new[] { "ZZ-Test-", "ZZ-Suite-", "ZZ-Seed-", "ZZ-Migrated-" };
 
 string? Opt(string n) { var i = Array.IndexOf(args, n); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
 bool Flag(string n) => args.Contains(n);
+// --only narrows the run to some of our own prefixes (for example "ZZ-Test-;ZZ-Suite-"); it can never add one.
+if (Opt("--only") is { } only)
+{
+    var wanted = only.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+    prefixes = prefixes.Where(wanted.Contains).ToArray();
+    if (prefixes.Length == 0) { Console.WriteLine("--only matched none of the test prefixes."); return 1; }
+}
 if (args.Contains("--help") || args.Length == 0)
 {
-    Console.WriteLine("SmartMailboxCopyTargetCleanup --confirm-target-mailbox <targetUpn> [--delete] [--purge] [--config <path>]\n  Lists (or with --delete removes) the ZZ-Test-, ZZ-Suite-, ZZ-Seed- and ZZ-Migrated- folders in the TEST target mailbox.\n  --purge also removes them from Deleted Items afterwards.");
+    Console.WriteLine("SmartMailboxCopyTargetCleanup --confirm-target-mailbox <targetUpn> [--only <prefix;prefix>] [--delete] [--purge] [--config <path>]\n  Lists (or with --delete removes) the ZZ-Test-, ZZ-Suite-, ZZ-Seed- and ZZ-Migrated- folders in the TEST target mailbox.\n  --purge also removes them from Deleted Items afterwards.");
     return 0;
 }
 

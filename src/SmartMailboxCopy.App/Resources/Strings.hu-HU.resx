@@ -106,7 +106,6 @@
   <data name="Chk_WhyCalendars" xml:space="preserve"><value>csak további naptárak másolásához</value></data>
   <data name="Chk_WhyContacts" xml:space="preserve"><value>csak további névjegymappák másolásához</value></data>
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>csak feladatok, feljegyzések, napló és archívum másolásához</value></data>
-  <data name="Chk_WhyRules" xml:space="preserve"><value>csak a Beérkezett üzenetek szabályainak másolásához</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  HIÁNYZIK: szükséges {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  nincs megadva ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Adja hozzá a hiányzó engedélyeket alkalmazásengedélyként, és adja meg a rendszergazdai jóváhagyást. Megjelenésük eltarthat néhány percig.</value></data>
@@ -410,7 +409,6 @@ Ezzel csak itt felejti el. A Microsoft Entrában lévő alkalmazásregisztráci�
   <data name="Opt_IncludeRules" xml:space="preserve"><value>A Beérkezett üzenetek szabályainak másolása is</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Minden szabály kikapcsolva jön létre, hogy ellenőrizhesse. MailboxSettings engedélyek szükségesek.</value></data>
   <data name="Rev_Also" xml:space="preserve"><value>Ezek is másolódnak: {0}</value></data>
-  <data name="Perm_Button" xml:space="preserve"><value>Postaláda-engedélyek…</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Átmásolja a Teljes hozzáférés, a Küldés másként, a Küldés a nevében, valamint a Naptár és a Beérkezett üzenetek engedélyeit a párosított postaládák között. Mindkét bérlőbe Exchange-rendszergazdaként jelentkezik be. Először látja, mit kapnának; semmi sem változik, amíg a Megadás lehetőséget nem választja.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Forrás rendszergazdája (nem kötelező)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Cél rendszergazdája (nem kötelező)</value></data>
@@ -425,4 +423,23 @@ Ezzel csak itt felejti el. A Microsoft Entrában lévő alkalmazásregisztráci�
   <data name="Grp_Copy" xml:space="preserve"><value>Csoport másolása</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Mindkét csoport megvan. A Csoport másolása gombbal a forráscsoport elemei a célcsoportba kerülnek.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Importálva: {0}. Sikertelen: {1}. Eltérő darabszámú mappák: {2}.</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>A kategóriaszínek és a postaláda beállításainak másolása is (időzóna, munkaidő, Fókuszált postaláda; az automatikus válaszok kikapcsolva maradnak)</value></data>
+  <data name="Opt_UpdateChanged" xml:space="preserve"><value>Az utolsó futás óta a forrásban módosult üzenetek másolatainak frissítése</value></data>
+  <data name="Opt_ReverifyAll" xml:space="preserve"><value>Minden üzenet újbóli összehasonlítása, a már összehasonlítottaké is</value></data>
+  <data name="Set_KeepLogs" xml:space="preserve"><value>Az ennél régebbi naplófájlok törlése</value></data>
+  <data name="Set_KeepAll" xml:space="preserve"><value>Mindet megtartja</value></data>
+  <data name="Set_Days" xml:space="preserve"><value>Napok: {0}</value></data>
+  <data name="Reg_Cert" xml:space="preserve"><value>Tanúsítvány (az ügyféltitok helyett)</value></data>
+  <data name="Reg_CertNone" xml:space="preserve"><value>Nincs</value></data>
+  <data name="Chk_ScopedNote" xml:space="preserve"><value>Ha az alkalmazást az Exchange-ben kiválasztott postaládákra korlátozta, ezek az engedélyek itt nem látszanak; a másolás ettől még működhet.</value></data>
+  <data name="Chk_WhyRulesSettings" xml:space="preserve"><value>a Beérkezett üzenetek szabályainak és a postaláda beállításainak másolása</value></data>
+  <data name="Ready_Title" xml:space="preserve"><value>Felkészültség ellenőrzése</value></data>
+  <data name="Ready_Ok" xml:space="preserve"><value>Nem található probléma.</value></data>
+  <data name="Ready_Unreachable" xml:space="preserve"><value>Nem elérhető célpostaládák: {0}</value></data>
+  <data name="Ready_HasMail" xml:space="preserve"><value>Célpostaládák, amelyek Beérkezett üzenetek mappájában már van levél: {0}</value></data>
+  <data name="Ready_NoArchive" xml:space="preserve"><value>Archívum nélküli célpostaládák: {0}</value></data>
+  <data name="Ready_Types" xml:space="preserve"><value>Megosztott, terem- vagy eszközpostaládák: {0}</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>A régi belső címet válaszaliasként (X500) is hozzáadja, átmásolja a termek és eszközök foglalási szabályait, valamint a megbízható és letiltott feladók listáit, a továbbítást pedig csak jelzi, nem állítja be. Ellenőrizze, hogy a célban egyetlen adatmegőrzési szabály sem archiválja vagy törli a régebbi leveleket nem sokkal a megérkezésük után.</value></data>
+  <data name="Perm_Button" xml:space="preserve"><value>Engedélyek és beállítások…</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>A még helyreállítható törölt levelek másolása is (helyreállítható elemek) a Recovered items mappába</value></data>
 </root>

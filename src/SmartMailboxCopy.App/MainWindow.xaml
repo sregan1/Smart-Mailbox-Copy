@@ -457,6 +457,8 @@
                                     <TextBlock Style="{StaticResource Note}" Margin="26,0,0,8" Text="{loc:Loc Opt_IncludeArchiveNote}"/>
                                     <CheckBox x:Name="IncludeRules" Click="Option_Changed" Content="{loc:Loc Opt_IncludeRules}"/>
                                     <TextBlock Style="{StaticResource Note}" Margin="26,0,0,0" Text="{loc:Loc Opt_IncludeRulesNote}"/>
+                                    <CheckBox x:Name="IncludeRecoverable" Margin="0,8,0,0" Click="Option_Changed" Content="{loc:Loc Opt_IncludeRecoverable}"/>
+                                    <CheckBox x:Name="IncludeSettings" Margin="0,8,0,0" Click="Option_Changed" Content="{loc:Loc Opt_IncludeSettings}"/>
                                 </StackPanel>
                             </Border>
 
@@ -496,6 +498,7 @@
                                 </StackPanel>
                                 <CheckBox x:Name="Dedupe" IsChecked="True" Content="{loc:Loc Opt_Dedupe}"/>
                                 <CheckBox x:Name="Verify" IsChecked="True" Content="{loc:Loc Opt_Verify}"/>
+                                <CheckBox x:Name="UpdateChanged" Content="{loc:Loc Opt_UpdateChanged}"/>
                                 <CheckBox x:Name="AllowNonEmpty" IsEnabled="False" Content="{loc:Loc Opt_AllowNonEmpty}"/>
                                 <TextBlock Style="{StaticResource Note}" Margin="26,0,0,0" Text="{loc:Loc Opt_AllowNonEmptyNote}"/>
                             </StackPanel>
@@ -504,6 +507,7 @@
                         <Expander Header="{loc:Loc Opt_Advanced}" Style="{StaticResource OptionsExpander}" Margin="0,0,0,10">
                             <StackPanel>
                                 <CheckBox x:Name="Fresh" Content="{loc:Loc Opt_Fresh}"/>
+                                <CheckBox x:Name="ReverifyAll" Content="{loc:Loc Opt_ReverifyAll}"/>
                                 <TextBlock Style="{StaticResource Heading}" Text="{loc:Loc Opt_ParallelTitle}"/>
                                 <TextBlock Style="{StaticResource Note}" Text="{loc:Loc Opt_ParallelNote}"/>
                                 <ComboBox x:Name="ParallelBox" SelectedIndex="0" Width="80" HorizontalAlignment="Left" Margin="0,6,0,0" AutomationProperties.Name="{loc:Loc Opt_ParallelTitle}">

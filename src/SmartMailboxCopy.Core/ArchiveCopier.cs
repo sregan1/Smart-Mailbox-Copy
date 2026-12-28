@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace SmartMailboxCopy;
 
-internal sealed record ArchiveOutcome(List<FolderResult> Folders, int Listed, int AlreadyDone, int Imported, int Failed, int Mismatches, long Bytes);
+internal sealed record ArchiveOutcome(List<FolderResult> Folders, int Listed, int AlreadyDone, int Imported, int Failed, int Mismatches, long Bytes, List<SourceChange>? Changes = null);
 
 /// <summary>
 /// Copies a source in-place archive mailbox into the target's archive mailbox with the import/export API on Graph's beta endpoint
@@ -77,6 +77,12 @@ internal sealed class ArchiveCopier
         var map = new Dictionary<string, string>(); var results = new List<FolderResult>();
         int imported = 0, failed = 0, already = 0, mismatches = 0;
         ImportSession? session = null;
+        var present = new SourcePresence();
+        foreach (var f in folders) present.Add(f.Id, f.Items);
+        var listedFolders = folders.Select(f => new ListedFolder(f.Id, What[..1] + f.Path, f.Items)).ToList();
+        CatchUp.Adopt(journal, listedFolders);
+        var changes = CatchUp.RecognizeMoves(journal, listedFolders, present);
+        var targetListings = new Dictionary<string, HashSet<string>>();
         foreach (var f in folders)
         {
             ct.ThrowIfCancellationRequested();
@@ -93,6 +99,14 @@ internal sealed class ArchiveCopier
             }
             map[f.Id] = adminId;
             var pending = f.Items.Where(i => !journal.IsDone(i.Id)).ToList();
+            var updates = new Dictionary<string, JournalEntry>();
+            foreach (var i in f.Items)
+            {
+                if (journal.Get(i.Id) is not { } had || !CatchUp.Changed(had, i)) continue;
+                if (_opt.UpdateChanged && had.TargetId != "" && had.TargetChangeKey != "") { updates[i.Id] = had; pending.Add(i); }
+                else changes.Add(new SourceChange(path, i.Id, "Changed", "changed in the source since it was copied; the target copy was left as it is"));
+            }
+            var listed1 = pending.ToDictionary(i => i.Id);
             if (freshRun && !_opt.AllowNonEmpty && !_opt.AllowExisting && pending.Count > 0)
             {
                 var there = (await ImportExportApi.ListItemsAsync(_http, tgt, adminId)).Count;
@@ -108,20 +122,31 @@ internal sealed class ArchiveCopier
                 foreach (var item in exported)
                 {
                     if (session == null || session.NearlyExpired) session = await ImportExportApi.CreateSessionAsync(_http, tgt);
-                    var (ok, detail, status) = await ImportExportApi.ImportAsync(_http, session, adminId, item.Data);
-                    if (!ok && status is 401 or 403) { session = await ImportExportApi.CreateSessionAsync(_http, tgt); (ok, detail, _) = await ImportExportApi.ImportAsync(_http, session, adminId, item.Data); }
-                    if (ok) { fImported++; journal.MarkDone(item.Id); _log.Item(path, item.Id, "copied"); }
-                    else { fFailed++; _log.Error($"IMPORT FAILED in {What.ToLowerInvariant()} folder {path}, item {item.Id}: {detail}"); _log.Item(path, item.Id, "failed", detail); _issue(path, item.Id, "Import failed", detail); }
+                    var old = updates.GetValueOrDefault(item.Id);
+                    Task<ImportResult> Send() => ImportExportApi.ImportAsync(_http, session!, adminId, item.Data, old?.TargetId ?? "", old?.TargetChangeKey ?? "");
+                    var r = await Send();
+                    if (!r.Ok && r.Status is 401 or 403) { session = await ImportExportApi.CreateSessionAsync(_http, tgt); r = await Send(); }
+                    if (r.Ok)
+                    {
+                        fImported++; journal.MarkDone(item.Id, CatchUp.Copied(f.Id, listed1[item.Id], r.ItemId != "" ? r.ItemId : old?.TargetId ?? "", r.ChangeKey));
+                        if (old != null) changes.Add(new SourceChange(path, item.Id, "Updated", "changed in the source; the target copy was updated"));
+                        _log.Item(path, item.Id, old == null ? "copied" : "updated");
+                    }
+                    else { fFailed++; _log.Error($"IMPORT FAILED in {What.ToLowerInvariant()} folder {path}, item {item.Id}: {r.Detail}"); _log.Item(path, item.Id, "failed", r.Detail); _issue(path, item.Id, old == null ? "Import failed" : "Update refused", r.Detail); }
                 }
             }
-            var count = (await ImportExportApi.ListItemsAsync(_http, tgt, adminId)).Count;
-            var differs = _opt.MergeWellKnown ? count < f.Items.Count : count != f.Items.Count;
-            if (differs) { mismatches++; _log.Error($"MISMATCH {What.ToLowerInvariant()} folder {path}: source {f.Items.Count}, target {count}"); _issue(path, "", "Item count differs", $"source {f.Items.Count}, target {count}"); }
+            var there1 = (await ImportExportApi.ListItemsAsync(_http, tgt, adminId)).Select(i => i.Id).ToHashSet();
+            targetListings[f.Id] = there1;
+            var count = there1.Count;
+            var wrong = CatchUp.Reconcile(journal, new ListedFolder(f.Id, path, f.Items), there1, CatchUp.Kept(journal, present), _opt.MergeWellKnown, CatchUp.IdsComparable(journal, targetListings.Values));
+            var differs = wrong != null;
+            if (differs) { mismatches++; _log.Error($"MISMATCH {What.ToLowerInvariant()} folder {path}: {wrong}"); _issue(path, "", "Items differ", wrong!); }
             imported += fImported; failed += fFailed; already += fAlready;
             results.Add(new FolderResult(path, f.Name, What.ToLowerInvariant(), f.Items.Count, fImported, fAlready, fFailed, count, differs ? "Count differs" : fFailed > 0 ? $"{fFailed} failed" : "Done"));
             _log.Info($"  {What.ToLowerInvariant()} folder {path}: {f.Items.Count} items, {fImported} imported, {fAlready} already done, {fFailed} failed");
         }
-        return new ArchiveOutcome(results, listed, already, imported, failed, mismatches, folders.Sum(f => f.Items.Sum(i => i.Size)));
+        changes.AddRange(CatchUp.Deletions(journal, listedFolders, present));
+        return new ArchiveOutcome(results, listed, already, imported, failed, mismatches, folders.Sum(f => f.Items.Sum(i => i.Size)), changes);
     }
 
     private static readonly HashSet<string> Skip = new(StringComparer.OrdinalIgnoreCase)

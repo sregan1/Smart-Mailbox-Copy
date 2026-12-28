@@ -30,7 +30,7 @@ public sealed class RunLog
     public RunLog(bool verbose = false)
     {
         _verbose = verbose;
-        _root = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SmartMailboxCopy");
+        _root = AppData.Root;
         Directory.CreateDirectory(Path.Combine(_root, "logs"));
         Directory.CreateDirectory(Path.Combine(_root, "reports"));
         FullLogPath = Path.Combine(_root, "logs", $"run-{_stamp}.log");
@@ -91,7 +91,8 @@ public sealed class RunLog
         var text = Clean(message);
         var ctx = Context;
         if (ctx != "") { var lead = text.Length - text.TrimStart('\n').Length; text = text[..lead] + $"[#{ctx}] " + text[lead..]; }
-        var detail = ex == null ? "" : Clean(ex.ToString());
+        // a refused sign-in: its message says everything, while the full text adds pages of response headers and cookies
+        var detail = ex is null or Microsoft.Identity.Client.MsalServiceException ? "" : Clean(ex.ToString());
         var now = DateTime.Now;
         var tag = level switch { LogLevel.Debug => "DEBUG", LogLevel.Info => "INFO ", LogLevel.Warn => "WARN ", _ => "ERROR" };
         var line = $"{now:yyyy-MM-dd HH:mm:ss.fff} +{(now - _started).TotalSeconds,8:0.0}s {tag} [t{Environment.CurrentManagedThreadId}] {text}";
@@ -129,6 +130,22 @@ public sealed class RunLog
     private StreamWriter? _fullWriter, _errorWriter;
     private static StreamWriter OpenWriter(string path) =>
         new(new FileStream(path, FileMode.Append, FileAccess.Write, FileShare.ReadWrite), new UTF8Encoding(false)) { AutoFlush = true };
+
+    /// <summary>Deletes log and item-list files older than the given number of days (0 keeps everything). Reports and resume records are never touched.</summary>
+    public static int Prune(int days)
+    {
+        if (days <= 0) return 0;
+        var removed = 0;
+        try
+        {
+            var dir = Path.Combine(AppData.Root, "logs");
+            if (!Directory.Exists(dir)) return 0;
+            foreach (var file in Directory.EnumerateFiles(dir).Where(f => Path.GetFileName(f) is var n && (n.StartsWith("run-") || n.StartsWith("items-")) && File.GetLastWriteTime(f) < DateTime.Now.AddDays(-days)))
+                try { File.Delete(file); removed++; } catch (IOException) { } catch (UnauthorizedAccessException) { }
+        }
+        catch (IOException) { }
+        return removed;
+    }
 
     /// <summary>Appends one row to the item list. Cheap (one small write), and flushed at once so a crash loses nothing.</summary>
     public void Item(string folder, string itemId, string result, string detail = "")
