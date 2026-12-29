@@ -93,7 +93,7 @@ An eight-step wizard with a short explanation on every screen:
 - **Save and reopen a migration** — the registrations, mailbox matches and every option in one `.smcmigration` file (no secrets)
 - **Several mailboxes at once (optional)** — copy up to four mailboxes side by side (Options, Advanced, or `copy-batch --parallel n`); each keeps its own request budget, resume record and results
 - **Outbox is never copied**, because unsent mail landing in a live Outbox could be sent by Outlook
-- **Looks like the rest of the Smart Copy family** — a blue app bar, a step bar across the top, and light and dark themes. **Settings** in the app bar also switches the display language: 30 languages, including right-to-left layout for Arabic and Hebrew. The translations are machine-assisted and not yet reviewed by native speakers; logs and CSV files stay in English
+- **Looks like the rest of the Smart Solutions family** — a blue app bar, a step bar across the top, and light and dark themes. **Settings** in the app bar also switches the display language: 30 languages, including right-to-left layout for Arabic and Hebrew. The translations are machine-assisted and not yet reviewed by native speakers; logs and CSV files stay in English
 - **Saved app registrations** with each client secret encrypted for your Windows user (DPAPI), a **Test connection** button, and a permission check that shows ✓ or ✗ for every permission the app needs (with a button that copies the permission list)
 - **Command line** for scripting: `copy`, `copy-tree`, `list-mailboxes`, `copy-group` and `copy-batch` (which can also run a plan saved from the app with `--migration`). Run it with no arguments for all options
 
