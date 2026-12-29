@@ -16,7 +16,6 @@
   <data name="Btn_Save" xml:space="preserve"><value>Αποθήκευση</value></data>
   <data name="Btn_Back" xml:space="preserve"><value>Πίσω</value></data>
   <data name="Btn_Next" xml:space="preserve"><value>Επόμενο</value></data>
-  <data name="Btn_GetStarted" xml:space="preserve"><value>Έναρξη</value></data>
   <data name="Btn_Start" xml:space="preserve"><value>Έναρξη αντιγραφής</value></data>
   <data name="Btn_ViewResults" xml:space="preserve"><value>Προβολή αποτελεσμάτων</value></data>
   <data name="Btn_NewMigration" xml:space="preserve"><value>Νέα μετάβαση</value></data>
@@ -25,7 +24,6 @@
   <data name="Btn_OpenItems" xml:space="preserve"><value>Άνοιγμα λίστας στοιχείων (CSV)</value></data>
   <data name="Btn_OpenLog" xml:space="preserve"><value>Άνοιγμα αρχείου καταγραφής</value></data>
   <data name="Btn_RunAgain" xml:space="preserve"><value>Εκτέλεση ξανά (συνέχιση)</value></data>
-  <data name="Step0_Label" xml:space="preserve"><value>Καλώς ήρθατε</value></data>
   <data name="Step1_Label" xml:space="preserve"><value>Πηγή</value></data>
   <data name="Step2_Label" xml:space="preserve"><value>Προορισμός</value></data>
   <data name="Step3_Label" xml:space="preserve"><value>Γραμματοκιβώτια</value></data>
@@ -34,7 +32,6 @@
   <data name="Step6_Label" xml:space="preserve"><value>Έλεγχος</value></data>
   <data name="Step7_Label" xml:space="preserve"><value>Αντιγραφή</value></data>
   <data name="Step8_Label" xml:space="preserve"><value>Αποτελέσματα</value></data>
-  <data name="Step0_Title" xml:space="preserve"><value>Καλώς ήρθατε</value></data>
   <data name="Step1_Title" xml:space="preserve"><value>Μισθωτής προέλευσης</value></data>
   <data name="Step2_Title" xml:space="preserve"><value>Μισθωτής προορισμού</value></data>
   <data name="Step3_Title" xml:space="preserve"><value>Επιλογή γραμματοκιβωτίων</value></data>
@@ -43,7 +40,6 @@
   <data name="Step6_Title" xml:space="preserve"><value>Έλεγχος</value></data>
   <data name="Step7_Title" xml:space="preserve"><value>Αντιγραφή</value></data>
   <data name="Step8_Title" xml:space="preserve"><value>Αποτελέσματα</value></data>
-  <data name="Step0_Desc" xml:space="preserve"><value>Μετακινήστε αλληλογραφία μεταξύ μισθωτών του Microsoft 365: ένα γραμματοκιβώτιο, μερικά ή όλα.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>Συνδεθείτε στον μισθωτή από τον οποίο γίνεται η αντιγραφή. Διαβάζεται μόνο· τίποτα σε αυτόν δεν αλλάζει.</value></data>
   <data name="Step2_Desc" xml:space="preserve"><value>Συνδεθείτε στον μισθωτή ΣΤΟΝ οποίο αντιγράφετε. Εδώ προστίθενται στοιχεία· τίποτα δεν διαγράφεται.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>Επιλέξτε τα γραμματοκιβώτια για αντιγραφή. Χρησιμοποιήστε τα φίλτρα για να περιορίσετε τη λίστα και μετά επιλέξτε όσα θέλετε.</value></data>
@@ -59,21 +55,7 @@
   <data name="Hint_EnterFolder" xml:space="preserve"><value>Εισαγάγετε όνομα φακέλου για να συνεχίσετε.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>Ελέγξτε τα φίλτρα αλληλογραφίας: επιλέξτε τουλάχιστον έναν φάκελο, ορίστε ημερομηνία και εισαγάγετε μέγεθος μεγαλύτερο από 0.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>Επιλέξτε το πλαίσιο παραπάνω για να συνεχίσετε.</value></data>
-  <data name="Welcome_Intro" xml:space="preserve"><value>Αυτό το εργαλείο αντιγράφει αλληλογραφία μεταξύ μισθωτών του Microsoft 365. Μπορείτε να μετακινήσετε ένα γραμματοκιβώτιο, μερικά επιλεγμένα ή όλα, και στη συνέχεια ελέγχει κάθε μήνυμα σε σχέση με το πρωτότυπο.</value></data>
-  <data name="Welcome_WillTitle" xml:space="preserve"><value>Τι θα κάνει και τι δεν θα κάνει</value></data>
-  <data name="Welcome_WillBody" xml:space="preserve"><value>• Ο μισθωτής προέλευσης διαβάζεται μόνο. Τίποτα σε αυτόν δεν αλλάζει ή διαγράφεται.
-• Ο προορισμός λαμβάνει στοιχεία. Τίποτα δεν διαγράφεται ποτέ από αυτόν, και ό,τι υπάρχει ήδη μένει ως έχει, εκτός αν ενεργοποιήσετε μια επιλογή που δηλώνει ότι αντικαθιστά κάτι.
-• Ένα μήνυμα που έχει ήδη αντιγραφεί παραλείπεται, ώστε η εκτέλεση να μπορεί να επαναληφθεί ή να συνεχιστεί με ασφάλεια.
-• Κάθε αντιγραμμένο μήνυμα συγκρίνεται με την πηγή του, πεδίο προς πεδίο, και το αποτέλεσμα αναφέρεται.</value></data>
-  <data name="Welcome_NeedTitle" xml:space="preserve"><value>Τι χρειάζεστε πριν ξεκινήσετε</value></data>
-  <data name="Welcome_NeedBody" xml:space="preserve"><value>1. Μια εγγραφή εφαρμογής σε κάθε μισθωτή (προέλευσης και προορισμού), που ρυθμίζεται από καθολικό διαχειριστή. Τα επόμενα βήματα δείχνουν ακριβώς ποια δικαιώματα πρέπει να προσθέσετε.
-2. Ένα μυστικό πελάτη ή ένα πιστοποιητικό για κάθε εγγραφή.
-3. Τα γραμματοκιβώτια που θέλετε να μετακινήσετε πρέπει να υπάρχουν ήδη στον μισθωτή προορισμού (δημιουργήστε πρώτα τους χρήστες και αναθέστε τους άδειες χρήσης).</value></data>
-  <data name="Welcome_HowTitle" xml:space="preserve"><value>Πώς λειτουργεί</value></data>
-  <data name="Welcome_HowBody" xml:space="preserve"><value>Το εργαλείο χρησιμοποιεί την εγγραφή εφαρμογής και όχι τη σύνδεση ενός ατόμου, ώστε να έχει πρόσβαση στα γραμματοκιβώτια άλλων χωρίς τους κωδικούς πρόσβασής τους. Επειδή μια εγγραφή εφαρμογής με αυτά τα δικαιώματα έχει πρόσβαση σε κάθε γραμματοκιβώτιο του μισθωτή της, κρατήστε το μυστικό της ιδιωτικό και καταργήστε την εγγραφή όταν ολοκληρωθεί η μετάβαση.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>Επιλέξτε Έναρξη για να συνδεθείτε στον μισθωτή προέλευσης. Μπορείτε να επιστρέψετε σε οποιοδήποτε ολοκληρωμένο βήμα από τη γραμμή βημάτων στην κορυφή.</value></data>
-  <data name="Conn_SourceIntro" xml:space="preserve"><value>Η πηγή είναι ο μισθωτής όπου βρίσκεται αυτή τη στιγμή η αλληλογραφία. Το Smart Mailbox Copy συνδέεται με μια εγγραφή εφαρμογής (δεν συνδέεται κανένα άτομο) και διαβάζει τα γραμματοκιβώτια που επιλέγετε.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>Ο προορισμός είναι ο μισθωτής στον οποίο μετακινείται η αλληλογραφία. Τα γραμματοκιβώτια πρέπει να υπάρχουν ήδη εκεί, με άδειες χρήσης.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>Τα γραμματοκιβώτια πρέπει να υπάρχουν ήδη εκεί, με άδειες χρήσης.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>Στο κέντρο διαχείρισης Microsoft Entra: Εγγραφές εφαρμογών &gt; η εφαρμογή σας &gt; Δικαιώματα API &gt; Προσθήκη δικαιώματος &gt; Microsoft Graph &gt; Δικαιώματα εφαρμογής. Στη συνέχεια επιλέξτε Παροχή συγκατάθεσης διαχειριστή.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>Στο ίδιο σημείο όπως για την πηγή: Δικαιώματα API &gt; Προσθήκη δικαιώματος &gt; Microsoft Graph &gt; Δικαιώματα εφαρμογής και μετά Παροχή συγκατάθεσης διαχειριστή.</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>Εγγραφή εφαρμογής</value></data>
@@ -106,7 +88,6 @@
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  ΛΕΙΠΕΙ: απαιτείται για {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  δεν έχει παραχωρηθεί ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Προσθέστε τα δικαιώματα που λείπουν ως Δικαιώματα εφαρμογής και παράσχετε συγκατάθεση διαχειριστή. Μπορεί να χρειαστούν 10 λεπτά ή περισσότερο για να λειτουργήσουν παντού.</value></data>
-  <data name="Boxes_Intro" xml:space="preserve"><value>Εμφανίστε τα είδη γραμματοκιβωτίων που θέλετε, περιορίστε ανά τομέα ή κείμενο και μετά επιλέξτε όσα θα αντιγραφούν. Οι επιλογές σας διατηρούνται όσο αλλάζετε τα φίλτρα. Οι λογαριασμοί χωρίς άδεια χρήσης είναι κοινόχρηστα γραμματοκιβώτια ή γραμματοκιβώτια αιθουσών ή εξοπλισμού· η Microsoft δεν ορίζει ποιο είναι ποιο.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>Χρήστες</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>Κοινόχρηστα, αιθουσών, εξοπλισμού (χωρίς άδεια χρήσης)</value></data>
   <data name="Boxes_Guests" xml:space="preserve"><value>Επισκέπτες</value></data>
@@ -158,11 +139,11 @@
   <data name="Match_AutoGrid" xml:space="preserve"><value>Αντιστοίχιση γραμματοκιβωτίων</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>Πού να πηγαίνει η αλληλογραφία;</value></data>
   <data name="Opt_Container" xml:space="preserve"><value>Σε έναν νέο φάκελο σε κάθε γραμματοκιβώτιο προορισμού (συνιστάται)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>Ολόκληρη η δομή φακέλων πηγαίνει σε έναν νέο φάκελο. Η ασφαλέστερη επιλογή, και εύκολη να ελεγχθεί ή να διαγραφεί στο Outlook πριν αρχίσει κάποιος να χρησιμοποιεί το γραμματοκιβώτιο. Συμβάντα ημερολογίου, επαφές και εργασίες δεν μπορούν να μπουν σε αυτόν.</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>Η ασφαλέστερη επιλογή, και εύκολη να ελεγχθεί ή να διαγραφεί στο Outlook πριν αρχίσει κάποιος να χρησιμοποιεί το γραμματοκιβώτιο.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>Όνομα φακέλου</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>Μεταφερμένη αλληλογραφία</value></data>
   <data name="Opt_Merge" xml:space="preserve"><value>Στους πραγματικούς φακέλους κάθε γραμματοκιβωτίου προορισμού</value></data>
-  <data name="Opt_MergeNote" xml:space="preserve"><value>Η αλληλογραφία καταλήγει εκεί που την περιμένει ο χρήστης (Εισερχόμενα στα Εισερχόμενα, Απεσταλμένα στα Απεσταλμένα) και οι υπόλοιποι φάκελοι δημιουργούνται δίπλα τους. Τα στοιχεία προστίθενται μόνιμα: το εργαλείο δεν έχει τρόπο να τα αφαιρέσει στη συνέχεια.</value></data>
+  <data name="Opt_MergeNote" xml:space="preserve"><value>Τα στοιχεία προστίθενται μόνιμα: το εργαλείο δεν έχει τρόπο να τα αφαιρέσει στη συνέχεια.</value></data>
   <data name="Opt_IncludePim" xml:space="preserve"><value>Συμβάντα ημερολογίου και επαφές</value></data>
   <data name="Opt_IncludePimNote" xml:space="preserve"><value>Περιλαμβάνονται πρόσθετα ημερολόγια και φάκελοι επαφών. Τα στοιχεία καταμετρώνται, αλλά δεν συγκρίνονται ακόμη πεδίο προς πεδίο.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>Περιορισμός αντιγραφής (προαιρετικό): κανένας περιορισμός, αντιγράφονται όλα</value></data>
@@ -369,6 +350,7 @@
   <data name="Btn_RetryProblems" xml:space="preserve"><value>Επανάληψη μόνο για γραμματοκιβώτια που χρειάζονται έλεγχο</value></data>
   <data name="Btn_OpenExcel" xml:space="preserve"><value>Άνοιγμα αναφοράς Excel</value></data>
   <data name="Btn_SaveMigration" xml:space="preserve"><value>Αποθήκευση αυτής της μετεγκατάστασης…</value></data>
+  <data name="Src_SecurityNote" xml:space="preserve"><value>Επειδή μια εγγραφή εφαρμογής με αυτά τα δικαιώματα έχει πρόσβαση σε κάθε γραμματοκιβώτιο του μισθωτή της, κρατήστε το μυστικό της ιδιωτικό και καταργήστε την εγγραφή όταν ολοκληρωθεί η μετάβαση.</value></data>
   <data name="Btn_OpenMigration" xml:space="preserve"><value>Άνοιγμα αποθηκευμένης μετεγκατάστασης…</value></data>
   <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Επιλογή επισημασμένων γραμμών</value></data>
   <data name="Conn_CopyPerms" xml:space="preserve"><value>Αντιγραφή λίστας αδειών</value></data>
@@ -381,7 +363,7 @@
   <data name="Mig_SaveTitle" xml:space="preserve"><value>Αποθήκευση αυτής της μετεγκατάστασης</value></data>
   <data name="Mig_OpenTitle" xml:space="preserve"><value>Άνοιγμα αποθηκευμένης μετεγκατάστασης</value></data>
   <data name="Mig_Loaded" xml:space="preserve"><value>Η μετεγκατάσταση φορτώθηκε: οι επιλογές έχουν οριστεί. Συνδεθείτε στην πηγή και στον προορισμό και τα αποθηκευμένα γραμματοκιβώτια και αντιστοιχίσεις θα συμπληρωθούν.</value></data>
-  <data name="Mig_Saved" xml:space="preserve"><value>Αποθηκεύτηκε. Ανοίξτε την αργότερα από την οθόνη υποδοχής για να συνεχίσετε με τα ίδια γραμματοκιβώτια, τις ίδιες αντιστοιχίσεις και επιλογές. Περιέχει διευθύνσεις γραμματοκιβωτίων αλλά όχι μυστικά.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Αποθηκεύτηκε. Ανοίξτε την αργότερα από την οθόνη του μισθωτή προέλευσης για να συνεχίσετε με τα ίδια γραμματοκιβώτια, τις ίδιες αντιστοιχίσεις και επιλογές. Περιέχει διευθύνσεις γραμματοκιβωτίων αλλά όχι μυστικά.</value></data>
   <data name="Mig_ReadFail" xml:space="preserve"><value>Δεν ήταν δυνατό το άνοιγμα αυτού του αρχείου</value></data>
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} από τα αποθηκευμένα γραμματοκιβώτια δεν υπάρχουν στη λίστα του μισθωτή πηγής και παραλείφθηκαν.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Επανάληψη μόνο για τα {0} γραμματοκιβώτια που δεν ολοκληρώθηκαν σωστά την προηγούμενη φορά. Τα υπόλοιπα μένουν ως έχουν.</value></data>
@@ -398,7 +380,7 @@
   <data name="Opt_IncludeOther" xml:space="preserve"><value>Εργασίες, σημειώσεις και χρονικό</value></data>
   <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Τα στοιχεία καταμετρώνται, δεν συγκρίνονται.</value></data>
   <data name="Opt_IncludeArchive" xml:space="preserve"><value>Επιτόπιο γραμματοκιβώτιο αρχειοθέτησης</value></data>
-  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Και τα δύο γραμματοκιβώτια χρειάζονται αρχείο. Χρησιμοποιεί API προεπισκόπησης της Microsoft· τα στοιχεία καταμετρώνται, δεν συγκρίνονται.</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Και τα δύο γραμματοκιβώτια χρειάζονται αρχείο. Τα στοιχεία καταμετρώνται, δεν συγκρίνονται.</value></data>
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Κανόνες Εισερχομένων</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Κάθε κανόνας δημιουργείται απενεργοποιημένος, ώστε να τον ελέγξετε πρώτα.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Αντιγράφει την πλήρη πρόσβαση, την αποστολή ως, την αποστολή εκ μέρους και τα δικαιώματα ημερολογίου και εισερχομένων μεταξύ των αντιστοιχισμένων γραμματοκιβωτίων. Συνδέεστε σε κάθε μισθωτή ως διαχειριστής Exchange. Πρώτα βλέπετε τι θα εκχωρηθεί· τίποτα δεν αλλάζει μέχρι να επιλέξετε Εκχώρηση.</value></data>
@@ -408,7 +390,7 @@
   <data name="Perm_Grant" xml:space="preserve"><value>Εκχώρηση αυτών</value></data>
   <data name="Perm_NoModule" xml:space="preserve"><value>Απαιτείται η λειτουργική μονάδα Exchange Online PowerShell. Στο PowerShell εκτελέστε: {0}</value></data>
   <data name="Grp_Button" xml:space="preserve"><value>Γραμματοκιβώτια ομάδων…</value></data>
-  <data name="Grp_Intro" xml:space="preserve"><value>Αντιγράφει το γραμματοκιβώτιο μιας ομάδας Microsoft 365 σε άλλο. Δημιουργήστε πρώτα την ομάδα προορισμού. Τα στοιχεία προστίθενται· τίποτα δεν αλλάζει ούτε καταργείται. Συνδέεστε σε κάθε μισθωτή ως διαχειριστής Exchange για να βρεθούν οι ομάδες. Πειραματική λειτουργία: η Microsoft δεν τεκμηριώνει την αντιγραφή γραμματοκιβωτίων ομάδων. Δεν περιλαμβάνονται αρχεία και συνομιλίες Teams.</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Αντιγράφει το γραμματοκιβώτιο μιας ομάδας Microsoft 365 σε άλλο. Δημιουργήστε πρώτα την ομάδα προορισμού. Τα στοιχεία προστίθενται· τίποτα δεν αλλάζει ούτε καταργείται. Συνδέεστε σε κάθε μισθωτή ως διαχειριστής Exchange για να βρεθούν οι ομάδες. Δεν περιλαμβάνονται αρχεία και συνομιλίες Teams.</value></data>
   <data name="Grp_SourceGroup" xml:space="preserve"><value>Ομάδα προέλευσης (διεύθυνση email)</value></data>
   <data name="Grp_TargetGroup" xml:space="preserve"><value>Ομάδα προορισμού (διεύθυνση email)</value></data>
   <data name="Grp_Find" xml:space="preserve"><value>Εύρεση ομάδων</value></data>
@@ -431,7 +413,7 @@
   <data name="Ready_HasMail" xml:space="preserve"><value>Γραμματοκιβώτια προορισμού που έχουν ήδη αλληλογραφία στα εισερχόμενα: {0}</value></data>
   <data name="Ready_NoArchive" xml:space="preserve"><value>Γραμματοκιβώτια προορισμού χωρίς αρχείο: {0}</value></data>
   <data name="Ready_Types" xml:space="preserve"><value>Κοινόχρηστα γραμματοκιβώτια, αίθουσες ή εξοπλισμός: {0}</value></data>
-  <data name="Perm_Extras" xml:space="preserve"><value>Προσθέτει επίσης την παλιά εσωτερική διεύθυνση ως ψευδώνυμο απάντησης (X500), αντιγράφει τους κανόνες κράτησης αιθουσών και εξοπλισμού και τις λίστες ασφαλών και αποκλεισμένων αποστολέων και αναφέρει την προώθηση χωρίς να την ορίζει. Βεβαιωθείτε ότι καμία πολιτική διατήρησης στον προορισμό δεν θα αρχειοθετήσει ή διαγράψει την παλαιότερη αλληλογραφία λίγο μετά την άφιξή της.</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Προσθέτει επίσης την παλιά εσωτερική διεύθυνση ως ψευδώνυμο απάντησης (X500), αντιγράφει τους κανόνες κράτησης αιθουσών και εξοπλισμού και τις λίστες ασφαλών και αποκλεισμένων αποστολέων και αναφέρει την προώθηση χωρίς να την ορίζει.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>Δικαιώματα και ρυθμίσεις…</value></data>
   <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Διαγραμμένη αλληλογραφία που μπορεί ακόμη να ανακτηθεί (Ανακτήσιμα στοιχεία)</value></data>
   <data name="Conn_CertSaved" xml:space="preserve"><value>επιλέχθηκε πιστοποιητικό</value></data>
@@ -470,4 +452,10 @@
   <data name="Opt_MoreSome" xml:space="preserve"><value>Περισσότερα για αντιγραφή (προαιρετικά): ενεργά: {0}</value></data>
   <data name="Opt_AdvancedSome" xml:space="preserve"><value>Για προχωρημένους: ενεργά: {0}</value></data>
   <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
+  <data name="Boxes_ResourcesNote" xml:space="preserve"><value>Οι λογαριασμοί χωρίς άδεια χρήσης είναι κοινόχρηστα γραμματοκιβώτια ή γραμματοκιβώτια αιθουσών ή εξοπλισμού· η Microsoft δεν ορίζει ποιο είναι ποιο.</value></data>
+  <data name="Perm_Retention" xml:space="preserve"><value>Βεβαιωθείτε ότι καμία πολιτική διατήρησης στον προορισμό δεν θα αρχειοθετήσει ή διαγράψει την παλαιότερη αλληλογραφία λίγο μετά την άφιξή της.</value></data>
+  <data name="Chk_AllGranted" xml:space="preserve"><value>Όλα τα απαιτούμενα δικαιώματα έχουν εκχωρηθεί</value></data>
+  <data name="Perm_Short" xml:space="preserve"><value>Αντιγράφει τα δικαιώματα γραμματοκιβωτίων και τις σχετικές ρυθμίσεις μεταξύ των αντιστοιχισμένων γραμματοκιβωτίων. Τίποτα δεν αλλάζει μέχρι να επιλέξετε την εκχώρηση.</value></data>
+  <data name="Grp_Short" xml:space="preserve"><value>Αντιγράφει το γραμματοκιβώτιο μιας ομάδας Microsoft 365 σε άλλο. Δημιουργήστε πρώτα την ομάδα προορισμού.</value></data>
+  <data name="Dlg_WhatCopied" xml:space="preserve"><value>Τι αντιγράφεται</value></data>
 </root>

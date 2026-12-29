@@ -19,8 +19,8 @@ const string Usage = """
 
       SmartMailboxCopyCli copy-group --source-group <guid> --target-group <guid> --app-only [--allow-nonempty] [--max <n>] [--fresh]
           Copies a Microsoft 365 group mailbox into another group's mailbox, folders matched by name. The guid is the group's
-          ExchangeGuid (Exchange Online PowerShell: Get-UnifiedGroup <name> | fl ExchangeGuid). Microsoft does not document group
-          mailboxes for this API. Items are only added; counts are compared, not fields. Files and Teams chats are not included.
+          ExchangeGuid (Exchange Online PowerShell: Get-UnifiedGroup <name> | fl ExchangeGuid).
+          Items are only added; counts are compared, not fields. Files and Teams chats are not included.
 
     Options:
       --config <path>       Config file (default: smartmailboxcopy.config.json, searched upward from the current folder)
@@ -36,7 +36,7 @@ const string Usage = """
       --include-pim          (copy-tree --merge-wellknown) Also copy the default Contacts and Calendar into the target's default ones, and additional
                              calendars and contact folders by name (counted and reconciled; not compared field by field). --no-extra-pim limits it to the defaults.
       --include-other        (copy-tree --merge-wellknown) Also copy tasks, notes and journal folders
-      --include-archive      (copy-tree, copy-batch) Also copy the in-place archive into the target's archive (preview API; counted, not compared)
+      --include-archive      (copy-tree, copy-batch) Also copy the in-place archive into the target's archive (counted, not compared)
       --include-rules        (copy-tree, copy-batch) Also copy Inbox rules; every one is created switched off for review
       --include-settings     (copy-tree, copy-batch) Also copy category colors, time zone, language, working hours, Focused Inbox choices and automatic
                              reply texts (left switched off)

@@ -8,10 +8,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>SmartMailboxCopy.App</RootNamespace>
     <AssemblyName>SmartMailboxCopy</AssemblyName>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
     <EmbeddedResource Update="Resources\Strings*.resx" Generator="" />
+    <Resource Include="Resources\logo-mark.png" />
   </ItemGroup>
 
   <ItemGroup>

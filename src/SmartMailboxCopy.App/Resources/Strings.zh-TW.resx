@@ -16,7 +16,6 @@
   <data name="Btn_Save" xml:space="preserve"><value>儲存</value></data>
   <data name="Btn_Back" xml:space="preserve"><value>上一步</value></data>
   <data name="Btn_Next" xml:space="preserve"><value>下一步</value></data>
-  <data name="Btn_GetStarted" xml:space="preserve"><value>開始使用</value></data>
   <data name="Btn_Start" xml:space="preserve"><value>開始複製</value></data>
   <data name="Btn_ViewResults" xml:space="preserve"><value>檢視結果</value></data>
   <data name="Btn_NewMigration" xml:space="preserve"><value>新增移轉</value></data>
@@ -25,7 +24,6 @@
   <data name="Btn_OpenItems" xml:space="preserve"><value>開啟項目清單 (CSV)</value></data>
   <data name="Btn_OpenLog" xml:space="preserve"><value>開啟記錄</value></data>
   <data name="Btn_RunAgain" xml:space="preserve"><value>再次執行 (繼續)</value></data>
-  <data name="Step0_Label" xml:space="preserve"><value>歡迎</value></data>
   <data name="Step1_Label" xml:space="preserve"><value>來源</value></data>
   <data name="Step2_Label" xml:space="preserve"><value>目標</value></data>
   <data name="Step3_Label" xml:space="preserve"><value>信箱</value></data>
@@ -34,7 +32,6 @@
   <data name="Step6_Label" xml:space="preserve"><value>檢閱</value></data>
   <data name="Step7_Label" xml:space="preserve"><value>複製</value></data>
   <data name="Step8_Label" xml:space="preserve"><value>結果</value></data>
-  <data name="Step0_Title" xml:space="preserve"><value>歡迎</value></data>
   <data name="Step1_Title" xml:space="preserve"><value>來源租用戶</value></data>
   <data name="Step2_Title" xml:space="preserve"><value>目標租用戶</value></data>
   <data name="Step3_Title" xml:space="preserve"><value>選擇信箱</value></data>
@@ -43,7 +40,6 @@
   <data name="Step6_Title" xml:space="preserve"><value>檢閱</value></data>
   <data name="Step7_Title" xml:space="preserve"><value>複製</value></data>
   <data name="Step8_Title" xml:space="preserve"><value>結果</value></data>
-  <data name="Step0_Desc" xml:space="preserve"><value>在 Microsoft 365 租用戶之間移轉郵件:一個信箱、多個信箱或所有人。</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>連線到您要從中複製的租用戶。系統只會讀取該租用戶,不會變更其中任何內容。</value></data>
   <data name="Step2_Desc" xml:space="preserve"><value>連線到要複製到的租用戶。這裡會新增項目；不會刪除任何內容。</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>選取要複製的信箱。使用篩選器縮小清單範圍,然後勾選您要的信箱。</value></data>
@@ -59,21 +55,7 @@
   <data name="Hint_EnterFolder" xml:space="preserve"><value>輸入資料夾名稱以繼續。</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>請檢查郵件篩選器:至少勾選一個資料夾、選擇日期,並輸入大於 0 的大小。</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>勾選上方的核取方塊以繼續。</value></data>
-  <data name="Welcome_Intro" xml:space="preserve"><value>此工具可在 Microsoft 365 租用戶之間複製郵件。您可以移轉一個信箱、指定的幾個信箱或所有人,並在之後將每封郵件與原始郵件進行比對。</value></data>
-  <data name="Welcome_WillTitle" xml:space="preserve"><value>它會做什麼,不會做什麼</value></data>
-  <data name="Welcome_WillBody" xml:space="preserve"><value>• 來源租用戶只會被讀取。其中的任何內容都不會被變更或刪除。
-• 目標會接收項目。其中的任何內容都不會被刪除；除非您開啟註明會取代內容的選項，否則既有內容維持不變。
-• 複製過兩次的郵件會被略過,因此可以放心地重複執行或繼續執行。
-• 每封複製的郵件都會逐欄位與其來源進行比較,並回報結果。</value></data>
-  <data name="Welcome_NeedTitle" xml:space="preserve"><value>開始之前所需的準備</value></data>
-  <data name="Welcome_NeedBody" xml:space="preserve"><value>1. 每個租用戶 (來源和目標) 中各一個應用程式註冊,由全域管理員設定。後續步驟會確切顯示要新增哪些權限。
-2. 每個註冊的用戶端密碼或憑證。
-3. 要移轉的信箱必須已存在於目標租用戶中 (請先建立使用者並指派授權)。</value></data>
-  <data name="Welcome_HowTitle" xml:space="preserve"><value>運作方式</value></data>
-  <data name="Welcome_HowBody" xml:space="preserve"><value>此工具使用應用程式註冊,而非個人登入,因此不需要密碼就能存取其他人的信箱。由於具有這些權限的應用程式註冊可以存取其租用戶中的每個信箱,請妥善保管其密碼,並在移轉完成後移除該註冊。</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>選擇 [開始使用] 以連線到來源租用戶。您可以從頂端的步驟列返回任何已完成的步驟。</value></data>
-  <data name="Conn_SourceIntro" xml:space="preserve"><value>來源是郵件目前所在的租用戶。Smart Mailbox Copy 會使用應用程式註冊登入 (不需要任何人登入),並讀取您選擇的信箱。</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>目標是郵件要移轉到的租用戶。信箱必須已存在於其中,並已指派授權。</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>信箱必須已存在於其中,並已指派授權。</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>在 Microsoft Entra 系統管理中心:應用程式註冊 &gt; 您的應用程式 &gt; API 權限 &gt; 新增權限 &gt; Microsoft Graph &gt; 應用程式權限。然後選取 [授與管理員同意]。</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>位置與來源相同:API 權限 &gt; 新增權限 &gt; Microsoft Graph &gt; 應用程式權限,然後 [授與管理員同意]。</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>應用程式註冊</value></data>
@@ -106,7 +88,6 @@
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  缺少:需要用於{1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  未授與 ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>請將缺少的權限新增為應用程式權限,並授與管理員同意。它們可能需要 10 分鐘或更久才能在所有位置生效。</value></data>
-  <data name="Boxes_Intro" xml:space="preserve"><value>顯示您要的信箱種類,依網域或文字縮小範圍,然後勾選要複製的信箱。變更篩選器時,您的勾選會保留。未授權的帳戶是共用信箱、會議室信箱或設備信箱;Microsoft 不會說明具體是哪一種。</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>使用者</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>共用、會議室、設備 (無授權)</value></data>
   <data name="Boxes_Guests" xml:space="preserve"><value>訪客</value></data>
@@ -158,11 +139,11 @@
   <data name="Match_AutoGrid" xml:space="preserve"><value>信箱對應</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>郵件要放在哪裡?</value></data>
   <data name="Opt_Container" xml:space="preserve"><value>放入每個目標信箱的一個新資料夾（建議）</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>整個資料夾結構會放入一個新資料夾。最安全，而且在有人開始使用信箱之前，可在 Outlook 中輕鬆檢查或刪除。行事曆事件、連絡人和工作無法放入其中。</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>最安全，而且在有人開始使用信箱之前，可在 Outlook 中輕鬆檢查或刪除。</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>資料夾名稱</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>已移轉的郵件</value></data>
   <data name="Opt_Merge" xml:space="preserve"><value>放入每個目標信箱的實際資料夾</value></data>
-  <data name="Opt_MergeNote" xml:space="preserve"><value>郵件會放在使用者預期的位置 (收件匣到收件匣,寄件備份到寄件備份),其他資料夾會在旁邊重新建立。這會永久新增項目:此工具無法在之後移除它們。</value></data>
+  <data name="Opt_MergeNote" xml:space="preserve"><value>這會永久新增項目:此工具無法在之後移除它們。</value></data>
   <data name="Opt_IncludePim" xml:space="preserve"><value>行事曆事件和連絡人</value></data>
   <data name="Opt_IncludePimNote" xml:space="preserve"><value>包含其他行事曆和連絡人資料夾。會計算項目數量，但尚未逐欄比較。</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>限制複製內容 (選用):無限制,複製全部內容</value></data>
@@ -369,6 +350,7 @@
   <data name="Btn_RetryProblems" xml:space="preserve"><value>僅重試需要檢視的信箱</value></data>
   <data name="Btn_OpenExcel" xml:space="preserve"><value>開啟 Excel 報告</value></data>
   <data name="Btn_SaveMigration" xml:space="preserve"><value>儲存此移轉…</value></data>
+  <data name="Src_SecurityNote" xml:space="preserve"><value>由於具有這些權限的應用程式註冊可以存取其租用戶中的每個信箱,請妥善保管其密碼,並在移轉完成後移除該註冊。</value></data>
   <data name="Btn_OpenMigration" xml:space="preserve"><value>開啟已儲存的移轉…</value></data>
   <data name="Boxes_TickHighlighted" xml:space="preserve"><value>勾選醒目提示的列</value></data>
   <data name="Conn_CopyPerms" xml:space="preserve"><value>複製權限清單</value></data>
@@ -381,7 +363,7 @@
   <data name="Mig_SaveTitle" xml:space="preserve"><value>儲存此移轉</value></data>
   <data name="Mig_OpenTitle" xml:space="preserve"><value>開啟已儲存的移轉</value></data>
   <data name="Mig_Loaded" xml:space="preserve"><value>已載入移轉:選項已設定。連線到來源與目標後,您儲存的信箱與比對項目將會自動填入。</value></data>
-  <data name="Mig_Saved" xml:space="preserve"><value>已儲存。稍後可從歡迎畫面開啟,以使用相同的信箱、比對項目和選項繼續。其中包含信箱位址,但不包含祕密。</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>已儲存。稍後可從來源租用戶畫面開啟,以使用相同的信箱、比對項目和選項繼續。其中包含信箱位址,但不包含祕密。</value></data>
   <data name="Mig_ReadFail" xml:space="preserve"><value>無法開啟該檔案</value></data>
   <data name="Mig_NotMatched" xml:space="preserve"><value>已儲存的信箱中有 {0} 個不在來源租用戶清單中,已被排除。</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>僅重試上次未順利完成的 {0} 個信箱。其他信箱保持不變。</value></data>
@@ -398,7 +380,7 @@
   <data name="Opt_IncludeOther" xml:space="preserve"><value>工作、記事和日誌</value></data>
   <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>只計算項目數量，不進行比較。</value></data>
   <data name="Opt_IncludeArchive" xml:space="preserve"><value>就地封存信箱</value></data>
-  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>兩個信箱都需要有封存。使用 Microsoft 預覽版 API；項目只計數，不比對。</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>兩個信箱都需要有封存。項目只計數，不比對。</value></data>
   <data name="Opt_IncludeRules" xml:space="preserve"><value>收件匣規則</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>每個規則建立時都是關閉狀態，讓您可以先檢查。</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>在已比對的信箱之間複製完整存取權、傳送為、代表傳送，以及行事曆和收件匣權限。您需以 Exchange 系統管理員身分登入每個租用戶。系統會先顯示將授與的內容；在您選擇授與之前不會進行任何變更。</value></data>
@@ -408,7 +390,7 @@
   <data name="Perm_Grant" xml:space="preserve"><value>授與這些權限</value></data>
   <data name="Perm_NoModule" xml:space="preserve"><value>需要 Exchange Online PowerShell 模組。請在 PowerShell 中執行：{0}</value></data>
   <data name="Grp_Button" xml:space="preserve"><value>群組信箱…</value></data>
-  <data name="Grp_Intro" xml:space="preserve"><value>將一個 Microsoft 365 群組的信箱複製到另一個群組。請先建立目標群組。項目只會新增，不會變更或移除任何內容。為了尋找群組，需以 Exchange 系統管理員身分登入每個租用戶。此為實驗性功能：Microsoft 未提供複製群組信箱的文件。不包含檔案和 Teams 聊天。</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>將一個 Microsoft 365 群組的信箱複製到另一個群組。請先建立目標群組。項目只會新增，不會變更或移除任何內容。為了尋找群組，需以 Exchange 系統管理員身分登入每個租用戶。不包含檔案和 Teams 聊天。</value></data>
   <data name="Grp_SourceGroup" xml:space="preserve"><value>來源群組（電子郵件地址）</value></data>
   <data name="Grp_TargetGroup" xml:space="preserve"><value>目標群組（電子郵件地址）</value></data>
   <data name="Grp_Find" xml:space="preserve"><value>尋找群組</value></data>
@@ -431,7 +413,7 @@
   <data name="Ready_HasMail" xml:space="preserve"><value>收件匣中已有郵件的目標信箱：{0}</value></data>
   <data name="Ready_NoArchive" xml:space="preserve"><value>沒有封存的目標信箱：{0}</value></data>
   <data name="Ready_Types" xml:space="preserve"><value>共用、會議室或設備信箱：{0}</value></data>
-  <data name="Perm_Extras" xml:space="preserve"><value>也會將舊的內部位址新增為回覆別名 (X500)，複製會議室和設備預約規則以及安全和封鎖寄件者清單，轉寄僅回報而不設定。請確認目標中沒有保留原則會在舊郵件抵達後不久就將其封存或刪除。</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>也會將舊的內部位址新增為回覆別名 (X500)，複製會議室和設備預約規則以及安全和封鎖寄件者清單，轉寄僅回報而不設定。</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>權限和設定…</value></data>
   <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>仍可復原的已刪除郵件（可復原的項目）</value></data>
   <data name="Conn_CertSaved" xml:space="preserve"><value>已選擇憑證</value></data>
@@ -470,4 +452,10 @@
   <data name="Opt_MoreSome" xml:space="preserve"><value>更多要複製的內容（選用）: 已開啟: {0}</value></data>
   <data name="Opt_AdvancedSome" xml:space="preserve"><value>進階: 已開啟: {0}</value></data>
   <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
+  <data name="Boxes_ResourcesNote" xml:space="preserve"><value>未授權的帳戶是共用信箱、會議室信箱或設備信箱;Microsoft 不會說明具體是哪一種。</value></data>
+  <data name="Perm_Retention" xml:space="preserve"><value>請確認目標中沒有保留原則會在舊郵件抵達後不久就將其封存或刪除。</value></data>
+  <data name="Chk_AllGranted" xml:space="preserve"><value>已授與所有必要權限</value></data>
+  <data name="Perm_Short" xml:space="preserve"><value>在比對的信箱之間複製信箱權限和相關設定。在選擇授與之前不會有任何變更。</value></data>
+  <data name="Grp_Short" xml:space="preserve"><value>將一個 Microsoft 365 群組的信箱複製到另一個群組。請先建立目標群組。</value></data>
+  <data name="Dlg_WhatCopied" xml:space="preserve"><value>會複製哪些內容</value></data>
 </root>

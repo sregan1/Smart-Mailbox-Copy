@@ -16,7 +16,6 @@
   <data name="Btn_Save" xml:space="preserve"><value>Зберегти</value></data>
   <data name="Btn_Back" xml:space="preserve"><value>Назад</value></data>
   <data name="Btn_Next" xml:space="preserve"><value>Далі</value></data>
-  <data name="Btn_GetStarted" xml:space="preserve"><value>Почати</value></data>
   <data name="Btn_Start" xml:space="preserve"><value>Почати копіювання</value></data>
   <data name="Btn_ViewResults" xml:space="preserve"><value>Переглянути результати</value></data>
   <data name="Btn_NewMigration" xml:space="preserve"><value>Нова міграція</value></data>
@@ -25,7 +24,6 @@
   <data name="Btn_OpenItems" xml:space="preserve"><value>Відкрити список елементів (CSV)</value></data>
   <data name="Btn_OpenLog" xml:space="preserve"><value>Відкрити журнал</value></data>
   <data name="Btn_RunAgain" xml:space="preserve"><value>Запустити знову (продовжити)</value></data>
-  <data name="Step0_Label" xml:space="preserve"><value>Вітання</value></data>
   <data name="Step1_Label" xml:space="preserve"><value>Джерело</value></data>
   <data name="Step2_Label" xml:space="preserve"><value>Ціль</value></data>
   <data name="Step3_Label" xml:space="preserve"><value>Скриньки</value></data>
@@ -34,7 +32,6 @@
   <data name="Step6_Label" xml:space="preserve"><value>Перегляд</value></data>
   <data name="Step7_Label" xml:space="preserve"><value>Копія</value></data>
   <data name="Step8_Label" xml:space="preserve"><value>Результати</value></data>
-  <data name="Step0_Title" xml:space="preserve"><value>Вітаємо</value></data>
   <data name="Step1_Title" xml:space="preserve"><value>Вихідний клієнт</value></data>
   <data name="Step2_Title" xml:space="preserve"><value>Цільовий клієнт</value></data>
   <data name="Step3_Title" xml:space="preserve"><value>Вибір поштових скриньок</value></data>
@@ -43,7 +40,6 @@
   <data name="Step6_Title" xml:space="preserve"><value>Перегляд</value></data>
   <data name="Step7_Title" xml:space="preserve"><value>Копіювання</value></data>
   <data name="Step8_Title" xml:space="preserve"><value>Результати</value></data>
-  <data name="Step0_Desc" xml:space="preserve"><value>Переносьте пошту між клієнтами Microsoft 365: одну скриньку, кілька або всі.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>Підключіться до клієнта, З ЯКОГО копіюєте. Він лише читається; нічого в ньому не змінюється.</value></data>
   <data name="Step2_Desc" xml:space="preserve"><value>Підключіться до клієнта, ДО якого виконується копіювання. Сюди додаються елементи; нічого не видаляється.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>Виберіть поштові скриньки для копіювання. Звузьте список фільтрами, а потім позначте потрібні.</value></data>
@@ -59,21 +55,7 @@
   <data name="Hint_EnterFolder" xml:space="preserve"><value>Щоб продовжити, введіть назву папки.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>Перевірте фільтри пошти: позначте принаймні одну папку, виберіть дату й введіть розмір, більший за 0.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>Щоб продовжити, установіть прапорець вище.</value></data>
-  <data name="Welcome_Intro" xml:space="preserve"><value>Цей засіб копіює пошту між клієнтами Microsoft 365. Можна перенести одну скриньку, кілька вибраних або всі, а після цього засіб порівняє кожен лист з оригіналом.</value></data>
-  <data name="Welcome_WillTitle" xml:space="preserve"><value>Що він робитиме, а чого ні</value></data>
-  <data name="Welcome_WillBody" xml:space="preserve"><value>• Вихідний клієнт лише читається. Нічого в ньому не змінюється й не видаляється.
-• Ціль отримує елементи. У ній ніколи нічого не видаляється, а те, що вже є, залишається без змін, якщо не ввімкнути параметр, у якому сказано, що він щось замінює.
-• Лист, скопійований удруге, пропускається, тож запуск можна безпечно повторити або продовжити.
-• Кожен скопійований лист порівнюється з джерелом поле за полем, а результат фіксується у звіті.</value></data>
-  <data name="Welcome_NeedTitle" xml:space="preserve"><value>Що потрібно перед початком</value></data>
-  <data name="Welcome_NeedBody" xml:space="preserve"><value>1. Реєстрація застосунку в кожному клієнті (вихідному й цільовому), яку налаштовує глобальний адміністратор. Наступні кроки точно показують, які дозволи додати.
-2. Секрет клієнта або сертифікат для кожної реєстрації.
-3. Скриньки, які потрібно перенести, уже мають існувати в цільовому клієнті (спершу створіть користувачів і призначте їм ліцензії).</value></data>
-  <data name="Welcome_HowTitle" xml:space="preserve"><value>Як це працює</value></data>
-  <data name="Welcome_HowBody" xml:space="preserve"><value>Засіб використовує реєстрацію застосунку, а не вхід користувача, тому може отримати доступ до скриньок інших людей без їхніх паролів. Оскільки реєстрація застосунку з такими дозволами має доступ до кожної скриньки в клієнті, тримайте її секрет у таємниці та видаліть реєстрацію після завершення міграції.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>Виберіть Почати, щоб підключити вихідного клієнта. До будь-якого завершеного кроку можна повернутися за допомогою панелі кроків угорі.</value></data>
-  <data name="Conn_SourceIntro" xml:space="preserve"><value>Джерело — це клієнт, у якому зараз розташована пошта. Smart Mailbox Copy входить за допомогою реєстрації застосунку (жоден користувач не входить) і читає вибрані скриньки.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>Ціль — це клієнт, до якого переноситься пошта. Скриньки мають уже існувати там, з ліцензіями.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>Скриньки мають уже існувати там, з ліцензіями.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>У центрі адміністрування Microsoft Entra: Реєстрації застосунків &gt; ваш застосунок &gt; Дозволи API &gt; Додати дозвіл &gt; Microsoft Graph &gt; Дозволи програми. Потім виберіть Надати згоду адміністратора.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>Те саме місце, що й для джерела: Дозволи API &gt; Додати дозвіл &gt; Microsoft Graph &gt; Дозволи програми, потім Надати згоду адміністратора.</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>Реєстрація застосунку</value></data>
@@ -106,7 +88,6 @@
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  ВІДСУТНІЙ: потрібен для {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  не надано ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Додайте відсутні дозволи як Дозволи програми й надайте згоду адміністратора. Може минути 10 хвилин або більше, перш ніж вони запрацюють усюди.</value></data>
-  <data name="Boxes_Intro" xml:space="preserve"><value>Покажіть потрібні типи скриньок, звузьте за доменом або текстом, а потім позначте скриньки для копіювання. Ваші позначки зберігаються під час зміни фільтрів. Облікові записи без ліцензії — це спільні скриньки, скриньки кімнат або обладнання; Microsoft не вказує, які саме.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>Користувачі</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>Спільні, кімнати, обладнання (без ліцензії)</value></data>
   <data name="Boxes_Guests" xml:space="preserve"><value>Гості</value></data>
@@ -158,11 +139,11 @@
   <data name="Match_AutoGrid" xml:space="preserve"><value>Зіставлення скриньок</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>Куди помістити пошту?</value></data>
   <data name="Opt_Container" xml:space="preserve"><value>До однієї нової папки в кожній цільовій скриньці (рекомендовано)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>Уся структура папок потрапляє до однієї нової папки. Це найбезпечніший варіант: папку легко переглянути або видалити в Outlook, перш ніж хтось почне користуватися скринькою. Події календаря, контакти й завдання помістити до неї не можна.</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>Це найбезпечніший варіант: папку легко переглянути або видалити в Outlook, перш ніж хтось почне користуватися скринькою.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>Назва папки</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>Мігрована пошта</value></data>
   <data name="Opt_Merge" xml:space="preserve"><value>До справжніх папок кожної цільової скриньки</value></data>
-  <data name="Opt_MergeNote" xml:space="preserve"><value>Пошта потрапляє туди, де її очікує користувач (Вхідні до Вхідних, Надіслані до Надісланих), а решту папок створюють поруч. Елементи додаються назавжди: засіб не має способу видалити їх потім.</value></data>
+  <data name="Opt_MergeNote" xml:space="preserve"><value>Елементи додаються назавжди: засіб не має способу видалити їх потім.</value></data>
   <data name="Opt_IncludePim" xml:space="preserve"><value>Події календаря й контакти</value></data>
   <data name="Opt_IncludePimNote" xml:space="preserve"><value>Додаткові календарі й папки контактів включено. Елементи підраховуються, але поки не порівнюються за полями.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>Обмежити, що копіюється (необов’язково): нічого не обмежено, копіюється все</value></data>
@@ -369,6 +350,7 @@
   <data name="Btn_RetryProblems" xml:space="preserve"><value>Повторити лише для скриньок, які потребують уваги</value></data>
   <data name="Btn_OpenExcel" xml:space="preserve"><value>Відкрити звіт Excel</value></data>
   <data name="Btn_SaveMigration" xml:space="preserve"><value>Зберегти цю міграцію…</value></data>
+  <data name="Src_SecurityNote" xml:space="preserve"><value>Оскільки реєстрація застосунку з такими дозволами має доступ до кожної скриньки в клієнті, тримайте її секрет у таємниці та видаліть реєстрацію після завершення міграції.</value></data>
   <data name="Btn_OpenMigration" xml:space="preserve"><value>Відкрити збережену міграцію…</value></data>
   <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Позначити виділені рядки</value></data>
   <data name="Conn_CopyPerms" xml:space="preserve"><value>Копіювати список дозволів</value></data>
@@ -381,7 +363,7 @@
   <data name="Mig_SaveTitle" xml:space="preserve"><value>Зберегти цю міграцію</value></data>
   <data name="Mig_OpenTitle" xml:space="preserve"><value>Відкрити збережену міграцію</value></data>
   <data name="Mig_Loaded" xml:space="preserve"><value>Міграцію завантажено: параметри задано. Підключіться до джерела й цілі, і збережені скриньки та відповідності буде заповнено.</value></data>
-  <data name="Mig_Saved" xml:space="preserve"><value>Збережено. Відкрийте її пізніше з екрана привітання, щоб продовжити з тими самими скриньками, відповідностями та параметрами. Вона містить адреси скриньок, але не містить секретів.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Збережено. Відкрийте її пізніше з екрана вихідного клієнта, щоб продовжити з тими самими скриньками, відповідностями та параметрами. Вона містить адреси скриньок, але не містить секретів.</value></data>
   <data name="Mig_ReadFail" xml:space="preserve"><value>Не вдалося відкрити цей файл</value></data>
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} зі збережених скриньок немає в списку клієнта-джерела, їх пропущено.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Повторна обробка лише {0} скриньок, які минулого разу завершилися не повністю. Решту не чіпано.</value></data>
@@ -398,7 +380,7 @@
   <data name="Opt_IncludeOther" xml:space="preserve"><value>Завдання, нотатки й журнал</value></data>
   <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Елементи підраховуються, але не порівнюються.</value></data>
   <data name="Opt_IncludeArchive" xml:space="preserve"><value>Архівна поштова скринька на місці</value></data>
-  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Архів має бути в обох скриньках. Використовується попередня версія API Microsoft; елементи підраховуються, але не порівнюються.</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Архів має бути в обох скриньках. Елементи підраховуються, але не порівнюються.</value></data>
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Правила папки «Вхідні»</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Кожне правило створюється вимкненим, щоб ви могли спершу його переглянути.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Копіює повний доступ, «Надіслати як», «Надіслати від імені» та дозволи на календар і папку «Вхідні» між зіставленими скриньками. До кожного клієнта ви входите як адміністратор Exchange. Спочатку показано, що буде надано; нічого не змінюється, доки ви не виберете «Надати».</value></data>
@@ -408,7 +390,7 @@
   <data name="Perm_Grant" xml:space="preserve"><value>Надати</value></data>
   <data name="Perm_NoModule" xml:space="preserve"><value>Потрібен модуль Exchange Online PowerShell. Виконайте в PowerShell: {0}</value></data>
   <data name="Grp_Button" xml:space="preserve"><value>Поштові скриньки груп…</value></data>
-  <data name="Grp_Intro" xml:space="preserve"><value>Копіює поштову скриньку однієї групи Microsoft 365 в іншу. Спочатку створіть цільову групу. Елементи лише додаються; нічого не змінюється й не видаляється. Щоб знайти групи, увійдіть у кожен клієнт як адміністратор Exchange. Експериментальна функція: Microsoft не документує копіювання скриньок груп. Файли та чати Teams не входять.</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Копіює поштову скриньку однієї групи Microsoft 365 в іншу. Спочатку створіть цільову групу. Елементи лише додаються; нічого не змінюється й не видаляється. Щоб знайти групи, увійдіть у кожен клієнт як адміністратор Exchange. Файли та чати Teams не входять.</value></data>
   <data name="Grp_SourceGroup" xml:space="preserve"><value>Вихідна група (адреса ел. пошти)</value></data>
   <data name="Grp_TargetGroup" xml:space="preserve"><value>Цільова група (адреса ел. пошти)</value></data>
   <data name="Grp_Find" xml:space="preserve"><value>Знайти групи</value></data>
@@ -431,7 +413,7 @@
   <data name="Ready_HasMail" xml:space="preserve"><value>Цільові скриньки, де у «Вхідних» уже є листи: {0}</value></data>
   <data name="Ready_NoArchive" xml:space="preserve"><value>Цільові скриньки без архіву: {0}</value></data>
   <data name="Ready_Types" xml:space="preserve"><value>Спільні скриньки, кімнати або обладнання: {0}</value></data>
-  <data name="Perm_Extras" xml:space="preserve"><value>Також додає стару внутрішню адресу як псевдонім для відповідей (X500), копіює правила бронювання кімнат і обладнання та списки надійних і заблокованих відправників, а про переспрямування лише повідомляє, не вмикаючи його. Переконайтеся, що політики зберігання в цільовому клієнті не архівують і не видаляють старі листи невдовзі після їх надходження.</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Також додає стару внутрішню адресу як псевдонім для відповідей (X500), копіює правила бронювання кімнат і обладнання та списки надійних і заблокованих відправників, а про переспрямування лише повідомляє, не вмикаючи його.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>Дозволи та параметри…</value></data>
   <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Видалена пошта, яку ще можна відновити (елементи з можливістю відновлення)</value></data>
   <data name="Conn_CertSaved" xml:space="preserve"><value>сертифікат вибрано</value></data>
@@ -470,4 +452,10 @@
   <data name="Opt_MoreSome" xml:space="preserve"><value>Що ще скопіювати (необов’язково): увімкнено: {0}</value></data>
   <data name="Opt_AdvancedSome" xml:space="preserve"><value>Додатково: увімкнено: {0}</value></data>
   <data name="Opt_GB" xml:space="preserve"><value>ГБ</value></data>
+  <data name="Boxes_ResourcesNote" xml:space="preserve"><value>Облікові записи без ліцензії — це спільні скриньки, скриньки кімнат або обладнання; Microsoft не вказує, які саме.</value></data>
+  <data name="Perm_Retention" xml:space="preserve"><value>Переконайтеся, що політики зберігання в цільовому клієнті не архівують і не видаляють старі листи невдовзі після їх надходження.</value></data>
+  <data name="Chk_AllGranted" xml:space="preserve"><value>Усі потрібні дозволи надано</value></data>
+  <data name="Perm_Short" xml:space="preserve"><value>Копіює дозволи поштових скриньок і пов’язані параметри між зіставленими скриньками. Нічого не змінюється, доки ви не виберете надання.</value></data>
+  <data name="Grp_Short" xml:space="preserve"><value>Копіює поштову скриньку однієї групи Microsoft 365 в іншу. Спочатку створіть цільову групу.</value></data>
+  <data name="Dlg_WhatCopied" xml:space="preserve"><value>Що копіюється</value></data>
 </root>

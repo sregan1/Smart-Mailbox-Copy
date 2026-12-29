@@ -16,7 +16,6 @@
   <data name="Btn_Save" xml:space="preserve"><value>Enregistrer</value></data>
   <data name="Btn_Back" xml:space="preserve"><value>Précédent</value></data>
   <data name="Btn_Next" xml:space="preserve"><value>Suivant</value></data>
-  <data name="Btn_GetStarted" xml:space="preserve"><value>Commencer</value></data>
   <data name="Btn_Start" xml:space="preserve"><value>Démarrer la copie</value></data>
   <data name="Btn_ViewResults" xml:space="preserve"><value>Afficher les résultats</value></data>
   <data name="Btn_NewMigration" xml:space="preserve"><value>Nouvelle migration</value></data>
@@ -25,7 +24,6 @@
   <data name="Btn_OpenItems" xml:space="preserve"><value>Ouvrir la liste des éléments (CSV)</value></data>
   <data name="Btn_OpenLog" xml:space="preserve"><value>Ouvrir le journal</value></data>
   <data name="Btn_RunAgain" xml:space="preserve"><value>Relancer (reprise)</value></data>
-  <data name="Step0_Label" xml:space="preserve"><value>Accueil</value></data>
   <data name="Step1_Label" xml:space="preserve"><value>Source</value></data>
   <data name="Step2_Label" xml:space="preserve"><value>Cible</value></data>
   <data name="Step3_Label" xml:space="preserve"><value>Boîtes</value></data>
@@ -34,7 +32,6 @@
   <data name="Step6_Label" xml:space="preserve"><value>Révision</value></data>
   <data name="Step7_Label" xml:space="preserve"><value>Copie</value></data>
   <data name="Step8_Label" xml:space="preserve"><value>Résultats</value></data>
-  <data name="Step0_Title" xml:space="preserve"><value>Bienvenue</value></data>
   <data name="Step1_Title" xml:space="preserve"><value>Tenant source</value></data>
   <data name="Step2_Title" xml:space="preserve"><value>Tenant cible</value></data>
   <data name="Step3_Title" xml:space="preserve"><value>Choisir les boîtes aux lettres</value></data>
@@ -43,7 +40,6 @@
   <data name="Step6_Title" xml:space="preserve"><value>Révision</value></data>
   <data name="Step7_Title" xml:space="preserve"><value>Copie</value></data>
   <data name="Step8_Title" xml:space="preserve"><value>Résultats</value></data>
-  <data name="Step0_Desc" xml:space="preserve"><value>Déplacez des e-mails entre des tenants Microsoft 365 : une boîte aux lettres, plusieurs, ou toutes.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>Connectez-vous au tenant DEPUIS lequel vous copiez. Il est uniquement lu ; rien n'y est modifié.</value></data>
   <data name="Step2_Desc" xml:space="preserve"><value>Connectez-vous au tenant VERS lequel vous copiez. Des éléments y sont ajoutés ; rien n'est supprimé.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>Sélectionnez les boîtes aux lettres à copier. Utilisez les filtres pour réduire la liste, puis cochez celles que vous voulez.</value></data>
@@ -59,21 +55,7 @@
   <data name="Hint_EnterFolder" xml:space="preserve"><value>Saisissez un nom de dossier pour continuer.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>Vérifiez les filtres de messagerie : cochez au moins un dossier, choisissez une date et saisissez une taille supérieure à 0.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>Cochez la case ci-dessus pour continuer.</value></data>
-  <data name="Welcome_Intro" xml:space="preserve"><value>Cet outil copie des e-mails entre des tenants Microsoft 365. Vous pouvez déplacer une boîte aux lettres, quelques-unes ou toutes, et il compare ensuite chaque message à l'original.</value></data>
-  <data name="Welcome_WillTitle" xml:space="preserve"><value>Ce qu'il fait et ne fait pas</value></data>
-  <data name="Welcome_WillBody" xml:space="preserve"><value>• Le tenant source est uniquement lu. Rien n'y est modifié ni supprimé.
-• La cible reçoit des éléments. Rien n'y est jamais supprimé, et ce qui s'y trouve déjà reste tel quel, sauf si vous activez une option qui indique qu'elle remplace quelque chose.
-• Un message copié deux fois est ignoré, ce qui permet de répéter ou de reprendre une exécution en toute sécurité.
-• Chaque message copié est comparé à sa source, champ par champ, et le résultat est consigné.</value></data>
-  <data name="Welcome_NeedTitle" xml:space="preserve"><value>Ce qu'il faut avant de commencer</value></data>
-  <data name="Welcome_NeedBody" xml:space="preserve"><value>1. Une inscription d'application dans chaque tenant (source et cible), configurée par un administrateur général. Les étapes suivantes indiquent exactement quelles autorisations ajouter.
-2. Un secret client ou un certificat pour chaque inscription.
-3. Les boîtes aux lettres à déplacer doivent déjà exister dans le tenant cible (créez d'abord les utilisateurs et attribuez-leur des licences).</value></data>
-  <data name="Welcome_HowTitle" xml:space="preserve"><value>Fonctionnement</value></data>
-  <data name="Welcome_HowBody" xml:space="preserve"><value>L'outil utilise l'inscription d'application, et non la connexion d'une personne, ce qui lui permet d'accéder aux boîtes aux lettres d'autres personnes sans leurs mots de passe. Comme une inscription d'application disposant de ces autorisations peut accéder à toutes les boîtes aux lettres de son tenant, gardez son secret confidentiel et supprimez l'inscription une fois la migration terminée.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>Sélectionnez Commencer pour connecter le tenant source. Vous pouvez revenir à toute étape terminée depuis la barre d'étapes en haut.</value></data>
-  <data name="Conn_SourceIntro" xml:space="preserve"><value>La source est le tenant où se trouvent actuellement les e-mails. Smart Mailbox Copy se connecte avec une inscription d'application (aucune personne ne se connecte) et lit les boîtes aux lettres que vous choisissez.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>La cible est le tenant vers lequel les e-mails sont déplacés. Les boîtes aux lettres doivent déjà y exister, avec des licences.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>Les boîtes aux lettres doivent déjà y exister, avec des licences.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>Dans le centre d'administration Microsoft Entra : Inscriptions d'applications &gt; votre application &gt; Autorisations d'API &gt; Ajouter une autorisation &gt; Microsoft Graph &gt; Autorisations d'application. Sélectionnez ensuite Accorder le consentement administrateur.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>Au même endroit que pour la source : Autorisations d'API &gt; Ajouter une autorisation &gt; Microsoft Graph &gt; Autorisations d'application, puis Accorder le consentement administrateur.</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>Inscription d'application</value></data>
@@ -106,7 +88,6 @@
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  MANQUANTE : nécessaire pour {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  non accordée ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Ajoutez les autorisations manquantes en tant qu'autorisations d'application et accordez le consentement administrateur. Elles peuvent mettre 10 minutes ou plus à fonctionner partout.</value></data>
-  <data name="Boxes_Intro" xml:space="preserve"><value>Affichez les types de boîtes aux lettres voulus, affinez par domaine ou par texte, puis cochez celles à copier. Vos sélections sont conservées lorsque vous modifiez les filtres. Les comptes sans licence sont des boîtes aux lettres partagées, de salle ou d'équipement ; Microsoft ne précise pas lesquelles.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>Utilisateurs</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>Partagées, salle, équipement (sans licence)</value></data>
   <data name="Boxes_Guests" xml:space="preserve"><value>Invités</value></data>
@@ -158,11 +139,11 @@
   <data name="Match_AutoGrid" xml:space="preserve"><value>Mappage des boîtes aux lettres</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>Où placer les e-mails ?</value></data>
   <data name="Opt_Container" xml:space="preserve"><value>Dans un nouveau dossier de chaque boîte aux lettres cible (recommandé)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>Toute l'arborescence va dans un seul nouveau dossier. C'est le plus sûr, et facile à vérifier ou à supprimer dans Outlook avant que quelqu'un n'utilise la boîte. Les événements de calendrier, les contacts et les tâches ne peuvent pas y être placés.</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>C'est le plus sûr, et facile à vérifier ou à supprimer dans Outlook avant que quelqu'un n'utilise la boîte.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>Nom du dossier</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>E-mails migrés</value></data>
   <data name="Opt_Merge" xml:space="preserve"><value>Dans les dossiers d'origine de chaque boîte aux lettres cible</value></data>
-  <data name="Opt_MergeNote" xml:space="preserve"><value>Les e-mails arrivent là où la personne les attend (Boîte de réception dans Boîte de réception, Éléments envoyés dans Éléments envoyés) et les autres dossiers sont recréés à côté. Cela ajoute des éléments de façon permanente : l'outil n'a aucun moyen de les supprimer ensuite.</value></data>
+  <data name="Opt_MergeNote" xml:space="preserve"><value>Cela ajoute des éléments de façon permanente : l'outil n'a aucun moyen de les supprimer ensuite.</value></data>
   <data name="Opt_IncludePim" xml:space="preserve"><value>Événements de calendrier et contacts</value></data>
   <data name="Opt_IncludePimNote" xml:space="preserve"><value>Les calendriers et dossiers de contacts supplémentaires sont inclus. Les éléments sont comptés, mais pas encore comparés champ par champ.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>Limiter ce qui est copié (facultatif) : aucune limite, tout est copié</value></data>
@@ -369,6 +350,7 @@ Cela ne fait que l'oublier ici. L'inscription d'application dans Microsoft Entra
   <data name="Btn_RetryProblems" xml:space="preserve"><value>Réessayer uniquement les boîtes aux lettres à vérifier</value></data>
   <data name="Btn_OpenExcel" xml:space="preserve"><value>Ouvrir le rapport Excel</value></data>
   <data name="Btn_SaveMigration" xml:space="preserve"><value>Enregistrer cette migration…</value></data>
+  <data name="Src_SecurityNote" xml:space="preserve"><value>Comme une inscription d'application disposant de ces autorisations peut accéder à toutes les boîtes aux lettres de son tenant, gardez son secret confidentiel et supprimez l'inscription une fois la migration terminée.</value></data>
   <data name="Btn_OpenMigration" xml:space="preserve"><value>Ouvrir une migration enregistrée…</value></data>
   <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Cocher les lignes en surbrillance</value></data>
   <data name="Conn_CopyPerms" xml:space="preserve"><value>Copier la liste des autorisations</value></data>
@@ -381,7 +363,7 @@ Cela ne fait que l'oublier ici. L'inscription d'application dans Microsoft Entra
   <data name="Mig_SaveTitle" xml:space="preserve"><value>Enregistrer cette migration</value></data>
   <data name="Mig_OpenTitle" xml:space="preserve"><value>Ouvrir une migration enregistrée</value></data>
   <data name="Mig_Loaded" xml:space="preserve"><value>Migration chargée : les options sont définies. Connectez-vous à la source et à la cible, et les boîtes aux lettres et correspondances enregistrées seront remplies.</value></data>
-  <data name="Mig_Saved" xml:space="preserve"><value>Enregistré. Rouvrez-la plus tard depuis l'écran d'accueil pour continuer avec les mêmes boîtes aux lettres, correspondances et options. Elle contient des adresses de boîtes aux lettres, mais aucun secret.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Enregistré. Rouvrez-la plus tard depuis l'écran du locataire source pour continuer avec les mêmes boîtes aux lettres, correspondances et options. Elle contient des adresses de boîtes aux lettres, mais aucun secret.</value></data>
   <data name="Mig_ReadFail" xml:space="preserve"><value>Ce fichier n'a pas pu être ouvert</value></data>
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} des boîtes aux lettres enregistrées ne figurent pas dans la liste du locataire source et ont été ignorées.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Nouvelle tentative uniquement pour les {0} boîtes aux lettres qui ne se sont pas terminées correctement la dernière fois. Les autres restent telles quelles.</value></data>
@@ -398,7 +380,7 @@ Cela ne fait que l'oublier ici. L'inscription d'application dans Microsoft Entra
   <data name="Opt_IncludeOther" xml:space="preserve"><value>Tâches, notes et journal</value></data>
   <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Les éléments sont comptés, pas comparés.</value></data>
   <data name="Opt_IncludeArchive" xml:space="preserve"><value>Boîte aux lettres d'archivage local</value></data>
-  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Les deux boîtes doivent avoir une archive. Utilise une API Microsoft en préversion ; les éléments sont comptés, pas comparés.</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Les deux boîtes doivent avoir une archive. Les éléments sont comptés, pas comparés.</value></data>
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Règles de boîte de réception</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Chaque règle est créée désactivée, pour que vous puissiez d'abord la vérifier.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Copie l’accès total, Envoyer en tant que, Envoyer de la part de et les autorisations Calendrier et Boîte de réception entre les boîtes associées. Vous vous connectez à chaque locataire en tant qu’administrateur Exchange. Vous voyez d’abord ce qui serait accordé ; rien ne change tant que vous n’avez pas choisi Accorder.</value></data>
@@ -408,7 +390,7 @@ Cela ne fait que l'oublier ici. L'inscription d'application dans Microsoft Entra
   <data name="Perm_Grant" xml:space="preserve"><value>Accorder</value></data>
   <data name="Perm_NoModule" xml:space="preserve"><value>Le module Exchange Online PowerShell est nécessaire. Dans PowerShell, exécutez : {0}</value></data>
   <data name="Grp_Button" xml:space="preserve"><value>Boîtes aux lettres de groupe…</value></data>
-  <data name="Grp_Intro" xml:space="preserve"><value>Copie la boîte aux lettres d’un groupe Microsoft 365 dans une autre. Créez d’abord le groupe cible. Les éléments sont ajoutés ; rien n’est modifié ni supprimé. Vous vous connectez à chaque locataire en tant qu’administrateur Exchange pour trouver les groupes. Fonction expérimentale : Microsoft ne documente pas la copie des boîtes de groupe. Les fichiers et conversations Teams ne sont pas inclus.</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Copie la boîte aux lettres d’un groupe Microsoft 365 dans une autre. Créez d’abord le groupe cible. Les éléments sont ajoutés ; rien n’est modifié ni supprimé. Vous vous connectez à chaque locataire en tant qu’administrateur Exchange pour trouver les groupes. Les fichiers et conversations Teams ne sont pas inclus.</value></data>
   <data name="Grp_SourceGroup" xml:space="preserve"><value>Groupe source (adresse e-mail)</value></data>
   <data name="Grp_TargetGroup" xml:space="preserve"><value>Groupe cible (adresse e-mail)</value></data>
   <data name="Grp_Find" xml:space="preserve"><value>Rechercher les groupes</value></data>
@@ -431,7 +413,7 @@ Cela ne fait que l'oublier ici. L'inscription d'application dans Microsoft Entra
   <data name="Ready_HasMail" xml:space="preserve"><value>Boîtes cibles dont la boîte de réception contient déjà du courrier : {0}</value></data>
   <data name="Ready_NoArchive" xml:space="preserve"><value>Boîtes cibles sans archive : {0}</value></data>
   <data name="Ready_Types" xml:space="preserve"><value>Boîtes partagées, de salles ou d’équipements : {0}</value></data>
-  <data name="Perm_Extras" xml:space="preserve"><value>Ajoute aussi l’ancienne adresse interne comme alias de réponse (X500), copie les règles de réservation des salles et équipements ainsi que les listes d’expéditeurs approuvés et bloqués, et signale les transferts sans les configurer. Vérifiez qu’aucune stratégie de rétention de la cible n’archive ou ne supprime le courrier ancien peu après son arrivée.</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Ajoute aussi l’ancienne adresse interne comme alias de réponse (X500), copie les règles de réservation des salles et équipements ainsi que les listes d’expéditeurs approuvés et bloqués, et signale les transferts sans les configurer.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>Autorisations et paramètres…</value></data>
   <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>E-mails supprimés encore récupérables (Éléments récupérables)</value></data>
   <data name="Conn_CertSaved" xml:space="preserve"><value>certificat choisi</value></data>
@@ -470,4 +452,10 @@ Cela ne fait que l'oublier ici. L'inscription d'application dans Microsoft Entra
   <data name="Opt_MoreSome" xml:space="preserve"><value>Autres éléments à copier (facultatif) : activés : {0}</value></data>
   <data name="Opt_AdvancedSome" xml:space="preserve"><value>Avancé : activés : {0}</value></data>
   <data name="Opt_GB" xml:space="preserve"><value>Go</value></data>
+  <data name="Boxes_ResourcesNote" xml:space="preserve"><value>Les comptes sans licence sont des boîtes aux lettres partagées, de salle ou d'équipement ; Microsoft ne précise pas lesquelles.</value></data>
+  <data name="Perm_Retention" xml:space="preserve"><value>Vérifiez qu’aucune stratégie de rétention de la cible n’archive ou ne supprime le courrier ancien peu après son arrivée.</value></data>
+  <data name="Chk_AllGranted" xml:space="preserve"><value>Toutes les autorisations requises sont accordées</value></data>
+  <data name="Perm_Short" xml:space="preserve"><value>Copie les autorisations de boîte aux lettres et les paramètres associés entre les boîtes appariées. Rien ne change tant que vous n’avez pas choisi d’accorder.</value></data>
+  <data name="Grp_Short" xml:space="preserve"><value>Copie la boîte aux lettres d’un groupe Microsoft 365 dans une autre. Créez d’abord le groupe cible.</value></data>
+  <data name="Dlg_WhatCopied" xml:space="preserve"><value>Ce qui est copié</value></data>
 </root>

@@ -16,7 +16,6 @@
   <data name="Btn_Save" xml:space="preserve"><value>저장</value></data>
   <data name="Btn_Back" xml:space="preserve"><value>뒤로</value></data>
   <data name="Btn_Next" xml:space="preserve"><value>다음</value></data>
-  <data name="Btn_GetStarted" xml:space="preserve"><value>시작하기</value></data>
   <data name="Btn_Start" xml:space="preserve"><value>복사 시작</value></data>
   <data name="Btn_ViewResults" xml:space="preserve"><value>결과 보기</value></data>
   <data name="Btn_NewMigration" xml:space="preserve"><value>새 마이그레이션</value></data>
@@ -25,7 +24,6 @@
   <data name="Btn_OpenItems" xml:space="preserve"><value>항목 목록 열기(CSV)</value></data>
   <data name="Btn_OpenLog" xml:space="preserve"><value>로그 열기</value></data>
   <data name="Btn_RunAgain" xml:space="preserve"><value>다시 실행(이어서)</value></data>
-  <data name="Step0_Label" xml:space="preserve"><value>시작</value></data>
   <data name="Step1_Label" xml:space="preserve"><value>원본</value></data>
   <data name="Step2_Label" xml:space="preserve"><value>대상</value></data>
   <data name="Step3_Label" xml:space="preserve"><value>메일함</value></data>
@@ -34,7 +32,6 @@
   <data name="Step6_Label" xml:space="preserve"><value>검토</value></data>
   <data name="Step7_Label" xml:space="preserve"><value>복사</value></data>
   <data name="Step8_Label" xml:space="preserve"><value>결과</value></data>
-  <data name="Step0_Title" xml:space="preserve"><value>시작</value></data>
   <data name="Step1_Title" xml:space="preserve"><value>원본 테넌트</value></data>
   <data name="Step2_Title" xml:space="preserve"><value>대상 테넌트</value></data>
   <data name="Step3_Title" xml:space="preserve"><value>메일함 선택</value></data>
@@ -43,7 +40,6 @@
   <data name="Step6_Title" xml:space="preserve"><value>검토</value></data>
   <data name="Step7_Title" xml:space="preserve"><value>복사</value></data>
   <data name="Step8_Title" xml:space="preserve"><value>결과</value></data>
-  <data name="Step0_Desc" xml:space="preserve"><value>Microsoft 365 테넌트 간에 메일을 이동합니다. 메일함 하나, 여러 개 또는 모든 사용자의 메일함을 이동할 수 있습니다.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>복사할 원본 테넌트에 연결합니다. 읽기만 수행하며 아무것도 변경되지 않습니다.</value></data>
   <data name="Step2_Desc" xml:space="preserve"><value>복사 대상 테넌트에 연결합니다. 여기에는 항목이 추가되며 아무것도 삭제되지 않습니다.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>복사할 메일함을 선택합니다. 필터로 목록을 좁힌 다음 원하는 항목을 선택하세요.</value></data>
@@ -59,21 +55,7 @@
   <data name="Hint_EnterFolder" xml:space="preserve"><value>계속하려면 폴더 이름을 입력하세요.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>메일 필터를 확인하세요. 폴더를 하나 이상 선택하고, 날짜를 지정하고, 0보다 큰 크기를 입력하세요.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>계속하려면 위의 확인란을 선택하세요.</value></data>
-  <data name="Welcome_Intro" xml:space="preserve"><value>이 도구는 Microsoft 365 테넌트 간에 메일을 복사합니다. 메일함 하나, 선택한 여러 개 또는 모든 사용자의 메일함을 이동할 수 있으며, 복사 후 모든 메시지를 원본과 비교합니다.</value></data>
-  <data name="Welcome_WillTitle" xml:space="preserve"><value>이 도구가 하는 일과 하지 않는 일</value></data>
-  <data name="Welcome_WillBody" xml:space="preserve"><value>• 원본 테넌트는 읽기만 합니다. 아무것도 변경하거나 삭제하지 않습니다.
-• 대상은 항목을 받습니다. 대상의 항목은 절대 삭제되지 않으며, 무언가를 바꾼다고 명시된 옵션을 켜지 않는 한 이미 있는 항목은 그대로 유지됩니다.
-• 두 번 복사된 메시지는 건너뛰므로 실행을 안전하게 반복하거나 이어서 진행할 수 있습니다.
-• 복사된 모든 메시지를 원본과 필드별로 비교하고 결과를 보고합니다.</value></data>
-  <data name="Welcome_NeedTitle" xml:space="preserve"><value>시작하기 전에 필요한 것</value></data>
-  <data name="Welcome_NeedBody" xml:space="preserve"><value>1. 각 테넌트(원본과 대상)의 앱 등록. 전역 관리자가 설정합니다. 추가할 권한은 다음 단계에서 정확히 안내합니다.
-2. 등록마다 클라이언트 암호 또는 인증서.
-3. 이동할 메일함이 대상 테넌트에 이미 있어야 합니다(먼저 사용자를 만들고 라이선스를 할당하세요).</value></data>
-  <data name="Welcome_HowTitle" xml:space="preserve"><value>작동 방식</value></data>
-  <data name="Welcome_HowBody" xml:space="preserve"><value>이 도구는 사용자의 로그인이 아니라 앱 등록을 사용하므로, 다른 사람의 암호 없이도 그 사람의 메일함에 접근할 수 있습니다. 이러한 권한이 있는 앱 등록은 해당 테넌트의 모든 메일함에 접근할 수 있으므로, 암호를 비공개로 유지하고 마이그레이션이 끝나면 등록을 제거하세요.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>시작하기를 선택하여 원본 테넌트에 연결하세요. 위쪽 단계 표시줄에서 완료된 단계로 언제든지 돌아갈 수 있습니다.</value></data>
-  <data name="Conn_SourceIntro" xml:space="preserve"><value>원본은 메일이 현재 있는 테넌트입니다. Smart Mailbox Copy는 앱 등록으로 로그인하며(사람이 로그인하지 않음) 선택한 메일함을 읽습니다.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>대상은 메일을 옮겨 갈 테넌트입니다. 메일함이 라이선스와 함께 이미 있어야 합니다.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>메일함이 라이선스와 함께 이미 있어야 합니다.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>Microsoft Entra 관리 센터에서: 앱 등록 &gt; 해당 앱 &gt; API 사용 권한 &gt; 권한 추가 &gt; Microsoft Graph &gt; 애플리케이션 권한. 그런 다음 관리자 동의 허용을 선택합니다.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>원본과 같은 위치입니다. API 사용 권한 &gt; 권한 추가 &gt; Microsoft Graph &gt; 애플리케이션 권한을 선택한 다음 관리자 동의 허용을 선택합니다.</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>앱 등록</value></data>
@@ -106,7 +88,6 @@
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  누락됨: {1}에 필요함</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  부여되지 않음({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>누락된 권한을 애플리케이션 권한으로 추가하고 관리자 동의를 허용하세요. 모든 곳에서 작동하기까지 10분 이상 걸릴 수 있습니다.</value></data>
-  <data name="Boxes_Intro" xml:space="preserve"><value>원하는 종류의 메일함을 표시하고 도메인이나 텍스트로 좁힌 다음, 복사할 항목을 선택하세요. 필터를 바꿔도 선택은 유지됩니다. 라이선스가 없는 계정은 공유, 회의실 또는 장비 메일함이지만 Microsoft는 어느 쪽인지 구분하지 않습니다.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>사용자</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>공유, 회의실, 장비(라이선스 없음)</value></data>
   <data name="Boxes_Guests" xml:space="preserve"><value>게스트</value></data>
@@ -158,11 +139,11 @@
   <data name="Match_AutoGrid" xml:space="preserve"><value>메일함 매핑</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>메일을 어디에 넣을까요?</value></data>
   <data name="Opt_Container" xml:space="preserve"><value>각 대상 메일함의 새 폴더 하나에(권장)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>전체 폴더 구조가 새 폴더 하나에 들어갑니다. 가장 안전하며, 메일함 사용을 시작하기 전에 Outlook에서 쉽게 검토하거나 삭제할 수 있습니다. 일정 이벤트, 연락처, 작업은 넣을 수 없습니다.</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>가장 안전하며, 메일함 사용을 시작하기 전에 Outlook에서 쉽게 검토하거나 삭제할 수 있습니다.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>폴더 이름</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>마이그레이션된 메일</value></data>
   <data name="Opt_Merge" xml:space="preserve"><value>각 대상 메일함의 실제 폴더에</value></data>
-  <data name="Opt_MergeNote" xml:space="preserve"><value>메일이 사용자가 기대하는 위치에 들어가며(받은 편지함은 받은 편지함으로, 보낸 편지함은 보낸 편지함으로) 나머지 폴더는 그 옆에 다시 만들어집니다. 항목은 영구적으로 추가되며, 이 도구에는 나중에 제거할 방법이 없습니다.</value></data>
+  <data name="Opt_MergeNote" xml:space="preserve"><value>항목은 영구적으로 추가되며, 이 도구에는 나중에 제거할 방법이 없습니다.</value></data>
   <data name="Opt_IncludePim" xml:space="preserve"><value>일정 이벤트와 연락처</value></data>
   <data name="Opt_IncludePimNote" xml:space="preserve"><value>추가 일정과 연락처 폴더도 포함됩니다. 항목 수는 세지만 아직 필드별로 비교하지는 않습니다.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>복사 대상 제한(선택 사항): 제한 없음, 모두 복사</value></data>
@@ -369,6 +350,7 @@
   <data name="Btn_RetryProblems" xml:space="preserve"><value>확인이 필요한 사서함만 다시 시도</value></data>
   <data name="Btn_OpenExcel" xml:space="preserve"><value>Excel 보고서 열기</value></data>
   <data name="Btn_SaveMigration" xml:space="preserve"><value>이 마이그레이션 저장…</value></data>
+  <data name="Src_SecurityNote" xml:space="preserve"><value>이러한 권한이 있는 앱 등록은 해당 테넌트의 모든 메일함에 접근할 수 있으므로, 암호를 비공개로 유지하고 마이그레이션이 끝나면 등록을 제거하세요.</value></data>
   <data name="Btn_OpenMigration" xml:space="preserve"><value>저장된 마이그레이션 열기…</value></data>
   <data name="Boxes_TickHighlighted" xml:space="preserve"><value>강조 표시된 행 선택</value></data>
   <data name="Conn_CopyPerms" xml:space="preserve"><value>사용 권한 목록 복사</value></data>
@@ -381,7 +363,7 @@
   <data name="Mig_SaveTitle" xml:space="preserve"><value>이 마이그레이션 저장</value></data>
   <data name="Mig_OpenTitle" xml:space="preserve"><value>저장된 마이그레이션 열기</value></data>
   <data name="Mig_Loaded" xml:space="preserve"><value>마이그레이션을 불러왔습니다. 옵션이 설정되었습니다. 원본과 대상에 연결하면 저장한 사서함과 매칭이 채워집니다.</value></data>
-  <data name="Mig_Saved" xml:space="preserve"><value>저장되었습니다. 나중에 시작 화면에서 열어 같은 사서함, 매칭, 옵션으로 이어서 진행할 수 있습니다. 사서함 주소는 포함되지만 암호는 포함되지 않습니다.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>저장되었습니다. 나중에 원본 테넌트 화면에서 열어 같은 사서함, 매칭, 옵션으로 이어서 진행할 수 있습니다. 사서함 주소는 포함되지만 암호는 포함되지 않습니다.</value></data>
   <data name="Mig_ReadFail" xml:space="preserve"><value>해당 파일을 열 수 없습니다</value></data>
   <data name="Mig_NotMatched" xml:space="preserve"><value>저장된 사서함 중 {0}개가 원본 테넌트 목록에 없어 제외되었습니다.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>지난번에 정상적으로 끝나지 않은 사서함 {0}개만 다시 시도합니다. 나머지는 그대로 둡니다.</value></data>
@@ -398,7 +380,7 @@
   <data name="Opt_IncludeOther" xml:space="preserve"><value>작업, 메모 및 업무 일지</value></data>
   <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>항목 수는 세지만 비교하지는 않습니다.</value></data>
   <data name="Opt_IncludeArchive" xml:space="preserve"><value>원본 위치 보관 메일함</value></data>
-  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>두 사서함 모두 보관 사서함이 있어야 합니다. Microsoft 미리 보기 API를 사용하며 항목은 개수만 확인하고 비교하지 않습니다.</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>두 사서함 모두 보관 사서함이 있어야 합니다. 항목은 개수만 확인하고 비교하지 않습니다.</value></data>
   <data name="Opt_IncludeRules" xml:space="preserve"><value>받은 편지함 규칙</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>먼저 검토할 수 있도록 모든 규칙은 꺼진 상태로 만들어집니다.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>연결된 사서함 간에 모든 권한, 다른 이름으로 보내기, 대신 보내기, 일정 및 받은 편지함 권한을 복사합니다. 각 테넌트에 Exchange 관리자로 로그인합니다. 먼저 부여될 내용이 표시되며, 부여를 선택하기 전에는 아무것도 변경되지 않습니다.</value></data>
@@ -408,7 +390,7 @@
   <data name="Perm_Grant" xml:space="preserve"><value>이 권한 부여</value></data>
   <data name="Perm_NoModule" xml:space="preserve"><value>Exchange Online PowerShell 모듈이 필요합니다. PowerShell에서 실행: {0}</value></data>
   <data name="Grp_Button" xml:space="preserve"><value>그룹 사서함…</value></data>
-  <data name="Grp_Intro" xml:space="preserve"><value>한 Microsoft 365 그룹의 사서함을 다른 그룹으로 복사합니다. 먼저 대상 그룹을 만드세요. 항목은 추가만 되며 변경되거나 제거되지 않습니다. 그룹을 찾기 위해 각 테넌트에 Exchange 관리자로 로그인합니다. 실험적 기능입니다: Microsoft는 그룹 사서함 복사를 문서화하지 않았습니다. 파일과 Teams 채팅은 포함되지 않습니다.</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>한 Microsoft 365 그룹의 사서함을 다른 그룹으로 복사합니다. 먼저 대상 그룹을 만드세요. 항목은 추가만 되며 변경되거나 제거되지 않습니다. 그룹을 찾기 위해 각 테넌트에 Exchange 관리자로 로그인합니다. 파일과 Teams 채팅은 포함되지 않습니다.</value></data>
   <data name="Grp_SourceGroup" xml:space="preserve"><value>원본 그룹(전자 메일 주소)</value></data>
   <data name="Grp_TargetGroup" xml:space="preserve"><value>대상 그룹(전자 메일 주소)</value></data>
   <data name="Grp_Find" xml:space="preserve"><value>그룹 찾기</value></data>
@@ -431,7 +413,7 @@
   <data name="Ready_HasMail" xml:space="preserve"><value>받은 편지함에 이미 메일이 있는 대상 사서함: {0}</value></data>
   <data name="Ready_NoArchive" xml:space="preserve"><value>보관 사서함이 없는 대상 사서함: {0}</value></data>
   <data name="Ready_Types" xml:space="preserve"><value>공유, 회의실 또는 장비 사서함: {0}</value></data>
-  <data name="Perm_Extras" xml:space="preserve"><value>이전 내부 주소를 회신 별칭(X500)으로 추가하고, 회의실 및 장비 예약 규칙과 수신 허용 및 차단 목록을 복사하며, 전달은 설정하지 않고 보고만 합니다. 대상의 보존 정책이 오래된 메일을 도착 직후 보관하거나 삭제하지 않는지 확인하세요.</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>이전 내부 주소를 회신 별칭(X500)으로 추가하고, 회의실 및 장비 예약 규칙과 수신 허용 및 차단 목록을 복사하며, 전달은 설정하지 않고 보고만 합니다.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>권한 및 설정…</value></data>
   <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>아직 복구할 수 있는 삭제된 메일(복구 가능한 항목)</value></data>
   <data name="Conn_CertSaved" xml:space="preserve"><value>인증서 선택됨</value></data>
@@ -470,4 +452,10 @@
   <data name="Opt_MoreSome" xml:space="preserve"><value>추가로 복사할 항목(선택 사항): 켜짐: {0}</value></data>
   <data name="Opt_AdvancedSome" xml:space="preserve"><value>고급: 켜짐: {0}</value></data>
   <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
+  <data name="Boxes_ResourcesNote" xml:space="preserve"><value>라이선스가 없는 계정은 공유, 회의실 또는 장비 메일함이지만 Microsoft는 어느 쪽인지 구분하지 않습니다.</value></data>
+  <data name="Perm_Retention" xml:space="preserve"><value>대상의 보존 정책이 오래된 메일을 도착 직후 보관하거나 삭제하지 않는지 확인하세요.</value></data>
+  <data name="Chk_AllGranted" xml:space="preserve"><value>필요한 권한이 모두 부여되었습니다</value></data>
+  <data name="Perm_Short" xml:space="preserve"><value>매칭된 사서함 간에 사서함 권한과 관련 설정을 복사합니다. 부여를 선택하기 전에는 아무것도 변경되지 않습니다.</value></data>
+  <data name="Grp_Short" xml:space="preserve"><value>한 Microsoft 365 그룹의 사서함을 다른 그룹으로 복사합니다. 먼저 대상 그룹을 만드세요.</value></data>
+  <data name="Dlg_WhatCopied" xml:space="preserve"><value>복사되는 항목</value></data>
 </root>

@@ -16,7 +16,6 @@
   <data name="Btn_Save" xml:space="preserve"><value>Lưu</value></data>
   <data name="Btn_Back" xml:space="preserve"><value>Quay lại</value></data>
   <data name="Btn_Next" xml:space="preserve"><value>Tiếp theo</value></data>
-  <data name="Btn_GetStarted" xml:space="preserve"><value>Bắt đầu</value></data>
   <data name="Btn_Start" xml:space="preserve"><value>Bắt đầu sao chép</value></data>
   <data name="Btn_ViewResults" xml:space="preserve"><value>Xem kết quả</value></data>
   <data name="Btn_NewMigration" xml:space="preserve"><value>Di chuyển mới</value></data>
@@ -25,7 +24,6 @@
   <data name="Btn_OpenItems" xml:space="preserve"><value>Mở danh sách mục (CSV)</value></data>
   <data name="Btn_OpenLog" xml:space="preserve"><value>Mở nhật ký</value></data>
   <data name="Btn_RunAgain" xml:space="preserve"><value>Chạy lại (tiếp tục)</value></data>
-  <data name="Step0_Label" xml:space="preserve"><value>Chào mừng</value></data>
   <data name="Step1_Label" xml:space="preserve"><value>Nguồn</value></data>
   <data name="Step2_Label" xml:space="preserve"><value>Đích</value></data>
   <data name="Step3_Label" xml:space="preserve"><value>Hộp thư</value></data>
@@ -34,7 +32,6 @@
   <data name="Step6_Label" xml:space="preserve"><value>Xem lại</value></data>
   <data name="Step7_Label" xml:space="preserve"><value>Sao chép</value></data>
   <data name="Step8_Label" xml:space="preserve"><value>Kết quả</value></data>
-  <data name="Step0_Title" xml:space="preserve"><value>Chào mừng</value></data>
   <data name="Step1_Title" xml:space="preserve"><value>Tenant nguồn</value></data>
   <data name="Step2_Title" xml:space="preserve"><value>Tenant đích</value></data>
   <data name="Step3_Title" xml:space="preserve"><value>Chọn hộp thư</value></data>
@@ -43,7 +40,6 @@
   <data name="Step6_Title" xml:space="preserve"><value>Xem lại</value></data>
   <data name="Step7_Title" xml:space="preserve"><value>Sao chép</value></data>
   <data name="Step8_Title" xml:space="preserve"><value>Kết quả</value></data>
-  <data name="Step0_Desc" xml:space="preserve"><value>Chuyển thư giữa các tenant Microsoft 365: một hộp thư, một số hộp thư, hoặc tất cả.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>Kết nối với tenant bạn sao chép TỪ đó. Tenant này chỉ được đọc; không có gì trong đó bị thay đổi.</value></data>
   <data name="Step2_Desc" xml:space="preserve"><value>Kết nối với tenant bạn đang sao chép ĐẾN. Các mục được thêm vào đây; không có gì bị xóa.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>Chọn các hộp thư cần sao chép. Dùng bộ lọc để thu hẹp danh sách, sau đó chọn những hộp thư bạn muốn.</value></data>
@@ -59,21 +55,7 @@
   <data name="Hint_EnterFolder" xml:space="preserve"><value>Nhập tên thư mục để tiếp tục.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>Kiểm tra bộ lọc thư: chọn ít nhất một thư mục, chọn một ngày và nhập kích thước lớn hơn 0.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>Chọn hộp ở trên để tiếp tục.</value></data>
-  <data name="Welcome_Intro" xml:space="preserve"><value>Công cụ này sao chép thư giữa các tenant Microsoft 365. Bạn có thể chuyển một hộp thư, một vài hộp thư đã chọn, hoặc tất cả, và sau đó nó kiểm tra từng thư so với bản gốc.</value></data>
-  <data name="Welcome_WillTitle" xml:space="preserve"><value>Công cụ sẽ làm và không làm gì</value></data>
-  <data name="Welcome_WillBody" xml:space="preserve"><value>• Tenant nguồn chỉ được đọc. Không có gì trong đó bị thay đổi hoặc xóa.
-• Đích nhận các mục. Không có gì trong đích bị xóa, và những gì đã có được giữ nguyên trừ khi bạn bật một tùy chọn cho biết nó thay thế nội dung nào đó.
-• Thư được sao chép hai lần sẽ bị bỏ qua, nên có thể lặp lại hoặc tiếp tục một lần chạy một cách an toàn.
-• Mỗi thư đã sao chép được so sánh với nguồn, từng trường một, và kết quả được báo cáo.</value></data>
-  <data name="Welcome_NeedTitle" xml:space="preserve"><value>Những gì bạn cần trước khi bắt đầu</value></data>
-  <data name="Welcome_NeedBody" xml:space="preserve"><value>1. Một đăng ký ứng dụng trong mỗi tenant (nguồn và đích), do quản trị viên toàn cầu thiết lập. Các bước tiếp theo chỉ rõ cần thêm quyền nào.
-2. Bí mật ứng dụng khách hoặc chứng chỉ cho mỗi đăng ký.
-3. Các hộp thư bạn muốn chuyển phải đã tồn tại trong tenant đích (hãy tạo người dùng và cấp giấy phép trước).</value></data>
-  <data name="Welcome_HowTitle" xml:space="preserve"><value>Cách hoạt động</value></data>
-  <data name="Welcome_HowBody" xml:space="preserve"><value>Công cụ dùng đăng ký ứng dụng, không phải đăng nhập của một người, nên có thể truy cập hộp thư của người khác mà không cần mật khẩu của họ. Vì đăng ký ứng dụng có các quyền này có thể truy cập mọi hộp thư trong tenant của nó, hãy giữ bí mật của nó và xóa đăng ký khi việc di chuyển hoàn tất.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>Chọn Bắt đầu để kết nối tenant nguồn. Bạn có thể quay lại bất kỳ bước nào đã xong từ thanh các bước ở trên cùng.</value></data>
-  <data name="Conn_SourceIntro" xml:space="preserve"><value>Nguồn là tenant nơi thư hiện đang nằm. Smart Mailbox Copy đăng nhập bằng một đăng ký ứng dụng (không có ai đăng nhập) và đọc các hộp thư bạn chọn.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>Đích là tenant nơi thư được chuyển đến. Các hộp thư phải đã tồn tại ở đó, có giấy phép.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>Các hộp thư phải đã tồn tại ở đó, có giấy phép.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>Trong trung tâm quản trị Microsoft Entra: Đăng ký ứng dụng &gt; ứng dụng của bạn &gt; Quyền API &gt; Thêm quyền &gt; Microsoft Graph &gt; Quyền ứng dụng. Sau đó chọn Cấp sự đồng ý của quản trị viên.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>Cùng vị trí như với nguồn: Quyền API &gt; Thêm quyền &gt; Microsoft Graph &gt; Quyền ứng dụng, sau đó Cấp sự đồng ý của quản trị viên.</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>Đăng ký ứng dụng</value></data>
@@ -106,7 +88,6 @@
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  THIẾU: cần để {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  chưa được cấp ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Hãy thêm các quyền còn thiếu dưới dạng Quyền ứng dụng và cấp sự đồng ý của quản trị viên. Chúng có thể mất 10 phút trở lên mới hoạt động ở mọi nơi.</value></data>
-  <data name="Boxes_Intro" xml:space="preserve"><value>Hiển thị các loại hộp thư bạn muốn, thu hẹp theo miền hoặc văn bản, rồi chọn những hộp thư cần sao chép. Các lựa chọn của bạn được giữ nguyên khi bạn đổi bộ lọc. Tài khoản không có giấy phép là hộp thư dùng chung, phòng họp hoặc thiết bị; Microsoft không cho biết loại nào.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>Người dùng</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>Dùng chung, phòng họp, thiết bị (không có giấy phép)</value></data>
   <data name="Boxes_Guests" xml:space="preserve"><value>Khách</value></data>
@@ -158,11 +139,11 @@
   <data name="Match_AutoGrid" xml:space="preserve"><value>Bản đồ hộp thư</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>Thư nên được đưa vào đâu?</value></data>
   <data name="Opt_Container" xml:space="preserve"><value>Vào một thư mục mới trong mỗi hộp thư đích (khuyên dùng)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>Toàn bộ cấu trúc thư mục vào một thư mục mới duy nhất. An toàn nhất, dễ xem lại hoặc xóa trong Outlook trước khi có người bắt đầu dùng hộp thư. Không thể đặt sự kiện lịch, liên hệ và tác vụ vào đó.</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>An toàn nhất, dễ xem lại hoặc xóa trong Outlook trước khi có người bắt đầu dùng hộp thư.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>Tên thư mục</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>Thư đã di chuyển</value></data>
   <data name="Opt_Merge" xml:space="preserve"><value>Vào các thư mục thật của mỗi hộp thư đích</value></data>
-  <data name="Opt_MergeNote" xml:space="preserve"><value>Thư vào đúng nơi mọi người mong đợi (Hộp thư đến vào Hộp thư đến, Mục đã gửi vào Mục đã gửi) và các thư mục khác được tạo lại bên cạnh. Thao tác này thêm mục vĩnh viễn: công cụ không có cách nào gỡ chúng sau đó.</value></data>
+  <data name="Opt_MergeNote" xml:space="preserve"><value>Thao tác này thêm mục vĩnh viễn: công cụ không có cách nào gỡ chúng sau đó.</value></data>
   <data name="Opt_IncludePim" xml:space="preserve"><value>Sự kiện lịch và liên hệ</value></data>
   <data name="Opt_IncludePimNote" xml:space="preserve"><value>Bao gồm các lịch và thư mục liên hệ bổ sung. Các mục được đếm nhưng chưa được so sánh từng trường.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>Giới hạn nội dung sao chép (tùy chọn): không giới hạn, sao chép tất cả</value></data>
@@ -369,6 +350,7 @@ Thao tác này chỉ quên nó tại đây. Đăng ký ứng dụng trong Micros
   <data name="Btn_RetryProblems" xml:space="preserve"><value>Chỉ thử lại các hộp thư cần xem xét</value></data>
   <data name="Btn_OpenExcel" xml:space="preserve"><value>Mở báo cáo Excel</value></data>
   <data name="Btn_SaveMigration" xml:space="preserve"><value>Lưu quá trình di chuyển này…</value></data>
+  <data name="Src_SecurityNote" xml:space="preserve"><value>Vì đăng ký ứng dụng có các quyền này có thể truy cập mọi hộp thư trong tenant của nó, hãy giữ bí mật của nó và xóa đăng ký khi việc di chuyển hoàn tất.</value></data>
   <data name="Btn_OpenMigration" xml:space="preserve"><value>Mở quá trình di chuyển đã lưu…</value></data>
   <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Chọn các hàng được đánh dấu</value></data>
   <data name="Conn_CopyPerms" xml:space="preserve"><value>Sao chép danh sách quyền</value></data>
@@ -381,7 +363,7 @@ Thao tác này chỉ quên nó tại đây. Đăng ký ứng dụng trong Micros
   <data name="Mig_SaveTitle" xml:space="preserve"><value>Lưu quá trình di chuyển này</value></data>
   <data name="Mig_OpenTitle" xml:space="preserve"><value>Mở quá trình di chuyển đã lưu</value></data>
   <data name="Mig_Loaded" xml:space="preserve"><value>Đã tải quá trình di chuyển: các tùy chọn đã được đặt. Hãy kết nối với nguồn và đích, các hộp thư và cặp ghép bạn đã lưu sẽ được điền sẵn.</value></data>
-  <data name="Mig_Saved" xml:space="preserve"><value>Đã lưu. Hãy mở lại từ màn hình Chào mừng để tiếp tục với cùng các hộp thư, cặp ghép và tùy chọn. Tệp chứa địa chỉ hộp thư nhưng không có bí mật.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Đã lưu. Hãy mở lại từ màn hình đối tượng thuê nguồn để tiếp tục với cùng các hộp thư, cặp ghép và tùy chọn. Tệp chứa địa chỉ hộp thư nhưng không có bí mật.</value></data>
   <data name="Mig_ReadFail" xml:space="preserve"><value>Không thể mở tệp đó</value></data>
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} trong số các hộp thư đã lưu không có trong danh sách tenant nguồn và đã bị bỏ qua.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Chỉ thử lại {0} hộp thư không hoàn tất trọn vẹn lần trước. Các hộp thư còn lại được giữ nguyên.</value></data>
@@ -398,7 +380,7 @@ Thao tác này chỉ quên nó tại đây. Đăng ký ứng dụng trong Micros
   <data name="Opt_IncludeOther" xml:space="preserve"><value>Tác vụ, ghi chú và nhật ký</value></data>
   <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Các mục được đếm, không được so sánh.</value></data>
   <data name="Opt_IncludeArchive" xml:space="preserve"><value>Hộp thư lưu trữ tại chỗ</value></data>
-  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Cả hai hộp thư đều cần có kho lưu trữ. Dùng API bản xem trước của Microsoft; các mục được đếm, không được so sánh.</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Cả hai hộp thư đều cần có kho lưu trữ. Các mục được đếm, không được so sánh.</value></data>
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Quy tắc Hộp thư đến</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Mọi quy tắc đều được tạo ở trạng thái tắt để bạn xem lại trước.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Sao chép quyền Toàn quyền truy cập, Gửi dưới dạng, Gửi thay mặt và quyền Lịch, Hộp thư đến giữa các hộp thư đã ghép. Bạn đăng nhập vào từng đối tượng thuê với tư cách quản trị viên Exchange. Trước tiên bạn thấy những gì sẽ được cấp; không có gì thay đổi cho đến khi bạn chọn Cấp.</value></data>
@@ -408,7 +390,7 @@ Thao tác này chỉ quên nó tại đây. Đăng ký ứng dụng trong Micros
   <data name="Perm_Grant" xml:space="preserve"><value>Cấp các quyền này</value></data>
   <data name="Perm_NoModule" xml:space="preserve"><value>Cần mô-đun Exchange Online PowerShell. Trong PowerShell, chạy: {0}</value></data>
   <data name="Grp_Button" xml:space="preserve"><value>Hộp thư nhóm…</value></data>
-  <data name="Grp_Intro" xml:space="preserve"><value>Sao chép hộp thư của một nhóm Microsoft 365 sang nhóm khác. Hãy tạo nhóm đích trước. Các mục được thêm vào; không có gì bị thay đổi hoặc xóa. Bạn đăng nhập vào từng đối tượng thuê với tư cách quản trị viên Exchange để tìm các nhóm. Đây là tính năng thử nghiệm: Microsoft không công bố tài liệu về sao chép hộp thư nhóm. Không bao gồm tệp và trò chuyện Teams.</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Sao chép hộp thư của một nhóm Microsoft 365 sang nhóm khác. Hãy tạo nhóm đích trước. Các mục được thêm vào; không có gì bị thay đổi hoặc xóa. Bạn đăng nhập vào từng đối tượng thuê với tư cách quản trị viên Exchange để tìm các nhóm. Không bao gồm tệp và trò chuyện Teams.</value></data>
   <data name="Grp_SourceGroup" xml:space="preserve"><value>Nhóm nguồn (địa chỉ email)</value></data>
   <data name="Grp_TargetGroup" xml:space="preserve"><value>Nhóm đích (địa chỉ email)</value></data>
   <data name="Grp_Find" xml:space="preserve"><value>Tìm nhóm</value></data>
@@ -431,7 +413,7 @@ Thao tác này chỉ quên nó tại đây. Đăng ký ứng dụng trong Micros
   <data name="Ready_HasMail" xml:space="preserve"><value>Hộp thư đích đã có thư trong Hộp thư đến: {0}</value></data>
   <data name="Ready_NoArchive" xml:space="preserve"><value>Hộp thư đích không có kho lưu trữ: {0}</value></data>
   <data name="Ready_Types" xml:space="preserve"><value>Hộp thư dùng chung, phòng hoặc thiết bị: {0}</value></data>
-  <data name="Perm_Extras" xml:space="preserve"><value>Đồng thời thêm địa chỉ nội bộ cũ làm bí danh trả lời (X500), sao chép quy tắc đặt phòng và thiết bị cùng danh sách người gửi an toàn và bị chặn, và chỉ báo cáo chuyển tiếp mà không thiết lập. Hãy kiểm tra để không có chính sách lưu giữ nào ở đích lưu trữ hoặc xóa thư cũ ngay sau khi đến.</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Đồng thời thêm địa chỉ nội bộ cũ làm bí danh trả lời (X500), sao chép quy tắc đặt phòng và thiết bị cùng danh sách người gửi an toàn và bị chặn, và chỉ báo cáo chuyển tiếp mà không thiết lập.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>Quyền và cài đặt…</value></data>
   <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Thư đã xóa vẫn có thể khôi phục (Mục có thể khôi phục)</value></data>
   <data name="Conn_CertSaved" xml:space="preserve"><value>đã chọn chứng chỉ</value></data>
@@ -470,4 +452,10 @@ Thao tác này chỉ quên nó tại đây. Đăng ký ứng dụng trong Micros
   <data name="Opt_MoreSome" xml:space="preserve"><value>Nội dung khác cần sao chép (tùy chọn): đang bật: {0}</value></data>
   <data name="Opt_AdvancedSome" xml:space="preserve"><value>Nâng cao: đang bật: {0}</value></data>
   <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
+  <data name="Boxes_ResourcesNote" xml:space="preserve"><value>Tài khoản không có giấy phép là hộp thư dùng chung, phòng họp hoặc thiết bị; Microsoft không cho biết loại nào.</value></data>
+  <data name="Perm_Retention" xml:space="preserve"><value>Hãy kiểm tra để không có chính sách lưu giữ nào ở đích lưu trữ hoặc xóa thư cũ ngay sau khi đến.</value></data>
+  <data name="Chk_AllGranted" xml:space="preserve"><value>Đã cấp đủ mọi quyền cần thiết</value></data>
+  <data name="Perm_Short" xml:space="preserve"><value>Sao chép quyền hộp thư và các cài đặt liên quan giữa các hộp thư đã ghép. Không có gì thay đổi cho đến khi bạn chọn cấp.</value></data>
+  <data name="Grp_Short" xml:space="preserve"><value>Sao chép hộp thư của một nhóm Microsoft 365 sang nhóm khác. Hãy tạo nhóm đích trước.</value></data>
+  <data name="Dlg_WhatCopied" xml:space="preserve"><value>Nội dung được sao chép</value></data>
 </root>

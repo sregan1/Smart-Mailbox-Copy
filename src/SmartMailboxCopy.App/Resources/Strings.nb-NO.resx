@@ -16,7 +16,6 @@
   <data name="Btn_Save" xml:space="preserve"><value>Lagre</value></data>
   <data name="Btn_Back" xml:space="preserve"><value>Tilbake</value></data>
   <data name="Btn_Next" xml:space="preserve"><value>Neste</value></data>
-  <data name="Btn_GetStarted" xml:space="preserve"><value>Kom i gang</value></data>
   <data name="Btn_Start" xml:space="preserve"><value>Start kopiering</value></data>
   <data name="Btn_ViewResults" xml:space="preserve"><value>Vis resultater</value></data>
   <data name="Btn_NewMigration" xml:space="preserve"><value>Ny migrering</value></data>
@@ -25,7 +24,6 @@
   <data name="Btn_OpenItems" xml:space="preserve"><value>Åpne elementliste (CSV)</value></data>
   <data name="Btn_OpenLog" xml:space="preserve"><value>Åpne logg</value></data>
   <data name="Btn_RunAgain" xml:space="preserve"><value>Kjør på nytt (gjenoppta)</value></data>
-  <data name="Step0_Label" xml:space="preserve"><value>Velkommen</value></data>
   <data name="Step1_Label" xml:space="preserve"><value>Kilde</value></data>
   <data name="Step2_Label" xml:space="preserve"><value>Mål</value></data>
   <data name="Step3_Label" xml:space="preserve"><value>Postbokser</value></data>
@@ -34,7 +32,6 @@
   <data name="Step6_Label" xml:space="preserve"><value>Gjennomgå</value></data>
   <data name="Step7_Label" xml:space="preserve"><value>Kopier</value></data>
   <data name="Step8_Label" xml:space="preserve"><value>Resultater</value></data>
-  <data name="Step0_Title" xml:space="preserve"><value>Velkommen</value></data>
   <data name="Step1_Title" xml:space="preserve"><value>Kildeleietaker</value></data>
   <data name="Step2_Title" xml:space="preserve"><value>Målleietaker</value></data>
   <data name="Step3_Title" xml:space="preserve"><value>Velg postbokser</value></data>
@@ -43,7 +40,6 @@
   <data name="Step6_Title" xml:space="preserve"><value>Gjennomgå</value></data>
   <data name="Step7_Title" xml:space="preserve"><value>Kopier</value></data>
   <data name="Step8_Title" xml:space="preserve"><value>Resultater</value></data>
-  <data name="Step0_Desc" xml:space="preserve"><value>Flytt e-post mellom Microsoft 365-leietakere: én postboks, flere eller alle.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>Koble til leietakeren du kopierer FRA. Den leses bare; ingenting i den endres.</value></data>
   <data name="Step2_Desc" xml:space="preserve"><value>Koble til leietakeren du kopierer TIL. Elementer legges til her; ingenting slettes.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>Velg postboksene som skal kopieres. Bruk filtrene til å begrense listen, og merk deretter de du vil ha.</value></data>
@@ -59,21 +55,7 @@
   <data name="Hint_EnterFolder" xml:space="preserve"><value>Skriv inn et mappenavn for å fortsette.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>Kontroller e-postfiltrene: merk minst én mappe, velg en dato, og skriv inn en størrelse større enn 0.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>Merk av i boksen ovenfor for å fortsette.</value></data>
-  <data name="Welcome_Intro" xml:space="preserve"><value>Dette verktøyet kopierer e-post mellom Microsoft 365-leietakere. Du kan flytte én postboks, noen få utvalgte eller alle, og verktøyet kontrollerer hver melding mot originalen etterpå.</value></data>
-  <data name="Welcome_WillTitle" xml:space="preserve"><value>Hva det gjør, og hva det ikke gjør</value></data>
-  <data name="Welcome_WillBody" xml:space="preserve"><value>• Kildeleietakeren leses bare. Ingenting i den endres eller slettes.
-• Målet mottar elementer. Ingenting der blir noen gang slettet, og det som allerede finnes, forblir uendret med mindre du slår på et alternativ som sier at det erstatter noe.
-• En melding som er kopiert to ganger, hoppes over, slik at en kjøring trygt kan gjentas eller gjenopptas.
-• Hver kopierte melding sammenlignes felt for felt med kilden, og resultatet rapporteres.</value></data>
-  <data name="Welcome_NeedTitle" xml:space="preserve"><value>Dette trenger du før du starter</value></data>
-  <data name="Welcome_NeedBody" xml:space="preserve"><value>1. En appregistrering i hver leietaker (kilde og mål), opprettet av en global administrator. De neste trinnene viser nøyaktig hvilke tillatelser som skal legges til.
-2. En klienthemmelighet eller et sertifikat for hver registrering.
-3. Postboksene du vil flytte, må allerede finnes i målleietakeren (opprett brukerne og gi dem lisenser først).</value></data>
-  <data name="Welcome_HowTitle" xml:space="preserve"><value>Slik fungerer det</value></data>
-  <data name="Welcome_HowBody" xml:space="preserve"><value>Verktøyet bruker appregistreringen, ikke en persons pålogging, slik at det kan nå andres postbokser uten passordene deres. Siden en appregistrering med disse tillatelsene kan nå alle postbokser i leietakeren, bør du holde hemmeligheten privat og fjerne registreringen når migreringen er ferdig.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>Velg Kom i gang for å koble til kildeleietakeren. Du kan gå tilbake til et hvilket som helst ferdig trinn fra trinnlinjen øverst.</value></data>
-  <data name="Conn_SourceIntro" xml:space="preserve"><value>Kilden er leietakeren e-posten ligger i nå. Smart Mailbox Copy logger på med en appregistrering (ingen person logger på) og leser postboksene du velger.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>Målet er leietakeren e-posten flyttes til. Postboksene må allerede finnes der, med lisenser.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>Postboksene må allerede finnes der, med lisenser.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>I administrasjonssenteret for Microsoft Entra: Appregistreringer &gt; appen din &gt; API-tillatelser &gt; Legg til en tillatelse &gt; Microsoft Graph &gt; Programtillatelser. Velg deretter Gi administratorsamtykke.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>Samme sted som for kilden: API-tillatelser &gt; Legg til en tillatelse &gt; Microsoft Graph &gt; Programtillatelser, og velg deretter Gi administratorsamtykke.</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>Appregistrering</value></data>
@@ -106,7 +88,6 @@
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  MANGLER: nødvendig for å {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  ikke gitt ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Legg til de manglende tillatelsene som programtillatelser, og gi administratorsamtykke. Det kan ta 10 minutter eller mer før de virker overalt.</value></data>
-  <data name="Boxes_Intro" xml:space="preserve"><value>Vis typene postbokser du vil ha, begrens etter domene eller tekst, og merk deretter de som skal kopieres. Merkingene dine beholdes mens du endrer filtrene. Kontoer uten lisens er delte postbokser samt rom- og utstyrspostbokser; Microsoft oppgir ikke hvilken type det er.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>Brukere</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>Delt, rom, utstyr (ingen lisens)</value></data>
   <data name="Boxes_Guests" xml:space="preserve"><value>Gjester</value></data>
@@ -158,11 +139,11 @@
   <data name="Match_AutoGrid" xml:space="preserve"><value>Postboksoversikt</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>Hvor skal e-posten plasseres?</value></data>
   <data name="Opt_Container" xml:space="preserve"><value>I én ny mappe i hver målpostboks (anbefales)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>Hele mappestrukturen legges i én ny mappe. Tryggest, og enkelt å se gjennom eller slette i Outlook før noen begynner å bruke postboksen. Kalenderhendelser, kontakter og oppgaver kan ikke legges i den.</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>Tryggest, og enkelt å se gjennom eller slette i Outlook før noen begynner å bruke postboksen.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>Mappenavn</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>Migrert e-post</value></data>
   <data name="Opt_Merge" xml:space="preserve"><value>I de ekte mappene i hver målpostboks</value></data>
-  <data name="Opt_MergeNote" xml:space="preserve"><value>E-posten havner der personen forventer den (Innboks i Innboks, Sendte elementer i Sendte elementer), og de andre mappene opprettes ved siden av. Dette legger til elementer permanent: verktøyet har ingen måte å fjerne dem på etterpå.</value></data>
+  <data name="Opt_MergeNote" xml:space="preserve"><value>Dette legger til elementer permanent: verktøyet har ingen måte å fjerne dem på etterpå.</value></data>
   <data name="Opt_IncludePim" xml:space="preserve"><value>Kalenderhendelser og kontakter</value></data>
   <data name="Opt_IncludePimNote" xml:space="preserve"><value>Flere kalendere og kontaktmapper er inkludert. Elementer telles, men sammenlignes ennå ikke felt for felt.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>Begrens hva som kopieres (valgfritt): ingenting er begrenset, alt kopieres</value></data>
@@ -369,6 +350,7 @@ Dette glemmer den bare her. Appregistreringen i Microsoft Entra berøres ikke.</
   <data name="Btn_RetryProblems" xml:space="preserve"><value>Prøv på nytt bare postbokser som må sjekkes</value></data>
   <data name="Btn_OpenExcel" xml:space="preserve"><value>Åpne Excel-rapport</value></data>
   <data name="Btn_SaveMigration" xml:space="preserve"><value>Lagre denne migreringen…</value></data>
+  <data name="Src_SecurityNote" xml:space="preserve"><value>Siden en appregistrering med disse tillatelsene kan nå alle postbokser i leietakeren, bør du holde hemmeligheten privat og fjerne registreringen når migreringen er ferdig.</value></data>
   <data name="Btn_OpenMigration" xml:space="preserve"><value>Åpne en lagret migrering…</value></data>
   <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Merk uthevede rader</value></data>
   <data name="Conn_CopyPerms" xml:space="preserve"><value>Kopier tillatelsesliste</value></data>
@@ -381,7 +363,7 @@ Dette glemmer den bare her. Appregistreringen i Microsoft Entra berøres ikke.</
   <data name="Mig_SaveTitle" xml:space="preserve"><value>Lagre denne migreringen</value></data>
   <data name="Mig_OpenTitle" xml:space="preserve"><value>Åpne en lagret migrering</value></data>
   <data name="Mig_Loaded" xml:space="preserve"><value>Migrering lastet inn: alternativene er satt. Koble til kilden og målet, så fylles de lagrede postboksene og samsvarene inn.</value></data>
-  <data name="Mig_Saved" xml:space="preserve"><value>Lagret. Åpne den senere fra velkomstskjermen for å fortsette med de samme postboksene, samsvarene og alternativene. Den inneholder postboksadresser, men ingen hemmeligheter.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Lagret. Åpne den senere fra skjermen for kildeleieren for å fortsette med de samme postboksene, samsvarene og alternativene. Den inneholder postboksadresser, men ingen hemmeligheter.</value></data>
   <data name="Mig_ReadFail" xml:space="preserve"><value>Filen kunne ikke åpnes</value></data>
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} av de lagrede postboksene finnes ikke i kildeleietakerens liste og ble utelatt.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Prøver på nytt bare de {0} postboksene som ikke ble fullført uten problemer forrige gang. De andre blir som de er.</value></data>
@@ -398,7 +380,7 @@ Dette glemmer den bare her. Appregistreringen i Microsoft Entra berøres ikke.</
   <data name="Opt_IncludeOther" xml:space="preserve"><value>Oppgaver, notater og journal</value></data>
   <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Elementer telles, men sammenlignes ikke.</value></data>
   <data name="Opt_IncludeArchive" xml:space="preserve"><value>Lokal arkivpostboks</value></data>
-  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Begge postboksene må ha et arkiv. Bruker et Microsoft-API i forhåndsversjon; elementer telles, ikke sammenlignet.</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Begge postboksene må ha et arkiv. Elementer telles, ikke sammenlignet.</value></data>
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Innboksregler</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Hver regel opprettes avslått, slik at du kan se gjennom den først.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Kopierer Full tilgang, Send som, Send på vegne av og tillatelser for kalender og innboks mellom de sammenkoblede postboksene. Du logger på hver leietaker som Exchange-administrator. Først ser du hva som ville blitt gitt; ingenting endres før du velger Gi.</value></data>
@@ -408,7 +390,7 @@ Dette glemmer den bare her. Appregistreringen i Microsoft Entra berøres ikke.</
   <data name="Perm_Grant" xml:space="preserve"><value>Gi disse</value></data>
   <data name="Perm_NoModule" xml:space="preserve"><value>Modulen Exchange Online PowerShell kreves. Kjør i PowerShell: {0}</value></data>
   <data name="Grp_Button" xml:space="preserve"><value>Gruppepostbokser…</value></data>
-  <data name="Grp_Intro" xml:space="preserve"><value>Kopierer én Microsoft 365-gruppepostboks til en annen. Opprett målgruppen først. Elementer legges til; ingenting endres eller fjernes. Du logger på hver leier som Exchange-administrator for å finne gruppene. Eksperimentelt: Microsoft dokumenterer ikke kopiering av gruppepostbokser. Filer og Teams-chatter er ikke med.</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Kopierer én Microsoft 365-gruppepostboks til en annen. Opprett målgruppen først. Elementer legges til; ingenting endres eller fjernes. Du logger på hver leier som Exchange-administrator for å finne gruppene. Filer og Teams-chatter er ikke med.</value></data>
   <data name="Grp_SourceGroup" xml:space="preserve"><value>Kildegruppe (e-postadresse)</value></data>
   <data name="Grp_TargetGroup" xml:space="preserve"><value>Målgruppe (e-postadresse)</value></data>
   <data name="Grp_Find" xml:space="preserve"><value>Finn grupper</value></data>
@@ -431,7 +413,7 @@ Dette glemmer den bare her. Appregistreringen i Microsoft Entra berøres ikke.</
   <data name="Ready_HasMail" xml:space="preserve"><value>Målpostbokser som allerede har e-post i innboksen: {0}</value></data>
   <data name="Ready_NoArchive" xml:space="preserve"><value>Målpostbokser uten arkiv: {0}</value></data>
   <data name="Ready_Types" xml:space="preserve"><value>Delte postbokser, rom eller utstyr: {0}</value></data>
-  <data name="Perm_Extras" xml:space="preserve"><value>Den legger også til den gamle interne adressen som svaralias (X500), kopierer bestillingsregler for rom og utstyr og listene over klarerte og blokkerte avsendere, og rapporterer videresending uten å slå den på. Kontroller at ingen oppbevaringspolicy i målet arkiverer eller sletter eldre e-post kort tid etter at den kommer.</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Den legger også til den gamle interne adressen som svaralias (X500), kopierer bestillingsregler for rom og utstyr og listene over klarerte og blokkerte avsendere, og rapporterer videresending uten å slå den på.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>Tillatelser og innstillinger…</value></data>
   <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Slettet e-post som fortsatt kan gjenopprettes (Gjenopprettelige elementer)</value></data>
   <data name="Conn_CertSaved" xml:space="preserve"><value>sertifikat valgt</value></data>
@@ -470,4 +452,10 @@ Dette glemmer den bare her. Appregistreringen i Microsoft Entra berøres ikke.</
   <data name="Opt_MoreSome" xml:space="preserve"><value>Mer å kopiere (valgfritt): slått på: {0}</value></data>
   <data name="Opt_AdvancedSome" xml:space="preserve"><value>Avansert: slått på: {0}</value></data>
   <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
+  <data name="Boxes_ResourcesNote" xml:space="preserve"><value>Kontoer uten lisens er delte postbokser samt rom- og utstyrspostbokser; Microsoft oppgir ikke hvilken type det er.</value></data>
+  <data name="Perm_Retention" xml:space="preserve"><value>Kontroller at ingen oppbevaringspolicy i målet arkiverer eller sletter eldre e-post kort tid etter at den kommer.</value></data>
+  <data name="Chk_AllGranted" xml:space="preserve"><value>Alle nødvendige tillatelser er gitt</value></data>
+  <data name="Perm_Short" xml:space="preserve"><value>Kopierer postbokstillatelser og tilhørende innstillinger mellom de samsvarte postboksene. Ingenting endres før du velger å gi dem.</value></data>
+  <data name="Grp_Short" xml:space="preserve"><value>Kopierer én Microsoft 365-gruppepostboks til en annen. Opprett målgruppen først.</value></data>
+  <data name="Dlg_WhatCopied" xml:space="preserve"><value>Hva kopieres</value></data>
 </root>

@@ -9,7 +9,10 @@
         <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
         <DockPanel Margin="24,18">
             <TextBlock DockPanel.Dock="Top" x:Name="TitleText" Style="{StaticResource SectionHeader}" Margin="0,0,0,8"/>
-            <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,12" Text="{loc:Loc Grp_Intro}"/>
+            <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,8" Text="{loc:Loc Grp_Short}"/>
+            <Expander DockPanel.Dock="Top" Header="{loc:Loc Dlg_WhatCopied}" Style="{StaticResource OptionsExpander}" Margin="0,0,0,12">
+                <TextBlock TextWrapping="Wrap" Margin="0,8,0,0" Text="{loc:Loc Grp_Intro}"/>
+            </Expander>
             <Border DockPanel.Dock="Top" Style="{StaticResource InfoBanner}" Padding="14,10" Margin="0,0,0,12">
                 <TextBlock TextWrapping="Wrap" LineHeight="20" Text="{loc:Loc Grp_Steps}"/>
             </Border>

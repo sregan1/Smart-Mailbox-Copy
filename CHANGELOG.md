@@ -4,16 +4,16 @@ All notable changes to Smart Mailbox Copy are documented here.
 
 ---
 
-## 1.4.0 — 2026-12-28
+## 1.4.0 — 2026-12-29
 
 ### Added
 
-- **Tasks, notes and journal folders** (merge mode), the **in-place archive** (Microsoft preview API) and **Inbox rules** (created switched off): options in the app, and `--include-other`, `--include-archive`, `--include-rules` on the command line.
-- **Group mailboxes (experimental):** **Group mailboxes…** on Choose mailboxes, or `copy-group` on the command line, copies one Microsoft 365 group mailbox into another.  Microsoft does not document group mailboxes for this API.
+- **Tasks, notes and journal folders** (merge mode), the **in-place archive** and **Inbox rules** (created switched off): options in the app, and `--include-other`, `--include-archive`, `--include-rules` on the command line.
+- **Group mailboxes:** **Group mailboxes…** on Choose mailboxes, or `copy-group` on the command line, copies one Microsoft 365 group mailbox into another.
 - **Permissions and settings** on the Results screen: shows what would be granted, then grants it, through Exchange Online PowerShell (also `tools/Copy-MailboxPermissions.ps1`).  Covers mailbox and folder permissions, the old address as an X500 reply alias, room and equipment booking rules, and safe and blocked senders, and reports forwarding.
 - **Catch-up runs.**  A re-run reports items changed, moved or deleted in the source since the earlier copy (new **Changes** sheet in the Excel report).  A moved item is not copied a second time.
 - **Update copies of changed messages** (option, `--update-changed`): overwrites only copies this tool made, and only if the target copy has not been changed since.
-- **Recoverable Items** (option, `--include-recoverable`): deleted and purged mail that Exchange can still recover is copied into a "Recovered items" folder.  Microsoft does not document this use of the API.
+- **Recoverable Items** (option, `--include-recoverable`): deleted and purged mail that Exchange can still recover is copied into a "Recovered items" folder.
 - The log and report say how many hidden folders were left out.
 - **Categories and mailbox settings** (option, `--include-settings`): category colors, time zone, language, working hours, date and time formats, Focused Inbox choices, and automatic reply texts, which stay switched off.  The values replaced are listed in the report.
 - **Certificate sign-in** from the Windows certificate store (app registrations; `sourceCertThumbprint` / `targetCertThumbprint` in the config).
@@ -33,6 +33,10 @@ All notable changes to Smart Mailbox Copy are documented here.
 - **Review** shows the plan as a short table, readiness problems in their own card, and a warning before mailbox settings or earlier copies in the target are replaced.
 - **Source and Target** list each permission once, with what was granted beside it, and separate the ones always needed from the optional ones.
 - **Results:** when a mailbox needs a look, **Retry** is the main button and the step is marked amber or red.
+- The app has the Smart Solutions logo: its program and taskbar icon, the title bar and Settings.
+- When **Next** is off, the reason is shown in a warning banner beside it.
+- The Welcome screen is gone: the wizard opens on the source tenant, which now holds **Open a saved migration…** and the reminder to protect the app registrations.  The user guide covers the rest.
+- Less text on screen: repeated introductions are gone, the permission lists start folded (and open if a required one is missing), a clean run's next steps are folded away, and the two Exchange windows open with one sentence and a **What gets copied** section.
 - **Stop** asks first.  The taskbar button shows progress and flashes when the copy finishes.
 - Gray text is darker in the light theme, and red text lighter in the dark theme, so both are easier to read.
 
@@ -55,7 +59,6 @@ All notable changes to Smart Mailbox Copy are documented here.
 
 ### Known limits
 
-- Tasks, notes, journal, archive, rules, mailbox settings, Recoverable Items, mailbox permissions and group mailboxes are new.  Try each on test mailboxes first.
 - Public folders are not supported.
 
 ---

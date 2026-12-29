@@ -16,7 +16,6 @@
   <data name="Btn_Save" xml:space="preserve"><value>Uložit</value></data>
   <data name="Btn_Back" xml:space="preserve"><value>Zpět</value></data>
   <data name="Btn_Next" xml:space="preserve"><value>Další</value></data>
-  <data name="Btn_GetStarted" xml:space="preserve"><value>Začínáme</value></data>
   <data name="Btn_Start" xml:space="preserve"><value>Spustit kopírování</value></data>
   <data name="Btn_ViewResults" xml:space="preserve"><value>Zobrazit výsledky</value></data>
   <data name="Btn_NewMigration" xml:space="preserve"><value>Nová migrace</value></data>
@@ -25,7 +24,6 @@
   <data name="Btn_OpenItems" xml:space="preserve"><value>Otevřít seznam položek (CSV)</value></data>
   <data name="Btn_OpenLog" xml:space="preserve"><value>Otevřít protokol</value></data>
   <data name="Btn_RunAgain" xml:space="preserve"><value>Spustit znovu (pokračovat)</value></data>
-  <data name="Step0_Label" xml:space="preserve"><value>Úvod</value></data>
   <data name="Step1_Label" xml:space="preserve"><value>Zdroj</value></data>
   <data name="Step2_Label" xml:space="preserve"><value>Cíl</value></data>
   <data name="Step3_Label" xml:space="preserve"><value>Schránky</value></data>
@@ -34,7 +32,6 @@
   <data name="Step6_Label" xml:space="preserve"><value>Kontrola</value></data>
   <data name="Step7_Label" xml:space="preserve"><value>Kopie</value></data>
   <data name="Step8_Label" xml:space="preserve"><value>Výsledky</value></data>
-  <data name="Step0_Title" xml:space="preserve"><value>Vítejte</value></data>
   <data name="Step1_Title" xml:space="preserve"><value>Zdrojový tenant</value></data>
   <data name="Step2_Title" xml:space="preserve"><value>Cílový tenant</value></data>
   <data name="Step3_Title" xml:space="preserve"><value>Výběr schránek</value></data>
@@ -43,7 +40,6 @@
   <data name="Step6_Title" xml:space="preserve"><value>Kontrola</value></data>
   <data name="Step7_Title" xml:space="preserve"><value>Kopírování</value></data>
   <data name="Step8_Title" xml:space="preserve"><value>Výsledky</value></data>
-  <data name="Step0_Desc" xml:space="preserve"><value>Přesuňte poštu mezi tenanty Microsoft 365: jednu schránku, několik, nebo všechny.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>Připojte se k tenantovi, ze kterého kopírujete. Pouze se z něj čte; nic se v něm nemění.</value></data>
   <data name="Step2_Desc" xml:space="preserve"><value>Připojte se k tenantovi, DO kterého kopírujete. Položky se sem přidávají; nic se neodstraňuje.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>Vyberte schránky ke zkopírování. Seznam zúžíte filtry a pak zaškrtněte ty, které chcete.</value></data>
@@ -59,21 +55,7 @@
   <data name="Hint_EnterFolder" xml:space="preserve"><value>Chcete-li pokračovat, zadejte název složky.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>Zkontrolujte filtry pošty: zaškrtněte alespoň jednu složku, vyberte datum a zadejte velikost větší než 0.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>Chcete-li pokračovat, zaškrtněte políčko výše.</value></data>
-  <data name="Welcome_Intro" xml:space="preserve"><value>Tento nástroj kopíruje poštu mezi tenanty Microsoft 365. Můžete přesunout jednu schránku, vybrané schránky nebo všechny a po dokončení nástroj porovná každou zprávu s originálem.</value></data>
-  <data name="Welcome_WillTitle" xml:space="preserve"><value>Co nástroj udělá a co neudělá</value></data>
-  <data name="Welcome_WillBody" xml:space="preserve"><value>• Ze zdrojového tenanta se pouze čte. Nic se v něm nemění ani nemaže.
-• Cíl přijímá položky. Nic se v něm nikdy neodstraní a to, co tam už je, zůstane beze změny, pokud nezapnete možnost, která uvádí, že něco nahrazuje.
-• Zpráva zkopírovaná dvakrát se přeskočí, takže běh lze bezpečně opakovat nebo obnovit.
-• Každá zkopírovaná zpráva se porovná se zdrojem pole po poli a výsledek se uvede ve zprávě.</value></data>
-  <data name="Welcome_NeedTitle" xml:space="preserve"><value>Co potřebujete před zahájením</value></data>
-  <data name="Welcome_NeedBody" xml:space="preserve"><value>1. Registraci aplikace v každém tenantovi (zdrojovém i cílovém), kterou vytvoří globální správce. Další kroky přesně ukazují, která oprávnění přidat.
-2. Tajný klíč klienta nebo certifikát pro každou registraci.
-3. Schránky, které chcete přesunout, již musí v cílovém tenantovi existovat (nejprve vytvořte uživatele a přiřaďte jim licence).</value></data>
-  <data name="Welcome_HowTitle" xml:space="preserve"><value>Jak to funguje</value></data>
-  <data name="Welcome_HowBody" xml:space="preserve"><value>Nástroj používá registraci aplikace, nikoli přihlášení osoby, takže se dostane do schránek jiných lidí bez jejich hesel. Protože registrace aplikace s těmito oprávněními má přístup ke každé schránce v tenantovi, uchovejte její tajný klíč v soukromí a po dokončení migrace registraci odeberte.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>Výběrem možnosti Začínáme se připojíte ke zdrojovému tenantovi. K dokončenému kroku se můžete vrátit z panelu kroků nahoře.</value></data>
-  <data name="Conn_SourceIntro" xml:space="preserve"><value>Zdroj je tenant, ve kterém pošta aktuálně je. Smart Mailbox Copy se přihlašuje pomocí registrace aplikace (nepřihlašuje se žádná osoba) a čte schránky, které vyberete.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>Cíl je tenant, do kterého se pošta přesouvá. Schránky tam již musí existovat, s licencemi.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>Schránky tam již musí existovat, s licencemi.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>V centru pro správu Microsoft Entra: Registrace aplikací &gt; vaše aplikace &gt; Oprávnění rozhraní API &gt; Přidat oprávnění &gt; Microsoft Graph &gt; Oprávnění aplikace. Potom vyberte Udělit souhlas správce.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>Stejné místo jako u zdroje: Oprávnění rozhraní API &gt; Přidat oprávnění &gt; Microsoft Graph &gt; Oprávnění aplikace, potom Udělit souhlas správce.</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>Registrace aplikace</value></data>
@@ -106,7 +88,6 @@
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  CHYBÍ: potřebné pro {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  neuděleno ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Přidejte chybějící oprávnění jako Oprávnění aplikace a udělte souhlas správce. Může trvat 10 minut i déle, než začnou všude fungovat.</value></data>
-  <data name="Boxes_Intro" xml:space="preserve"><value>Zobrazte druhy schránek, které chcete, zúžte výběr podle domény nebo textu a zaškrtněte schránky ke zkopírování. Vaše zaškrtnutí se při změně filtrů zachovají. Účty bez licence jsou sdílené schránky a schránky místností nebo vybavení; Microsoft je nerozlišuje.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>Uživatelé</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>Sdílené, místnosti, vybavení (bez licence)</value></data>
   <data name="Boxes_Guests" xml:space="preserve"><value>Hosté</value></data>
@@ -158,11 +139,11 @@
   <data name="Match_AutoGrid" xml:space="preserve"><value>Mapování schránek</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>Kam se má pošta uložit?</value></data>
   <data name="Opt_Container" xml:space="preserve"><value>Do jedné nové složky v každé cílové schránce (doporučeno)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>Celá struktura složek se uloží do jediné nové složky. Nejbezpečnější možnost, kterou lze v Outlooku snadno zkontrolovat nebo odstranit, než začne někdo schránku používat. Události kalendáře, kontakty a úkoly do ní uložit nelze.</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>Nejbezpečnější možnost, kterou lze v Outlooku snadno zkontrolovat nebo odstranit, než začne někdo schránku používat.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>Název složky</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>Migrovaná pošta</value></data>
   <data name="Opt_Merge" xml:space="preserve"><value>Do skutečných složek každé cílové schránky</value></data>
-  <data name="Opt_MergeNote" xml:space="preserve"><value>Pošta skončí tam, kde ji člověk očekává (Doručená pošta do Doručené pošty, Odeslaná pošta do Odeslané pošty) a ostatní složky se vytvoří vedle nich. Položky se přidávají trvale: nástroj je poté nemůže odebrat.</value></data>
+  <data name="Opt_MergeNote" xml:space="preserve"><value>Položky se přidávají trvale: nástroj je poté nemůže odebrat.</value></data>
   <data name="Opt_IncludePim" xml:space="preserve"><value>Události kalendáře a kontakty</value></data>
   <data name="Opt_IncludePimNote" xml:space="preserve"><value>Zahrnuje i další kalendáře a složky kontaktů. Položky se počítají, ale zatím se neporovnávají pole po poli.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>Omezit, co se kopíruje (volitelné): nic není omezeno, kopíruje se vše</value></data>
@@ -369,6 +350,7 @@ Tím se zde pouze zapomene. Registrace aplikace v Microsoft Entra zůstane nedot
   <data name="Btn_RetryProblems" xml:space="preserve"><value>Zopakovat jen schránky, které je třeba zkontrolovat</value></data>
   <data name="Btn_OpenExcel" xml:space="preserve"><value>Otevřít sestavu Excel</value></data>
   <data name="Btn_SaveMigration" xml:space="preserve"><value>Uložit tuto migraci…</value></data>
+  <data name="Src_SecurityNote" xml:space="preserve"><value>Protože registrace aplikace s těmito oprávněními má přístup ke každé schránce v tenantovi, uchovejte její tajný klíč v soukromí a po dokončení migrace registraci odeberte.</value></data>
   <data name="Btn_OpenMigration" xml:space="preserve"><value>Otevřít uloženou migraci…</value></data>
   <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Zaškrtnout zvýrazněné řádky</value></data>
   <data name="Conn_CopyPerms" xml:space="preserve"><value>Kopírovat seznam oprávnění</value></data>
@@ -381,7 +363,7 @@ Tím se zde pouze zapomene. Registrace aplikace v Microsoft Entra zůstane nedot
   <data name="Mig_SaveTitle" xml:space="preserve"><value>Uložit tuto migraci</value></data>
   <data name="Mig_OpenTitle" xml:space="preserve"><value>Otevřít uloženou migraci</value></data>
   <data name="Mig_Loaded" xml:space="preserve"><value>Migrace načtena: možnosti jsou nastaveny. Připojte se ke zdroji a cíli a uložené schránky a přiřazení se vyplní.</value></data>
-  <data name="Mig_Saved" xml:space="preserve"><value>Uloženo. Později ji otevřete z úvodní obrazovky a pokračujte se stejnými schránkami, přiřazeními a možnostmi. Obsahuje adresy schránek, ale žádná tajemství.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Uloženo. Později ji otevřete z obrazovky zdrojového tenanta a pokračujte se stejnými schránkami, přiřazeními a možnostmi. Obsahuje adresy schránek, ale žádná tajemství.</value></data>
   <data name="Mig_ReadFail" xml:space="preserve"><value>Tento soubor se nepodařilo otevřít</value></data>
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} uložených schránek není v seznamu zdrojového tenanta a bylo vynecháno.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Znovu se zkouší jen {0} schránek, které minule neskončily bez problémů. Ostatní zůstávají beze změny.</value></data>
@@ -398,7 +380,7 @@ Tím se zde pouze zapomene. Registrace aplikace v Microsoft Entra zůstane nedot
   <data name="Opt_IncludeOther" xml:space="preserve"><value>Úkoly, poznámky a deník</value></data>
   <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Položky se počítají, neporovnávají se.</value></data>
   <data name="Opt_IncludeArchive" xml:space="preserve"><value>Místní archivní schránka</value></data>
-  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Obě schránky musí mít archiv. Používá rozhraní API Microsoftu ve verzi Preview; položky se počítají, neporovnávají.</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Obě schránky musí mít archiv. Položky se počítají, neporovnávají.</value></data>
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Pravidla doručené pošty</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Každé pravidlo se vytvoří vypnuté, abyste je mohli nejdříve zkontrolovat.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Zkopíruje oprávnění Úplný přístup, Odeslat jako, Odeslat jménem a oprávnění ke kalendáři a doručené poště mezi spárovanými schránkami. Do každého tenanta se přihlásíte jako správce Exchange. Nejdřív uvidíte, co by se udělilo; nic se nezmění, dokud nezvolíte Udělit.</value></data>
@@ -408,7 +390,7 @@ Tím se zde pouze zapomene. Registrace aplikace v Microsoft Entra zůstane nedot
   <data name="Perm_Grant" xml:space="preserve"><value>Udělit</value></data>
   <data name="Perm_NoModule" xml:space="preserve"><value>Je potřeba modul Exchange Online PowerShell. V PowerShellu spusťte: {0}</value></data>
   <data name="Grp_Button" xml:space="preserve"><value>Poštovní schránky skupin…</value></data>
-  <data name="Grp_Intro" xml:space="preserve"><value>Zkopíruje poštovní schránku jedné skupiny Microsoft 365 do jiné. Nejprve vytvořte cílovou skupinu. Položky se přidávají; nic se nemění ani neodstraňuje. K vyhledání skupin se v každém tenantovi přihlásíte jako správce Exchange. Jde o experimentální funkci: Microsoft kopírování schránek skupin nedokumentuje. Soubory a chaty Teams nejsou zahrnuty.</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Zkopíruje poštovní schránku jedné skupiny Microsoft 365 do jiné. Nejprve vytvořte cílovou skupinu. Položky se přidávají; nic se nemění ani neodstraňuje. K vyhledání skupin se v každém tenantovi přihlásíte jako správce Exchange. Soubory a chaty Teams nejsou zahrnuty.</value></data>
   <data name="Grp_SourceGroup" xml:space="preserve"><value>Zdrojová skupina (e-mailová adresa)</value></data>
   <data name="Grp_TargetGroup" xml:space="preserve"><value>Cílová skupina (e-mailová adresa)</value></data>
   <data name="Grp_Find" xml:space="preserve"><value>Najít skupiny</value></data>
@@ -431,7 +413,7 @@ Tím se zde pouze zapomene. Registrace aplikace v Microsoft Entra zůstane nedot
   <data name="Ready_HasMail" xml:space="preserve"><value>Cílové schránky, které už mají poštu v doručené poště: {0}</value></data>
   <data name="Ready_NoArchive" xml:space="preserve"><value>Cílové schránky bez archivu: {0}</value></data>
   <data name="Ready_Types" xml:space="preserve"><value>Sdílené schránky, místnosti nebo vybavení: {0}</value></data>
-  <data name="Perm_Extras" xml:space="preserve"><value>Také přidá starou interní adresu jako alias pro odpovědi (X500), zkopíruje pravidla rezervací místností a vybavení a seznamy bezpečných a blokovaných odesílatelů a přeposílání jen nahlásí, nenastaví ho. Ověřte, že žádné zásady uchovávání v cíli starší poštu brzy po doručení nearchivují ani neodstraní.</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Také přidá starou interní adresu jako alias pro odpovědi (X500), zkopíruje pravidla rezervací místností a vybavení a seznamy bezpečných a blokovaných odesílatelů a přeposílání jen nahlásí, nenastaví ho.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>Oprávnění a nastavení…</value></data>
   <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Odstraněná pošta, kterou lze ještě obnovit (Obnovitelné položky)</value></data>
   <data name="Conn_CertSaved" xml:space="preserve"><value>certifikát vybrán</value></data>
@@ -470,4 +452,10 @@ Tím se zde pouze zapomene. Registrace aplikace v Microsoft Entra zůstane nedot
   <data name="Opt_MoreSome" xml:space="preserve"><value>Další věci ke kopírování (volitelné): zapnuto: {0}</value></data>
   <data name="Opt_AdvancedSome" xml:space="preserve"><value>Upřesnit: zapnuto: {0}</value></data>
   <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
+  <data name="Boxes_ResourcesNote" xml:space="preserve"><value>Účty bez licence jsou sdílené schránky a schránky místností nebo vybavení; Microsoft je nerozlišuje.</value></data>
+  <data name="Perm_Retention" xml:space="preserve"><value>Ověřte, že žádné zásady uchovávání v cíli starší poštu brzy po doručení nearchivují ani neodstraní.</value></data>
+  <data name="Chk_AllGranted" xml:space="preserve"><value>Všechna požadovaná oprávnění jsou udělena</value></data>
+  <data name="Perm_Short" xml:space="preserve"><value>Zkopíruje oprávnění ke schránkám a související nastavení mezi přiřazenými schránkami. Nic se nezmění, dokud nezvolíte udělení.</value></data>
+  <data name="Grp_Short" xml:space="preserve"><value>Zkopíruje poštovní schránku jedné skupiny Microsoft 365 do jiné. Nejprve vytvořte cílovou skupinu.</value></data>
+  <data name="Dlg_WhatCopied" xml:space="preserve"><value>Co se kopíruje</value></data>
 </root>

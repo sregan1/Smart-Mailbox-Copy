@@ -229,9 +229,8 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <Border Width="36" Height="36" CornerRadius="6" Background="White" VerticalAlignment="Center" Margin="0,0,10,0">
-                            <TextBlock Text="&#xE715;" Style="{StaticResource GlyphIcon}" FontSize="20" Foreground="{DynamicResource AccentBrush}"
-                                       HorizontalAlignment="Center"/>
+                        <Border Width="36" Height="36" CornerRadius="6" Background="White" Padding="3" VerticalAlignment="Center" Margin="0,0,10,0">
+                            <Image Source="pack://application:,,,/Resources/logo-mark.png" RenderOptions.BitmapScalingMode="HighQuality"/>
                         </Border>
                         <TextBlock Text="{loc:Loc App_Name}" FontSize="16" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
                     </StackPanel>
@@ -323,57 +322,26 @@
             </StackPanel>
 
             <Grid Grid.Row="1">
-                <!-- 0 Welcome -->
-                <ScrollViewer x:Name="Step0" VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="0,0,12,0">
-                        <TextBlock TextWrapping="Wrap" FontSize="14" Margin="0,0,0,14" Text="{loc:Loc Welcome_Intro}"/>
-                        <Border Style="{StaticResource StackCard}">
-                            <StackPanel>
-                                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                                    <TextBlock Text="&#xE72E;" Style="{StaticResource CardHeaderGlyph}"/>
-                                    <TextBlock Text="{loc:Loc Welcome_WillTitle}" Style="{StaticResource CardHeader}"/>
-                                </StackPanel>
-                                <TextBlock TextWrapping="Wrap" LineHeight="21" Text="{loc:Loc Welcome_WillBody}"/>
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{StaticResource StackCard}">
-                            <StackPanel>
-                                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                                    <TextBlock Text="&#xE8FD;" Style="{StaticResource CardHeaderGlyph}"/>
-                                    <TextBlock Text="{loc:Loc Welcome_NeedTitle}" Style="{StaticResource CardHeader}"/>
-                                </StackPanel>
-                                <TextBlock TextWrapping="Wrap" LineHeight="21" Text="{loc:Loc Welcome_NeedBody}"/>
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{StaticResource StackCard}">
-                            <StackPanel>
-                                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
-                                    <TextBlock Text="&#xE946;" Style="{StaticResource CardHeaderGlyph}"/>
-                                    <TextBlock Text="{loc:Loc Welcome_HowTitle}" Style="{StaticResource CardHeader}"/>
-                                </StackPanel>
-                                <TextBlock TextWrapping="Wrap" LineHeight="21" Text="{loc:Loc Welcome_HowBody}"/>
-                            </StackPanel>
-                        </Border>
-                        <Border Style="{StaticResource InfoBanner}" Padding="14,10" Margin="0,4,0,0">
-                            <TextBlock TextWrapping="Wrap" Text="{loc:Loc Welcome_NextHint}"/>
-                        </Border>
-                        <Button Content="{loc:Loc Btn_OpenMigration}" Click="OpenMigration_Click" HorizontalAlignment="Left" Margin="0,14,0,0"/>
-                    </StackPanel>
-                </ScrollViewer>
-
                 <!-- 1 Source, 2 Target -->
-                <local:ConnectionPanel x:Name="SourcePanel"/>
-                <local:ConnectionPanel x:Name="TargetPanel"/>
+                <DockPanel x:Name="Step1">
+                    <Border DockPanel.Dock="Top" Style="{StaticResource WarningBanner}" Padding="14,10" Margin="0,0,12,12">
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="{loc:Loc Btn_OpenMigration}" Click="OpenMigration_Click" VerticalAlignment="Center" Margin="14,0,0,0"/>
+                            <TextBlock Text="{loc:Loc Src_SecurityNote}" TextWrapping="Wrap" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        </DockPanel>
+                    </Border>
+                    <local:ConnectionPanel x:Name="SourcePanel" StartFolded="True"/>
+                </DockPanel>
+                <local:ConnectionPanel x:Name="TargetPanel" StartFolded="True"/>
 
                 <!-- 3 Choose mailboxes -->
                 <Grid x:Name="Step3">
                     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                    <TextBlock Style="{StaticResource Note}" Margin="0,0,0,10" Text="{loc:Loc Boxes_Intro}"/>
                     <Border Grid.Row="1" Style="{StaticResource Card}" Padding="14,8" Margin="0,0,0,10">
                         <StackPanel>
                             <WrapPanel>
                                 <CheckBox x:Name="KindUsers" Content="{loc:Loc Boxes_Users}" IsChecked="True" Margin="0,3,18,3" Checked="Filter_Changed" Unchecked="Filter_Changed"/>
-                                <CheckBox x:Name="KindResources" Content="{loc:Loc Boxes_Resources}" Margin="0,3,18,3" Checked="Filter_Changed" Unchecked="Filter_Changed"/>
+                                <CheckBox x:Name="KindResources" Content="{loc:Loc Boxes_Resources}" ToolTip="{loc:Loc Boxes_ResourcesNote}" Margin="0,3,18,3" Checked="Filter_Changed" Unchecked="Filter_Changed"/>
                                 <CheckBox x:Name="KindGuests" Content="{loc:Loc Boxes_Guests}" Margin="0,3,18,3" Checked="Filter_Changed" Unchecked="Filter_Changed"/>
                                 <CheckBox x:Name="EnabledOnly" Content="{loc:Loc Boxes_EnabledOnly}" Margin="0,3,18,3" Checked="Filter_Changed" Unchecked="Filter_Changed"/>
                             </WrapPanel>
@@ -681,13 +649,13 @@
                                 </DataGrid.Columns>
                             </DataGrid>
                         </Expander>
-                        <TextBlock Style="{StaticResource Heading}" Text="{loc:Loc Res_NextTitle}"/>
-                        <Border Style="{StaticResource Card}">
-                            <StackPanel>
+                        <!-- open when something needs a look -->
+                        <Expander x:Name="NextBox" Header="{loc:Loc Res_NextTitle}" Style="{StaticResource OptionsExpander}" Margin="0,14,0,0">
+                            <Border Style="{StaticResource Card}" Margin="0,4,0,0">
                                 <TextBlock x:Name="NextSteps" TextWrapping="Wrap" LineHeight="22"/>
-                                <Button x:Name="PermissionsButton" Content="{loc:Loc Perm_Button}" Click="Permissions_Click" HorizontalAlignment="Left" Margin="0,12,0,0"/>
-                            </StackPanel>
-                        </Border>
+                            </Border>
+                        </Expander>
+                        <Button x:Name="PermissionsButton" Content="{loc:Loc Perm_Button}" Click="Permissions_Click" HorizontalAlignment="Left" Margin="0,10,0,0"/>
                         <Button Content="{loc:Loc Res_CopySummary}" Click="CopySummary_Click" HorizontalAlignment="Left" Margin="0,14,0,8"/>
                     </StackPanel>
                 </ScrollViewer>
@@ -774,7 +742,13 @@
         <Border Grid.Row="3" Background="{DynamicResource FooterBgBrush}" BorderBrush="{DynamicResource BorderLightBrush}" BorderThickness="0,1,0,0" Padding="32,12">
             <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                <TextBlock x:Name="NavHint" VerticalAlignment="Center" Style="{StaticResource Note}" Margin="0,0,16,0"/>
+                <!-- why Next is off: a banner, so it is not mistaken for fine print -->
+                <Border x:Name="NavHintBanner" Style="{StaticResource WarningBanner}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="0,0,16,0" Visibility="Collapsed">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Left" Text="&#xE7BA;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="{DynamicResource WarningBrush}" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock x:Name="NavHint" TextWrapping="Wrap" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimaryBrush}" AutomationProperties.LiveSetting="Polite"/>
+                    </DockPanel>
+                </Border>
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
                     <Button x:Name="SaveMigrationButton" Content="{loc:Loc Btn_SaveMigration}" Click="SaveMigration_Click" Visibility="Collapsed" Margin="0,0,8,0"/>
                     <Button x:Name="RetryProblemsButton" Content="{loc:Loc Btn_RetryProblems}" Click="RetryProblems_Click" Visibility="Collapsed" Margin="0,0,8,0"/>

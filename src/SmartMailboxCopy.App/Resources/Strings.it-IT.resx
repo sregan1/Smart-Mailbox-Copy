@@ -16,7 +16,6 @@
   <data name="Btn_Save" xml:space="preserve"><value>Salva</value></data>
   <data name="Btn_Back" xml:space="preserve"><value>Indietro</value></data>
   <data name="Btn_Next" xml:space="preserve"><value>Avanti</value></data>
-  <data name="Btn_GetStarted" xml:space="preserve"><value>Inizia</value></data>
   <data name="Btn_Start" xml:space="preserve"><value>Avvia la copia</value></data>
   <data name="Btn_ViewResults" xml:space="preserve"><value>Visualizza risultati</value></data>
   <data name="Btn_NewMigration" xml:space="preserve"><value>Nuova migrazione</value></data>
@@ -25,7 +24,6 @@
   <data name="Btn_OpenItems" xml:space="preserve"><value>Apri elenco elementi (CSV)</value></data>
   <data name="Btn_OpenLog" xml:space="preserve"><value>Apri registro</value></data>
   <data name="Btn_RunAgain" xml:space="preserve"><value>Esegui di nuovo (riprendi)</value></data>
-  <data name="Step0_Label" xml:space="preserve"><value>Benvenuto</value></data>
   <data name="Step1_Label" xml:space="preserve"><value>Origine</value></data>
   <data name="Step2_Label" xml:space="preserve"><value>Destinazione</value></data>
   <data name="Step3_Label" xml:space="preserve"><value>Caselle</value></data>
@@ -34,7 +32,6 @@
   <data name="Step6_Label" xml:space="preserve"><value>Riepilogo</value></data>
   <data name="Step7_Label" xml:space="preserve"><value>Copia</value></data>
   <data name="Step8_Label" xml:space="preserve"><value>Risultati</value></data>
-  <data name="Step0_Title" xml:space="preserve"><value>Benvenuto</value></data>
   <data name="Step1_Title" xml:space="preserve"><value>Tenant di origine</value></data>
   <data name="Step2_Title" xml:space="preserve"><value>Tenant di destinazione</value></data>
   <data name="Step3_Title" xml:space="preserve"><value>Scegli le caselle di posta</value></data>
@@ -43,7 +40,6 @@
   <data name="Step6_Title" xml:space="preserve"><value>Riepilogo</value></data>
   <data name="Step7_Title" xml:space="preserve"><value>Copia</value></data>
   <data name="Step8_Title" xml:space="preserve"><value>Risultati</value></data>
-  <data name="Step0_Desc" xml:space="preserve"><value>Sposta la posta tra tenant Microsoft 365: una casella di posta, più caselle o tutte.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>Connettiti al tenant DA CUI copi. Viene solo letto; nulla al suo interno viene modificato.</value></data>
   <data name="Step2_Desc" xml:space="preserve"><value>Connettiti al tenant IN cui stai copiando. Qui vengono aggiunti elementi; nulla viene eliminato.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>Scegli le caselle di posta da copiare. Usa i filtri per restringere l'elenco, poi seleziona quelle che vuoi.</value></data>
@@ -59,21 +55,7 @@
   <data name="Hint_EnterFolder" xml:space="preserve"><value>Immetti un nome di cartella per continuare.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>Controlla i filtri della posta: seleziona almeno una cartella, scegli una data e immetti una dimensione maggiore di 0.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>Seleziona la casella qui sopra per continuare.</value></data>
-  <data name="Welcome_Intro" xml:space="preserve"><value>Questo strumento copia la posta tra tenant Microsoft 365. Puoi spostare una casella di posta, alcune selezionate o tutte, e al termine confronta ogni messaggio con l'originale.</value></data>
-  <data name="Welcome_WillTitle" xml:space="preserve"><value>Cosa fa e cosa non fa</value></data>
-  <data name="Welcome_WillBody" xml:space="preserve"><value>• Il tenant di origine viene solo letto. Nulla al suo interno viene modificato o eliminato.
-• La destinazione riceve elementi. Non viene mai eliminato nulla e ciò che è già presente resta invariato, a meno che non attivi un'opzione che dichiara di sostituire qualcosa.
-• Un messaggio copiato due volte viene ignorato, quindi un'esecuzione può essere ripetuta o ripresa in sicurezza.
-• Ogni messaggio copiato viene confrontato con l'origine, campo per campo, e il risultato viene riportato.</value></data>
-  <data name="Welcome_NeedTitle" xml:space="preserve"><value>Cosa serve prima di iniziare</value></data>
-  <data name="Welcome_NeedBody" xml:space="preserve"><value>1. Una registrazione app in ogni tenant (origine e destinazione), configurata da un amministratore globale. I passaggi successivi mostrano esattamente quali autorizzazioni aggiungere.
-2. Un segreto client o un certificato per ogni registrazione.
-3. Le caselle di posta da spostare devono già esistere nel tenant di destinazione (crea prima gli utenti e assegna le licenze).</value></data>
-  <data name="Welcome_HowTitle" xml:space="preserve"><value>Come funziona</value></data>
-  <data name="Welcome_HowBody" xml:space="preserve"><value>Lo strumento usa la registrazione app, non l'accesso di una persona, quindi può raggiungere le caselle di posta di altri senza le loro password. Poiché una registrazione app con queste autorizzazioni può raggiungere ogni casella di posta del suo tenant, mantieni riservato il segreto e rimuovi la registrazione al termine della migrazione.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>Seleziona Inizia per connettere il tenant di origine. Puoi tornare a qualsiasi passaggio completato dalla barra dei passaggi in alto.</value></data>
-  <data name="Conn_SourceIntro" xml:space="preserve"><value>L'origine è il tenant in cui si trova attualmente la posta. Smart Mailbox Copy accede con una registrazione app (nessuna persona esegue l'accesso) e legge le caselle di posta che scegli.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>La destinazione è il tenant in cui viene spostata la posta. Le caselle di posta devono già esistere, con le licenze.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>Le caselle di posta devono già esistere, con le licenze.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>Nell'interfaccia di amministrazione di Microsoft Entra: Registrazioni app &gt; la tua app &gt; Autorizzazioni API &gt; Aggiungi un'autorizzazione &gt; Microsoft Graph &gt; Autorizzazioni dell'applicazione. Quindi seleziona Concedi il consenso amministratore.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>Stessa posizione dell'origine: Autorizzazioni API &gt; Aggiungi un'autorizzazione &gt; Microsoft Graph &gt; Autorizzazioni dell'applicazione, poi Concedi il consenso amministratore.</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>Registrazione app</value></data>
@@ -106,7 +88,6 @@
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  MANCANTE: necessaria per {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  non concessa ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Aggiungi le autorizzazioni mancanti come Autorizzazioni dell'applicazione e concedi il consenso amministratore. Possono impiegare 10 minuti o più per funzionare ovunque.</value></data>
-  <data name="Boxes_Intro" xml:space="preserve"><value>Mostra i tipi di casella di posta che vuoi, restringi per dominio o testo, poi seleziona quelle da copiare. Le selezioni vengono mantenute quando modifichi i filtri. Gli account senza licenza sono caselle di posta condivise, di sala o di risorsa; Microsoft non indica quale sia quale.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>Utenti</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>Condivise, sala, risorsa (senza licenza)</value></data>
   <data name="Boxes_Guests" xml:space="preserve"><value>Ospiti</value></data>
@@ -158,11 +139,11 @@
   <data name="Match_AutoGrid" xml:space="preserve"><value>Mappa delle caselle di posta</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>Dove deve andare la posta?</value></data>
   <data name="Opt_Container" xml:space="preserve"><value>In una nuova cartella in ogni casella di destinazione (consigliato)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>L'intera struttura di cartelle va in un'unica nuova cartella. È la scelta più sicura, facile da controllare o eliminare in Outlook prima che qualcuno inizi a usare la casella. Eventi del calendario, contatti e attività non possono esservi inseriti.</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>È la scelta più sicura, facile da controllare o eliminare in Outlook prima che qualcuno inizi a usare la casella.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>Nome cartella</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>Posta migrata</value></data>
   <data name="Opt_Merge" xml:space="preserve"><value>Nelle cartelle effettive di ogni casella di destinazione</value></data>
-  <data name="Opt_MergeNote" xml:space="preserve"><value>La posta finisce dove la persona se l'aspetta (Posta in arrivo in Posta in arrivo, Posta inviata in Posta inviata) e le altre cartelle vengono ricreate accanto. Questo aggiunge elementi in modo permanente: lo strumento non ha modo di rimuoverli in seguito.</value></data>
+  <data name="Opt_MergeNote" xml:space="preserve"><value>Questo aggiunge elementi in modo permanente: lo strumento non ha modo di rimuoverli in seguito.</value></data>
   <data name="Opt_IncludePim" xml:space="preserve"><value>Eventi del calendario e contatti</value></data>
   <data name="Opt_IncludePimNote" xml:space="preserve"><value>Sono inclusi calendari e cartelle di contatti aggiuntivi. Gli elementi vengono contati, ma non ancora confrontati campo per campo.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>Limita ciò che viene copiato (facoltativo): nessun limite, viene copiato tutto</value></data>
@@ -369,6 +350,7 @@ Questo la dimentica solo qui. La registrazione app in Microsoft Entra non viene 
   <data name="Btn_RetryProblems" xml:space="preserve"><value>Riprova solo le caselle da controllare</value></data>
   <data name="Btn_OpenExcel" xml:space="preserve"><value>Apri report Excel</value></data>
   <data name="Btn_SaveMigration" xml:space="preserve"><value>Salva questa migrazione…</value></data>
+  <data name="Src_SecurityNote" xml:space="preserve"><value>Poiché una registrazione app con queste autorizzazioni può raggiungere ogni casella di posta del suo tenant, mantieni riservato il segreto e rimuovi la registrazione al termine della migrazione.</value></data>
   <data name="Btn_OpenMigration" xml:space="preserve"><value>Apri una migrazione salvata…</value></data>
   <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Seleziona le righe evidenziate</value></data>
   <data name="Conn_CopyPerms" xml:space="preserve"><value>Copia elenco autorizzazioni</value></data>
@@ -381,7 +363,7 @@ Questo la dimentica solo qui. La registrazione app in Microsoft Entra non viene 
   <data name="Mig_SaveTitle" xml:space="preserve"><value>Salva questa migrazione</value></data>
   <data name="Mig_OpenTitle" xml:space="preserve"><value>Apri una migrazione salvata</value></data>
   <data name="Mig_Loaded" xml:space="preserve"><value>Migrazione caricata: le opzioni sono impostate. Connettiti all'origine e alla destinazione e le caselle e gli abbinamenti salvati verranno compilati.</value></data>
-  <data name="Mig_Saved" xml:space="preserve"><value>Salvata. Aprila più tardi dalla schermata di benvenuto per continuare con le stesse caselle, gli stessi abbinamenti e le stesse opzioni. Contiene indirizzi di caselle ma nessun segreto.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Salvata. Aprila più tardi dalla schermata del tenant di origine per continuare con le stesse caselle, gli stessi abbinamenti e le stesse opzioni. Contiene indirizzi di caselle ma nessun segreto.</value></data>
   <data name="Mig_ReadFail" xml:space="preserve"><value>Impossibile aprire il file</value></data>
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} delle caselle salvate non sono nell'elenco del tenant di origine e sono state escluse.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Vengono riprovate solo le {0} caselle che l'ultima volta non sono terminate correttamente. Le altre restano invariate.</value></data>
@@ -398,7 +380,7 @@ Questo la dimentica solo qui. La registrazione app in Microsoft Entra non viene 
   <data name="Opt_IncludeOther" xml:space="preserve"><value>Attività, note e diario</value></data>
   <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Gli elementi vengono contati, non confrontati.</value></data>
   <data name="Opt_IncludeArchive" xml:space="preserve"><value>Cassetta postale di archiviazione sul posto</value></data>
-  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Entrambe le cassette devono avere un archivio. Usa un’API Microsoft in anteprima; gli elementi vengono contati, non confrontati.</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Entrambe le cassette devono avere un archivio. Gli elementi vengono contati, non confrontati.</value></data>
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Regole della Posta in arrivo</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Ogni regola viene creata disattivata, così puoi prima controllarla.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Copia Accesso completo, Invia come, Invia per conto di e le autorizzazioni di Calendario e Posta in arrivo tra le cassette abbinate. Si accede a ogni tenant come amministratore di Exchange. Prima viene mostrato cosa verrebbe concesso; nulla cambia finché non si sceglie Concedi.</value></data>
@@ -408,7 +390,7 @@ Questo la dimentica solo qui. La registrazione app in Microsoft Entra non viene 
   <data name="Perm_Grant" xml:space="preserve"><value>Concedi</value></data>
   <data name="Perm_NoModule" xml:space="preserve"><value>È necessario il modulo Exchange Online PowerShell. In PowerShell eseguire: {0}</value></data>
   <data name="Grp_Button" xml:space="preserve"><value>Cassette postali dei gruppi…</value></data>
-  <data name="Grp_Intro" xml:space="preserve"><value>Copia la cassetta postale di un gruppo Microsoft 365 in un’altra. Creare prima il gruppo di destinazione. Gli elementi vengono aggiunti; nulla viene modificato o rimosso. Per trovare i gruppi si accede a ogni tenant come amministratore di Exchange. Funzione sperimentale: Microsoft non documenta la copia delle cassette dei gruppi. File e chat di Teams non sono inclusi.</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Copia la cassetta postale di un gruppo Microsoft 365 in un’altra. Creare prima il gruppo di destinazione. Gli elementi vengono aggiunti; nulla viene modificato o rimosso. Per trovare i gruppi si accede a ogni tenant come amministratore di Exchange. File e chat di Teams non sono inclusi.</value></data>
   <data name="Grp_SourceGroup" xml:space="preserve"><value>Gruppo di origine (indirizzo e-mail)</value></data>
   <data name="Grp_TargetGroup" xml:space="preserve"><value>Gruppo di destinazione (indirizzo e-mail)</value></data>
   <data name="Grp_Find" xml:space="preserve"><value>Trova gruppi</value></data>
@@ -431,7 +413,7 @@ Questo la dimentica solo qui. La registrazione app in Microsoft Entra non viene 
   <data name="Ready_HasMail" xml:space="preserve"><value>Cassette di destinazione che hanno già posta in arrivo: {0}</value></data>
   <data name="Ready_NoArchive" xml:space="preserve"><value>Cassette di destinazione senza archivio: {0}</value></data>
   <data name="Ready_Types" xml:space="preserve"><value>Cassette condivise, sale o attrezzature: {0}</value></data>
-  <data name="Perm_Extras" xml:space="preserve"><value>Aggiunge anche il vecchio indirizzo interno come alias di risposta (X500), copia le regole di prenotazione di sale e attrezzature e gli elenchi dei mittenti attendibili e bloccati e segnala l’inoltro senza impostarlo. Verifica che nessun criterio di conservazione nella destinazione archivi o elimini la posta meno recente poco dopo l’arrivo.</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Aggiunge anche il vecchio indirizzo interno come alias di risposta (X500), copia le regole di prenotazione di sale e attrezzature e gli elenchi dei mittenti attendibili e bloccati e segnala l’inoltro senza impostarlo.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>Autorizzazioni e impostazioni…</value></data>
   <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Posta eliminata ancora recuperabile (Elementi ripristinabili)</value></data>
   <data name="Conn_CertSaved" xml:space="preserve"><value>certificato scelto</value></data>
@@ -470,4 +452,10 @@ Questo la dimentica solo qui. La registrazione app in Microsoft Entra non viene 
   <data name="Opt_MoreSome" xml:space="preserve"><value>Altro da copiare (facoltativo): attivati: {0}</value></data>
   <data name="Opt_AdvancedSome" xml:space="preserve"><value>Avanzate: attivati: {0}</value></data>
   <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
+  <data name="Boxes_ResourcesNote" xml:space="preserve"><value>Gli account senza licenza sono caselle di posta condivise, di sala o di risorsa; Microsoft non indica quale sia quale.</value></data>
+  <data name="Perm_Retention" xml:space="preserve"><value>Verifica che nessun criterio di conservazione nella destinazione archivi o elimini la posta meno recente poco dopo l’arrivo.</value></data>
+  <data name="Chk_AllGranted" xml:space="preserve"><value>Tutte le autorizzazioni necessarie sono state concesse</value></data>
+  <data name="Perm_Short" xml:space="preserve"><value>Copia le autorizzazioni delle cassette postali e le impostazioni correlate tra le cassette abbinate. Nulla cambia finché non si sceglie di concedere.</value></data>
+  <data name="Grp_Short" xml:space="preserve"><value>Copia la cassetta postale di un gruppo Microsoft 365 in un’altra. Creare prima il gruppo di destinazione.</value></data>
+  <data name="Dlg_WhatCopied" xml:space="preserve"><value>Cosa viene copiato</value></data>
 </root>

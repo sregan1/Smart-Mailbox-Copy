@@ -28,7 +28,7 @@ public static class ResultsReport
             s.Add(("Where mail went", o.MergeWellKnown ? "Merged into the target's real folders (Inbox, Sent Items, ...)" : $"Into one new folder in each target mailbox: {o.TargetContainer}"));
             s.Add(("Calendar events and contacts", o.IncludePim ? "Copied" : "Not copied"));
             s.Add(("Tasks, notes and journal", o.IncludeOther ? "Copied" : "Not copied"));
-            s.Add(("In-place archive", o.IncludeArchive ? "Copied (preview API; counted, not compared)" : "Not copied"));
+            s.Add(("In-place archive", o.IncludeArchive ? "Copied (counted, not compared)" : "Not copied"));
             s.Add(("Categories and mailbox settings", o.IncludeSettings ? "Copied; automatic replies left switched off" : "Not copied"));
             s.Add(("Recoverable Items (deleted mail)", o.IncludeRecoverable ? $"Copied into the '{TreeCopier.RecoveredFolderName}' folder" : "Not copied"));
             s.Add(("Inbox rules", o.IncludeRules ? "Copied, switched off for review" : "Not copied"));

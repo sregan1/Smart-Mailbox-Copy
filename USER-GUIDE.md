@@ -27,26 +27,25 @@
 
 Smart Mailbox Copy is a Windows desktop application that copies mail between Microsoft 365 (Exchange Online) mailboxes, in the same tenant or across tenants. You can move one mailbox, a chosen few, or everyone. It uses Microsoft Graph's mailbox import/export API, so copied messages keep their dates, read state, flags, categories, attachments and the genuine draft state. Afterward it can compare every copied message with its original, field by field.
 
-A guided wizard takes you through nine steps, with a short explanation on every screen:
+A guided wizard takes you through eight steps, with a short explanation on every screen:
 
 | # | Step | What you do |
 |---|------|-------------|
-| 1 | Welcome | Read what the tool will and will not do |
-| 2 | Source tenant | Connect to the tenant you are copying **from** |
-| 3 | Target tenant | Connect to the tenant you are copying **to** |
-| 4 | Choose mailboxes | Pick the mailboxes to copy, with filters |
-| 5 | Match mailboxes | Say which target mailbox each source mailbox goes into |
-| 6 | Options | Choose what to copy, where the mail lands, and the safety checks and limits |
-| 7 | Review | Check the plan, the size and the time estimate |
-| 8 | Copy | Watch it run; stop and resume whenever you like |
-| 9 | Results | See what was copied and checked, and what to do next |
+| 1 | Source tenant | Connect to the tenant you are copying **from** |
+| 2 | Target tenant | Connect to the tenant you are copying **to** |
+| 3 | Choose mailboxes | Pick the mailboxes to copy, with filters |
+| 4 | Match mailboxes | Say which target mailbox each source mailbox goes into |
+| 5 | Options | Choose what to copy, where the mail lands, and the safety checks and limits |
+| 6 | Review | Check the plan, the size and the time estimate |
+| 7 | Copy | Watch it run; stop and resume whenever you like |
+| 8 | Results | See what was copied and checked, and what to do next |
 
 ### Key Capabilities
 
 - **One mailbox, a chosen few, or a whole tenant** — with filters for users, shared/room/equipment (unlicensed) mailboxes, guests, enabled accounts, domain and text
 - **Two ways to land the mail** — **into one new folder** in each target mailbox (safest), or **merged into the real folders** (Inbox into Inbox, and so on)
 - **Calendar events and contacts** — the default Calendar and Contacts, plus additional calendars and contact folders, in the merge option or on their own
-- **More than mail and calendars** (optional, new) — tasks, notes and journal, the in-place archive, Inbox rules, mailbox permissions and, experimentally, Microsoft 365 group mailboxes
+- **More than mail and calendars** (optional, new) — tasks, notes and journal, the in-place archive, Inbox rules, mailbox permissions and Microsoft 365 group mailboxes
 - **Optional limits** — leave out folders, copy only mail from a date onward, skip very large messages
 - **Duplicate-safe re-runs** — mail already in the target is skipped, so a run can be repeated safely
 - **Field-by-field verification** — every copied message can be compared with its source afterward
@@ -163,53 +162,47 @@ Select **Settings** in the blue bar at the top to choose the display language (3
 
 ## 5. Step-by-Step Guide
 
-Smart Mailbox Copy guides you through a nine-step wizard. The step bar across the top shows your position, and you can return to any finished step at any time before a copy starts: select it in the bar.
+Smart Mailbox Copy guides you through an eight-step wizard. The step bar across the top shows your position, and you can return to any finished step at any time before a copy starts: select it in the bar.
 
 > **Note:** The screenshots use fictional data (Contoso as the source tenant, Fabrikam as the target). To try the screens without a tenant, start the app with `SmartMailboxCopy.exe --demo`. Demo mode makes no network calls and saves nothing.
 
-### Step 1 — Welcome
+### Step 1 — Source Tenant
 
-A summary of what the tool will and will not do and what you need before you start.
-
-![The Welcome step](docs/screenshots/01-welcome.png)
-
-*Step 1 — Welcome*
-
-Click **Get started** to proceed. To carry on with a migration you saved earlier, select **Open a saved migration…** instead (see [Saving a Migration](#saving-a-migration)).
-
-### Step 2 — Source Tenant
+The wizard starts here.  A note at the top reminds you that these app registrations can reach every mailbox in their tenant, and **Open a saved migration…** beside it carries on with one you saved earlier (see [Saving a Migration](#saving-a-migration)).
 
 Choose the app registration for the tenant you are copying **from**, then select **Connect and list mailboxes**. The tool signs in with the registration (no browser window) and reads the list of mailboxes.
 
 ![The Source tenant step, connected](docs/screenshots/02-source-tenant.png)
 
-*Step 2 — Source tenant, connected, with the permission check*
+*Step 1 — Source tenant, connected, with the permission check*
+
+On the Source and Target steps the permissions list starts folded; select **Permissions this app registration needs** to open it.  It opens by itself if a required one is missing.  Once everything required is granted, its title reads **All required permissions granted**.  The **ⓘ** beside the button says what connecting does.
 
 The panel lists the exact permissions the registration needs; **Copy permission list** puts their names on the clipboard, one per line, ready to paste into a ticket or a script. The ones that are always needed come first, then the ones needed only for some choices. After connecting, the same list shows which **application permissions the app has actually been granted**: ✓ granted, ✗ missing, or a dash for a missing one that only some choices need. A permission you added a moment ago can take 10 minutes or more to work everywhere; wait and connect again. If you limited the app to chosen mailboxes with Exchange, those permissions do not show here, and the copy can still work. If the connection fails, the message says why; see [Troubleshooting](#10-troubleshooting).
 
 Click **Next** once it connects.
 
-### Step 3 — Target Tenant
+### Step 2 — Target Tenant
 
 The same, for the tenant you are copying **to**. The mailboxes you want to copy into must already exist in the target tenant.
 
 ![The Target tenant step](docs/screenshots/03-target-tenant.png)
 
-*Step 3 — Target tenant*
+*Step 2 — Target tenant*
 
 ![The Target tenant step with a missing permission](docs/screenshots/19-target-missing-permission.png)
 
-*Step 3 — A permission that is always needed is missing (✗); the ones only some choices need show a dash*
+*Step 2 — A permission that is always needed is missing (✗); the ones only some choices need show a dash*
 
 Click **Next** to proceed.
 
-### Step 4 — Choose Mailboxes
+### Step 3 — Choose Mailboxes
 
 Every mailbox in the source tenant is listed. Use the filters to narrow the list, then tick the ones to copy.
 
 ![The Choose mailboxes step](docs/screenshots/04-choose-mailboxes.png)
 
-*Step 4 — Choose mailboxes, filtered by kind, domain or text*
+*Step 3 — Choose mailboxes, filtered by kind, domain or text*
 
 | Filter | What it does |
 |---|---|
@@ -224,11 +217,11 @@ Every mailbox in the source tenant is listed. Use the filters to narrow the list
 - **Tick all shown** and **Untick all shown** act on the filtered list only.
 - A single click on a check box ticks it. To tick many at once, highlight rows (Ctrl or Shift with the mouse) and select **Tick highlighted rows**, or press **Space**; if they are all ticked already it unticks them.
 
-**Group mailboxes…** (experimental) copies a Microsoft 365 group mailbox, separately from the list above. See [section 12](#12-other-things-to-migrate).
+**Group mailboxes…** copies a Microsoft 365 group mailbox, separately from the list above. See [section 12](#12-other-things-to-migrate).
 
 Click **Next** once your selection is complete.
 
-### Step 5 — Match Mailboxes
+### Step 4 — Match Mailboxes
 
 Each source mailbox needs a target mailbox. The tool matches them by swapping the domain (`alex.rivera@contoso.com` becomes `alex.rivera@fabrikam.com`) and checks each against the target's real mailbox list.
 
@@ -236,7 +229,7 @@ Each source mailbox needs a target mailbox. The tool matches them by swapping th
 
 ![The Match mailboxes step](docs/screenshots/05-match-mailboxes.png)
 
-*Step 5 — Match mailboxes, with a row that needs fixing*
+*Step 4 — Match mailboxes, with a row that needs fixing*
 
 - Rows that say **Ready** will be copied. Other rows (for example **Not found in the target tenant**) are left out until you fix them.
 - To fix a row, type the correct target address in the **Target mailbox** column.
@@ -246,13 +239,13 @@ Each source mailbox needs a target mailbox. The tool matches them by swapping th
 
 Click **Next** when at least one row is ready.
 
-### Step 6 — Options
+### Step 5 — Options
 
 This step asks three questions: what to copy, where the mail goes, and which safety checks to run.
 
 ![The Options step](docs/screenshots/06-options.png)
 
-*Step 6 — Options*
+*Step 5 — Options*
 
 **What should be copied?**
 
@@ -265,13 +258,13 @@ Open **More things to copy (optional)** for the in-place archive, deleted mail t
 
 ![Options with More things to copy opened](docs/screenshots/17-options-more.png)
 
-*Step 6 — More things to copy, opened, with a note about permissions that are not granted*
+*Step 5 — More things to copy, opened, with a note about permissions that are not granted*
 
 If a choice needs a permission that the app registration was not granted, a note under it names the permission and the tenant. You can still tick it, because permissions limited to chosen mailboxes with Exchange do not show.
 
 ![Options with only calendar events and contacts ticked](docs/screenshots/08-options-calendar-only.png)
 
-*Step 6 — Options with mail unticked, to copy only calendar events and contacts*
+*Step 5 — Options with mail unticked, to copy only calendar events and contacts*
 
 **Where should the mail go?**
 
@@ -282,7 +275,7 @@ If a choice needs a permission that the app registration was not granted, a note
 
 ![Options with merge selected and the limits expanded](docs/screenshots/07-options-merge-and-limits.png)
 
-*Step 6 — Options with merge selected and the limits expanded*
+*Step 5 — Options with merge selected and the limits expanded*
 
 **Safety checks:**
 
@@ -294,36 +287,36 @@ If a choice needs a permission that the app registration was not granted, a note
 
 Click **Next** to proceed.
 
-### Step 7 — Review
+### Step 6 — Review
 
 A plain-language summary of the plan, any warnings, a **readiness check**, and a **size and time estimate**. Nothing has been copied yet.
 
 ![The Review step](docs/screenshots/09-review.png)
 
-*Step 7 — Review, with the size and time estimate and warnings*
+*Step 6 — Review, with the size and time estimate and warnings*
 
 - The **readiness check** looks at the source and target mailboxes (read only) and lists what could get in the way: targets that cannot be reached or already hold mail, missing archives, shared and room mailboxes, and missing permissions. Mailboxes are named by their number in the list, such as `#2`. The card turns amber when something was found.
 - To make the estimate, the tool reads the size of each selected mailbox (read only). You do not have to wait for it: **Start copying** cancels an estimate that is still running. Going back and forward again without changing anything keeps the estimate it already made.
 - The time is a range, based on speeds measured in tests with ordinary messages. Very large attachments take longer, and throttling by Microsoft can slow a run down.
 - Warnings tell you, for example, how many mailboxes will be left out because no target was found, that merging adds items permanently, or that settings or earlier copies in the target will be replaced.
 - If you chose to merge, tick the acknowledgment box.
-- After a **Retry only mailboxes that need a look** (see Step 9), the plan says how many mailboxes are being retried; the others are left as they are.
+- After a **Retry only mailboxes that need a look** (see Step 8), the plan says how many mailboxes are being retried; the others are left as they are.
 - **Save this migration…**, at the bottom of the window, writes everything on the plan to a file (see [Saving a Migration](#saving-a-migration)).
 - Pressing Enter does not start the copy; select the button.
 
 ![Review with a readiness problem](docs/screenshots/18-review-readiness.png)
 
-*Step 7 — Review, with the readiness check listing things to look at*
+*Step 6 — Review, with the readiness check listing things to look at*
 
 Click **Start copying** and confirm.
 
-### Step 8 — Copy
+### Step 7 — Copy
 
 An overall progress bar, the time remaining, and a row for each mailbox. Open **Folder detail for the running mailbox** to see each folder's progress, and **Log** for the live log.
 
 ![The Copy step](docs/screenshots/10-copy-progress.png)
 
-*Step 8 — Copy in progress*
+*Step 7 — Copy in progress*
 
 - If Microsoft slows the copy down, an amber line under the progress bar says how many requests per mailbox are allowed at once; it disappears when the copy is back to full speed.
 - Mailboxes are copied one after another by default. Within a mailbox, several items are copied at once (up to four). Under **Advanced** on the Options step you can copy up to four mailboxes at the same time, which can finish a big migration sooner. Each mailbox keeps its own request budget, journal and results, but Microsoft also limits what one app may do in one tenant, so start with 2 and watch the log for throttling messages. The folder detail then shows one mailbox at a time: it follows a running mailbox, and clicking a row in the list shows that mailbox instead. Log lines start with the mailbox's number, such as `[#3]`.
@@ -334,18 +327,18 @@ An overall progress bar, the time remaining, and a row for each mailbox. Open **
 
 > **Note:** If you close the window while a copy is running you are asked to confirm. The copy then stops, the results, the Excel report and the log are saved, and the window closes.
 
-### Step 9 — Results
+### Step 8 — Results
 
 When the copy finishes, the Results screen opens.
 
 ![The Results step with one mailbox needing a look](docs/screenshots/11-results-needs-a-look.png)
 
-*Step 9 — Results, with one mailbox that needs a look*
+*Step 8 — Results, with one mailbox that needs a look*
 
 - The banner is green (**Copy complete**), amber (**Finished, with items that need a look**) or red (**The copy stopped**).
 - The tiles show mailboxes copied, messages copied, already in the target, failed items, messages verified identical, and the time taken.
 - **Mailbox by mailbox** lists each mailbox's result with counts. The **Notes** column explains anything that needs a look; select its text to copy it, or select a row and press Ctrl+C. Select a row to open **Folders of the selected mailbox**, which shows how each of its folders went (items in the source, copied, already there, failed, and the count in the target).
-- **What to do next** gives steps that fit what happened.
+- **What to do next** gives steps that fit what happened.  It is folded after a clean copy and open when something needs a look.
 - **Open Excel report** opens the report written at the end of the copy (see [section 7](#7-results-logs-and-files)); use Save As in Excel to keep a copy wherever you like. **Open results (CSV)**, **Open item list (CSV)** and **Open log** open the other files described there. **Copy this summary** puts a plain-text summary on the clipboard.
 - **Permissions and settings…** shows the Full Access, Send As, Send on Behalf, Calendar and Inbox permissions that would be granted in the target, and grants them only when you select **Grant these**.
 - **Retry only mailboxes that need a look** (shown when any mailbox did not finish cleanly) returns to Review with just those mailboxes. The clean ones are not read, copied or compared again.
@@ -353,7 +346,7 @@ When the copy finishes, the Results screen opens.
 
 ![The Results step when everything is clean](docs/screenshots/12-results-complete.png)
 
-*Step 9 — Results when everything copied and verified cleanly*
+*Step 8 — Results when everything copied and verified cleanly*
 
 ---
 
@@ -391,10 +384,8 @@ Calendars you merely subscribe to (such as a holiday calendar) cannot be told ap
 
 ### Tasks, Notes, Journal, Archive and Rules
 
-These are new. Try each on a test mailbox first.
-
 - **Tasks, notes and journal** (merge mode only; `--include-other`): each goes into a target folder of the same name and type, created if missing.
-- **In-place archive mailbox** (`--include-archive`): both mailboxes need an archive. It uses Microsoft's preview (beta) API. Items are counted, not compared, and the only duplicate protection is the resume record. Do not tick *Start over* for an archive that was already copied. Auto-expanded (auxiliary) archives are not followed: what they hold is reported as failed or missing.
+- **In-place archive mailbox** (`--include-archive`): both mailboxes need an archive. Items are counted, not compared, and the only duplicate protection is the resume record. Do not tick *Start over* for an archive that was already copied. Auto-expanded (auxiliary) archives are not followed: what they hold is reported as failed or missing.
 - **Inbox rules** (`--include-rules`): every rule is created **switched off**. Check any that forward or redirect mail, then turn on the ones you want. A rule is left out, and listed in the report, if its folder is not in the target or Outlook marks it read only. A rule whose name already exists in the target is left alone. Rules that exist only in one person's Outlook are not visible to Microsoft 365 and are not copied.
 
 > **Note:** After your first run, open the Calendar and Contacts of a few target mailboxes and check them, recurring meetings especially. Events keep their original dates, so look at the date they were scheduled for, not today. To confirm a recurring series arrived as one series, open it and look for "this occurrence" or "the series".
@@ -410,7 +401,7 @@ These are new. Try each on a test mailbox first.
 
 ### Categories, Mailbox Settings and Exchange Settings
 
-**Deleted mail that can still be recovered** (`--include-recoverable`) copies what is in the mailbox's Recoverable Items (deleted or purged, and kept by Exchange) into an ordinary folder named **Recovered items** in the target.  It goes where people can see it, so check that is what you want, particularly for mailboxes under a legal hold.  Microsoft does not document this use of the API.
+**Deleted mail that can still be recovered** (`--include-recoverable`) copies what is in the mailbox's Recoverable Items (deleted or purged, and kept by Exchange) into an ordinary folder named **Recovered items** in the target.  It goes where people can see it, so check that is what you want, particularly for mailboxes under a legal hold.
 
 **Categories and mailbox settings** (`--include-settings`) adds the source's categories and Focused Inbox choices, and sets the time zone, language, working hours, date and time formats and automatic reply texts.  Automatic replies are never switched on; if they are on in the target, their text is left alone.  The values replaced are listed in the report.  Needs the `MailboxSettings` permissions.
 
@@ -460,7 +451,7 @@ The report lists mailbox addresses and folder names, so keep it as private as th
 
 ### Saving a Migration
 
-Choosing mailboxes and matching them can take a while for a large tenant. On the Review step, **Save this migration…** writes a `.smcmigration` file holding the two registrations (by tenant and client ID), every mailbox match and every option. It holds mailbox addresses but no secrets. To carry on later, select **Open a saved migration…** on the Welcome screen: the options are set at once, then connect to the source and target and the mailboxes and matches you saved are filled in. Mailboxes that are no longer in the source tenant are left out, and you are told how many.
+Choosing mailboxes and matching them can take a while for a large tenant. On the Review step, **Save this migration…** writes a `.smcmigration` file holding the two registrations (by tenant and client ID), every mailbox match and every option. It holds mailbox addresses but no secrets. To carry on later, select **Open a saved migration…** on the Source tenant step: the options are set at once, then connect to the source and target and the mailboxes and matches you saved are filled in. Mailboxes that are no longer in the source tenant are left out, and you are told how many.
 
 > **Note:** Because the tool cannot delete, resetting a test target is a manual job in Outlook: delete the folders and items the copy added, and tick **Start over** before the next run.
 
@@ -491,7 +482,7 @@ Items copied by version 1.3.0 or earlier are tracked for changes from their next
 | `copy-batch --migration plan.smcmigration --app-only` | Run a plan saved from the app: its mailboxes, matches and options (credentials still come from the config file; options typed on the command line override the file) |
 | `copy-tree …` | Copy one mailbox's whole folder tree (interactive sign-in or `--app-only`) |
 | `copy …` | Copy one top-level folder into a new folder |
-| `copy-group --source-group <guid> --target-group <guid> --app-only` | Copy one group mailbox into another (experimental) |
+| `copy-group --source-group <guid> --target-group <guid> --app-only` | Copy one group mailbox into another |
 
 `copy-tree` and `copy-batch` write the Excel report when they finish and print `excel:` with its path. Useful options: `--include-pim`, `--include-other`, `--include-archive`, `--include-rules`, `--pim-only`, `--no-extra-pim`, `--exclude-calendars`, `--exclude-folder-names` (leave out top-level folders by exact name, separated by semicolons), `--allow-nonempty`, `--allow-existing` (import into a destination folder that already exists), `--no-dedupe`, `--no-verify`, `--fresh`, `--scan` (read-only survey), `--exclude-folders`, `--since`, `--max-item-mb`, `--config <path>` (use a config file other than the one found by searching upward from the current folder) and `--verbose` (also show the request-by-request trace on screen; it is always written to the log file).
 
@@ -579,9 +570,9 @@ If something fails and the message is not clear, open the errors log (`run-<time
 - App-only access, with no signed-in user (application permissions only; every delegated permission removed from the apps): listing mailboxes in both tenants, and a one-mailbox copy of 495 messages in 4.7 minutes, identical on every compared field, with no throttling.
 - Calendar events and contacts, counts only: 107 items copied into the default Calendar and Contacts and into additional calendars and contact folders (one nested), with no failures, matching counts, and a clean resume.
 - Two mailboxes copied at the same time (`--parallel 2`), a test user and a shared mailbox, each into its own target mailbox: 326 messages, all identical on every compared field, no failures and no throttling.
-- A group mailbox copied into a group in another tenant from the command line (experimental): one simple message, which then showed in Outlook.
+- A group mailbox copied into a group in another tenant from the command line: one simple message, which then showed in Outlook.
 
-**Not supported:** public folders, group mailboxes other than experimentally (see section 12), and the Exchange settings listed in [section 12](#12-other-things-to-migrate). Shared, room and equipment mailboxes: mail from a shared mailbox, as the source and as the target, is proven; booking policies and other resource settings are not copied.
+**Not supported:** public folders, and the Exchange settings listed in [section 12](#12-other-things-to-migrate). Shared, room and equipment mailboxes: mail from a shared mailbox, as the source and as the target, is proven; booking policies and other resource settings are not copied.
 
 > **Note:** Do a small trial first (one mailbox, into a new folder) and check the result in Outlook before you copy at scale.
 
@@ -596,8 +587,16 @@ Smart Mailbox Copy copies mailbox *items*. Some things people expect in a migrat
 | **Auto-expanded archives** | The extra archive mailboxes are not followed by this tool | The primary archive is copied with **In-place archive mailbox**; move the rest with another tool |
 | **Mailbox and folder permissions** (Full Access, Send As, Send on behalf, Calendar, Inbox) | Exchange setting, not an item | Select **Permissions and settings…** on the Results screen, then **Check permissions**, read the list, and select **Grant these**. You need the module (`Install-Module ExchangeOnlineManagement -Scope CurrentUser`) and an Exchange administrator in each tenant. People who have access but are not among the copied mailboxes are skipped and listed |
 | **Room and equipment settings** (booking policy, capacity, delegates) | Exchange setting | `Get-CalendarProcessing -Identity <room> \| Format-List` in the source, then `Set-CalendarProcessing` and `Set-Place` in the target |
-| **Microsoft 365 Groups and Teams** | Microsoft does not document group mailboxes for this API | **Group mailboxes…** on the Choose mailboxes screen copies one experimentally: create the target group, enter both addresses, then **Find groups** (Exchange administrator sign-in, needs the ExchangeOnlineManagement module) and **Copy group**.  On the command line use `copy-group` (create the target group first; get each ID with `Get-UnifiedGroup <name> \| fl ExchangeGuid`; add `--allow-nonempty`, as a new group already holds a welcome message).  Otherwise use a tool for groups and Teams. The group's SharePoint site content can be copied with a SharePoint copy tool |
+| **Microsoft 365 Groups and Teams** | Copied separately from user mailboxes | **Group mailboxes…** on the Choose mailboxes screen copies one: create the target group, enter both addresses, then **Find groups** (Exchange administrator sign-in, needs the ExchangeOnlineManagement module) and **Copy group**.  On the command line use `copy-group` (create the target group first; get each ID with `Get-UnifiedGroup <name> \| fl ExchangeGuid`; add `--allow-nonempty`, as a new group already holds a welcome message).  Otherwise use a tool for groups and Teams. The group's SharePoint site content can be copied with a SharePoint copy tool |
 | **Public folders** | No public folder support available in Microsoft Graph at present | Use Microsoft's public folder migration, or a dedicated tool |
 | **Replies to migrated mail** (cross-tenant) | Old messages keep the sender's source-tenant address. Exchange matches a reply to a person by their legacy Exchange address, so replying to a migrated internal message can bounce | Add the source mailbox's legacy address as an X500 proxy address on the target mailbox: read `LegacyExchangeDN` from the source (`Get-Mailbox <user> \| Format-List LegacyExchangeDN`) and add `X500:<that value>` with `Set-Mailbox <target> -EmailAddresses @{add="X500:<value>"}` (on-premises or hybrid targets: `Set-RemoteMailbox`) |
+
+![The Permissions and settings window](docs/screenshots/15-permissions-and-settings.png)
+
+*Permissions and settings: check first, then grant*
+
+![The Group mailboxes window](docs/screenshots/16-group-mailboxes.png)
+
+*Group mailboxes: find both groups, then copy*
 
 Keep a short record of which of these you have moved for each mailbox, and tell people to check their rules and delegates the first day after the cutover.

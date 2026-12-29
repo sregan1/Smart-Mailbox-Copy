@@ -54,11 +54,10 @@ docs/                       the screenshots used in the user guide
 
 ## Features
 
-A nine-step wizard with a short explanation on every screen:
+An eight-step wizard with a short explanation on every screen:
 
 | Step | What you do |
 |---|---|
-| **Welcome** | Read what the tool will and will not do |
 | **Source tenant / Target tenant** | Pick a saved app registration, connect, and see which permissions it was granted |
 | **Choose mailboxes** | List every mailbox in the source tenant; filter by users, shared/room/equipment (unlicensed), guests, enabled accounts, domain or text; tick the ones to copy |
 | **Match mailboxes** | Match each source mailbox to a target mailbox (domain swap, editable, CSV import and export); only rows that exist in the target are copied. Skipped when every mailbox matches by itself; otherwise only the rows that need a decision are shown |
@@ -77,13 +76,13 @@ A nine-step wizard with a short explanation on every screen:
 **All modes:**
 - **Calendar events and contacts** — the default Calendar and Contacts, plus any additional calendars and contact folders (recreated in the target by name, reused if one already exists; specific ones such as a subscribed holiday calendar can be left out by name). In the merge mode, or on their own when **Mail** is unticked.
 - **Tasks, notes and journal** *(new)* — in the merge mode, into folders of the same type
-- **In-place archive** *(new, preview)* — into the target's archive mailbox, through Microsoft's beta API. Items are counted, not compared
+- **In-place archive** *(new)* — into the target's archive mailbox. Items are counted, not compared
 - **Inbox rules** *(new)* — every rule is created switched off for review
 - **Categories and mailbox settings** *(new)* — category colors, time zone, language, working hours, Focused Inbox choices and automatic reply texts (left switched off)
 - **Recoverable Items** *(new)* — optionally copies deleted mail that can still be recovered into a "Recovered items" folder
 - **Catch-up runs** *(new)* — a re-run copies what is new, reports what changed, moved or was deleted in the source, and can update the copies of changed messages
 - **Permissions and settings** *(new)* — **Permissions and settings…** on the Results screen shows what would be granted, then grants it: mailbox permissions, the old address as an X500 reply alias, room and equipment booking rules, and safe and blocked senders; forwarding is only reported. Needs the ExchangeOnlineManagement PowerShell module and an Exchange administrator sign-in for each tenant (`tools/Copy-MailboxPermissions.ps1` does the same from a prompt)
-- **Group mailboxes** *(experimental)* — **Group mailboxes…** on the Choose mailboxes step, or `copy-group`, copies one Microsoft 365 group mailbox into another. Needs the ExchangeOnlineManagement module in the app, and Microsoft does not document this use of the API
+- **Group mailboxes** *(new)* — **Group mailboxes…** on the Choose mailboxes step, or `copy-group`, copies one Microsoft 365 group mailbox into another. Needs the ExchangeOnlineManagement module in the app
 - **Limit what is copied (optional)** — leave out folders (with their subfolders), copy only mail created on or after a date, or skip messages over a size. Everything is copied unless you say otherwise
 - **Duplicate-safe re-runs** — mail already in the target (same internet message id) is skipped, and a resume journal remembers finished items, so an interrupted copy continues where it left off
 - **Field-by-field verification** — every copied message can be compared with its source afterward: dates, read state, flags, categories, importance, attachments, recipients and more
@@ -98,7 +97,7 @@ A nine-step wizard with a short explanation on every screen:
 - **Saved app registrations** with each client secret encrypted for your Windows user (DPAPI), a **Test connection** button, and a permission check that shows ✓ or ✗ for every permission the app needs (with a button that copies the permission list)
 - **Command line** for scripting: `copy`, `copy-tree`, `list-mailboxes`, `copy-group` and `copy-batch` (which can also run a plan saved from the app with `--migration`). Run it with no arguments for all options
 
-**Not covered by this tool:** public folders, hidden folders (only counted in the report), and other Exchange settings.  Microsoft 365 group mailboxes can be copied experimentally, one at a time (**Group mailboxes…** in the app, or `copy-group`). The [user guide](USER-GUIDE.md#12-other-things-to-migrate) has a checklist for moving those separately.
+**Not covered by this tool:** public folders, hidden folders (only counted in the report), and other Exchange settings.  Microsoft 365 group mailboxes can be copied one at a time (**Group mailboxes…** in the app, or `copy-group`). The [user guide](USER-GUIDE.md#12-other-things-to-migrate) has a checklist for moving those separately.
 
 ---
 

@@ -20,7 +20,6 @@ $OutDir = (Resolve-Path $OutDir).Path
 
 # step, variant, file name
 $shots = @(
-    @('0', '',         '01-welcome'),
     @('1', '',         '02-source-tenant'),
     @('2', '',         '03-target-tenant'),
     @('3', '',         '04-choose-mailboxes'),

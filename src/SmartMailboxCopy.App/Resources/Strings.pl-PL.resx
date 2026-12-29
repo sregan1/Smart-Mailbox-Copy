@@ -16,7 +16,6 @@
   <data name="Btn_Save" xml:space="preserve"><value>Zapisz</value></data>
   <data name="Btn_Back" xml:space="preserve"><value>Wstecz</value></data>
   <data name="Btn_Next" xml:space="preserve"><value>Dalej</value></data>
-  <data name="Btn_GetStarted" xml:space="preserve"><value>Rozpocznij</value></data>
   <data name="Btn_Start" xml:space="preserve"><value>Rozpocznij kopiowanie</value></data>
   <data name="Btn_ViewResults" xml:space="preserve"><value>Wyświetl wyniki</value></data>
   <data name="Btn_NewMigration" xml:space="preserve"><value>Nowa migracja</value></data>
@@ -25,7 +24,6 @@
   <data name="Btn_OpenItems" xml:space="preserve"><value>Otwórz listę elementów (CSV)</value></data>
   <data name="Btn_OpenLog" xml:space="preserve"><value>Otwórz dziennik</value></data>
   <data name="Btn_RunAgain" xml:space="preserve"><value>Uruchom ponownie (wznów)</value></data>
-  <data name="Step0_Label" xml:space="preserve"><value>Start</value></data>
   <data name="Step1_Label" xml:space="preserve"><value>Źródło</value></data>
   <data name="Step2_Label" xml:space="preserve"><value>Cel</value></data>
   <data name="Step3_Label" xml:space="preserve"><value>Skrzynki</value></data>
@@ -34,7 +32,6 @@
   <data name="Step6_Label" xml:space="preserve"><value>Przegląd</value></data>
   <data name="Step7_Label" xml:space="preserve"><value>Kopia</value></data>
   <data name="Step8_Label" xml:space="preserve"><value>Wyniki</value></data>
-  <data name="Step0_Title" xml:space="preserve"><value>Witamy</value></data>
   <data name="Step1_Title" xml:space="preserve"><value>Dzierżawa źródłowa</value></data>
   <data name="Step2_Title" xml:space="preserve"><value>Dzierżawa docelowa</value></data>
   <data name="Step3_Title" xml:space="preserve"><value>Wybierz skrzynki</value></data>
@@ -43,7 +40,6 @@
   <data name="Step6_Title" xml:space="preserve"><value>Przegląd</value></data>
   <data name="Step7_Title" xml:space="preserve"><value>Kopiowanie</value></data>
   <data name="Step8_Title" xml:space="preserve"><value>Wyniki</value></data>
-  <data name="Step0_Desc" xml:space="preserve"><value>Przenoś pocztę między dzierżawami Microsoft 365: jedną skrzynkę, kilka lub wszystkie.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>Połącz się z dzierżawą, z której kopiujesz. Jest ona tylko odczytywana; nic w niej nie jest zmieniane.</value></data>
   <data name="Step2_Desc" xml:space="preserve"><value>Połącz się z dzierżawą, DO której kopiujesz. Elementy są tu dodawane; nic nie jest usuwane.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>Wybierz skrzynki do skopiowania. Zawęź listę filtrami, a następnie zaznacz te, które chcesz skopiować.</value></data>
@@ -59,21 +55,7 @@
   <data name="Hint_EnterFolder" xml:space="preserve"><value>Aby kontynuować, wprowadź nazwę folderu.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>Sprawdź filtry poczty: zaznacz co najmniej jeden folder, wybierz datę i wprowadź rozmiar większy niż 0.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>Aby kontynuować, zaznacz powyższe pole wyboru.</value></data>
-  <data name="Welcome_Intro" xml:space="preserve"><value>To narzędzie kopiuje pocztę między dzierżawami Microsoft 365. Możesz przenieść jedną skrzynkę, wybrane lub wszystkie, a po zakończeniu narzędzie porówna każdą wiadomość z oryginałem.</value></data>
-  <data name="Welcome_WillTitle" xml:space="preserve"><value>Co narzędzie zrobi, a czego nie zrobi</value></data>
-  <data name="Welcome_WillBody" xml:space="preserve"><value>• Dzierżawa źródłowa jest tylko odczytywana. Nic w niej nie jest zmieniane ani usuwane.
-• Dzierżawa docelowa otrzymuje elementy. Nic nie jest w niej nigdy usuwane, a to, co już tam jest, pozostaje bez zmian, chyba że włączysz opcję, która informuje, że coś zastępuje.
-• Wiadomość skopiowana dwa razy jest pomijana, więc uruchomienie można bezpiecznie powtórzyć lub wznowić.
-• Każda skopiowana wiadomość jest porównywana ze źródłem, pole po polu, a wynik jest raportowany.</value></data>
-  <data name="Welcome_NeedTitle" xml:space="preserve"><value>Czego potrzebujesz przed rozpoczęciem</value></data>
-  <data name="Welcome_NeedBody" xml:space="preserve"><value>1. Rejestracji aplikacji w każdej dzierżawie (źródłowej i docelowej), skonfigurowanej przez administratora globalnego. Kolejne kroki dokładnie pokazują, które uprawnienia dodać.
-2. Wpis tajny klienta lub certyfikat dla każdej rejestracji.
-3. Skrzynki, które chcesz przenieść, muszą już istnieć w dzierżawie docelowej (najpierw utwórz użytkowników i przypisz im licencje).</value></data>
-  <data name="Welcome_HowTitle" xml:space="preserve"><value>Jak to działa</value></data>
-  <data name="Welcome_HowBody" xml:space="preserve"><value>Narzędzie używa rejestracji aplikacji, a nie logowania osoby, więc może uzyskać dostęp do skrzynek innych osób bez ich haseł. Ponieważ rejestracja aplikacji z tymi uprawnieniami ma dostęp do każdej skrzynki w dzierżawie, zachowaj jej wpis tajny w poufności i usuń rejestrację po zakończeniu migracji.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>Wybierz Rozpocznij, aby połączyć się z dzierżawą źródłową. Do dowolnego ukończonego kroku możesz wrócić z paska kroków u góry.</value></data>
-  <data name="Conn_SourceIntro" xml:space="preserve"><value>Źródło to dzierżawa, w której poczta znajduje się obecnie. Smart Mailbox Copy loguje się za pomocą rejestracji aplikacji (nie loguje się żadna osoba) i odczytuje wybrane skrzynki.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>Cel to dzierżawa, do której przenoszona jest poczta. Skrzynki muszą już tam istnieć, z licencjami.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>Skrzynki muszą już tam istnieć, z licencjami.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>W centrum administracyjnym Microsoft Entra: Rejestracje aplikacji &gt; Twoja aplikacja &gt; Uprawnienia interfejsu API &gt; Dodaj uprawnienie &gt; Microsoft Graph &gt; Uprawnienia aplikacji. Następnie wybierz Udziel zgody administratora.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>To samo miejsce co w przypadku źródła: Uprawnienia interfejsu API &gt; Dodaj uprawnienie &gt; Microsoft Graph &gt; Uprawnienia aplikacji, a następnie Udziel zgody administratora.</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>Rejestracja aplikacji</value></data>
@@ -106,7 +88,6 @@
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  BRAK: wymagane do {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  nie przyznano ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Dodaj brakujące uprawnienia jako Uprawnienia aplikacji i udziel zgody administratora. Może minąć 10 minut lub więcej, zanim zaczną wszędzie działać.</value></data>
-  <data name="Boxes_Intro" xml:space="preserve"><value>Pokaż rodzaje skrzynek, które chcesz, zawęź według domeny lub tekstu, a następnie zaznacz te do skopiowania. Zaznaczenia są zachowywane podczas zmiany filtrów. Konta bez licencji to skrzynki udostępnione, pokoi lub urządzeń; Microsoft nie rozróżnia ich rodzaju.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>Użytkownicy</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>Udostępnione, pokoje, urządzenia (bez licencji)</value></data>
   <data name="Boxes_Guests" xml:space="preserve"><value>Goście</value></data>
@@ -158,11 +139,11 @@
   <data name="Match_AutoGrid" xml:space="preserve"><value>Mapowanie skrzynek</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>Gdzie ma trafić poczta?</value></data>
   <data name="Opt_Container" xml:space="preserve"><value>Do jednego nowego folderu w każdej skrzynce docelowej (zalecane)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>Cała struktura folderów trafia do jednego nowego folderu. To najbezpieczniejsza opcja, łatwa do przejrzenia lub usunięcia w programie Outlook, zanim ktoś zacznie korzystać ze skrzynki. Nie można w nim umieścić wydarzeń kalendarza, kontaktów ani zadań.</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>To najbezpieczniejsza opcja, łatwa do przejrzenia lub usunięcia w programie Outlook, zanim ktoś zacznie korzystać ze skrzynki.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>Nazwa folderu</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>Zmigrowana poczta</value></data>
   <data name="Opt_Merge" xml:space="preserve"><value>Do rzeczywistych folderów każdej skrzynki docelowej</value></data>
-  <data name="Opt_MergeNote" xml:space="preserve"><value>Poczta trafia tam, gdzie użytkownik się jej spodziewa (Skrzynka odbiorcza do Skrzynki odbiorczej, Elementy wysłane do Elementów wysłanych), a pozostałe foldery są tworzone obok nich. Elementy są dodawane na stałe: narzędzie nie ma możliwości ich późniejszego usunięcia.</value></data>
+  <data name="Opt_MergeNote" xml:space="preserve"><value>Elementy są dodawane na stałe: narzędzie nie ma możliwości ich późniejszego usunięcia.</value></data>
   <data name="Opt_IncludePim" xml:space="preserve"><value>Wydarzenia kalendarza i kontakty</value></data>
   <data name="Opt_IncludePimNote" xml:space="preserve"><value>Obejmuje dodatkowe kalendarze i foldery kontaktów. Elementy są liczone, ale jeszcze nie porównywane pole po polu.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>Ogranicz, co jest kopiowane (opcjonalnie): nic nie jest ograniczone, kopiowane jest wszystko</value></data>
@@ -369,6 +350,7 @@ Spowoduje to tylko zapomnienie jej tutaj. Rejestracja aplikacji w Microsoft Entr
   <data name="Btn_RetryProblems" xml:space="preserve"><value>Ponów tylko skrzynki wymagające sprawdzenia</value></data>
   <data name="Btn_OpenExcel" xml:space="preserve"><value>Otwórz raport programu Excel</value></data>
   <data name="Btn_SaveMigration" xml:space="preserve"><value>Zapisz tę migrację…</value></data>
+  <data name="Src_SecurityNote" xml:space="preserve"><value>Ponieważ rejestracja aplikacji z tymi uprawnieniami ma dostęp do każdej skrzynki w dzierżawie, zachowaj jej wpis tajny w poufności i usuń rejestrację po zakończeniu migracji.</value></data>
   <data name="Btn_OpenMigration" xml:space="preserve"><value>Otwórz zapisaną migrację…</value></data>
   <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Zaznacz wyróżnione wiersze</value></data>
   <data name="Conn_CopyPerms" xml:space="preserve"><value>Kopiuj listę uprawnień</value></data>
@@ -381,7 +363,7 @@ Spowoduje to tylko zapomnienie jej tutaj. Rejestracja aplikacji w Microsoft Entr
   <data name="Mig_SaveTitle" xml:space="preserve"><value>Zapisz tę migrację</value></data>
   <data name="Mig_OpenTitle" xml:space="preserve"><value>Otwórz zapisaną migrację</value></data>
   <data name="Mig_Loaded" xml:space="preserve"><value>Migracja wczytana: opcje są ustawione. Połącz się ze źródłem i miejscem docelowym, a zapisane skrzynki i dopasowania zostaną wypełnione.</value></data>
-  <data name="Mig_Saved" xml:space="preserve"><value>Zapisano. Otwórz ją później z ekranu powitalnego, aby kontynuować z tymi samymi skrzynkami, dopasowaniami i opcjami. Zawiera adresy skrzynek, ale nie zawiera kluczy tajnych.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Zapisano. Otwórz ją później z ekranu dzierżawy źródłowej, aby kontynuować z tymi samymi skrzynkami, dopasowaniami i opcjami. Zawiera adresy skrzynek, ale nie zawiera kluczy tajnych.</value></data>
   <data name="Mig_ReadFail" xml:space="preserve"><value>Nie można otworzyć tego pliku</value></data>
   <data name="Mig_NotMatched" xml:space="preserve"><value>Liczba zapisanych skrzynek nieobecnych na liście dzierżawy źródłowej, które pominięto: {0}.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Ponawiane są tylko skrzynki, które poprzednio nie zakończyły się poprawnie (liczba: {0}). Pozostałe pozostają bez zmian.</value></data>
@@ -398,7 +380,7 @@ Spowoduje to tylko zapomnienie jej tutaj. Rejestracja aplikacji w Microsoft Entr
   <data name="Opt_IncludeOther" xml:space="preserve"><value>Zadania, notatki i dziennik</value></data>
   <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Elementy są liczone, nie porównywane.</value></data>
   <data name="Opt_IncludeArchive" xml:space="preserve"><value>Skrzynka archiwum w miejscu</value></data>
-  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Obie skrzynki muszą mieć archiwum. Używa interfejsu API firmy Microsoft w wersji zapoznawczej; elementy są liczone, nie porównywane.</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Obie skrzynki muszą mieć archiwum. Elementy są liczone, nie porównywane.</value></data>
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Reguły skrzynki odbiorczej</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Każda reguła jest tworzona jako wyłączona, aby można było ją najpierw przejrzeć.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Kopiuje pełny dostęp, Wyślij jako, Wyślij w imieniu oraz uprawnienia do kalendarza i skrzynki odbiorczej między dopasowanymi skrzynkami. Logujesz się do każdej dzierżawy jako administrator Exchange. Najpierw widzisz, co zostanie przyznane; nic się nie zmieni, dopóki nie wybierzesz Przyznaj.</value></data>
@@ -408,7 +390,7 @@ Spowoduje to tylko zapomnienie jej tutaj. Rejestracja aplikacji w Microsoft Entr
   <data name="Perm_Grant" xml:space="preserve"><value>Przyznaj</value></data>
   <data name="Perm_NoModule" xml:space="preserve"><value>Wymagany jest moduł Exchange Online PowerShell. W programie PowerShell uruchom: {0}</value></data>
   <data name="Grp_Button" xml:space="preserve"><value>Skrzynki pocztowe grup…</value></data>
-  <data name="Grp_Intro" xml:space="preserve"><value>Kopiuje skrzynkę jednej grupy Microsoft 365 do innej. Najpierw utwórz grupę docelową. Elementy są dodawane; nic nie jest zmieniane ani usuwane. Aby znaleźć grupy, logujesz się do każdej dzierżawy jako administrator Exchange. Funkcja eksperymentalna: Microsoft nie dokumentuje kopiowania skrzynek grup. Pliki i czaty Teams nie są uwzględnione.</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Kopiuje skrzynkę jednej grupy Microsoft 365 do innej. Najpierw utwórz grupę docelową. Elementy są dodawane; nic nie jest zmieniane ani usuwane. Aby znaleźć grupy, logujesz się do każdej dzierżawy jako administrator Exchange. Pliki i czaty Teams nie są uwzględnione.</value></data>
   <data name="Grp_SourceGroup" xml:space="preserve"><value>Grupa źródłowa (adres e-mail)</value></data>
   <data name="Grp_TargetGroup" xml:space="preserve"><value>Grupa docelowa (adres e-mail)</value></data>
   <data name="Grp_Find" xml:space="preserve"><value>Znajdź grupy</value></data>
@@ -431,7 +413,7 @@ Spowoduje to tylko zapomnienie jej tutaj. Rejestracja aplikacji w Microsoft Entr
   <data name="Ready_HasMail" xml:space="preserve"><value>Skrzynki docelowe, które mają już pocztę w skrzynce odbiorczej: {0}</value></data>
   <data name="Ready_NoArchive" xml:space="preserve"><value>Skrzynki docelowe bez archiwum: {0}</value></data>
   <data name="Ready_Types" xml:space="preserve"><value>Skrzynki współdzielone, sal lub sprzętu: {0}</value></data>
-  <data name="Perm_Extras" xml:space="preserve"><value>Dodaje też stary adres wewnętrzny jako alias odpowiedzi (X500), kopiuje reguły rezerwacji sal i sprzętu oraz listy bezpiecznych i zablokowanych nadawców, a przekazywanie tylko zgłasza, nie włącza go. Upewnij się, że żadne zasady przechowywania w celu nie zarchiwizują ani nie usuną starszej poczty wkrótce po jej dotarciu.</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Dodaje też stary adres wewnętrzny jako alias odpowiedzi (X500), kopiuje reguły rezerwacji sal i sprzętu oraz listy bezpiecznych i zablokowanych nadawców, a przekazywanie tylko zgłasza, nie włącza go.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>Uprawnienia i ustawienia…</value></data>
   <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Usunięta poczta, którą nadal można odzyskać (Elementy możliwe do odzyskania)</value></data>
   <data name="Conn_CertSaved" xml:space="preserve"><value>wybrano certyfikat</value></data>
@@ -470,4 +452,10 @@ Spowoduje to tylko zapomnienie jej tutaj. Rejestracja aplikacji w Microsoft Entr
   <data name="Opt_MoreSome" xml:space="preserve"><value>Więcej do skopiowania (opcjonalnie): włączone: {0}</value></data>
   <data name="Opt_AdvancedSome" xml:space="preserve"><value>Zaawansowane: włączone: {0}</value></data>
   <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
+  <data name="Boxes_ResourcesNote" xml:space="preserve"><value>Konta bez licencji to skrzynki udostępnione, pokoi lub urządzeń; Microsoft nie rozróżnia ich rodzaju.</value></data>
+  <data name="Perm_Retention" xml:space="preserve"><value>Upewnij się, że żadne zasady przechowywania w celu nie zarchiwizują ani nie usuną starszej poczty wkrótce po jej dotarciu.</value></data>
+  <data name="Chk_AllGranted" xml:space="preserve"><value>Przyznano wszystkie wymagane uprawnienia</value></data>
+  <data name="Perm_Short" xml:space="preserve"><value>Kopiuje uprawnienia skrzynek i powiązane ustawienia między dopasowanymi skrzynkami. Nic się nie zmienia, dopóki nie wybierzesz przyznania.</value></data>
+  <data name="Grp_Short" xml:space="preserve"><value>Kopiuje skrzynkę jednej grupy Microsoft 365 do innej. Najpierw utwórz grupę docelową.</value></data>
+  <data name="Dlg_WhatCopied" xml:space="preserve"><value>Co jest kopiowane</value></data>
 </root>

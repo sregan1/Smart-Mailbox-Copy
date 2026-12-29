@@ -81,8 +81,8 @@ public partial class MainWindow : Window
         InitializeComponent();
         _demo = demo != null;
         _regs = _demo ? DemoData.Store() : AppRegistrationStore.Load();   // demo mode never reads or writes the real settings
-        _panels = new FrameworkElement[] { Step0, SourcePanel, TargetPanel, Step3, Step4, Step5, Step6, Step7, Step8 };
-        for (var i = 0; i < StepCount; i++) _nav.Add(new NavItem { Label = Loc.T($"Step{i}_Label"), Number = i + 1, IsLast = i == StepCount - 1 });
+        _panels = new FrameworkElement[] { null!, Step1, TargetPanel, Step3, Step4, Step5, Step6, Step7, Step8 };
+        for (var i = 1; i < StepCount; i++) _nav.Add(new NavItem { Label = Loc.T($"Step{i}_Label"), Number = i, IsLast = i == StepCount - 1 });
         StepBar.ItemsSource = _nav;
 
         _boxView = CollectionViewSource.GetDefaultView(_boxes);
@@ -97,7 +97,7 @@ public partial class MainWindow : Window
         _logView.Filter = o => o is LogLine l && l.Level >= LogLevel.Info && (OnlyProblems.IsChecked != true || l.Level >= LogLevel.Warn);
         LogList.ItemsSource = _logView;
 
-        SourcePanel.Setup(Loc.T("Conn_SourceIntro"), Loc.T("Conn_SourcePermsIntro"), CheckRoles(SessionRole.Source, null));
+        SourcePanel.Setup("", Loc.T("Conn_SourcePermsIntro"), CheckRoles(SessionRole.Source, null));
         TargetPanel.Setup(Loc.T("Conn_TargetIntro"), Loc.T("Conn_TargetPermsIntro"), CheckRoles(SessionRole.Target, null));
         SourcePanel.ManageRequested += ManageRegs; TargetPanel.ManageRequested += ManageRegs;
         SourcePanel.TestRequested += async () => await ConnectAsync(SourcePanel, SessionRole.Source);
@@ -111,7 +111,7 @@ public partial class MainWindow : Window
         LeaveOutCal.Text = string.Join(Environment.NewLine, _regs.LeaveOutCalendars);
         ContainerName.Text = _regs.LastContainer != "" ? _regs.LastContainer : Loc.T("Opt_DefaultFolderName");
         _ready = true;
-        GoTo(0);
+        GoTo(1);
         if (demo != null) ApplyDemo(demo);
     }
 
@@ -591,10 +591,10 @@ public partial class MainWindow : Window
     private void UpdateNav()
     {
         if (!_ready) return;
-        BackButton.Visibility = _step > 0 && _step < 7 && !_running ? Visibility.Visible : Visibility.Collapsed;
+        BackButton.Visibility = _step > 1 && _step < 7 && !_running ? Visibility.Visible : Visibility.Collapsed;
         NextButton.Visibility = _running ? Visibility.Collapsed : Visibility.Visible;
         StopButton.Visibility = _running ? Visibility.Visible : Visibility.Collapsed;
-        NextButton.Content = Loc.T(_step switch { 0 => "Btn_GetStarted", 6 => "Btn_Start", 7 => "Btn_ViewResults", 8 => "Btn_NewMigration", _ => "Btn_Next" });
+        NextButton.Content = Loc.T(_step switch { 6 => "Btn_Start", 7 => "Btn_ViewResults", 8 => "Btn_NewMigration", _ => "Btn_Next" });
         RunAgainButton.Visibility = _step == 8 ? Visibility.Visible : Visibility.Collapsed;
         NextButton.IsEnabled = CanNext();
         RegsButton.IsEnabled = SettingsButton.IsEnabled = !_running;   // changing registrations or settings mid-copy would pull the ground from under it
@@ -608,16 +608,17 @@ public partial class MainWindow : Window
         void Main(Button b, bool main) => b.Style = (Style)FindResource(main ? "PrimaryBtn" : "SecondaryBtn");
         Main(RetryProblemsButton, look && retry); Main(RunAgainButton, look && !retry); Main(NextButton, !look);
         NavHint.Text = NextHint();
-        foreach (var n in _nav) n.Done = n.Number - 1 < _step;
+        NavHintBanner.Visibility = NavHint.Text == "" ? Visibility.Collapsed : Visibility.Visible;
+        foreach (var n in _nav) n.Done = n.Number < _step;
     }
 
     private void GoTo(int step)
     {
         if (step != 6) { if (_scanning) _scanCts?.Cancel(); _readyCts?.Cancel(); }
         _step = step;
-        for (var i = 0; i < _panels.Length; i++) _panels[i].Visibility = i == step ? Visibility.Visible : Visibility.Collapsed;
+        for (var i = 1; i < _panels.Length; i++) _panels[i].Visibility = i == step ? Visibility.Visible : Visibility.Collapsed;
         StepTitle.Text = TitleOf(step); StepDesc.Text = DescOf(step);
-        for (var i = 0; i < _nav.Count; i++) _nav[i].Current = i == step;
+        for (var i = 0; i < _nav.Count; i++) _nav[i].Current = _nav[i].Number == step;
         if (_panels[step] is ScrollViewer sv) Dispatcher.BeginInvoke(() => sv.ScrollToTop(), System.Windows.Threading.DispatcherPriority.Loaded);   // always open a screen at its top
         if (step == 3) UpdateSelectionText();
         if (step == 4 && _mapStale) BuildMap();
@@ -642,7 +643,7 @@ public partial class MainWindow : Window
     private void Step_Click(object s, RoutedEventArgs e)
     {
         if (_running || s is not FrameworkElement { DataContext: NavItem n }) return;
-        if (n.Number - 1 < _step) GoTo(n.Number - 1);
+        if (n.Number < _step) GoTo(n.Number);
     }
 
     private void Minimize_Click(object s, RoutedEventArgs e) => WindowState = WindowState.Minimized;
@@ -655,7 +656,7 @@ public partial class MainWindow : Window
         new SettingsDialog(_regs) { Owner = this }.ShowDialog();
     }
 
-    private void Back_Click(object s, RoutedEventArgs e) { if (_step > 0 && !_running) GoTo(_step == 5 && _matchSkipped ? 3 : _step - 1); }
+    private void Back_Click(object s, RoutedEventArgs e) { if (_step > 1 && !_running) GoTo(_step == 5 && _matchSkipped ? 3 : _step - 1); }
 
     private async void Next_Click(object s, RoutedEventArgs e)
     {
@@ -844,6 +845,7 @@ public partial class MainWindow : Window
         steps.Add(Loc.T("Next_Permissions"));
         steps.Add(Loc.T("Next_Rerun"));
         steps.Add(Loc.T("Next_Cleanup"));
+        NextBox.IsExpanded = _resultLevel != "";
         NextSteps.Text = string.Join("\n", steps.Select((s, i) => $"{i + 1}. {s}"));
 
         _summaryText = Loc.T("Sum_Header", banner.Title) + "\n" + banner.Sub + "\n"

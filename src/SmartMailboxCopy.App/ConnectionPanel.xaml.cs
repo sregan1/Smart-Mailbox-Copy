@@ -12,11 +12,14 @@ public partial class ConnectionPanel : UserControl
     public event Action? ManageRequested, TestRequested, SelectionChangedByUser;
     private bool _syncing;
 
+    /// <summary>Keep the permission list closed until the check finds a required one missing.</summary>
+    public bool StartFolded { get; set; }
+
     public AppRegistration? Selected => Combo.SelectedItem as AppRegistration;
 
     public void Setup(string intro, string permissionsIntro, IReadOnlyList<PermissionRow> permissions)
     {
-        IntroText.Text = intro; PermissionsIntro.Text = permissionsIntro; SetPermissions(permissions);
+        IntroText.Text = intro; IntroText.Visibility = intro == "" ? Visibility.Collapsed : Visibility.Visible; PermissionsIntro.Text = permissionsIntro; SetPermissions(permissions);
     }
 
     public void SetRegistrations(IEnumerable<AppRegistration> regs, AppRegistration? keep)
@@ -39,6 +42,10 @@ public partial class ConnectionPanel : UserControl
     /// <summary>Shows each permission once: as a plain list before the connection is checked, and with what was granted afterward.</summary>
     public void SetPermissions(IReadOnlyList<PermissionRow> rows)
     {
+        var all = rows.Where(r => r.Required).All(r => r.Granted == true) && rows.Any(r => r.Required);
+        PermissionsBox.Header = all ? "✓  " + Loc.T("Chk_AllGranted") : Loc.T("Conn_PermsTitle");
+        // folded from the start where asked; a missing required permission always opens it
+        PermissionsBox.IsExpanded = StartFolded ? rows.Any(r => r.Required && r.Granted == false) : !all;
         NeededList.ItemsSource = rows.Where(r => r.Required).ToList(); OptionalList.ItemsSource = rows.Where(r => !r.Required).ToList();
         PermissionAdvice.Text = Loc.T("Chk_AddMissing") + "\n" + Loc.T("Chk_ScopedNote");
         PermissionAdvice.Visibility = rows.Any(r => r.Required && r.Granted == false) ? Visibility.Visible : Visibility.Collapsed;
@@ -67,6 +74,8 @@ public partial class ConnectionPanel : UserControl
         var names = NeededList.Items.Cast<PermissionRow>().Concat(OptionalList.Items.Cast<PermissionRow>()).Select(r => r.Name);
         try { Clipboard.SetText(string.Join(Environment.NewLine, names)); } catch { }
     }
+
+    private void Info_Click(object s, RoutedEventArgs e) { if (TestInfo.ToolTip is ToolTip tip) { tip.PlacementTarget = TestInfo; tip.IsOpen = !tip.IsOpen; } }
 
     private void Manage_Click(object s, RoutedEventArgs e) => ManageRequested?.Invoke();
     private void Test_Click(object s, RoutedEventArgs e) => TestRequested?.Invoke();

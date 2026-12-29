@@ -16,7 +16,6 @@
   <data name="Btn_Save" xml:space="preserve"><value>Salvare</value></data>
   <data name="Btn_Back" xml:space="preserve"><value>Înapoi</value></data>
   <data name="Btn_Next" xml:space="preserve"><value>Următorul</value></data>
-  <data name="Btn_GetStarted" xml:space="preserve"><value>Începeți</value></data>
   <data name="Btn_Start" xml:space="preserve"><value>Începeți copierea</value></data>
   <data name="Btn_ViewResults" xml:space="preserve"><value>Vizualizare rezultate</value></data>
   <data name="Btn_NewMigration" xml:space="preserve"><value>Migrare nouă</value></data>
@@ -25,7 +24,6 @@
   <data name="Btn_OpenItems" xml:space="preserve"><value>Deschidere listă de elemente (CSV)</value></data>
   <data name="Btn_OpenLog" xml:space="preserve"><value>Deschidere jurnal</value></data>
   <data name="Btn_RunAgain" xml:space="preserve"><value>Rulare din nou (reluare)</value></data>
-  <data name="Step0_Label" xml:space="preserve"><value>Bun venit</value></data>
   <data name="Step1_Label" xml:space="preserve"><value>Sursă</value></data>
   <data name="Step2_Label" xml:space="preserve"><value>Destinație</value></data>
   <data name="Step3_Label" xml:space="preserve"><value>Căsuțe</value></data>
@@ -34,7 +32,6 @@
   <data name="Step6_Label" xml:space="preserve"><value>Revizuire</value></data>
   <data name="Step7_Label" xml:space="preserve"><value>Copiere</value></data>
   <data name="Step8_Label" xml:space="preserve"><value>Rezultate</value></data>
-  <data name="Step0_Title" xml:space="preserve"><value>Bun venit</value></data>
   <data name="Step1_Title" xml:space="preserve"><value>Tenant sursă</value></data>
   <data name="Step2_Title" xml:space="preserve"><value>Tenant destinație</value></data>
   <data name="Step3_Title" xml:space="preserve"><value>Alegerea căsuțelor poștale</value></data>
@@ -43,7 +40,6 @@
   <data name="Step6_Title" xml:space="preserve"><value>Revizuire</value></data>
   <data name="Step7_Title" xml:space="preserve"><value>Copiere</value></data>
   <data name="Step8_Title" xml:space="preserve"><value>Rezultate</value></data>
-  <data name="Step0_Desc" xml:space="preserve"><value>Mutați mesaje între tenanturi Microsoft 365: o căsuță poștală, mai multe sau toate.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>Conectați-vă la tenantul DIN CARE copiați. Este doar citit; nimic din el nu se modifică.</value></data>
   <data name="Step2_Desc" xml:space="preserve"><value>Conectați-vă la tenantul ÎN care copiați. Aici se adaugă elemente; nimic nu este șters.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>Alegeți căsuțele poștale de copiat. Folosiți filtrele pentru a restrânge lista, apoi bifați-le pe cele dorite.</value></data>
@@ -59,21 +55,7 @@
   <data name="Hint_EnterFolder" xml:space="preserve"><value>Introduceți un nume de folder pentru a continua.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>Verificați filtrele de e-mail: bifați cel puțin un folder, alegeți o dată și introduceți o dimensiune mai mare de 0.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>Bifați caseta de mai sus pentru a continua.</value></data>
-  <data name="Welcome_Intro" xml:space="preserve"><value>Acest instrument copiază mesaje între tenanturi Microsoft 365. Puteți muta o căsuță poștală, câteva alese sau pe toate, iar după aceea compară fiecare mesaj cu originalul.</value></data>
-  <data name="Welcome_WillTitle" xml:space="preserve"><value>Ce face și ce nu face</value></data>
-  <data name="Welcome_WillBody" xml:space="preserve"><value>• Tenantul sursă este doar citit. Nimic din el nu se modifică și nu se șterge.
-• Destinația primește elemente. Nimic din ea nu este șters vreodată, iar ce există deja rămâne neschimbat, dacă nu activați o opțiune care precizează că înlocuiește ceva.
-• Un mesaj copiat de două ori este omis, deci o rulare poate fi repetată sau reluată în siguranță.
-• Fiecare mesaj copiat este comparat cu sursa, câmp cu câmp, iar rezultatul este raportat.</value></data>
-  <data name="Welcome_NeedTitle" xml:space="preserve"><value>Ce vă trebuie înainte de a începe</value></data>
-  <data name="Welcome_NeedBody" xml:space="preserve"><value>1. O înregistrare de aplicație în fiecare tenant (sursă și destinație), configurată de un administrator global. Pașii următori arată exact ce permisiuni trebuie adăugate.
-2. Un secret client sau un certificat pentru fiecare înregistrare.
-3. Căsuțele poștale de mutat trebuie să existe deja în tenantul destinație (creați mai întâi utilizatorii și atribuiți-le licențe).</value></data>
-  <data name="Welcome_HowTitle" xml:space="preserve"><value>Cum funcționează</value></data>
-  <data name="Welcome_HowBody" xml:space="preserve"><value>Instrumentul folosește înregistrarea de aplicație, nu autentificarea unei persoane, deci poate accesa căsuțele poștale ale altor persoane fără parolele lor. Deoarece o înregistrare de aplicație cu aceste permisiuni poate accesa orice căsuță poștală din tenantul ei, păstrați secretul confidențial și eliminați înregistrarea la încheierea migrării.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>Selectați Începeți pentru a conecta tenantul sursă. Vă puteți întoarce la orice pas finalizat din bara de pași de sus.</value></data>
-  <data name="Conn_SourceIntro" xml:space="preserve"><value>Sursa este tenantul în care se află acum mesajele. Smart Mailbox Copy se autentifică cu o înregistrare de aplicație (nicio persoană nu se autentifică) și citește căsuțele poștale alese de dumneavoastră.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>Destinația este tenantul în care se mută mesajele. Căsuțele poștale trebuie să existe deja acolo, cu licențe.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>Căsuțele poștale trebuie să existe deja acolo, cu licențe.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>În centrul de administrare Microsoft Entra: Înregistrări de aplicații &gt; aplicația dumneavoastră &gt; Permisiuni API &gt; Adăugați o permisiune &gt; Microsoft Graph &gt; Permisiuni de aplicație. Apoi selectați Acordați consimțământul administratorului.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>Același loc ca pentru sursă: Permisiuni API &gt; Adăugați o permisiune &gt; Microsoft Graph &gt; Permisiuni de aplicație, apoi Acordați consimțământul administratorului.</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>Înregistrare de aplicație</value></data>
@@ -106,7 +88,6 @@
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  LIPSEȘTE: necesară pentru {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  neacordată ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Adăugați permisiunile lipsă ca Permisiuni de aplicație și acordați consimțământul administratorului. Poate dura 10 minute sau mai mult până funcționează peste tot.</value></data>
-  <data name="Boxes_Intro" xml:space="preserve"><value>Afișați tipurile de căsuțe poștale dorite, restrângeți după domeniu sau text, apoi bifați-le pe cele de copiat. Bifările se păstrează când schimbați filtrele. Conturile fără licență sunt căsuțe poștale partajate, de sală sau de echipament; Microsoft nu precizează care este care.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>Utilizatori</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>Partajate, sală, echipament (fără licență)</value></data>
   <data name="Boxes_Guests" xml:space="preserve"><value>Invitați</value></data>
@@ -158,11 +139,11 @@
   <data name="Match_AutoGrid" xml:space="preserve"><value>Harta căsuțelor poștale</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>Unde să meargă mesajele?</value></data>
   <data name="Opt_Container" xml:space="preserve"><value>Într-un singur folder nou în fiecare căsuță poștală destinație (recomandat)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>Întreaga structură de foldere ajunge într-un singur folder nou. Cea mai sigură variantă, ușor de verificat sau de șters în Outlook înainte ca cineva să folosească căsuța. Evenimentele din calendar, contactele și activitățile nu pot fi puse în el.</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>Cea mai sigură variantă, ușor de verificat sau de șters în Outlook înainte ca cineva să folosească căsuța.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>Nume folder</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>Mesaje migrate</value></data>
   <data name="Opt_Merge" xml:space="preserve"><value>În folderele reale ale fiecărei căsuțe poștale destinație</value></data>
-  <data name="Opt_MergeNote" xml:space="preserve"><value>Mesajele ajung unde se așteaptă persoana (Inbox în Inbox, Sent Items în Sent Items) iar celelalte foldere sunt recreate alături. Aceasta adaugă elemente definitiv: instrumentul nu are nicio cale de a le elimina ulterior.</value></data>
+  <data name="Opt_MergeNote" xml:space="preserve"><value>Aceasta adaugă elemente definitiv: instrumentul nu are nicio cale de a le elimina ulterior.</value></data>
   <data name="Opt_IncludePim" xml:space="preserve"><value>Evenimente din calendar și contacte</value></data>
   <data name="Opt_IncludePimNote" xml:space="preserve"><value>Sunt incluse calendarele și folderele de contacte suplimentare. Elementele sunt numărate, dar nu sunt încă comparate câmp cu câmp.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>Limitați ce se copiază (opțional): nimic nu este limitat, se copiază tot</value></data>
@@ -369,6 +350,7 @@ Aceasta doar o uită aici. Înregistrarea de aplicație din Microsoft Entra nu e
   <data name="Btn_RetryProblems" xml:space="preserve"><value>Reîncearcă doar căsuțele care necesită atenție</value></data>
   <data name="Btn_OpenExcel" xml:space="preserve"><value>Deschide raportul Excel</value></data>
   <data name="Btn_SaveMigration" xml:space="preserve"><value>Salvează această migrare…</value></data>
+  <data name="Src_SecurityNote" xml:space="preserve"><value>Deoarece o înregistrare de aplicație cu aceste permisiuni poate accesa orice căsuță poștală din tenantul ei, păstrați secretul confidențial și eliminați înregistrarea la încheierea migrării.</value></data>
   <data name="Btn_OpenMigration" xml:space="preserve"><value>Deschide o migrare salvată…</value></data>
   <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Bifează rândurile evidențiate</value></data>
   <data name="Conn_CopyPerms" xml:space="preserve"><value>Copiază lista de permisiuni</value></data>
@@ -381,7 +363,7 @@ Aceasta doar o uită aici. Înregistrarea de aplicație din Microsoft Entra nu e
   <data name="Mig_SaveTitle" xml:space="preserve"><value>Salvați această migrare</value></data>
   <data name="Mig_OpenTitle" xml:space="preserve"><value>Deschideți o migrare salvată</value></data>
   <data name="Mig_Loaded" xml:space="preserve"><value>Migrare încărcată: opțiunile sunt setate. Conectați-vă la sursă și la țintă, iar căsuțele poștale și potrivirile salvate vor fi completate.</value></data>
-  <data name="Mig_Saved" xml:space="preserve"><value>Salvat. Deschideți-o mai târziu din ecranul de bun venit pentru a continua cu aceleași căsuțe poștale, potriviri și opțiuni. Conține adrese de căsuțe poștale, dar nu și secrete.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Salvat. Deschideți-o mai târziu din ecranul entității găzduite sursă pentru a continua cu aceleași căsuțe poștale, potriviri și opțiuni. Conține adrese de căsuțe poștale, dar nu și secrete.</value></data>
   <data name="Mig_ReadFail" xml:space="preserve"><value>Fișierul nu a putut fi deschis</value></data>
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} dintre căsuțele poștale salvate nu se află în lista tenantului sursă și au fost omise.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Se reîncearcă doar cele {0} căsuțe poștale care nu s-au terminat curat data trecută. Celelalte rămân neschimbate.</value></data>
@@ -398,7 +380,7 @@ Aceasta doar o uită aici. Înregistrarea de aplicație din Microsoft Entra nu e
   <data name="Opt_IncludeOther" xml:space="preserve"><value>Activități, note și jurnal</value></data>
   <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Elementele sunt numărate, nu comparate.</value></data>
   <data name="Opt_IncludeArchive" xml:space="preserve"><value>Căsuța poștală de arhivă locală</value></data>
-  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Ambele cutii poștale trebuie să aibă o arhivă. Folosește un API Microsoft în previzualizare; elementele sunt numărate, nu comparate.</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Ambele cutii poștale trebuie să aibă o arhivă. Elementele sunt numărate, nu comparate.</value></data>
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Reguli pentru Inbox</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Fiecare regulă este creată dezactivată, ca să o puteți verifica mai întâi.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Copiază Acces complet, Trimitere ca, Trimitere în numele și permisiunile pentru Calendar și Inbox între cutiile poștale asociate. Vă conectați la fiecare entitate găzduită ca administrator Exchange. Mai întâi vedeți ce s-ar acorda; nimic nu se schimbă până nu alegeți Acordare.</value></data>
@@ -408,7 +390,7 @@ Aceasta doar o uită aici. Înregistrarea de aplicație din Microsoft Entra nu e
   <data name="Perm_Grant" xml:space="preserve"><value>Acordare</value></data>
   <data name="Perm_NoModule" xml:space="preserve"><value>Este necesar modulul Exchange Online PowerShell. În PowerShell rulați: {0}</value></data>
   <data name="Grp_Button" xml:space="preserve"><value>Cutii poștale de grup…</value></data>
-  <data name="Grp_Intro" xml:space="preserve"><value>Copiază cutia poștală a unui grup Microsoft 365 în alta. Creați mai întâi grupul țintă. Elementele sunt adăugate; nimic nu este modificat sau eliminat. Vă conectați la fiecare entitate găzduită ca administrator Exchange pentru a găsi grupurile. Funcție experimentală: Microsoft nu documentează copierea cutiilor de grup. Fișierele și conversațiile Teams nu sunt incluse.</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Copiază cutia poștală a unui grup Microsoft 365 în alta. Creați mai întâi grupul țintă. Elementele sunt adăugate; nimic nu este modificat sau eliminat. Vă conectați la fiecare entitate găzduită ca administrator Exchange pentru a găsi grupurile. Fișierele și conversațiile Teams nu sunt incluse.</value></data>
   <data name="Grp_SourceGroup" xml:space="preserve"><value>Grup sursă (adresă de e-mail)</value></data>
   <data name="Grp_TargetGroup" xml:space="preserve"><value>Grup țintă (adresă de e-mail)</value></data>
   <data name="Grp_Find" xml:space="preserve"><value>Găsire grupuri</value></data>
@@ -431,7 +413,7 @@ Aceasta doar o uită aici. Înregistrarea de aplicație din Microsoft Entra nu e
   <data name="Ready_HasMail" xml:space="preserve"><value>Cutii poștale țintă care au deja mesaje în Inbox: {0}</value></data>
   <data name="Ready_NoArchive" xml:space="preserve"><value>Cutii poștale țintă fără arhivă: {0}</value></data>
   <data name="Ready_Types" xml:space="preserve"><value>Cutii poștale partajate, de săli sau de echipamente: {0}</value></data>
-  <data name="Perm_Extras" xml:space="preserve"><value>Adaugă și vechea adresă internă ca alias de răspuns (X500), copiază regulile de rezervare pentru săli și echipamente și listele de expeditori siguri și blocați și raportează redirecționarea fără a o configura. Verificați că nicio politică de păstrare din țintă nu arhivează sau șterge mesajele vechi imediat după sosire.</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Adaugă și vechea adresă internă ca alias de răspuns (X500), copiază regulile de rezervare pentru săli și echipamente și listele de expeditori siguri și blocați și raportează redirecționarea fără a o configura.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>Permisiuni și setări…</value></data>
   <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>E-mailuri șterse care mai pot fi recuperate (Elemente recuperabile)</value></data>
   <data name="Conn_CertSaved" xml:space="preserve"><value>certificat ales</value></data>
@@ -470,4 +452,10 @@ Aceasta doar o uită aici. Înregistrarea de aplicație din Microsoft Entra nu e
   <data name="Opt_MoreSome" xml:space="preserve"><value>Alte lucruri de copiat (opțional): activate: {0}</value></data>
   <data name="Opt_AdvancedSome" xml:space="preserve"><value>Avansat: activate: {0}</value></data>
   <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
+  <data name="Boxes_ResourcesNote" xml:space="preserve"><value>Conturile fără licență sunt căsuțe poștale partajate, de sală sau de echipament; Microsoft nu precizează care este care.</value></data>
+  <data name="Perm_Retention" xml:space="preserve"><value>Verificați că nicio politică de păstrare din țintă nu arhivează sau șterge mesajele vechi imediat după sosire.</value></data>
+  <data name="Chk_AllGranted" xml:space="preserve"><value>Toate permisiunile necesare au fost acordate</value></data>
+  <data name="Perm_Short" xml:space="preserve"><value>Copiază permisiunile cutiilor poștale și setările asociate între cutiile potrivite. Nimic nu se schimbă până nu alegeți acordarea.</value></data>
+  <data name="Grp_Short" xml:space="preserve"><value>Copiază cutia poștală a unui grup Microsoft 365 în alta. Creați mai întâi grupul țintă.</value></data>
+  <data name="Dlg_WhatCopied" xml:space="preserve"><value>Ce se copiază</value></data>
 </root>

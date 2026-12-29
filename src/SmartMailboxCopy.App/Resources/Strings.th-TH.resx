@@ -16,7 +16,6 @@
   <data name="Btn_Save" xml:space="preserve"><value>บันทึก</value></data>
   <data name="Btn_Back" xml:space="preserve"><value>ย้อนกลับ</value></data>
   <data name="Btn_Next" xml:space="preserve"><value>ถัดไป</value></data>
-  <data name="Btn_GetStarted" xml:space="preserve"><value>เริ่มต้นใช้งาน</value></data>
   <data name="Btn_Start" xml:space="preserve"><value>เริ่มคัดลอก</value></data>
   <data name="Btn_ViewResults" xml:space="preserve"><value>ดูผลลัพธ์</value></data>
   <data name="Btn_NewMigration" xml:space="preserve"><value>การย้ายใหม่</value></data>
@@ -25,7 +24,6 @@
   <data name="Btn_OpenItems" xml:space="preserve"><value>เปิดรายการรายการย่อย (CSV)</value></data>
   <data name="Btn_OpenLog" xml:space="preserve"><value>เปิดบันทึก</value></data>
   <data name="Btn_RunAgain" xml:space="preserve"><value>รันอีกครั้ง (ต่อจากเดิม)</value></data>
-  <data name="Step0_Label" xml:space="preserve"><value>ยินดีต้อนรับ</value></data>
   <data name="Step1_Label" xml:space="preserve"><value>ต้นทาง</value></data>
   <data name="Step2_Label" xml:space="preserve"><value>ปลายทาง</value></data>
   <data name="Step3_Label" xml:space="preserve"><value>กล่องจดหมาย</value></data>
@@ -34,7 +32,6 @@
   <data name="Step6_Label" xml:space="preserve"><value>ตรวจทาน</value></data>
   <data name="Step7_Label" xml:space="preserve"><value>คัดลอก</value></data>
   <data name="Step8_Label" xml:space="preserve"><value>ผลลัพธ์</value></data>
-  <data name="Step0_Title" xml:space="preserve"><value>ยินดีต้อนรับ</value></data>
   <data name="Step1_Title" xml:space="preserve"><value>ผู้เช่าต้นทาง</value></data>
   <data name="Step2_Title" xml:space="preserve"><value>ผู้เช่าปลายทาง</value></data>
   <data name="Step3_Title" xml:space="preserve"><value>เลือกกล่องจดหมาย</value></data>
@@ -43,7 +40,6 @@
   <data name="Step6_Title" xml:space="preserve"><value>ตรวจทาน</value></data>
   <data name="Step7_Title" xml:space="preserve"><value>คัดลอก</value></data>
   <data name="Step8_Title" xml:space="preserve"><value>ผลลัพธ์</value></data>
-  <data name="Step0_Desc" xml:space="preserve"><value>ย้ายอีเมลระหว่างผู้เช่า Microsoft 365 ได้ทั้งกล่องจดหมายเดียว หลายกล่อง หรือของทุกคน</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>เชื่อมต่อกับผู้เช่าที่คุณจะคัดลอกจาก ระบบจะอ่านข้อมูลเท่านั้น และจะไม่มีการเปลี่ยนแปลงใดๆ</value></data>
   <data name="Step2_Desc" xml:space="preserve"><value>เชื่อมต่อกับผู้เช่าที่คุณกำลังคัดลอกไป รายการจะถูกเพิ่มที่นี่ ไม่มีสิ่งใดถูกลบ</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>เลือกกล่องจดหมายที่จะคัดลอก ใช้ตัวกรองเพื่อจำกัดรายการให้แคบลง แล้วเลือกกล่องที่ต้องการ</value></data>
@@ -59,21 +55,7 @@
   <data name="Hint_EnterFolder" xml:space="preserve"><value>ป้อนชื่อโฟลเดอร์เพื่อดำเนินการต่อ</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>ตรวจสอบตัวกรองอีเมล: เลือกโฟลเดอร์อย่างน้อยหนึ่งโฟลเดอร์ ระบุวันที่ และป้อนขนาดที่มากกว่า 0</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>เลือกกล่องกาเครื่องหมายด้านบนเพื่อดำเนินการต่อ</value></data>
-  <data name="Welcome_Intro" xml:space="preserve"><value>เครื่องมือนี้คัดลอกอีเมลระหว่างผู้เช่า Microsoft 365 คุณสามารถย้ายกล่องจดหมายเดียว หลายกล่องที่เลือก หรือของทุกคน และเครื่องมือจะตรวจสอบทุกข้อความเทียบกับต้นฉบับหลังจากนั้น</value></data>
-  <data name="Welcome_WillTitle" xml:space="preserve"><value>สิ่งที่ทำและไม่ทำ</value></data>
-  <data name="Welcome_WillBody" xml:space="preserve"><value>• ผู้เช่าต้นทางจะถูกอ่านเท่านั้น จะไม่มีการเปลี่ยนแปลงหรือลบสิ่งใด
-• ปลายทางจะได้รับรายการ ไม่มีสิ่งใดในปลายทางถูกลบ และสิ่งที่มีอยู่แล้วจะคงเดิม เว้นแต่คุณเปิดตัวเลือกที่ระบุว่าจะแทนที่บางอย่าง
-• ข้อความที่คัดลอกสองครั้งจะถูกข้าม ดังนั้นจึงรันซ้ำหรือทำต่อได้อย่างปลอดภัย
-• ทุกข้อความที่คัดลอกจะถูกเปรียบเทียบกับต้นฉบับทีละฟิลด์ และรายงานผลลัพธ์</value></data>
-  <data name="Welcome_NeedTitle" xml:space="preserve"><value>สิ่งที่ต้องมีก่อนเริ่มต้น</value></data>
-  <data name="Welcome_NeedBody" xml:space="preserve"><value>1. การลงทะเบียนแอปในแต่ละผู้เช่า (ต้นทางและปลายทาง) ซึ่งตั้งค่าโดยผู้ดูแลระบบส่วนกลาง ขั้นตอนถัดไปจะแสดงสิทธิ์ที่ต้องเพิ่มอย่างชัดเจน
-2. ข้อมูลลับไคลเอ็นต์หรือใบรับรองสำหรับการลงทะเบียนแต่ละรายการ
-3. กล่องจดหมายที่คุณต้องการย้ายต้องมีอยู่ในผู้เช่าปลายทางแล้ว (สร้างผู้ใช้และกำหนดสิทธิ์การใช้งานก่อน)</value></data>
-  <data name="Welcome_HowTitle" xml:space="preserve"><value>วิธีการทำงาน</value></data>
-  <data name="Welcome_HowBody" xml:space="preserve"><value>เครื่องมือใช้การลงทะเบียนแอป ไม่ใช่การลงชื่อเข้าใช้ของบุคคล จึงเข้าถึงกล่องจดหมายของผู้อื่นได้โดยไม่ต้องใช้รหัสผ่านของพวกเขา เนื่องจากการลงทะเบียนแอปที่มีสิทธิ์เหล่านี้เข้าถึงทุกกล่องจดหมายในผู้เช่าได้ โปรดเก็บข้อมูลลับไว้เป็นส่วนตัวและลบการลงทะเบียนเมื่อการย้ายเสร็จสิ้น</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>เลือกเริ่มต้นใช้งานเพื่อเชื่อมต่อกับผู้เช่าต้นทาง คุณสามารถกลับไปยังขั้นตอนที่เสร็จแล้วได้จากแถบขั้นตอนด้านบน</value></data>
-  <data name="Conn_SourceIntro" xml:space="preserve"><value>ต้นทางคือผู้เช่าที่มีอีเมลอยู่ในปัจจุบัน Smart Mailbox Copy ลงชื่อเข้าใช้ด้วยการลงทะเบียนแอป (ไม่มีบุคคลลงชื่อเข้าใช้) และอ่านกล่องจดหมายที่คุณเลือก</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>ปลายทางคือผู้เช่าที่อีเมลจะถูกย้ายไป กล่องจดหมายต้องมีอยู่แล้วพร้อมสิทธิ์การใช้งาน</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>กล่องจดหมายต้องมีอยู่แล้วพร้อมสิทธิ์การใช้งาน</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>ในศูนย์การจัดการ Microsoft Entra: การลงทะเบียนแอป &gt; แอปของคุณ &gt; สิทธิ์ API &gt; เพิ่มสิทธิ์ &gt; Microsoft Graph &gt; สิทธิ์ของแอปพลิเคชัน จากนั้นเลือกให้ความยินยอมของผู้ดูแลระบบ</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>ตำแหน่งเดียวกับต้นทาง: สิทธิ์ API &gt; เพิ่มสิทธิ์ &gt; Microsoft Graph &gt; สิทธิ์ของแอปพลิเคชัน แล้วเลือกให้ความยินยอมของผู้ดูแลระบบ</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>การลงทะเบียนแอป</value></data>
@@ -106,7 +88,6 @@
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  ขาดหาย: จำเป็นสำหรับ {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  ไม่ได้รับสิทธิ์ ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>เพิ่มสิทธิ์ที่ขาดหายเป็นสิทธิ์ของแอปพลิเคชัน และให้ความยินยอมของผู้ดูแลระบบ อาจใช้เวลา 10 นาทีหรือมากกว่าจึงจะใช้งานได้ทุกที่</value></data>
-  <data name="Boxes_Intro" xml:space="preserve"><value>แสดงประเภทกล่องจดหมายที่คุณต้องการ จำกัดด้วยโดเมนหรือข้อความ แล้วเลือกกล่องที่จะคัดลอก ตัวเลือกของคุณจะยังคงอยู่เมื่อเปลี่ยนตัวกรอง บัญชีที่ไม่มีสิทธิ์การใช้งานคือกล่องจดหมายที่แชร์ ห้อง หรืออุปกรณ์ แต่ Microsoft ไม่ได้ระบุว่าเป็นประเภทใด</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>ผู้ใช้</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>ที่แชร์ ห้อง อุปกรณ์ (ไม่มีสิทธิ์การใช้งาน)</value></data>
   <data name="Boxes_Guests" xml:space="preserve"><value>ผู้เยี่ยมชม</value></data>
@@ -158,11 +139,11 @@
   <data name="Match_AutoGrid" xml:space="preserve"><value>การแมปกล่องจดหมาย</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>ควรวางอีเมลไว้ที่ใด</value></data>
   <data name="Opt_Container" xml:space="preserve"><value>ในโฟลเดอร์ใหม่หนึ่งโฟลเดอร์ในแต่ละกล่องจดหมายปลายทาง (แนะนำ)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>โครงสร้างโฟลเดอร์ทั้งหมดจะอยู่ในโฟลเดอร์ใหม่เดียว ปลอดภัยที่สุด และตรวจทานหรือลบใน Outlook ได้ง่ายก่อนที่จะมีใครเริ่มใช้กล่องจดหมาย ไม่สามารถใส่เหตุการณ์ในปฏิทิน ผู้ติดต่อ และงานได้</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>ปลอดภัยที่สุด และตรวจทานหรือลบใน Outlook ได้ง่ายก่อนที่จะมีใครเริ่มใช้กล่องจดหมาย</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>ชื่อโฟลเดอร์</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>อีเมลที่ย้ายแล้ว</value></data>
   <data name="Opt_Merge" xml:space="preserve"><value>ในโฟลเดอร์จริงของแต่ละกล่องจดหมายปลายทาง</value></data>
-  <data name="Opt_MergeNote" xml:space="preserve"><value>อีเมลจะไปอยู่ในที่ที่ผู้ใช้คาดหวัง (กล่องจดหมายเข้าไปยังกล่องจดหมายเข้า รายการที่ส่งไปยังรายการที่ส่ง) และโฟลเดอร์อื่นจะถูกสร้างใหม่ข้างกัน การดำเนินการนี้เพิ่มรายการอย่างถาวร เครื่องมือไม่มีวิธีลบรายการเหล่านั้นภายหลัง</value></data>
+  <data name="Opt_MergeNote" xml:space="preserve"><value>การดำเนินการนี้เพิ่มรายการอย่างถาวร เครื่องมือไม่มีวิธีลบรายการเหล่านั้นภายหลัง</value></data>
   <data name="Opt_IncludePim" xml:space="preserve"><value>เหตุการณ์ในปฏิทินและผู้ติดต่อ</value></data>
   <data name="Opt_IncludePimNote" xml:space="preserve"><value>รวมปฏิทินและโฟลเดอร์ผู้ติดต่อเพิ่มเติม รายการจะถูกนับ แต่ยังไม่เปรียบเทียบทีละฟิลด์</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>จำกัดสิ่งที่คัดลอก (ไม่บังคับ): ไม่มีการจำกัด คัดลอกทุกอย่าง</value></data>
@@ -369,6 +350,7 @@
   <data name="Btn_RetryProblems" xml:space="preserve"><value>ลองใหม่เฉพาะกล่องจดหมายที่ต้องตรวจสอบ</value></data>
   <data name="Btn_OpenExcel" xml:space="preserve"><value>เปิดรายงาน Excel</value></data>
   <data name="Btn_SaveMigration" xml:space="preserve"><value>บันทึกการย้ายข้อมูลนี้…</value></data>
+  <data name="Src_SecurityNote" xml:space="preserve"><value>เนื่องจากการลงทะเบียนแอปที่มีสิทธิ์เหล่านี้เข้าถึงทุกกล่องจดหมายในผู้เช่าได้ โปรดเก็บข้อมูลลับไว้เป็นส่วนตัวและลบการลงทะเบียนเมื่อการย้ายเสร็จสิ้น</value></data>
   <data name="Btn_OpenMigration" xml:space="preserve"><value>เปิดการย้ายข้อมูลที่บันทึกไว้…</value></data>
   <data name="Boxes_TickHighlighted" xml:space="preserve"><value>ทำเครื่องหมายแถวที่ไฮไลต์</value></data>
   <data name="Conn_CopyPerms" xml:space="preserve"><value>คัดลอกรายการสิทธิ์</value></data>
@@ -381,7 +363,7 @@
   <data name="Mig_SaveTitle" xml:space="preserve"><value>บันทึกการย้ายข้อมูลนี้</value></data>
   <data name="Mig_OpenTitle" xml:space="preserve"><value>เปิดการย้ายข้อมูลที่บันทึกไว้</value></data>
   <data name="Mig_Loaded" xml:space="preserve"><value>โหลดการย้ายข้อมูลแล้ว: ตั้งค่าตัวเลือกเรียบร้อย เชื่อมต่อกับต้นทางและปลายทาง แล้วกล่องจดหมายและการจับคู่ที่คุณบันทึกไว้จะถูกกรอกให้</value></data>
-  <data name="Mig_Saved" xml:space="preserve"><value>บันทึกแล้ว เปิดภายหลังจากหน้าจอต้อนรับเพื่อดำเนินการต่อด้วยกล่องจดหมาย การจับคู่ และตัวเลือกเดิม ไฟล์นี้มีที่อยู่กล่องจดหมายแต่ไม่มีรหัสลับ</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>บันทึกแล้ว เปิดภายหลังจากหน้าจอผู้เช่าต้นทางเพื่อดำเนินการต่อด้วยกล่องจดหมาย การจับคู่ และตัวเลือกเดิม ไฟล์นี้มีที่อยู่กล่องจดหมายแต่ไม่มีรหัสลับ</value></data>
   <data name="Mig_ReadFail" xml:space="preserve"><value>ไม่สามารถเปิดไฟล์นั้นได้</value></data>
   <data name="Mig_NotMatched" xml:space="preserve"><value>กล่องจดหมายที่บันทึกไว้ {0} กล่องไม่อยู่ในรายการผู้เช่าต้นทางและถูกข้ามไป</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>กำลังลองใหม่เฉพาะกล่องจดหมาย {0} กล่องที่ไม่เสร็จสมบูรณ์ในครั้งก่อน กล่องอื่นจะไม่ถูกแตะต้อง</value></data>
@@ -398,7 +380,7 @@
   <data name="Opt_IncludeOther" xml:space="preserve"><value>งาน บันทึกย่อ และสมุดรายวัน</value></data>
   <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>รายการจะถูกนับ ไม่ถูกเปรียบเทียบ</value></data>
   <data name="Opt_IncludeArchive" xml:space="preserve"><value>กล่องจดหมายเก็บถาวรในสถานที่</value></data>
-  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>ทั้งสองกล่องจดหมายต้องมีที่เก็บถาวร ใช้ API รุ่นตัวอย่างของ Microsoft โดยจะนับจำนวนรายการแต่ไม่เปรียบเทียบ</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>ทั้งสองกล่องจดหมายต้องมีที่เก็บถาวร จะนับจำนวนรายการแต่ไม่เปรียบเทียบ</value></data>
   <data name="Opt_IncludeRules" xml:space="preserve"><value>กฎกล่องจดหมายเข้า</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>ทุกกฎถูกสร้างในสถานะปิด เพื่อให้คุณตรวจทานก่อน</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>คัดลอกสิทธิ์เข้าถึงแบบเต็ม ส่งในนาม ส่งแทน และสิทธิ์ปฏิทินกับกล่องขาเข้าระหว่างกล่องจดหมายที่จับคู่กัน คุณลงชื่อเข้าใช้แต่ละผู้เช่าในฐานะผู้ดูแล Exchange ระบบจะแสดงสิ่งที่จะให้ก่อน และจะไม่มีการเปลี่ยนแปลงจนกว่าคุณจะเลือกให้สิทธิ์</value></data>
@@ -408,7 +390,7 @@
   <data name="Perm_Grant" xml:space="preserve"><value>ให้สิทธิ์เหล่านี้</value></data>
   <data name="Perm_NoModule" xml:space="preserve"><value>ต้องใช้โมดูล Exchange Online PowerShell เรียกใช้ใน PowerShell: {0}</value></data>
   <data name="Grp_Button" xml:space="preserve"><value>กล่องจดหมายกลุ่ม…</value></data>
-  <data name="Grp_Intro" xml:space="preserve"><value>คัดลอกกล่องจดหมายของกลุ่ม Microsoft 365 หนึ่งไปยังอีกกลุ่มหนึ่ง สร้างกลุ่มปลายทางก่อน รายการจะถูกเพิ่มเข้าไป ไม่มีการเปลี่ยนหรือลบสิ่งใด คุณลงชื่อเข้าใช้แต่ละผู้เช่าในฐานะผู้ดูแล Exchange เพื่อค้นหากลุ่ม ฟีเจอร์นี้อยู่ในขั้นทดลอง: Microsoft ไม่ได้จัดทำเอกสารการคัดลอกกล่องจดหมายกลุ่ม ไม่รวมไฟล์และแชท Teams</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>คัดลอกกล่องจดหมายของกลุ่ม Microsoft 365 หนึ่งไปยังอีกกลุ่มหนึ่ง สร้างกลุ่มปลายทางก่อน รายการจะถูกเพิ่มเข้าไป ไม่มีการเปลี่ยนหรือลบสิ่งใด คุณลงชื่อเข้าใช้แต่ละผู้เช่าในฐานะผู้ดูแล Exchange เพื่อค้นหากลุ่ม ไม่รวมไฟล์และแชท Teams</value></data>
   <data name="Grp_SourceGroup" xml:space="preserve"><value>กลุ่มต้นทาง (ที่อยู่อีเมล)</value></data>
   <data name="Grp_TargetGroup" xml:space="preserve"><value>กลุ่มปลายทาง (ที่อยู่อีเมล)</value></data>
   <data name="Grp_Find" xml:space="preserve"><value>ค้นหากลุ่ม</value></data>
@@ -431,7 +413,7 @@
   <data name="Ready_HasMail" xml:space="preserve"><value>กล่องจดหมายปลายทางที่มีอีเมลในกล่องขาเข้าอยู่แล้ว: {0}</value></data>
   <data name="Ready_NoArchive" xml:space="preserve"><value>กล่องจดหมายปลายทางที่ไม่มีที่เก็บถาวร: {0}</value></data>
   <data name="Ready_Types" xml:space="preserve"><value>กล่องจดหมายที่ใช้ร่วมกัน ห้อง หรืออุปกรณ์: {0}</value></data>
-  <data name="Perm_Extras" xml:space="preserve"><value>เพิ่มที่อยู่ภายในเดิมเป็นนามแฝงสำหรับการตอบกลับ (X500) คัดลอกกฎการจองห้องและอุปกรณ์ รวมถึงรายการผู้ส่งที่ปลอดภัยและที่ถูกบล็อก และรายงานการส่งต่อโดยไม่ตั้งค่าให้ ตรวจสอบว่าไม่มีนโยบายการเก็บรักษาในปลายทางที่จะเก็บถาวรหรือลบอีเมลเก่าหลังจากมาถึงไม่นาน</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>เพิ่มที่อยู่ภายในเดิมเป็นนามแฝงสำหรับการตอบกลับ (X500) คัดลอกกฎการจองห้องและอุปกรณ์ รวมถึงรายการผู้ส่งที่ปลอดภัยและที่ถูกบล็อก และรายงานการส่งต่อโดยไม่ตั้งค่าให้</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>สิทธิ์และการตั้งค่า…</value></data>
   <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>อีเมลที่ลบแล้วแต่ยังกู้คืนได้ (รายการที่กู้คืนได้)</value></data>
   <data name="Conn_CertSaved" xml:space="preserve"><value>เลือกใบรับรองแล้ว</value></data>
@@ -470,4 +452,10 @@
   <data name="Opt_MoreSome" xml:space="preserve"><value>สิ่งอื่นที่จะคัดลอก (ไม่บังคับ): เปิดอยู่: {0}</value></data>
   <data name="Opt_AdvancedSome" xml:space="preserve"><value>ขั้นสูง: เปิดอยู่: {0}</value></data>
   <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
+  <data name="Boxes_ResourcesNote" xml:space="preserve"><value>บัญชีที่ไม่มีสิทธิ์การใช้งานคือกล่องจดหมายที่แชร์ ห้อง หรืออุปกรณ์ แต่ Microsoft ไม่ได้ระบุว่าเป็นประเภทใด</value></data>
+  <data name="Perm_Retention" xml:space="preserve"><value>ตรวจสอบว่าไม่มีนโยบายการเก็บรักษาในปลายทางที่จะเก็บถาวรหรือลบอีเมลเก่าหลังจากมาถึงไม่นาน</value></data>
+  <data name="Chk_AllGranted" xml:space="preserve"><value>ได้รับสิทธิ์ที่จำเป็นครบแล้ว</value></data>
+  <data name="Perm_Short" xml:space="preserve"><value>คัดลอกสิทธิ์กล่องจดหมายและการตั้งค่าที่เกี่ยวข้องระหว่างกล่องจดหมายที่จับคู่ไว้ จะไม่มีการเปลี่ยนแปลงจนกว่าคุณจะเลือกให้สิทธิ์</value></data>
+  <data name="Grp_Short" xml:space="preserve"><value>คัดลอกกล่องจดหมายของกลุ่ม Microsoft 365 หนึ่งไปยังอีกกลุ่มหนึ่ง สร้างกลุ่มปลายทางก่อน</value></data>
+  <data name="Dlg_WhatCopied" xml:space="preserve"><value>สิ่งที่จะคัดลอก</value></data>
 </root>

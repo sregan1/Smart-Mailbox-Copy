@@ -16,7 +16,6 @@
   <data name="Btn_Save" xml:space="preserve"><value>Guardar</value></data>
   <data name="Btn_Back" xml:space="preserve"><value>Atrás</value></data>
   <data name="Btn_Next" xml:space="preserve"><value>Siguiente</value></data>
-  <data name="Btn_GetStarted" xml:space="preserve"><value>Comenzar</value></data>
   <data name="Btn_Start" xml:space="preserve"><value>Iniciar copia</value></data>
   <data name="Btn_ViewResults" xml:space="preserve"><value>Ver resultados</value></data>
   <data name="Btn_NewMigration" xml:space="preserve"><value>Nueva migración</value></data>
@@ -25,7 +24,6 @@
   <data name="Btn_OpenItems" xml:space="preserve"><value>Abrir lista de elementos (CSV)</value></data>
   <data name="Btn_OpenLog" xml:space="preserve"><value>Abrir registro</value></data>
   <data name="Btn_RunAgain" xml:space="preserve"><value>Ejecutar de nuevo (reanudar)</value></data>
-  <data name="Step0_Label" xml:space="preserve"><value>Inicio</value></data>
   <data name="Step1_Label" xml:space="preserve"><value>Origen</value></data>
   <data name="Step2_Label" xml:space="preserve"><value>Destino</value></data>
   <data name="Step3_Label" xml:space="preserve"><value>Buzones</value></data>
@@ -34,7 +32,6 @@
   <data name="Step6_Label" xml:space="preserve"><value>Revisar</value></data>
   <data name="Step7_Label" xml:space="preserve"><value>Copiar</value></data>
   <data name="Step8_Label" xml:space="preserve"><value>Resultados</value></data>
-  <data name="Step0_Title" xml:space="preserve"><value>Bienvenido</value></data>
   <data name="Step1_Title" xml:space="preserve"><value>Inquilino de origen</value></data>
   <data name="Step2_Title" xml:space="preserve"><value>Inquilino de destino</value></data>
   <data name="Step3_Title" xml:space="preserve"><value>Elegir buzones</value></data>
@@ -43,7 +40,6 @@
   <data name="Step6_Title" xml:space="preserve"><value>Revisar</value></data>
   <data name="Step7_Title" xml:space="preserve"><value>Copiar</value></data>
   <data name="Step8_Title" xml:space="preserve"><value>Resultados</value></data>
-  <data name="Step0_Desc" xml:space="preserve"><value>Mueve correo entre inquilinos de Microsoft 365: un buzón, varios o todos.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>Conéctate al inquilino DESDE el que vas a copiar. Solo se lee; no se cambia nada en él.</value></data>
   <data name="Step2_Desc" xml:space="preserve"><value>Conéctate al inquilino AL que copias. Aquí se agregan elementos; no se elimina nada.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>Elige los buzones que quieres copiar. Usa los filtros para acotar la lista y después selecciona los que quieras.</value></data>
@@ -59,21 +55,7 @@
   <data name="Hint_EnterFolder" xml:space="preserve"><value>Escribe un nombre de carpeta para continuar.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>Revisa los filtros de correo: selecciona al menos una carpeta, elige una fecha y escribe un tamaño mayor que 0.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>Activa la casilla de arriba para continuar.</value></data>
-  <data name="Welcome_Intro" xml:space="preserve"><value>Esta herramienta copia correo entre inquilinos de Microsoft 365. Puedes mover un buzón, algunos elegidos o todos, y después comprueba cada mensaje con el original.</value></data>
-  <data name="Welcome_WillTitle" xml:space="preserve"><value>Qué hará y qué no hará</value></data>
-  <data name="Welcome_WillBody" xml:space="preserve"><value>• El inquilino de origen solo se lee. No se cambia ni se elimina nada en él.
-• El destino recibe elementos. Nunca se elimina nada en él, y lo que ya existe se deja como está, salvo que actives una opción que indique que reemplaza algo.
-• Un mensaje copiado dos veces se omite, así que una ejecución se puede repetir o reanudar sin riesgo.
-• Cada mensaje copiado se compara con su origen, campo por campo, y se informa del resultado.</value></data>
-  <data name="Welcome_NeedTitle" xml:space="preserve"><value>Qué necesitas antes de empezar</value></data>
-  <data name="Welcome_NeedBody" xml:space="preserve"><value>1. Un registro de aplicaciones en cada inquilino (origen y destino), configurado por un administrador global. Los pasos siguientes indican exactamente qué permisos agregar.
-2. Un secreto de cliente o un certificado para cada registro.
-3. Los buzones que quieres mover ya deben existir en el inquilino de destino (crea antes los usuarios y asígnales licencias).</value></data>
-  <data name="Welcome_HowTitle" xml:space="preserve"><value>Cómo funciona</value></data>
-  <data name="Welcome_HowBody" xml:space="preserve"><value>La herramienta usa el registro de aplicaciones, no el inicio de sesión de una persona, por lo que puede acceder a los buzones de otras personas sin sus contraseñas. Como un registro de aplicaciones con estos permisos puede acceder a todos los buzones de su inquilino, mantén su secreto en privado y elimina el registro cuando termine la migración.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>Selecciona Comenzar para conectar el inquilino de origen. Puedes volver a cualquier paso terminado desde la barra de pasos de la parte superior.</value></data>
-  <data name="Conn_SourceIntro" xml:space="preserve"><value>El origen es el inquilino en el que está ahora el correo. Smart Mailbox Copy inicia sesión con un registro de aplicaciones (ninguna persona inicia sesión) y lee los buzones que elijas.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>El destino es el inquilino al que se mueve el correo. Los buzones ya deben existir allí, con licencias.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>Los buzones ya deben existir allí, con licencias.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>En el centro de administración de Microsoft Entra: Registros de aplicaciones &gt; tu aplicación &gt; Permisos de API &gt; Agregar un permiso &gt; Microsoft Graph &gt; Permisos de la aplicación. Después selecciona Conceder consentimiento de administrador.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>El mismo lugar que para el origen: Permisos de API &gt; Agregar un permiso &gt; Microsoft Graph &gt; Permisos de la aplicación y, después, Conceder consentimiento de administrador.</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>Registro de aplicaciones</value></data>
@@ -106,7 +88,6 @@
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  FALTA: necesario para {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  no concedido ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Agrega los permisos que faltan como permisos de aplicación y concede el consentimiento de administrador. Pueden tardar 10 minutos o más en funcionar en todas partes.</value></data>
-  <data name="Boxes_Intro" xml:space="preserve"><value>Muestra los tipos de buzón que quieras, acota por dominio o texto y después selecciona los que se van a copiar. Las selecciones se conservan mientras cambias los filtros. Las cuentas sin licencia son buzones compartidos, de sala o de equipo; Microsoft no indica cuál es cuál.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>Usuarios</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>Compartidos, de sala, de equipo (sin licencia)</value></data>
   <data name="Boxes_Guests" xml:space="preserve"><value>Invitados</value></data>
@@ -158,11 +139,11 @@
   <data name="Match_AutoGrid" xml:space="preserve"><value>Asignación de buzones</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>¿Adónde debe ir el correo?</value></data>
   <data name="Opt_Container" xml:space="preserve"><value>En una carpeta nueva en cada buzón de destino (recomendado)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>Toda la estructura de carpetas va a una única carpeta nueva. Es lo más seguro, y es fácil revisarla o eliminarla en Outlook antes de que alguien empiece a usar el buzón. Los eventos de calendario, los contactos y las tareas no pueden ir en ella.</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>Es lo más seguro, y es fácil revisarla o eliminarla en Outlook antes de que alguien empiece a usar el buzón.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>Nombre de la carpeta</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>Correo migrado</value></data>
   <data name="Opt_Merge" xml:space="preserve"><value>En las carpetas reales de cada buzón de destino</value></data>
-  <data name="Opt_MergeNote" xml:space="preserve"><value>El correo llega donde la persona lo espera (Bandeja de entrada en Bandeja de entrada, Elementos enviados en Elementos enviados) y las demás carpetas se recrean junto a ellas. Esto agrega elementos de forma permanente: la herramienta no tiene forma de quitarlos después.</value></data>
+  <data name="Opt_MergeNote" xml:space="preserve"><value>Esto agrega elementos de forma permanente: la herramienta no tiene forma de quitarlos después.</value></data>
   <data name="Opt_IncludePim" xml:space="preserve"><value>Eventos de calendario y contactos</value></data>
   <data name="Opt_IncludePimNote" xml:space="preserve"><value>Se incluyen los calendarios y las carpetas de contactos adicionales. Los elementos se cuentan, pero aún no se comparan campo por campo.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>Limitar lo que se copia (opcional): no hay límites, se copia todo</value></data>
@@ -369,6 +350,7 @@ Esto solo lo olvida aquí. El registro de aplicaciones de Microsoft Entra no se 
   <data name="Btn_RetryProblems" xml:space="preserve"><value>Reintentar solo los buzones que requieren revisión</value></data>
   <data name="Btn_OpenExcel" xml:space="preserve"><value>Abrir informe de Excel</value></data>
   <data name="Btn_SaveMigration" xml:space="preserve"><value>Guardar esta migración…</value></data>
+  <data name="Src_SecurityNote" xml:space="preserve"><value>Como un registro de aplicaciones con estos permisos puede acceder a todos los buzones de su inquilino, mantén su secreto en privado y elimina el registro cuando termine la migración.</value></data>
   <data name="Btn_OpenMigration" xml:space="preserve"><value>Abrir una migración guardada…</value></data>
   <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Marcar las filas resaltadas</value></data>
   <data name="Conn_CopyPerms" xml:space="preserve"><value>Copiar lista de permisos</value></data>
@@ -381,7 +363,7 @@ Esto solo lo olvida aquí. El registro de aplicaciones de Microsoft Entra no se 
   <data name="Mig_SaveTitle" xml:space="preserve"><value>Guardar esta migración</value></data>
   <data name="Mig_OpenTitle" xml:space="preserve"><value>Abrir una migración guardada</value></data>
   <data name="Mig_Loaded" xml:space="preserve"><value>Migración cargada: las opciones están establecidas. Conéctese al origen y al destino y se rellenarán los buzones y las coincidencias guardados.</value></data>
-  <data name="Mig_Saved" xml:space="preserve"><value>Guardado. Ábrala más tarde desde la pantalla de bienvenida para continuar con los mismos buzones, coincidencias y opciones. Contiene direcciones de buzón, pero ningún secreto.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Guardado. Ábrala más tarde desde la pantalla del inquilino de origen para continuar con los mismos buzones, coincidencias y opciones. Contiene direcciones de buzón, pero ningún secreto.</value></data>
   <data name="Mig_ReadFail" xml:space="preserve"><value>No se pudo abrir ese archivo</value></data>
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} de los buzones guardados no están en la lista del inquilino de origen y se omitieron.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Se reintentan solo los {0} buzones que no terminaron correctamente la última vez. Los demás se dejan como están.</value></data>
@@ -398,7 +380,7 @@ Esto solo lo olvida aquí. El registro de aplicaciones de Microsoft Entra no se 
   <data name="Opt_IncludeOther" xml:space="preserve"><value>Tareas, notas y diario</value></data>
   <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Los elementos se cuentan, no se comparan.</value></data>
   <data name="Opt_IncludeArchive" xml:space="preserve"><value>Buzón de archivo local</value></data>
-  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Ambos buzones necesitan un archivo. Usa una API en versión preliminar de Microsoft; los elementos se cuentan, no se comparan.</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Ambos buzones necesitan un archivo. Los elementos se cuentan, no se comparan.</value></data>
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Reglas de la bandeja de entrada</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Cada regla se crea desactivada para que puedas revisarla primero.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Copia Acceso total, Enviar como, Enviar en nombre de y los permisos de Calendario y Bandeja de entrada entre los buzones emparejados. Inicia sesión en cada inquilino como administrador de Exchange. Primero verá lo que se concedería; nada cambia hasta que elija Conceder.</value></data>
@@ -408,7 +390,7 @@ Esto solo lo olvida aquí. El registro de aplicaciones de Microsoft Entra no se 
   <data name="Perm_Grant" xml:space="preserve"><value>Conceder estos</value></data>
   <data name="Perm_NoModule" xml:space="preserve"><value>Se necesita el módulo Exchange Online PowerShell. En PowerShell ejecute: {0}</value></data>
   <data name="Grp_Button" xml:space="preserve"><value>Buzones de grupo…</value></data>
-  <data name="Grp_Intro" xml:space="preserve"><value>Copia el buzón de un grupo de Microsoft 365 en otro. Cree primero el grupo de destino. Los elementos se agregan; no se cambia ni se quita nada. Inicie sesión en cada inquilino como administrador de Exchange para buscar los grupos. Es experimental: Microsoft no documenta la copia de buzones de grupo. No se incluyen archivos ni chats de Teams.</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Copia el buzón de un grupo de Microsoft 365 en otro. Cree primero el grupo de destino. Los elementos se agregan; no se cambia ni se quita nada. Inicie sesión en cada inquilino como administrador de Exchange para buscar los grupos. No se incluyen archivos ni chats de Teams.</value></data>
   <data name="Grp_SourceGroup" xml:space="preserve"><value>Grupo de origen (dirección de correo)</value></data>
   <data name="Grp_TargetGroup" xml:space="preserve"><value>Grupo de destino (dirección de correo)</value></data>
   <data name="Grp_Find" xml:space="preserve"><value>Buscar grupos</value></data>
@@ -431,7 +413,7 @@ Esto solo lo olvida aquí. El registro de aplicaciones de Microsoft Entra no se 
   <data name="Ready_HasMail" xml:space="preserve"><value>Buzones de destino que ya tienen correo en la Bandeja de entrada: {0}</value></data>
   <data name="Ready_NoArchive" xml:space="preserve"><value>Buzones de destino sin archivo: {0}</value></data>
   <data name="Ready_Types" xml:space="preserve"><value>Buzones compartidos, de salas o de equipos: {0}</value></data>
-  <data name="Perm_Extras" xml:space="preserve"><value>También añade la antigua dirección interna como alias de respuesta (X500), copia las reglas de reserva de salas y equipos y las listas de remitentes seguros y bloqueados, e informa del reenvío sin configurarlo. Compruebe que ninguna directiva de retención del destino archive o elimine el correo antiguo poco después de llegar.</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>También añade la antigua dirección interna como alias de respuesta (X500), copia las reglas de reserva de salas y equipos y las listas de remitentes seguros y bloqueados, e informa del reenvío sin configurarlo.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>Permisos y configuración…</value></data>
   <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Correo eliminado que aún se puede recuperar (Elementos recuperables)</value></data>
   <data name="Conn_CertSaved" xml:space="preserve"><value>certificado elegido</value></data>
@@ -470,4 +452,10 @@ Esto solo lo olvida aquí. El registro de aplicaciones de Microsoft Entra no se 
   <data name="Opt_MoreSome" xml:space="preserve"><value>Más cosas que copiar (opcional): activadas: {0}</value></data>
   <data name="Opt_AdvancedSome" xml:space="preserve"><value>Avanzado: activadas: {0}</value></data>
   <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
+  <data name="Boxes_ResourcesNote" xml:space="preserve"><value>Las cuentas sin licencia son buzones compartidos, de sala o de equipo; Microsoft no indica cuál es cuál.</value></data>
+  <data name="Perm_Retention" xml:space="preserve"><value>Compruebe que ninguna directiva de retención del destino archive o elimine el correo antiguo poco después de llegar.</value></data>
+  <data name="Chk_AllGranted" xml:space="preserve"><value>Se han concedido todos los permisos necesarios</value></data>
+  <data name="Perm_Short" xml:space="preserve"><value>Copia los permisos de buzón y la configuración relacionada entre los buzones emparejados. No cambia nada hasta que elija conceder.</value></data>
+  <data name="Grp_Short" xml:space="preserve"><value>Copia el buzón de un grupo de Microsoft 365 en otro. Cree primero el grupo de destino.</value></data>
+  <data name="Dlg_WhatCopied" xml:space="preserve"><value>Qué se copia</value></data>
 </root>

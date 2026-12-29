@@ -24,7 +24,7 @@ public partial class MainWindow
         foreach (var m in _boxes) m.Selected = DemoData.Picked.Contains(m.Upn, StringComparer.OrdinalIgnoreCase);
         UpdateSelectionText();
 
-        var step = int.Parse(d.Step);
+        var step = Math.Max(1, int.Parse(d.Step));
         if (step >= 4) BuildMap();
 
         if (step == 5 && d.Variant == "filters") SetDemoMergeWithLimits();

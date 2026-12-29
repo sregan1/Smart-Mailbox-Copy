@@ -16,7 +16,6 @@
   <data name="Btn_Save" xml:space="preserve"><value>Save</value></data>
   <data name="Btn_Back" xml:space="preserve"><value>Back</value></data>
   <data name="Btn_Next" xml:space="preserve"><value>Next</value></data>
-  <data name="Btn_GetStarted" xml:space="preserve"><value>Get started</value></data>
   <data name="Btn_Start" xml:space="preserve"><value>Start copying</value></data>
   <data name="Btn_ViewResults" xml:space="preserve"><value>View results</value></data>
   <data name="Btn_NewMigration" xml:space="preserve"><value>New migration</value></data>
@@ -25,7 +24,6 @@
   <data name="Btn_OpenItems" xml:space="preserve"><value>Open item list (CSV)</value></data>
   <data name="Btn_OpenLog" xml:space="preserve"><value>Open log</value></data>
   <data name="Btn_RunAgain" xml:space="preserve"><value>Run again (resume)</value></data>
-  <data name="Step0_Label" xml:space="preserve"><value>Welcome</value></data>
   <data name="Step1_Label" xml:space="preserve"><value>Source</value></data>
   <data name="Step2_Label" xml:space="preserve"><value>Target</value></data>
   <data name="Step3_Label" xml:space="preserve"><value>Mailboxes</value></data>
@@ -34,7 +32,6 @@
   <data name="Step6_Label" xml:space="preserve"><value>Review</value></data>
   <data name="Step7_Label" xml:space="preserve"><value>Copy</value></data>
   <data name="Step8_Label" xml:space="preserve"><value>Results</value></data>
-  <data name="Step0_Title" xml:space="preserve"><value>Welcome</value></data>
   <data name="Step1_Title" xml:space="preserve"><value>Source tenant</value></data>
   <data name="Step2_Title" xml:space="preserve"><value>Target tenant</value></data>
   <data name="Step3_Title" xml:space="preserve"><value>Choose mailboxes</value></data>
@@ -43,7 +40,6 @@
   <data name="Step6_Title" xml:space="preserve"><value>Review</value></data>
   <data name="Step7_Title" xml:space="preserve"><value>Copy</value></data>
   <data name="Step8_Title" xml:space="preserve"><value>Results</value></data>
-  <data name="Step0_Desc" xml:space="preserve"><value>Move mail between Microsoft 365 tenants: one mailbox, several, or everyone.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>Connect to the tenant you are copying FROM. It is only ever read; nothing in it is changed.</value></data>
   <data name="Step2_Desc" xml:space="preserve"><value>Connect to the tenant you are copying TO. Items are added here; nothing is deleted.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>Pick the mailboxes to copy. Use the filters to narrow the list, then tick the ones you want.</value></data>
@@ -59,21 +55,7 @@
   <data name="Hint_EnterFolder" xml:space="preserve"><value>Enter a folder name to continue.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>Check the mail filters: tick at least one folder, pick a date, and enter a size greater than 0.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>Tick the box above to continue.</value></data>
-  <data name="Welcome_Intro" xml:space="preserve"><value>This tool copies mail between Microsoft 365 tenants. You can move one mailbox, a chosen few, or everyone, and it checks every message against the original afterward.</value></data>
-  <data name="Welcome_WillTitle" xml:space="preserve"><value>What it will and will not do</value></data>
-  <data name="Welcome_WillBody" xml:space="preserve"><value>• The source tenant is only ever read. Nothing in it is changed or deleted.
-• The target receives items. Nothing in it is ever deleted, and what is already there is left alone unless you turn on an option that says it replaces something.
-• A message copied twice is skipped, so a run can be repeated or resumed safely.
-• Every copied message is compared with its source, field by field, and the result is reported.</value></data>
-  <data name="Welcome_NeedTitle" xml:space="preserve"><value>What you need before you start</value></data>
-  <data name="Welcome_NeedBody" xml:space="preserve"><value>1. An app registration in each tenant (source and target), set up by a global administrator. The next steps show exactly which permissions to add.
-2. A client secret or a certificate for each registration.
-3. The mailboxes you want to move must already exist in the target tenant (create the users and give them licenses first).</value></data>
-  <data name="Welcome_HowTitle" xml:space="preserve"><value>How it works</value></data>
-  <data name="Welcome_HowBody" xml:space="preserve"><value>The tool uses the app registration, not a person's sign-in, so it can reach other people's mailboxes without their passwords. Because an app registration with these permissions can reach every mailbox in its tenant, keep its secret private and remove the registration when the migration is finished.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>Select Get started to connect the source tenant. You can come back to any finished step from the step bar at the top.</value></data>
-  <data name="Conn_SourceIntro" xml:space="preserve"><value>The source is the tenant the mail currently lives in. Smart Mailbox Copy signs in with an app registration (no person signs in) and reads the mailboxes you choose.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>The target is the tenant the mail is moving to. The mailboxes must already exist there, with licenses.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>The mailboxes must already exist there, with licenses.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>In the Microsoft Entra admin center: App registrations &gt; your app &gt; API permissions &gt; Add a permission &gt; Microsoft Graph &gt; Application permissions. Then select Grant admin consent.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>Same place as for the source: API permissions &gt; Add a permission &gt; Microsoft Graph &gt; Application permissions, then Grant admin consent.</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>App registration</value></data>
@@ -106,7 +88,6 @@
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  MISSING: needed to {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  not granted ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Add the missing permissions as Application permissions and grant admin consent. They can take 10 minutes or more to work everywhere.</value></data>
-  <data name="Boxes_Intro" xml:space="preserve"><value>Show the kinds of mailbox you want, narrow by domain or text, then tick the ones to copy. Your ticks are kept while you change the filters. Unlicensed accounts are shared, room or equipment mailboxes; Microsoft does not say which.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>Users</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>Shared, room, equipment (no license)</value></data>
   <data name="Boxes_Guests" xml:space="preserve"><value>Guests</value></data>
@@ -158,11 +139,11 @@
   <data name="Match_AutoGrid" xml:space="preserve"><value>Mailbox map</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>Where should the mail go?</value></data>
   <data name="Opt_Container" xml:space="preserve"><value>Into one new folder in each target mailbox (recommended)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>The whole folder structure goes into a single new folder. Safest, and easy to review or delete in Outlook before anyone starts using the mailbox. Calendar events, contacts and tasks cannot go into it.</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>Safest, and easy to review or delete in Outlook before anyone starts using the mailbox.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>Folder name</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>Migrated mail</value></data>
   <data name="Opt_Merge" xml:space="preserve"><value>Into the real folders of each target mailbox</value></data>
-  <data name="Opt_MergeNote" xml:space="preserve"><value>Mail lands where the person expects it (Inbox into Inbox, Sent Items into Sent Items) and the other folders are recreated beside them. This adds items permanently: the tool has no way to remove them afterward.</value></data>
+  <data name="Opt_MergeNote" xml:space="preserve"><value>This adds items permanently: the tool has no way to remove them afterward.</value></data>
   <data name="Opt_IncludePim" xml:space="preserve"><value>Calendar events and contacts</value></data>
   <data name="Opt_IncludePimNote" xml:space="preserve"><value>Additional calendars and contact folders are included. Items are counted, but not yet compared field by field.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>Limit what is copied (optional): nothing is limited, everything is copied</value></data>
@@ -376,6 +357,7 @@ This only forgets it here. The app registration in Microsoft Entra is not touche
   <data name="Btn_RetryProblems" xml:space="preserve"><value>Retry only mailboxes that need a look</value></data>
   <data name="Btn_OpenExcel" xml:space="preserve"><value>Open Excel report</value></data>
   <data name="Btn_SaveMigration" xml:space="preserve"><value>Save this migration…</value></data>
+  <data name="Src_SecurityNote" xml:space="preserve"><value>Because an app registration with these permissions can reach every mailbox in its tenant, keep its secret private and remove the registration when the migration is finished.</value></data>
   <data name="Btn_OpenMigration" xml:space="preserve"><value>Open a saved migration…</value></data>
   <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Tick highlighted rows</value></data>
   <data name="Conn_CopyPerms" xml:space="preserve"><value>Copy permission list</value></data>
@@ -388,7 +370,7 @@ This only forgets it here. The app registration in Microsoft Entra is not touche
   <data name="Mig_SaveTitle" xml:space="preserve"><value>Save this migration</value></data>
   <data name="Mig_OpenTitle" xml:space="preserve"><value>Open a saved migration</value></data>
   <data name="Mig_Loaded" xml:space="preserve"><value>Migration loaded: the options are set. Connect to the source and target, and the mailboxes and matches you saved are filled in.</value></data>
-  <data name="Mig_Saved" xml:space="preserve"><value>Saved. Open it later from the Welcome screen to carry on with the same mailboxes, matches and options. It holds mailbox addresses but no secrets.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Saved. Open it later from the Source tenant screen to carry on with the same mailboxes, matches and options. It holds mailbox addresses but no secrets.</value></data>
   <data name="Mig_ReadFail" xml:space="preserve"><value>That file could not be opened</value></data>
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} of the saved mailboxes are not in the source tenant list and were left out.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Retrying only the {0} mailboxes that did not finish cleanly last time. The others are left as they are.</value></data>
@@ -398,7 +380,7 @@ This only forgets it here. The app registration in Microsoft Entra is not touche
   <data name="Opt_IncludeOther" xml:space="preserve"><value>Tasks, notes and journal</value></data>
   <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Items are counted, not compared.</value></data>
   <data name="Opt_IncludeArchive" xml:space="preserve"><value>In-place archive mailbox</value></data>
-  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Both mailboxes need an archive. Uses a Microsoft preview API; items are counted, not compared.</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Both mailboxes need an archive. Items are counted, not compared.</value></data>
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Inbox rules</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Every rule is created switched off, so you can review it first.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Copies Full Access, Send As, Send on Behalf, and Calendar and Inbox permissions between the matched mailboxes. You sign in to each tenant as an Exchange administrator. First you see what would be granted; nothing changes until you choose Grant.</value></data>
@@ -408,7 +390,7 @@ This only forgets it here. The app registration in Microsoft Entra is not touche
   <data name="Perm_Grant" xml:space="preserve"><value>Grant these</value></data>
   <data name="Perm_NoModule" xml:space="preserve"><value>The Exchange Online PowerShell module is needed. In PowerShell run: {0}</value></data>
   <data name="Grp_Button" xml:space="preserve"><value>Group mailboxes…</value></data>
-  <data name="Grp_Intro" xml:space="preserve"><value>Copies one Microsoft 365 group mailbox into another. Create the target group first. Items are added; nothing is changed or removed. You sign in to each tenant as an Exchange administrator to find the groups. This is experimental: Microsoft does not document group mailboxes for copying. Files and Teams chats are not included.</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Copies one Microsoft 365 group mailbox into another. Create the target group first. Items are added; nothing is changed or removed. You sign in to each tenant as an Exchange administrator to find the groups. Files and Teams chats are not included.</value></data>
   <data name="Grp_SourceGroup" xml:space="preserve"><value>Source group (email address)</value></data>
   <data name="Grp_TargetGroup" xml:space="preserve"><value>Target group (email address)</value></data>
   <data name="Grp_Find" xml:space="preserve"><value>Find groups</value></data>
@@ -431,7 +413,7 @@ This only forgets it here. The app registration in Microsoft Entra is not touche
   <data name="Ready_HasMail" xml:space="preserve"><value>Target mailboxes that already have mail in the Inbox: {0}</value></data>
   <data name="Ready_NoArchive" xml:space="preserve"><value>Target mailboxes without an archive: {0}</value></data>
   <data name="Ready_Types" xml:space="preserve"><value>Shared, room or equipment mailboxes: {0}</value></data>
-  <data name="Perm_Extras" xml:space="preserve"><value>It also adds the old internal address as a reply alias (X500), copies room and equipment booking rules and the safe and blocked sender lists, and reports forwarding without setting it. Check that no retention policy in the target will archive or delete older mail soon after it arrives.</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>It also adds the old internal address as a reply alias (X500), copies room and equipment booking rules and the safe and blocked sender lists, and reports forwarding without setting it.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>Permissions and settings…</value></data>
   <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Deleted mail that can still be recovered (Recoverable Items)</value></data>
   <data name="Conn_CertSaved" xml:space="preserve"><value>certificate chosen</value></data>
@@ -470,4 +452,10 @@ This only forgets it here. The app registration in Microsoft Entra is not touche
 3. Choose Grant these to make the changes, or Close to leave everything as it is.</value></data>
   <data name="Grp_Steps" xml:space="preserve"><value>1. Enter both group addresses, choose Find groups, and sign in to each tenant. Nothing is changed yet.
 2. When both groups are found, choose Copy group.</value></data>
+  <data name="Boxes_ResourcesNote" xml:space="preserve"><value>Unlicensed accounts are shared, room or equipment mailboxes; Microsoft does not say which.</value></data>
+  <data name="Perm_Retention" xml:space="preserve"><value>Check that no retention policy in the target will archive or delete older mail soon after it arrives.</value></data>
+  <data name="Chk_AllGranted" xml:space="preserve"><value>All required permissions granted</value></data>
+  <data name="Perm_Short" xml:space="preserve"><value>Copies mailbox permissions and related settings between the matched mailboxes. Nothing changes until you choose Grant.</value></data>
+  <data name="Grp_Short" xml:space="preserve"><value>Copies one Microsoft 365 group mailbox into another. Create the target group first.</value></data>
+  <data name="Dlg_WhatCopied" xml:space="preserve"><value>What gets copied</value></data>
 </root>

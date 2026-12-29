@@ -16,7 +16,6 @@
   <data name="Btn_Save" xml:space="preserve"><value>Simpan</value></data>
   <data name="Btn_Back" xml:space="preserve"><value>Kembali</value></data>
   <data name="Btn_Next" xml:space="preserve"><value>Berikutnya</value></data>
-  <data name="Btn_GetStarted" xml:space="preserve"><value>Mulai</value></data>
   <data name="Btn_Start" xml:space="preserve"><value>Mulai menyalin</value></data>
   <data name="Btn_ViewResults" xml:space="preserve"><value>Lihat hasil</value></data>
   <data name="Btn_NewMigration" xml:space="preserve"><value>Migrasi baru</value></data>
@@ -25,7 +24,6 @@
   <data name="Btn_OpenItems" xml:space="preserve"><value>Buka daftar item (CSV)</value></data>
   <data name="Btn_OpenLog" xml:space="preserve"><value>Buka log</value></data>
   <data name="Btn_RunAgain" xml:space="preserve"><value>Jalankan lagi (lanjutkan)</value></data>
-  <data name="Step0_Label" xml:space="preserve"><value>Selamat datang</value></data>
   <data name="Step1_Label" xml:space="preserve"><value>Sumber</value></data>
   <data name="Step2_Label" xml:space="preserve"><value>Target</value></data>
   <data name="Step3_Label" xml:space="preserve"><value>Kotak surat</value></data>
@@ -34,7 +32,6 @@
   <data name="Step6_Label" xml:space="preserve"><value>Tinjau</value></data>
   <data name="Step7_Label" xml:space="preserve"><value>Salin</value></data>
   <data name="Step8_Label" xml:space="preserve"><value>Hasil</value></data>
-  <data name="Step0_Title" xml:space="preserve"><value>Selamat datang</value></data>
   <data name="Step1_Title" xml:space="preserve"><value>Tenant sumber</value></data>
   <data name="Step2_Title" xml:space="preserve"><value>Tenant target</value></data>
   <data name="Step3_Title" xml:space="preserve"><value>Pilih kotak surat</value></data>
@@ -43,7 +40,6 @@
   <data name="Step6_Title" xml:space="preserve"><value>Tinjau</value></data>
   <data name="Step7_Title" xml:space="preserve"><value>Salin</value></data>
   <data name="Step8_Title" xml:space="preserve"><value>Hasil</value></data>
-  <data name="Step0_Desc" xml:space="preserve"><value>Pindahkan email antar tenant Microsoft 365: satu kotak surat, beberapa, atau semuanya.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>Hubungkan ke tenant tempat Anda menyalin DARI. Tenant ini hanya dibaca; tidak ada yang diubah di dalamnya.</value></data>
   <data name="Step2_Desc" xml:space="preserve"><value>Hubungkan ke tenant TUJUAN penyalinan. Item ditambahkan di sini; tidak ada yang dihapus.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>Pilih kotak surat yang akan disalin. Gunakan filter untuk mempersempit daftar, lalu centang yang Anda inginkan.</value></data>
@@ -59,21 +55,7 @@
   <data name="Hint_EnterFolder" xml:space="preserve"><value>Masukkan nama folder untuk melanjutkan.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>Periksa filter email: centang setidaknya satu folder, pilih tanggal, dan masukkan ukuran lebih besar dari 0.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>Centang kotak di atas untuk melanjutkan.</value></data>
-  <data name="Welcome_Intro" xml:space="preserve"><value>Alat ini menyalin email antar tenant Microsoft 365. Anda dapat memindahkan satu kotak surat, beberapa yang dipilih, atau semuanya, dan setelahnya alat ini memeriksa setiap pesan terhadap aslinya.</value></data>
-  <data name="Welcome_WillTitle" xml:space="preserve"><value>Apa yang dilakukan dan tidak dilakukan alat ini</value></data>
-  <data name="Welcome_WillBody" xml:space="preserve"><value>• Tenant sumber hanya dibaca. Tidak ada yang diubah atau dihapus di dalamnya.
-• Target menerima item. Tidak ada apa pun di dalamnya yang pernah dihapus, dan yang sudah ada dibiarkan apa adanya kecuali Anda mengaktifkan opsi yang menyatakan akan mengganti sesuatu.
-• Pesan yang disalin dua kali akan dilewati, sehingga proses dapat diulang atau dilanjutkan dengan aman.
-• Setiap pesan yang disalin dibandingkan dengan sumbernya, bidang demi bidang, dan hasilnya dilaporkan.</value></data>
-  <data name="Welcome_NeedTitle" xml:space="preserve"><value>Yang Anda perlukan sebelum memulai</value></data>
-  <data name="Welcome_NeedBody" xml:space="preserve"><value>1. Pendaftaran aplikasi di setiap tenant (sumber dan target), yang disiapkan oleh administrator global. Langkah berikutnya menunjukkan izin apa yang harus ditambahkan.
-2. Rahasia klien atau sertifikat untuk setiap pendaftaran.
-3. Kotak surat yang ingin Anda pindahkan harus sudah ada di tenant target (buat pengguna dan berikan lisensi terlebih dahulu).</value></data>
-  <data name="Welcome_HowTitle" xml:space="preserve"><value>Cara kerjanya</value></data>
-  <data name="Welcome_HowBody" xml:space="preserve"><value>Alat ini menggunakan pendaftaran aplikasi, bukan proses masuk seseorang, sehingga dapat mengakses kotak surat orang lain tanpa kata sandi mereka. Karena pendaftaran aplikasi dengan izin ini dapat mengakses setiap kotak surat di tenantnya, jaga kerahasiaan rahasianya dan hapus pendaftaran setelah migrasi selesai.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>Pilih Mulai untuk menghubungkan tenant sumber. Anda dapat kembali ke langkah mana pun yang sudah selesai dari bilah langkah di bagian atas.</value></data>
-  <data name="Conn_SourceIntro" xml:space="preserve"><value>Sumber adalah tenant tempat email berada saat ini. Smart Mailbox Copy masuk dengan pendaftaran aplikasi (tidak ada orang yang masuk) dan membaca kotak surat yang Anda pilih.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>Target adalah tenant tujuan pemindahan email. Kotak surat harus sudah ada di sana, dengan lisensi.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>Kotak surat harus sudah ada di sana, dengan lisensi.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>Di pusat admin Microsoft Entra: Pendaftaran aplikasi &gt; aplikasi Anda &gt; Izin API &gt; Tambahkan izin &gt; Microsoft Graph &gt; Izin aplikasi. Lalu pilih Berikan persetujuan admin.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>Tempat yang sama seperti untuk sumber: Izin API &gt; Tambahkan izin &gt; Microsoft Graph &gt; Izin aplikasi, lalu Berikan persetujuan admin.</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>Pendaftaran aplikasi</value></data>
@@ -106,7 +88,6 @@
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  HILANG: diperlukan untuk {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  tidak diberikan ({1})</value></data>
   <data name="Chk_AddMissing" xml:space="preserve"><value>Tambahkan izin yang hilang sebagai Izin aplikasi dan berikan persetujuan admin. Izin dapat memerlukan 10 menit atau lebih untuk berfungsi di mana saja.</value></data>
-  <data name="Boxes_Intro" xml:space="preserve"><value>Tampilkan jenis kotak surat yang Anda inginkan, persempit berdasarkan domain atau teks, lalu centang yang akan disalin. Centang Anda tetap tersimpan saat Anda mengubah filter. Akun tanpa lisensi adalah kotak surat bersama, ruangan, atau peralatan; Microsoft tidak menyebutkan yang mana.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>Pengguna</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>Bersama, ruangan, peralatan (tanpa lisensi)</value></data>
   <data name="Boxes_Guests" xml:space="preserve"><value>Tamu</value></data>
@@ -158,11 +139,11 @@
   <data name="Match_AutoGrid" xml:space="preserve"><value>Peta kotak surat</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>Ke mana email harus masuk?</value></data>
   <data name="Opt_Container" xml:space="preserve"><value>Ke satu folder baru di setiap kotak surat target (disarankan)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>Seluruh struktur folder masuk ke satu folder baru. Paling aman, dan mudah ditinjau atau dihapus di Outlook sebelum ada yang mulai menggunakan kotak surat. Acara kalender, kontak, dan tugas tidak dapat dimasukkan ke dalamnya.</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>Paling aman, dan mudah ditinjau atau dihapus di Outlook sebelum ada yang mulai menggunakan kotak surat.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>Nama folder</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>Email yang dimigrasikan</value></data>
   <data name="Opt_Merge" xml:space="preserve"><value>Ke folder asli setiap kotak surat target</value></data>
-  <data name="Opt_MergeNote" xml:space="preserve"><value>Email masuk ke tempat yang diharapkan orang (Kotak Masuk ke Kotak Masuk, Item Terkirim ke Item Terkirim) dan folder lainnya dibuat ulang di sampingnya. Ini menambahkan item secara permanen: alat ini tidak punya cara untuk menghapusnya setelahnya.</value></data>
+  <data name="Opt_MergeNote" xml:space="preserve"><value>Ini menambahkan item secara permanen: alat ini tidak punya cara untuk menghapusnya setelahnya.</value></data>
   <data name="Opt_IncludePim" xml:space="preserve"><value>Acara kalender dan kontak</value></data>
   <data name="Opt_IncludePimNote" xml:space="preserve"><value>Kalender dan folder kontak tambahan disertakan. Item dihitung, tetapi belum dibandingkan bidang demi bidang.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>Batasi apa yang disalin (opsional): tidak ada batasan, semuanya disalin</value></data>
@@ -369,6 +350,7 @@ Ini hanya melupakannya di sini. Pendaftaran aplikasi di Microsoft Entra tidak di
   <data name="Btn_RetryProblems" xml:space="preserve"><value>Ulangi hanya kotak surat yang perlu diperiksa</value></data>
   <data name="Btn_OpenExcel" xml:space="preserve"><value>Buka laporan Excel</value></data>
   <data name="Btn_SaveMigration" xml:space="preserve"><value>Simpan migrasi ini…</value></data>
+  <data name="Src_SecurityNote" xml:space="preserve"><value>Karena pendaftaran aplikasi dengan izin ini dapat mengakses setiap kotak surat di tenantnya, jaga kerahasiaan rahasianya dan hapus pendaftaran setelah migrasi selesai.</value></data>
   <data name="Btn_OpenMigration" xml:space="preserve"><value>Buka migrasi tersimpan…</value></data>
   <data name="Boxes_TickHighlighted" xml:space="preserve"><value>Centang baris yang disorot</value></data>
   <data name="Conn_CopyPerms" xml:space="preserve"><value>Salin daftar izin</value></data>
@@ -381,7 +363,7 @@ Ini hanya melupakannya di sini. Pendaftaran aplikasi di Microsoft Entra tidak di
   <data name="Mig_SaveTitle" xml:space="preserve"><value>Simpan migrasi ini</value></data>
   <data name="Mig_OpenTitle" xml:space="preserve"><value>Buka migrasi tersimpan</value></data>
   <data name="Mig_Loaded" xml:space="preserve"><value>Migrasi dimuat: opsi sudah diatur. Hubungkan ke sumber dan target, lalu kotak surat dan pencocokan yang Anda simpan akan terisi.</value></data>
-  <data name="Mig_Saved" xml:space="preserve"><value>Tersimpan. Buka nanti dari layar Selamat Datang untuk melanjutkan dengan kotak surat, pencocokan, dan opsi yang sama. Berkas ini berisi alamat kotak surat tetapi tidak ada rahasia.</value></data>
+  <data name="Mig_Saved" xml:space="preserve"><value>Tersimpan. Buka nanti dari layar penyewa sumber untuk melanjutkan dengan kotak surat, pencocokan, dan opsi yang sama. Berkas ini berisi alamat kotak surat tetapi tidak ada rahasia.</value></data>
   <data name="Mig_ReadFail" xml:space="preserve"><value>Berkas itu tidak dapat dibuka</value></data>
   <data name="Mig_NotMatched" xml:space="preserve"><value>{0} dari kotak surat tersimpan tidak ada dalam daftar tenant sumber dan dilewati.</value></data>
   <data name="Rev_Retry" xml:space="preserve"><value>Hanya mengulang {0} kotak surat yang tidak selesai dengan bersih sebelumnya. Yang lain dibiarkan apa adanya.</value></data>
@@ -398,7 +380,7 @@ Ini hanya melupakannya di sini. Pendaftaran aplikasi di Microsoft Entra tidak di
   <data name="Opt_IncludeOther" xml:space="preserve"><value>Tugas, catatan, dan jurnal</value></data>
   <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Item dihitung, tidak dibandingkan.</value></data>
   <data name="Opt_IncludeArchive" xml:space="preserve"><value>Kotak surat arsip di tempat</value></data>
-  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Kedua kotak surat memerlukan arsip. Menggunakan API pratinjau Microsoft; item dihitung, tidak dibandingkan.</value></data>
+  <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Kedua kotak surat memerlukan arsip. Item dihitung, tidak dibandingkan.</value></data>
   <data name="Opt_IncludeRules" xml:space="preserve"><value>Aturan Kotak Masuk</value></data>
   <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Setiap aturan dibuat dalam keadaan nonaktif agar Anda dapat meninjaunya dulu.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Menyalin Akses Penuh, Kirim Sebagai, Kirim Atas Nama, serta izin Kalender dan Kotak Masuk antar kotak surat yang dipasangkan. Anda masuk ke setiap penyewa sebagai administrator Exchange. Anda melihat dulu apa yang akan diberikan; tidak ada yang berubah sampai Anda memilih Berikan.</value></data>
@@ -408,7 +390,7 @@ Ini hanya melupakannya di sini. Pendaftaran aplikasi di Microsoft Entra tidak di
   <data name="Perm_Grant" xml:space="preserve"><value>Berikan izin ini</value></data>
   <data name="Perm_NoModule" xml:space="preserve"><value>Modul Exchange Online PowerShell diperlukan. Di PowerShell jalankan: {0}</value></data>
   <data name="Grp_Button" xml:space="preserve"><value>Kotak surat grup…</value></data>
-  <data name="Grp_Intro" xml:space="preserve"><value>Menyalin satu kotak surat grup Microsoft 365 ke yang lain. Buat grup tujuan terlebih dahulu. Item ditambahkan; tidak ada yang diubah atau dihapus. Anda masuk ke setiap penyewa sebagai administrator Exchange untuk mencari grup. Masih eksperimental: Microsoft tidak mendokumentasikan penyalinan kotak surat grup. File dan obrolan Teams tidak disertakan.</value></data>
+  <data name="Grp_Intro" xml:space="preserve"><value>Menyalin satu kotak surat grup Microsoft 365 ke yang lain. Buat grup tujuan terlebih dahulu. Item ditambahkan; tidak ada yang diubah atau dihapus. Anda masuk ke setiap penyewa sebagai administrator Exchange untuk mencari grup. File dan obrolan Teams tidak disertakan.</value></data>
   <data name="Grp_SourceGroup" xml:space="preserve"><value>Grup sumber (alamat email)</value></data>
   <data name="Grp_TargetGroup" xml:space="preserve"><value>Grup tujuan (alamat email)</value></data>
   <data name="Grp_Find" xml:space="preserve"><value>Cari grup</value></data>
@@ -431,7 +413,7 @@ Ini hanya melupakannya di sini. Pendaftaran aplikasi di Microsoft Entra tidak di
   <data name="Ready_HasMail" xml:space="preserve"><value>Kotak surat target yang Kotak Masuknya sudah berisi email: {0}</value></data>
   <data name="Ready_NoArchive" xml:space="preserve"><value>Kotak surat target tanpa arsip: {0}</value></data>
   <data name="Ready_Types" xml:space="preserve"><value>Kotak surat bersama, ruangan, atau peralatan: {0}</value></data>
-  <data name="Perm_Extras" xml:space="preserve"><value>Juga menambahkan alamat internal lama sebagai alias balasan (X500), menyalin aturan pemesanan ruangan dan peralatan serta daftar pengirim aman dan diblokir, dan melaporkan penerusan tanpa mengaturnya. Pastikan tidak ada kebijakan retensi di target yang mengarsipkan atau menghapus email lama segera setelah tiba.</value></data>
+  <data name="Perm_Extras" xml:space="preserve"><value>Juga menambahkan alamat internal lama sebagai alias balasan (X500), menyalin aturan pemesanan ruangan dan peralatan serta daftar pengirim aman dan diblokir, dan melaporkan penerusan tanpa mengaturnya.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>Izin dan pengaturan…</value></data>
   <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Email terhapus yang masih dapat dipulihkan (Item yang Dapat Dipulihkan)</value></data>
   <data name="Conn_CertSaved" xml:space="preserve"><value>sertifikat dipilih</value></data>
@@ -470,4 +452,10 @@ Ini hanya melupakannya di sini. Pendaftaran aplikasi di Microsoft Entra tidak di
   <data name="Opt_MoreSome" xml:space="preserve"><value>Hal lain untuk disalin (opsional): diaktifkan: {0}</value></data>
   <data name="Opt_AdvancedSome" xml:space="preserve"><value>Lanjutan: diaktifkan: {0}</value></data>
   <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
+  <data name="Boxes_ResourcesNote" xml:space="preserve"><value>Akun tanpa lisensi adalah kotak surat bersama, ruangan, atau peralatan; Microsoft tidak menyebutkan yang mana.</value></data>
+  <data name="Perm_Retention" xml:space="preserve"><value>Pastikan tidak ada kebijakan retensi di target yang mengarsipkan atau menghapus email lama segera setelah tiba.</value></data>
+  <data name="Chk_AllGranted" xml:space="preserve"><value>Semua izin yang diperlukan telah diberikan</value></data>
+  <data name="Perm_Short" xml:space="preserve"><value>Menyalin izin kotak surat dan pengaturan terkait antara kotak surat yang dipasangkan. Tidak ada yang berubah sampai Anda memilih untuk memberikan.</value></data>
+  <data name="Grp_Short" xml:space="preserve"><value>Menyalin satu kotak surat grup Microsoft 365 ke yang lain. Buat grup tujuan terlebih dahulu.</value></data>
+  <data name="Dlg_WhatCopied" xml:space="preserve"><value>Apa yang disalin</value></data>
 </root>

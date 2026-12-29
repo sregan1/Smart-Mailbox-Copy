@@ -49,7 +49,7 @@ internal sealed class ArchiveCopier
 
     public async Task<ArchiveOutcome> CopyAsync(CancellationToken ct)
     {
-        _log.Info(Group == null ? "\n=== Archive mailbox (preview API)" : "\n=== Group mailbox (not documented by Microsoft for this API)");
+        _log.Info(Group == null ? "\n=== Archive mailbox" : "\n=== Group mailbox");
         var none = new ArchiveOutcome(new(), 0, 0, 0, 0, 0, 0);
         var sourceId = Group?.SourceId ?? await ArchiveIdAsync(_src);
         if (sourceId == "") { _log.Info("Archive: the source mailbox has no in-place archive. Nothing to copy."); return none; }
