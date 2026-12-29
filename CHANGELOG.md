@@ -29,6 +29,12 @@ All notable changes to Smart Mailbox Copy are documented here.
 - A lost connection is waited out for up to 30 minutes, a refused token is renewed once, and a mailbox that failed for a passing reason is tried once more at the end.  Windows is kept awake during a copy.
 - Large folders are listed in bigger pages, and ticking or matching thousands of mailboxes no longer stalls the window.
 - The source registration now needs only `MailboxItem.Export.All` rather than `MailboxItem.ImportExport.All`.
+- **Options asks three questions:** what to copy, where the mail goes, and which safety checks to run.  Less common choices are folded away, and the folded title says how many are turned on.  Calendar copying is now off until you tick it.  A choice whose permission is missing says so.
+- **Review** shows the plan as a short table, readiness problems in their own card, and a warning before mailbox settings or earlier copies in the target are replaced.
+- **Source and Target** list each permission once, with what was granted beside it, and separate the ones always needed from the optional ones.
+- **Results:** when a mailbox needs a look, **Retry** is the main button and the step is marked amber or red.
+- **Stop** asks first.  The taskbar button shows progress and flashes when the copy finishes.
+- Gray text is darker in the light theme, and red text lighter in the dark theme, so both are easier to read.
 
 ### Fixed
 
@@ -42,6 +48,8 @@ All notable changes to Smart Mailbox Copy are documented here.
 - The connection check lists each import/export permission separately, so read-only permission no longer shows as enough.
 - Creating a calendar, contact folder or rule is no longer repeated after a lost answer.
 - A copy into a new folder that copied nothing can be run again with the same folder name.  A same-named folder the tool did not create is still refused.
+- Pressing Enter on Review no longer starts the copy, and on Results no longer clears the results.
+- Check boxes ticked with a screen reader or voice control now take effect at once, as they do with the mouse and keyboard.
 - The time estimate on Review was several times too long for large mailboxes.
 - A refused app sign-in is logged as one message, without pages of technical response details.
 

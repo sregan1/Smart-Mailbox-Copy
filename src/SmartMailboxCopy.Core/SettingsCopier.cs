@@ -112,6 +112,15 @@ internal sealed class SettingsCopier
         if (changed.Count == 0) { _log.Info("Mailbox settings: already the same."); return; }
         var (status, _, body) = await _http.JsonAsync(_tgt, HttpMethod.Patch, $"{G}{_tgt.Me}/mailboxSettings", patch);
         if (status != 200) throw new InvalidOperationException($"the target refused them ({status}): {GraphHttp.Truncate(body, 200)}");
+        // the service can accept a new language and keep the old one, so it is read back before being reported as copied
+        if (patch["language"]?["locale"]?.GetValue<string>() is { } wanted
+            && (Obj(await GetAsync(_tgt, "mailboxSettings"), "language") is not { } now || !Str(now, "locale").Equals(wanted, StringComparison.OrdinalIgnoreCase)))
+        {
+            changed.RemoveAll(c => c.Name == "language");
+            _log.Warn("The language was not changed: the target accepted it but kept the old one.");
+            _change("Settings", "", "Not changed", "language: the target accepted it but kept the old one; set it in Outlook");
+        }
+        if (changed.Count == 0) return;
         foreach (var (name, before) in changed) _change("Settings", "", "Setting changed", before == "" ? $"{name} was copied" : $"{name} was copied; before: {GraphHttp.Truncate(before, 300)}");
         _log.Info($"Mailbox settings copied: {string.Join(", ", changed.Select(c => c.Name))}.");
     }

@@ -45,10 +45,10 @@
   <data name="Step8_Title" xml:space="preserve"><value>Sonuçlar</value></data>
   <data name="Step0_Desc" xml:space="preserve"><value>Microsoft 365 kiracıları arasında posta taşıyın: tek bir posta kutusu, birkaçı veya herkes.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>Kopyalamanın YAPILDIĞI kaynak kiracıya bağlanın. Yalnızca okunur; üzerinde hiçbir şey değiştirilmez.</value></data>
-  <data name="Step2_Desc" xml:space="preserve"><value>Kopyalamanın YAPILACAĞI hedef kiracıya bağlanın. Posta buraya eklenir; zaten orada olan hiçbir şey değiştirilmez veya silinmez.</value></data>
+  <data name="Step2_Desc" xml:space="preserve"><value>Kopyaladığınız HEDEF kiracıya bağlanın. Buraya öğeler eklenir; hiçbir şey silinmez.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>Kopyalanacak posta kutularını seçin. Listeyi daraltmak için filtreleri kullanın, ardından istediklerinizi işaretleyin.</value></data>
   <data name="Step4_Desc" xml:space="preserve"><value>Her kaynak posta kutusunun hangi hedef posta kutusuna gideceğini belirtin.</value></data>
-  <data name="Step5_Desc" xml:space="preserve"><value>Postanın hedefe nasıl yerleşeceğini ve hangi güvenlik denetimlerinin çalıştırılacağını seçin.</value></data>
+  <data name="Step5_Desc" xml:space="preserve"><value>Neyin kopyalanacağını, nereye gideceğini ve hangi güvenlik denetimlerinin yapılacağını seçin.</value></data>
   <data name="Step6_Desc" xml:space="preserve"><value>Planı denetleyin. Henüz hiçbir şey kopyalanmadı.</value></data>
   <data name="Step7_Desc" xml:space="preserve"><value>Şimdi kopyalanıyor. İstediğiniz zaman durdurabilirsiniz; tamamlanan öğeler hatırlanır, böylece daha sonra devam edebilirsiniz.</value></data>
   <data name="Step8_Desc" xml:space="preserve"><value>Nelerin kopyalandığı, nelerin denetlendiği ve sonra ne yapılacağı.</value></data>
@@ -58,46 +58,43 @@
   <data name="Hint_OneReady" xml:space="preserve"><value>Devam etmek için en az bir satırın durumu Hazır olmalıdır.</value></data>
   <data name="Hint_EnterFolder" xml:space="preserve"><value>Devam etmek için bir klasör adı girin.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>Posta filtrelerini denetleyin: en az bir klasör işaretleyin, bir tarih seçin ve 0'dan büyük bir boyut girin.</value></data>
-  <data name="Hint_Estimating" xml:space="preserve"><value>Boyut ve süre tahmin ediliyor (salt okunur). Tahmin bittiğinde Başlat kullanılabilir olur; ya da Tahmini atla'yı seçin.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>Devam etmek için yukarıdaki kutuyu işaretleyin.</value></data>
   <data name="Welcome_Intro" xml:space="preserve"><value>Bu araç Microsoft 365 kiracıları arasında posta kopyalar. Tek bir posta kutusunu, seçtiğiniz birkaçını veya herkesi taşıyabilirsiniz; ardından her iletiyi aslıyla karşılaştırarak denetler.</value></data>
   <data name="Welcome_WillTitle" xml:space="preserve"><value>Neler yapacağı ve neler yapmayacağı</value></data>
   <data name="Welcome_WillBody" xml:space="preserve"><value>• Kaynak kiracı yalnızca okunur. İçinde hiçbir şey değiştirilmez veya silinmez.
-• Hedef yalnızca öğe alır (posta ve, seçerseniz, takvim etkinlikleri ile kişiler). Araç, zaten orada olan hiçbir şeyi silmez veya değiştirmez.
+• Hedef öğeleri alır. İçindeki hiçbir şey asla silinmez ve bir şeyin yerine geçtiğini belirten bir seçeneği açmadığınız sürece orada zaten olanlar olduğu gibi kalır.
 • İki kez kopyalanan ileti atlanır; bu nedenle bir çalıştırma güvenle tekrarlanabilir veya sürdürülebilir.
 • Kopyalanan her ileti kaynağıyla alan alan karşılaştırılır ve sonuç raporlanır.</value></data>
   <data name="Welcome_NeedTitle" xml:space="preserve"><value>Başlamadan önce neye ihtiyacınız var</value></data>
   <data name="Welcome_NeedBody" xml:space="preserve"><value>1. Her kiracıda (kaynak ve hedef) bir genel yönetici tarafından ayarlanmış bir uygulama kaydı. Sonraki adımlar hangi izinlerin ekleneceğini tam olarak gösterir.
-2. Her kayıt için bir istemci gizli anahtarı.
+2. Her kayıt için bir istemci gizli anahtarı veya sertifika.
 3. Taşımak istediğiniz posta kutuları hedef kiracıda zaten mevcut olmalıdır (önce kullanıcıları oluşturun ve lisans atayın).</value></data>
   <data name="Welcome_HowTitle" xml:space="preserve"><value>Nasıl çalışır</value></data>
   <data name="Welcome_HowBody" xml:space="preserve"><value>Araç, bir kişinin oturum açmasını değil uygulama kaydını kullanır; bu sayede başkalarının posta kutularına parolaları olmadan erişebilir. Bu izinlere sahip bir uygulama kaydı kiracısındaki her posta kutusuna erişebildiğinden, gizli anahtarını gizli tutun ve geçiş bittiğinde kaydı kaldırın.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>Kaynak kiracıya bağlanmak için İleri'yi seçin. Tamamlanan herhangi bir adıma üstteki adım çubuğundan geri dönebilirsiniz.</value></data>
+  <data name="Welcome_NextHint" xml:space="preserve"><value>Kaynak kiracıya bağlanmak için Başla'yı seçin. Tamamlanan herhangi bir adıma üstteki adım çubuğundan geri dönebilirsiniz.</value></data>
   <data name="Conn_SourceIntro" xml:space="preserve"><value>Kaynak, postanın şu anda bulunduğu kiracıdır. Smart Mailbox Copy bir uygulama kaydıyla oturum açar (hiçbir kişi oturum açmaz) ve seçtiğiniz posta kutularını okur.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>Hedef, postanın taşındığı kiracıdır. Posta kutuları orada lisanslarıyla birlikte zaten mevcut olmalıdır. Araç yalnızca posta ekler.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>Hedef, postanın taşındığı kiracıdır. Posta kutuları orada lisanslarıyla birlikte zaten mevcut olmalıdır.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>Microsoft Entra yönetim merkezinde: Uygulama kayıtları &gt; uygulamanız &gt; API izinleri &gt; İzin ekle &gt; Microsoft Graph &gt; Uygulama izinleri. Ardından Yönetici onayı ver'i seçin.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>Kaynakla aynı yer: API izinleri &gt; İzin ekle &gt; Microsoft Graph &gt; Uygulama izinleri, ardından Yönetici onayı ver.</value></data>
-  <data name="Conn_PermNoteExport" xml:space="preserve"><value>dışarı aktarma; portal listeliyorsa dışarı aktarma iznini kullanın</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>Uygulama kaydı</value></data>
   <data name="Conn_RegHint" xml:space="preserve"><value>Bu kiracı için kayıtlı Microsoft Entra uygulama kaydı. Henüz listede yoksa Yönet'i seçip ekleyin.</value></data>
   <data name="Conn_Manage" xml:space="preserve"><value>Yönet…</value></data>
   <data name="Conn_PermsTitle" xml:space="preserve"><value>Bu uygulama kaydının ihtiyaç duyduğu izinler</value></data>
   <data name="Conn_Connect" xml:space="preserve"><value>Bağlan ve posta kutularını listele</value></data>
-  <data name="Conn_TestNote" xml:space="preserve"><value>Bu işlem uygulama kaydıyla oturum açar, posta kutularının listesini okur ve uygulamaya hangi uygulama izinlerinin verildiğini denetler. Hiçbir şeyi değiştirmez. Az önce eklediğiniz bir iznin görünmesi birkaç dakika sürebilir: bekleyin, ardından yeniden bağlanın.</value></data>
+  <data name="Conn_TestNote" xml:space="preserve"><value>Bu işlem uygulama kaydıyla oturum açar, posta kutularının listesini okur ve uygulamaya hangi uygulama izinlerinin verildiğini denetler. Hiçbir şeyi değiştirmez. Az önce eklediğiniz bir iznin her yerde çalışması 10 dakika veya daha uzun sürebilir: bekleyin, sonra yeniden bağlanın.</value></data>
   <data name="Conn_Detail" xml:space="preserve"><value>Kiracı {0}  ·  uygulama {1}  ·  {2}</value></data>
   <data name="Conn_SecretSaved" xml:space="preserve"><value>istemci gizli anahtarı kaydedildi</value></data>
-  <data name="Conn_SecretMissing" xml:space="preserve"><value>Kayıtlı istemci gizli anahtarı YOK: Yönet altından ekleyin</value></data>
+  <data name="Conn_SecretMissing" xml:space="preserve"><value>İstemci gizli anahtarı veya sertifika YOK: "Yönet" altından ekleyin</value></data>
   <data name="Conn_NothingSelected" xml:space="preserve"><value>Hiçbir şey seçilmedi.</value></data>
   <data name="Conn_Connecting" xml:space="preserve"><value>Bağlanılıyor…</value></data>
   <data name="Conn_Connected" xml:space="preserve"><value>Bağlandı. Posta kutusu adresi olan bulunan hesaplar: {0}.</value></data>
   <data name="Conn_ChooseReg" xml:space="preserve"><value>Önce bir uygulama kaydı seçin.</value></data>
-  <data name="Conn_NoSecret" xml:space="preserve"><value>Bu kayıt için bu bilgisayarda istemci gizli anahtarı kayıtlı değil. Yönet'i seçip ekleyin.</value></data>
+  <data name="Conn_NoSecret" xml:space="preserve"><value>Bu kaydın bu bilgisayarda istemci gizli anahtarı veya sertifikası yok. "Yönet" seçeneğini belirleyip ekleyin.</value></data>
   <data name="Err_SecretInvalid" xml:space="preserve"><value>İstemci gizli anahtarı geçerli değil. Gizli anahtarın Değeri yerine Kimliği veya başka bir uygulamanın gizli anahtarı olabilir. Yeni bir gizli anahtar oluşturun ve Yönet altında güncelleyin.</value></data>
   <data name="Err_SecretExpired" xml:space="preserve"><value>İstemci gizli anahtarının süresi dolmuş. Yeni bir tane oluşturun ve Yönet altında güncelleyin.</value></data>
   <data name="Err_ClientNotFound" xml:space="preserve"><value>Bu uygulama (istemci) kimliği bu kiracıda bulunamadı. Yönet altında kiracı ve istemci kimliklerini denetleyin.</value></data>
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Bu kiracı kimliği bulunamadı. Yönet altında denetleyin.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>Uygulamada User.Read.All uygulama izni yok veya yönetici onayı verilmemiş.</value></data>
-  <data name="Chk_Header" xml:space="preserve"><value>Bu uygulamaya verilen uygulama izinleri:</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>postayı okumak</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>hedefte klasör oluşturmak</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>posta öğelerini dışarı ve içeri aktarmak</value></data>
@@ -108,7 +105,7 @@
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>yalnızca görevleri, notları, günlüğü ve arşivi kopyalamak için</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  EKSİK: şunun için gerekli: {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  verilmedi ({1})</value></data>
-  <data name="Chk_AddMissing" xml:space="preserve"><value>Eksik izinleri Uygulama izinleri olarak ekleyin ve yönetici onayı verin. Görünmeleri birkaç dakika sürebilir.</value></data>
+  <data name="Chk_AddMissing" xml:space="preserve"><value>Eksik izinleri Uygulama izinleri olarak ekleyin ve yönetici onayı verin. Her yerde çalışmaları 10 dakika veya daha uzun sürebilir.</value></data>
   <data name="Boxes_Intro" xml:space="preserve"><value>İstediğiniz posta kutusu türlerini gösterin, etki alanına veya metne göre daraltın, ardından kopyalanacakları işaretleyin. Filtreleri değiştirirken işaretlemeleriniz korunur. Lisanssız hesaplar paylaşılan, oda veya ekipman posta kutularıdır; Microsoft hangisinin hangisi olduğunu belirtmez.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>Kullanıcılar</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>Paylaşılan, oda, ekipman (lisanssız)</value></data>
@@ -159,17 +156,15 @@
   <data name="Match_ReadFail" xml:space="preserve"><value>Eşleme okunamadı</value></data>
   <data name="Match_AutoDomain" xml:space="preserve"><value>Hedef etki alanı</value></data>
   <data name="Match_AutoGrid" xml:space="preserve"><value>Posta kutusu eşlemesi</value></data>
-  <data name="Opt_PimOnly" xml:space="preserve"><value>Yalnızca takvim etkinlikleri ve kişiler (hiç posta kopyalama)</value></data>
-  <data name="Opt_PimOnlyNote" xml:space="preserve"><value>İyi bir ilk deneme veya takvimleri ayrı kopyalamanın bir yolu. Etkinlikler her hedef posta kutusunun varsayılan Takvim'ine, kişiler ise varsayılan Kişiler'ine gider. Bu, öğeleri kalıcı olarak ekler: araç sonradan bunları kaldıramaz.</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>Posta nereye gitsin?</value></data>
-  <data name="Opt_Container" xml:space="preserve"><value>Yalnızca posta, her hedef posta kutusunda tek bir yeni klasöre (önerilir)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>Klasör yapısı dahil tüm posta tek bir yeni klasöre kopyalanır. En güvenli yoldur ve kimse posta kutusunu kullanmaya başlamadan önce Outlook'ta incelemesi veya silmesi kolaydır. Takvim etkinlikleri ve kişiler bu klasöre konamaz, bu nedenle bu modda kopyalanmaz.</value></data>
+  <data name="Opt_Container" xml:space="preserve"><value>Her hedef posta kutusunda tek bir yeni klasöre (önerilir)</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>Tüm klasör yapısı tek bir yeni klasöre gider. En güvenlisidir ve biri posta kutusunu kullanmaya başlamadan önce Outlook'ta kolayca gözden geçirilebilir veya silinebilir. Takvim etkinlikleri, kişiler ve görevler buraya konulamaz.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>Klasör adı</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>Taşınan posta</value></data>
-  <data name="Opt_Merge" xml:space="preserve"><value>Gerçek klasörlerle birleştirilir, takvim ve kişiler dahil</value></data>
+  <data name="Opt_Merge" xml:space="preserve"><value>Her hedef posta kutusunun gerçek klasörlerine</value></data>
   <data name="Opt_MergeNote" xml:space="preserve"><value>Posta kişinin beklediği yere gider (Gelen Kutusu Gelen Kutusu'na, Gönderilmiş Öğeler Gönderilmiş Öğeler'e) ve diğer klasörler yanlarında yeniden oluşturulur. Bu, öğeleri kalıcı olarak ekler: aracın sonradan bunları kaldırmanın bir yolu yoktur.</value></data>
-  <data name="Opt_IncludePim" xml:space="preserve"><value>Takvim etkinliklerini ve kişileri de kopyala (varsayılan ve tüm ek takvimler ile kişi klasörleri)</value></data>
-  <data name="Opt_IncludePimNote" xml:space="preserve"><value>Yalnızca postayı kopyalamak için işareti kaldırın. Yinelenen toplantılar dahil etkinlikler sayılır ancak henüz alan alan karşılaştırılmaz.</value></data>
+  <data name="Opt_IncludePim" xml:space="preserve"><value>Takvim etkinlikleri ve kişiler</value></data>
+  <data name="Opt_IncludePimNote" xml:space="preserve"><value>Ek takvimler ve kişi klasörleri dahildir. Öğeler sayılır ancak henüz alan alan karşılaştırılmaz.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>Kopyalananı sınırla (isteğe bağlı): sınır yok, her şey kopyalanır</value></data>
   <data name="Opt_LimitSome" xml:space="preserve"><value>Kopyalananı sınırla (isteğe bağlı): açık sınırlar: {0}</value></data>
   <data name="Opt_LimitIntro" xml:space="preserve"><value>Varsayılan olarak her klasör ve her ileti kopyalanır. Bunları yalnızca daha azını kopyalamak için kullanın. Her posta kutusu için geçerlidir, takvim etkinlikleri ve kişiler için asla geçerli değildir; dışarıda bırakılan posta kaynakta asla değiştirilmez veya silinmez.</value></data>
@@ -200,13 +195,11 @@
   <data name="Opt_AutoFolderName" xml:space="preserve"><value>Yeni klasör adı</value></data>
   <data name="Opt_AutoEarliest" xml:space="preserve"><value>En erken tarih</value></data>
   <data name="Opt_AutoMaxMb" xml:space="preserve"><value>Megabayt cinsinden en büyük ileti</value></data>
-  <data name="Rev_Copy" xml:space="preserve"><value>Kopyalanacak posta kutuları: {0}, "{1}" kaynağından "{2}" hedefine.</value></data>
-  <data name="Rev_PimOnly" xml:space="preserve"><value>Yalnızca takvim etkinlikleri ve kişiler, her hedef posta kutusunun varsayılan Takvim ve Kişiler'ine kopyalanır. Hiç posta kopyalanmaz.</value></data>
   <data name="Rev_Merge" xml:space="preserve"><value>Posta her hedef posta kutusunun gerçek klasörlerine gider (Gelen Kutusu, Gönderilmiş Öğeler, Taslaklar…); diğer klasörler yanlarında yeniden oluşturulur.</value></data>
   <data name="Rev_Container" xml:space="preserve"><value>Yalnızca posta, klasör yapısı dahil her hedef posta kutusunda "{0}" adlı yeni bir klasöre gider.</value></data>
   <data name="Rev_LeftOutCal" xml:space="preserve"><value>Ada göre dışarıda bırakılan takvimler ve kişi klasörleri: {0}.</value></data>
-  <data name="Rev_PimYes" xml:space="preserve"><value>Takvim etkinlikleri ve kişiler: her hedef posta kutusunun varsayılan Takvim ve Kişiler'ine kopyalanır.</value></data>
-  <data name="Rev_PimNo" xml:space="preserve"><value>Takvim etkinlikleri ve kişiler: kopyalanmaz.</value></data>
+  <data name="Rev_PimYes" xml:space="preserve"><value>Her hedef posta kutusunun varsayılan Takvim ve Kişiler'ine kopyalanır.</value></data>
+  <data name="Rev_PimNo" xml:space="preserve"><value>Kopyalanmaz.</value></data>
   <data name="Rev_DedupeOn" xml:space="preserve"><value>Hedefte zaten bulunan posta atlanır.</value></data>
   <data name="Rev_DedupeOff" xml:space="preserve"><value>Hedefte zaten bulunan posta için DENETİM YAPILMAZ.</value></data>
   <data name="Rev_LeftOut" xml:space="preserve"><value>Dışarıda bırakılan: {0}.</value></data>
@@ -226,7 +219,7 @@
   <data name="Est_Reading" xml:space="preserve"><value>Posta kutularının boyutu okunuyor ({0}); salt okunur, hiçbir şey değiştirilmez…</value></data>
   <data name="Est_Skipped" xml:space="preserve"><value>Tahmin atlandı. Kopyalama başladıktan sonra ilerleme çubuğu yine de bir tahmin gösterecektir.</value></data>
   <data name="Est_Failed" xml:space="preserve"><value>Tahmin yapılamadı: {0}</value></data>
-  <data name="Est_Summary" xml:space="preserve"><value>Yaklaşık {0} ileti ({1} MB). Posta kutuları: {2}.</value></data>
+  <data name="Est_Summary" xml:space="preserve"><value>Yaklaşık {0} ileti ({1}). Posta kutuları: {2}.</value></data>
   <data name="Est_Time" xml:space="preserve"><value>Tahmini süre: {0}.</value></data>
   <data name="Est_Basis" xml:space="preserve"><value>Sıradan iletilerle yaptığımız testlerde ölçülen hızlara dayanır; çok büyük ekler daha uzun sürer. Posta kutuları birbiri ardına kopyalanır. Durdurursanız sonraki çalıştırma kaldığı yerden devam eder.</value></data>
   <data name="Est_Unreadable" xml:space="preserve"><value>Okunamayan posta kutuları: {0}. Tahmine dahil değiller ve kopyalamada da büyük olasılıkla başarısız olacaklar. İlk neden: {1}</value></data>
@@ -242,7 +235,7 @@ Kaynakta hiçbir şey değiştirilmez. İstediğiniz zaman durdurabilirsiniz.</v
   <data name="Run_ConfirmMerge" xml:space="preserve"><value>Posta, her hedef posta kutusunun gerçek klasörlerine eklenecek. Bu araç onu kaldıramaz.</value></data>
   <data name="Run_ConfirmContainer" xml:space="preserve"><value>Posta, her hedef posta kutusunda "{0}" adlı yeni bir klasöre eklenecek.</value></data>
   <data name="Run_CannotStart" xml:space="preserve"><value>Başlatılamıyor</value></data>
-  <data name="Run_NoSecret" xml:space="preserve"><value>Bu bilgisayarda bir istemci gizli anahtarı eksik. Uygulama kayıtları altından ekleyin.</value></data>
+  <data name="Run_NoSecret" xml:space="preserve"><value>Bu bilgisayarda bir istemci gizli anahtarı veya sertifika eksik. "Uygulama kayıtları" altından ekleyin.</value></data>
   <data name="Run_FixFirst" xml:space="preserve"><value>Önce şunları düzeltin:</value></data>
   <data name="Run_Headline" xml:space="preserve"><value>Posta kutuları kopyalanıyor: {0}…</value></data>
   <data name="Run_Starting" xml:space="preserve"><value>Başlatılıyor…</value></data>
@@ -273,12 +266,12 @@ Yine de kapatılsın mı?</value></data>
   <data name="Part_Problems" xml:space="preserve"><value>İncelenmesi gereken: {0}</value></data>
   <data name="Part_Failed" xml:space="preserve"><value>Başarısız: {0}</value></data>
   <data name="Part_NotRun" xml:space="preserve"><value>Çalıştırılmadı: {0}</value></data>
-  <data name="Phase_1" xml:space="preserve"><value>Oturum aç ve hesapları doğrula</value></data>
-  <data name="Phase_2" xml:space="preserve"><value>Kaynak (salt okunur): klasör ağacını dolaş ve öğeleri listele</value></data>
-  <data name="Phase_3" xml:space="preserve"><value>Hedef: postanın gideceği klasörleri bul</value></data>
-  <data name="Phase_4" xml:space="preserve"><value>Ağacı yeniden oluştur ve öğeleri kopyala (kaynaktan dışarı aktar, hedefe içeri aktar)</value></data>
-  <data name="Phase_5" xml:space="preserve"><value>Mutabakat: klasör başına öğe sayılarını karşılaştır</value></data>
-  <data name="Phase_6" xml:space="preserve"><value>Doğrula: kopyalanan her iletiyi kaynağıyla alan alan karşılaştır</value></data>
+  <data name="Phase_1" xml:space="preserve"><value>Oturum açılıyor</value></data>
+  <data name="Phase_2" xml:space="preserve"><value>Kaynak klasörler okunuyor</value></data>
+  <data name="Phase_3" xml:space="preserve"><value>Hedef klasörler bulunuyor</value></data>
+  <data name="Phase_4" xml:space="preserve"><value>Kopyalanıyor</value></data>
+  <data name="Phase_5" xml:space="preserve"><value>Öğe sayısı karşılaştırılıyor</value></data>
+  <data name="Phase_6" xml:space="preserve"><value>Her ileti kaynağıyla karşılaştırılıyor</value></data>
   <data name="State_Waiting" xml:space="preserve"><value>Bekliyor</value></data>
   <data name="State_Copying" xml:space="preserve"><value>Kopyalanıyor…</value></data>
   <data name="State_Done" xml:space="preserve"><value>Bitti</value></data>
@@ -382,7 +375,7 @@ Bu yalnızca burada unutulmasını sağlar. Microsoft Entra'daki uygulama kaydı
   <data name="Reg_Test" xml:space="preserve"><value>Bağlantıyı sına</value></data>
   <data name="Reg_Testing" xml:space="preserve"><value>Bağlanıyor…</value></data>
   <data name="Reg_TestOk" xml:space="preserve"><value>Bağlandı. Verilen uygulama izinleri: {0}</value></data>
-  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Önce bir istemci gizli anahtarı girip kaydedin, sonra sınayın.</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Önce bir istemci gizli anahtarı girin veya bir sertifika seçin, ardından test edin.</value></data>
   <data name="Reg_TestNeedIds" xml:space="preserve"><value>Önce geçerli bir kiracı kimliği ve uygulama (istemci) kimliği girin.</value></data>
   <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy geçişi (*.smcmigration)|*.smcmigration</value></data>
   <data name="Mig_SaveTitle" xml:space="preserve"><value>Bu geçişi kaydet</value></data>
@@ -402,13 +395,12 @@ Bu yalnızca burada unutulmasını sağlar. Microsoft Entra'daki uygulama kaydı
   <data name="Col_InTarget" xml:space="preserve"><value>Hedefte</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Tüm satırları göster</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Otomatik eşleşti ve gizlendi: {0}. Görmek için Tüm satırları göster kutusunu işaretleyin.</value></data>
-  <data name="Opt_IncludeOther" xml:space="preserve"><value>Görevleri, notları ve günlüğü de kopyala</value></data>
-  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Hedef uygulamada MailboxFolder.ReadWrite.All izni gerekir.</value></data>
-  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Yerinde arşiv posta kutusunu da kopyala</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Görevler, notlar ve günlük</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Öğeler sayılır, karşılaştırılmaz.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Yerinde arşiv posta kutusu</value></data>
   <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Her iki posta kutusunda da arşiv olmalıdır. Microsoft’un önizleme API’sini kullanır; öğeler sayılır, karşılaştırılmaz.</value></data>
-  <data name="Opt_IncludeRules" xml:space="preserve"><value>Gelen Kutusu kurallarını da kopyala</value></data>
-  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Her kural, gözden geçirebilmeniz için kapalı olarak oluşturulur. MailboxSettings izinleri gerekir.</value></data>
-  <data name="Rev_Also" xml:space="preserve"><value>Ayrıca kopyalanan: {0}</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Gelen Kutusu kuralları</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Önce gözden geçirebilmeniz için her kural kapalı olarak oluşturulur.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Eşleştirilen posta kutuları arasında Tam Erişim, Farklı Gönder, Adına Gönder ile Takvim ve Gelen Kutusu izinlerini kopyalar. Her kiracıda Exchange yöneticisi olarak oturum açarsınız. Önce neyin verileceğini görürsünüz; siz İzin Ver’i seçene kadar hiçbir şey değişmez.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Kaynak yöneticisi (isteğe bağlı)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Hedef yöneticisi (isteğe bağlı)</value></data>
@@ -423,7 +415,7 @@ Bu yalnızca burada unutulmasını sağlar. Microsoft Entra'daki uygulama kaydı
   <data name="Grp_Copy" xml:space="preserve"><value>Grubu kopyala</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>İki grup da bulundu. Kaynak grubun öğelerini hedef gruba eklemek için Grubu kopyala’yı seçin.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>İçeri aktarılan: {0}. Başarısız: {1}. Sayısı farklı klasörler: {2}.</value></data>
-  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Kategori renklerini ve posta kutusu ayarlarını da kopyala (saat dilimi, çalışma saatleri, Odaklanmış Gelen Kutusu; otomatik yanıtlar kapalı kalır)</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Kategoriler ve posta kutusu ayarları</value></data>
   <data name="Opt_UpdateChanged" xml:space="preserve"><value>Son çalıştırmadan beri kaynakta değişen iletilerin kopyalarını güncelle</value></data>
   <data name="Opt_ReverifyAll" xml:space="preserve"><value>Daha önce karşılaştırılanlar dahil tüm iletileri yeniden karşılaştır</value></data>
   <data name="Set_KeepLogs" xml:space="preserve"><value>Şundan eski günlük dosyalarını sil</value></data>
@@ -441,5 +433,41 @@ Bu yalnızca burada unutulmasını sağlar. Microsoft Entra'daki uygulama kaydı
   <data name="Ready_Types" xml:space="preserve"><value>Paylaşılan, oda veya ekipman posta kutuları: {0}</value></data>
   <data name="Perm_Extras" xml:space="preserve"><value>Ayrıca eski iç adresi yanıt diğer adı (X500) olarak ekler, oda ve ekipman ayırma kurallarını ve güvenilir ile engellenen gönderen listelerini kopyalar, iletmeyi ayarlamadan yalnızca bildirir. Hedefteki hiçbir bekletme ilkesinin eski postaları geldikten kısa süre sonra arşivlemeyeceğini veya silmeyeceğini denetleyin.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>İzinler ve ayarlar…</value></data>
-  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Hâlâ kurtarılabilen silinmiş postaları da (Kurtarılabilir Öğeler) Recovered items klasörüne kopyala</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Hâlâ kurtarılabilen silinmiş postalar (Kurtarılabilir Öğeler)</value></data>
+  <data name="Conn_CertSaved" xml:space="preserve"><value>sertifika seçildi</value></data>
+  <data name="Conn_PermsNeeded" xml:space="preserve"><value>Her zaman gerekli</value></data>
+  <data name="Conn_PermsOptional" xml:space="preserve"><value>Yalnızca bazı seçimler için</value></data>
+  <data name="Boxes_NoneShown" xml:space="preserve"><value>Bu filtrelerle eşleşen posta kutusu yok.</value></data>
+  <data name="Match_AllMatched" xml:space="preserve"><value>Her posta kutusu hedefini buldu, bu nedenle burada karar verilecek bir şey yok.</value></data>
+  <data name="Opt_WhatTitle" xml:space="preserve"><value>Ne kopyalansın?</value></data>
+  <data name="Opt_CopyMail" xml:space="preserve"><value>Posta</value></data>
+  <data name="Opt_CopyMailNote" xml:space="preserve"><value>Tüm klasörler ve iletiler. Yalnızca takvim etkinliklerini ve kişileri kopyalamak için işareti kaldırın.</value></data>
+  <data name="Opt_MoreNone" xml:space="preserve"><value>Kopyalanacak diğer şeyler (isteğe bağlı)</value></data>
+  <data name="Opt_IncludeRecoverableNote" xml:space="preserve"><value>Recovered items adlı bir klasöre konur.</value></data>
+  <data name="Opt_IncludeSettingsNote" xml:space="preserve"><value>Saat dilimi, dil, çalışma saatleri ve otomatik yanıt metinleri (kapalı kalır) hedef posta kutusununkilerin yerine geçer. Kategoriler ve Odaklanmış Gelen Kutusu seçimleri yalnızca eklenir.</value></data>
+  <data name="Opt_NoMailNote" xml:space="preserve"><value>Etkinlikler her hedef posta kutusunun varsayılan Takvimine, kişiler varsayılan Kişilerine gider. Öğeler kalıcı olarak eklenir: araç bunları sonradan kaldıramaz.</value></data>
+  <data name="Hint_NeedsMerge" xml:space="preserve"><value>Takvim etkinlikleri, kişiler ve görevler yeni bir klasöre konulamaz. Gerçek klasörleri seçin veya bunların işaretini kaldırın.</value></data>
+  <data name="Hint_NothingToCopy" xml:space="preserve"><value>Devam etmek için postayı ya da takvim etkinlikleri ve kişileri işaretleyin.</value></data>
+  <data name="Rev_RowAlso" xml:space="preserve"><value>Ayrıca kopyalanır</value></data>
+  <data name="Rev_RowChecks" xml:space="preserve"><value>Denetimler</value></data>
+  <data name="Rev_RowLimits" xml:space="preserve"><value>Sınırlar</value></data>
+  <data name="Rev_WarnSettings" xml:space="preserve"><value>Posta kutusu ayarları hedefin saat dilimi, dil, çalışma saatleri ve otomatik yanıt metinlerinin yerine geçer. Önceki saat dilimi, dil ve çalışma saatleri raporda listelenir.</value></data>
+  <data name="Rev_WarnUpdate" xml:space="preserve"><value>Kaynakta değişen iletiler, bu aracın daha önce yaptığı kopyaların yerine geçer. Hedefte birinin değiştirdiği kopya olduğu gibi bırakılır.</value></data>
+  <data name="Ready_Checking" xml:space="preserve"><value>Posta kutuları denetleniyor (salt okunur)…</value></data>
+  <data name="Ready_Failed" xml:space="preserve"><value>Denetim tamamlanamadı.</value></data>
+  <data name="Run_StopConfirm" xml:space="preserve"><value>Kopyalama durdurulsun mu? Tamamlanan öğeler hatırlanır, bu nedenle daha sonra "Yeniden çalıştır" ile devam edebilirsiniz.</value></data>
+  <data name="Dlg_OutputHint" xml:space="preserve"><value>Sonuçlar burada görünür.</value></data>
+  <data name="Dlg_NotAllWorked" xml:space="preserve"><value>Her şey başarılı olmadı. Yukarıdaki iletileri okuyun.</value></data>
+  <data name="Perm_Ready" xml:space="preserve"><value>Henüz hiçbir şey değiştirilmedi. Listeyi okuyun, ardından "Bunları ver" veya hiçbir şeyi değiştirmemek için "Kapat" seçeneğini belirleyin.</value></data>
+  <data name="Perm_Done" xml:space="preserve"><value>Tamamlandı. Kopyalanmayan bir şey olup olmadığını görmek için yukarıdaki listeyi okuyun.</value></data>
+  <data name="Grp_NeedBoth" xml:space="preserve"><value>Önce her iki grubun adresini girin.</value></data>
+  <data name="Next_Permissions" xml:space="preserve"><value>Paylaşılan posta kutusu erişimi gibi izinler ayrı olarak kopyalanır: aşağıda "İzinler ve ayarlar" seçeneğini belirleyin.</value></data>
+  <data name="Perm_Steps" xml:space="preserve"><value>1. "İzinleri denetle" seçeneğini belirleyin ve her kiracıda oturum açın. Henüz hiçbir şey değişmez.
+2. Verilecek izinlerin listesini okuyun.
+3. Değişiklikleri yapmak için "Bunları ver", her şeyi olduğu gibi bırakmak için "Kapat" seçeneğini belirleyin.</value></data>
+  <data name="Grp_Steps" xml:space="preserve"><value>1. Her iki grup adresini girin, "Grupları bul" seçeneğini belirleyin ve her kiracıda oturum açın. Henüz hiçbir şey değişmez.
+2. Her iki grup da bulunduğunda "Grubu kopyala" seçeneğini belirleyin.</value></data>
+  <data name="Opt_MoreSome" xml:space="preserve"><value>Kopyalanacak diğer şeyler (isteğe bağlı): açık: {0}</value></data>
+  <data name="Opt_AdvancedSome" xml:space="preserve"><value>Gelişmiş: açık: {0}</value></data>
+  <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
 </root>

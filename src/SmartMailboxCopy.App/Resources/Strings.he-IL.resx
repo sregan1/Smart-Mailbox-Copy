@@ -45,10 +45,10 @@
   <data name="Step8_Title" xml:space="preserve"><value>תוצאות</value></data>
   <data name="Step0_Desc" xml:space="preserve"><value>העבירו דואר בין דיירי Microsoft 365: תיבת דואר אחת, כמה תיבות או כולן.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>התחברו לדייר שממנו אתם מעתיקים. הוא נקרא בלבד ושום דבר בו אינו משתנה.</value></data>
-  <data name="Step2_Desc" xml:space="preserve"><value>התחברו לדייר שאליו אתם מעתיקים. דואר מתווסף כאן, ושום דבר שכבר קיים בו אינו משתנה או נמחק.</value></data>
+  <data name="Step2_Desc" xml:space="preserve"><value>התחברו לדייר שאליו אתם מעתיקים. כאן נוספים פריטים; דבר אינו נמחק.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>בחרו את תיבות הדואר להעתקה. השתמשו במסננים כדי לצמצם את הרשימה, ואז סמנו את התיבות הרצויות.</value></data>
   <data name="Step4_Desc" xml:space="preserve"><value>ציינו לכלי לאיזו תיבת דואר ביעד מועבר הדואר של כל תיבת דואר במקור.</value></data>
-  <data name="Step5_Desc" xml:space="preserve"><value>בחרו כיצד הדואר יגיע ליעד ואילו בדיקות בטיחות להפעיל.</value></data>
+  <data name="Step5_Desc" xml:space="preserve"><value>בחרו מה להעתיק, לאן, ואילו בדיקות בטיחות להפעיל.</value></data>
   <data name="Step6_Desc" xml:space="preserve"><value>בדקו את התוכנית. עדיין לא הועתק דבר.</value></data>
   <data name="Step7_Desc" xml:space="preserve"><value>מעתיק כעת. אפשר לעצור בכל עת; פריטים שהסתיימו נזכרים, כך שאפשר להמשיך מאוחר יותר.</value></data>
   <data name="Step8_Desc" xml:space="preserve"><value>מה הועתק, מה נבדק ומה לעשות הלאה.</value></data>
@@ -58,46 +58,43 @@
   <data name="Hint_OneReady" xml:space="preserve"><value>לפחות שורה אחת צריכה להציג מוכן כדי להמשיך.</value></data>
   <data name="Hint_EnterFolder" xml:space="preserve"><value>הזינו שם תיקיה כדי להמשיך.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>בדקו את מסנני הדואר: סמנו לפחות תיקיה אחת, בחרו תאריך והזינו גודל הגדול מ-0.</value></data>
-  <data name="Hint_Estimating" xml:space="preserve"><value>מעריך גודל וזמן (קריאה בלבד). הלחצן התחל יהיה זמין בסיום, או בחרו דלג על ההערכה.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>סמנו את התיבה שלמעלה כדי להמשיך.</value></data>
   <data name="Welcome_Intro" xml:space="preserve"><value>הכלי הזה מעתיק דואר בין דיירי Microsoft 365. אפשר להעביר תיבת דואר אחת, כמה תיבות נבחרות או את כולן, והכלי בודק כל הודעה מול המקור לאחר מכן.</value></data>
   <data name="Welcome_WillTitle" xml:space="preserve"><value>מה הכלי יעשה ומה לא</value></data>
   <data name="Welcome_WillBody" xml:space="preserve"><value>• דייר המקור נקרא בלבד. שום דבר בו אינו משתנה או נמחק.
-• היעד מקבל פריטים בלבד (דואר, ואירועי לוח שנה ואנשי קשר אם בחרתם). הכלי לעולם אינו מוחק או משנה דבר שכבר קיים בו.
+• היעד מקבל פריטים. שום דבר בו לא נמחק לעולם, ומה שכבר נמצא שם נשאר כפי שהוא, אלא אם תפעילו אפשרות שמציינת שהיא מחליפה משהו.
 • הודעה שהועתקה פעמיים מדולגת, ולכן אפשר לחזור על הרצה או להמשיך אותה בבטחה.
 • כל הודעה שהועתקה מושווית למקור שלה, שדה אחר שדה, והתוצאה מדווחת.</value></data>
   <data name="Welcome_NeedTitle" xml:space="preserve"><value>מה צריך לפני שמתחילים</value></data>
   <data name="Welcome_NeedBody" xml:space="preserve"><value>1. רישום אפליקציה בכל דייר (מקור ויעד), שמוגדר על ידי מנהל גלובלי. השלבים הבאים מציגים בדיוק אילו הרשאות להוסיף.
-2. סוד לקוח לכל רישום.
+2. סוד לקוח או אישור לכל רישום.
 3. תיבות הדואר שרוצים להעביר חייבות כבר להתקיים בדייר היעד (צרו קודם את המשתמשים ותנו להם רישיונות).</value></data>
   <data name="Welcome_HowTitle" xml:space="preserve"><value>איך זה עובד</value></data>
   <data name="Welcome_HowBody" xml:space="preserve"><value>הכלי משתמש ברישום האפליקציה, ולא בכניסה של אדם, ולכן הוא יכול להגיע לתיבות הדואר של אחרים בלי הסיסמאות שלהם. מכיוון שרישום אפליקציה עם הרשאות אלה יכול להגיע לכל תיבת דואר בדייר שלו, שמרו על הסוד שלו פרטי והסירו את הרישום בסיום ההגירה.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>בחרו הבא כדי להתחבר לדייר המקור. אפשר לחזור לכל שלב שהסתיים מסרגל השלבים שבראש המסך.</value></data>
+  <data name="Welcome_NextHint" xml:space="preserve"><value>בחרו בואו נתחיל כדי להתחבר לדייר המקור. אפשר לחזור לכל שלב שהסתיים מסרגל השלבים שבראש המסך.</value></data>
   <data name="Conn_SourceIntro" xml:space="preserve"><value>המקור הוא הדייר שבו הדואר נמצא כרגע. Smart Mailbox Copy נכנס באמצעות רישום אפליקציה (אף אדם אינו נכנס) וקורא את תיבות הדואר שבחרתם.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>היעד הוא הדייר שאליו הדואר עובר. תיבות הדואר חייבות כבר להתקיים בו, עם רישיונות. הכלי רק מוסיף דואר.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>היעד הוא הדייר שאליו הדואר עובר. תיבות הדואר חייבות כבר להתקיים בו, עם רישיונות.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>במרכז הניהול של Microsoft Entra: רישומי אפליקציות &gt; האפליקציה שלכם &gt; הרשאות API &gt; הוספת הרשאה &gt; Microsoft Graph &gt; הרשאות אפליקציה. לאחר מכן בחרו מתן הסכמת מנהל.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>אותו מקום כמו במקור: הרשאות API &gt; הוספת הרשאה &gt; Microsoft Graph &gt; הרשאות אפליקציה, ואז מתן הסכמת מנהל.</value></data>
-  <data name="Conn_PermNoteExport" xml:space="preserve"><value>ייצוא; השתמשו בהרשאת הייצוא אם הפורטל מציג אחת</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>רישום אפליקציה</value></data>
   <data name="Conn_RegHint" xml:space="preserve"><value>רישום האפליקציה של Microsoft Entra שנשמר עבור דייר זה. אם הוא עדיין לא ברשימה, בחרו ניהול והוסיפו אותו.</value></data>
   <data name="Conn_Manage" xml:space="preserve"><value>ניהול…</value></data>
   <data name="Conn_PermsTitle" xml:space="preserve"><value>ההרשאות שרישום אפליקציה זה צריך</value></data>
   <data name="Conn_Connect" xml:space="preserve"><value>התחבר והצג תיבות דואר</value></data>
-  <data name="Conn_TestNote" xml:space="preserve"><value>פעולה זו נכנסת באמצעות רישום האפליקציה, קוראת את רשימת תיבות הדואר ובודקת אילו הרשאות אפליקציה ניתנו לאפליקציה. היא אינה משנה דבר. הרשאה שהוספתם לפני רגע עשויה להופיע רק לאחר כמה דקות: המתינו ואז התחברו שוב.</value></data>
+  <data name="Conn_TestNote" xml:space="preserve"><value>פעולה זו נכנסת באמצעות רישום האפליקציה, קוראת את רשימת תיבות הדואר ובודקת אילו הרשאות אפליקציה ניתנו לאפליקציה. היא אינה משנה דבר. הרשאה שהוספתם זה עתה עשויה להידרש ל-10 דקות או יותר עד שתפעל בכל מקום: המתינו והתחברו שוב.</value></data>
   <data name="Conn_Detail" xml:space="preserve"><value>דייר {0}  ·  אפליקציה {1}  ·  {2}</value></data>
   <data name="Conn_SecretSaved" xml:space="preserve"><value>סוד לקוח נשמר</value></data>
-  <data name="Conn_SecretMissing" xml:space="preserve"><value>לא נשמר סוד לקוח: הוסיפו אחד תחת ניהול</value></data>
+  <data name="Conn_SecretMissing" xml:space="preserve"><value>אין סוד לקוח או אישור: הוסיפו תחת "ניהול"</value></data>
   <data name="Conn_NothingSelected" xml:space="preserve"><value>לא נבחר דבר.</value></data>
   <data name="Conn_Connecting" xml:space="preserve"><value>מתחבר…</value></data>
   <data name="Conn_Connected" xml:space="preserve"><value>מחובר. חשבונות עם כתובת תיבת דואר שנמצאו: {0}.</value></data>
   <data name="Conn_ChooseReg" xml:space="preserve"><value>בחרו קודם רישום אפליקציה.</value></data>
-  <data name="Conn_NoSecret" xml:space="preserve"><value>לרישום זה לא נשמר סוד לקוח במחשב זה. בחרו ניהול והוסיפו אותו.</value></data>
+  <data name="Conn_NoSecret" xml:space="preserve"><value>לרישום זה אין סוד לקוח או אישור במחשב זה. בחרו "ניהול" והוסיפו.</value></data>
   <data name="Err_SecretInvalid" xml:space="preserve"><value>סוד הלקוח אינו חוקי. ייתכן שזהו המזהה של הסוד במקום הערך שלו, או סוד של אפליקציה אחרת. צרו סוד חדש ועדכנו אותו תחת ניהול.</value></data>
   <data name="Err_SecretExpired" xml:space="preserve"><value>תוקף סוד הלקוח פג. צרו סוד חדש ועדכנו אותו תחת ניהול.</value></data>
   <data name="Err_ClientNotFound" xml:space="preserve"><value>מזהה האפליקציה (הלקוח) הזה לא נמצא בדייר זה. בדקו את מזהה הדייר ואת מזהה הלקוח תחת ניהול.</value></data>
   <data name="Err_TenantNotFound" xml:space="preserve"><value>מזהה הדייר הזה לא נמצא. בדקו אותו תחת ניהול.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>לאפליקציה חסרה הרשאת האפליקציה User.Read.All, או שלא ניתנה הסכמת מנהל.</value></data>
-  <data name="Chk_Header" xml:space="preserve"><value>הרשאות אפליקציה שניתנו לאפליקציה זו:</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>קריאת דואר</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>יצירת תיקיות ביעד</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>ייצוא וייבוא של פריטי דואר</value></data>
@@ -108,7 +105,7 @@
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>רק להעתקת משימות, פתקים, יומן פעילות וארכיון</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  חסר: נדרש כדי {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  לא ניתן ({1})</value></data>
-  <data name="Chk_AddMissing" xml:space="preserve"><value>הוסיפו את ההרשאות החסרות כהרשאות אפליקציה ותנו הסכמת מנהל. ייתכן שיחלפו כמה דקות עד שיופיעו.</value></data>
+  <data name="Chk_AddMissing" xml:space="preserve"><value>הוסיפו את ההרשאות החסרות כהרשאות אפליקציה ותנו הסכמת מנהל. ייתכן שיחלפו 10 דקות או יותר עד שיפעלו בכל מקום.</value></data>
   <data name="Boxes_Intro" xml:space="preserve"><value>הציגו את סוגי תיבות הדואר הרצויים, צמצמו לפי דומיין או טקסט, ואז סמנו את התיבות להעתקה. הסימונים נשמרים בזמן שאתם משנים את המסננים. חשבונות ללא רישיון הם תיבות דואר משותפות, של חדרים או של ציוד; Microsoft אינה מציינת איזה מהם.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>משתמשים</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>משותפת, חדר, ציוד (ללא רישיון)</value></data>
@@ -159,17 +156,15 @@
   <data name="Match_ReadFail" xml:space="preserve"><value>לא ניתן היה לקרוא את המיפוי</value></data>
   <data name="Match_AutoDomain" xml:space="preserve"><value>דומיין יעד</value></data>
   <data name="Match_AutoGrid" xml:space="preserve"><value>מיפוי תיבות דואר</value></data>
-  <data name="Opt_PimOnly" xml:space="preserve"><value>אירועי לוח שנה ואנשי קשר בלבד (לא להעתיק דואר)</value></data>
-  <data name="Opt_PimOnlyNote" xml:space="preserve"><value>בדיקה ראשונה טובה, או דרך להעתיק לוחות שנה בנפרד. אירועים נכנסים ללוח השנה ברירת המחדל של כל תיבת דואר יעד ואנשי קשר לתיקיית אנשי הקשר ברירת המחדל שלה. פעולה זו מוסיפה פריטים באופן קבוע: הכלי אינו יכול להסיר אותם לאחר מכן.</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>לאן הדואר צריך להגיע?</value></data>
-  <data name="Opt_Container" xml:space="preserve"><value>דואר בלבד, לתיקיה חדשה אחת בכל תיבת דואר יעד (מומלץ)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>כל הדואר, כולל מבנה התיקיות, מועתק לתיקיה חדשה אחת. זו האפשרות הבטוחה ביותר, וקל לסקור או למחוק אותה ב-Outlook לפני שמישהו מתחיל להשתמש בתיבת הדואר. אירועי לוח שנה ואנשי קשר אינם יכולים להימצא בה, ולכן הם אינם מועתקים במצב זה.</value></data>
+  <data name="Opt_Container" xml:space="preserve"><value>לתיקייה חדשה אחת בכל תיבת דואר יעד (מומלץ)</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>כל מבנה התיקיות נכנס לתיקייה חדשה אחת. האפשרות הבטוחה ביותר, וקל לבדוק או למחוק אותה ב-Outlook לפני שמישהו מתחיל להשתמש בתיבה. לא ניתן להכניס אליה אירועי לוח שנה, אנשי קשר ומשימות.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>שם תיקיה</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>דואר שהועבר</value></data>
-  <data name="Opt_Merge" xml:space="preserve"><value>מיזוג לתיקיות האמיתיות, עם לוח שנה ואנשי קשר</value></data>
+  <data name="Opt_Merge" xml:space="preserve"><value>לתיקיות האמיתיות של כל תיבת דואר יעד</value></data>
   <data name="Opt_MergeNote" xml:space="preserve"><value>הדואר מגיע למקום שהאדם מצפה לו (דואר נכנס לדואר נכנס, פריטים שנשלחו לפריטים שנשלחו) והתיקיות האחרות נוצרות לצדן. פעולה זו מוסיפה פריטים באופן קבוע: אין לכלי דרך להסיר אותם לאחר מכן.</value></data>
-  <data name="Opt_IncludePim" xml:space="preserve"><value>להעתיק גם אירועי לוח שנה ואנשי קשר (ברירת המחדל וכל לוחות השנה ותיקיות אנשי הקשר הנוספים)</value></data>
-  <data name="Opt_IncludePimNote" xml:space="preserve"><value>בטלו את הסימון כדי להעתיק דואר בלבד. אירועים, כולל פגישות חוזרות, נספרים אך עדיין לא מושווים שדה אחר שדה.</value></data>
+  <data name="Opt_IncludePim" xml:space="preserve"><value>אירועי לוח שנה ואנשי קשר</value></data>
+  <data name="Opt_IncludePimNote" xml:space="preserve"><value>כולל לוחות שנה ותיקיות אנשי קשר נוספים. הפריטים נספרים, אך עדיין אינם מושווים שדה אחר שדה.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>הגבלת מה שמועתק (אופציונלי): אין הגבלות, הכול מועתק</value></data>
   <data name="Opt_LimitSome" xml:space="preserve"><value>הגבלת מה שמועתק (אופציונלי): הגבלות פעילות: {0}</value></data>
   <data name="Opt_LimitIntro" xml:space="preserve"><value>כברירת מחדל מועתקות כל תיקיה וכל הודעה. השתמשו באפשרויות אלה רק כדי להעתיק פחות. הן חלות על כל תיבות הדואר, לעולם לא על אירועי לוח שנה ואנשי קשר, ודואר שדולג לעולם אינו משתנה או נמחק במקור.</value></data>
@@ -200,13 +195,11 @@
   <data name="Opt_AutoFolderName" xml:space="preserve"><value>שם תיקיה חדשה</value></data>
   <data name="Opt_AutoEarliest" xml:space="preserve"><value>התאריך המוקדם ביותר</value></data>
   <data name="Opt_AutoMaxMb" xml:space="preserve"><value>ההודעה הגדולה ביותר במגה-בייט</value></data>
-  <data name="Rev_Copy" xml:space="preserve"><value>תיבות דואר להעתקה: {0}, מ-"{1}" אל "{2}".</value></data>
-  <data name="Rev_PimOnly" xml:space="preserve"><value>מועתקים אירועי לוח שנה ואנשי קשר בלבד, ללוח השנה ולאנשי הקשר ברירת המחדל של כל תיבת דואר יעד. לא מועתק דואר.</value></data>
   <data name="Rev_Merge" xml:space="preserve"><value>הדואר נכנס לתיקיות האמיתיות של כל תיבת דואר יעד (דואר נכנס, פריטים שנשלחו, טיוטות…); תיקיות אחרות נוצרות לצדן.</value></data>
   <data name="Rev_Container" xml:space="preserve"><value>הדואר בלבד נכנס לתיקיה חדשה בשם "{0}" בכל תיבת דואר יעד, כולל מבנה התיקיות.</value></data>
   <data name="Rev_LeftOutCal" xml:space="preserve"><value>לוחות שנה ותיקיות אנשי קשר שדולגו לפי שם: {0}.</value></data>
-  <data name="Rev_PimYes" xml:space="preserve"><value>אירועי לוח שנה ואנשי קשר: מועתקים ללוח השנה ולאנשי הקשר ברירת המחדל של כל תיבת דואר יעד.</value></data>
-  <data name="Rev_PimNo" xml:space="preserve"><value>אירועי לוח שנה ואנשי קשר: לא מועתקים.</value></data>
+  <data name="Rev_PimYes" xml:space="preserve"><value>מועתקים ללוח השנה ולאנשי הקשר ברירת המחדל של כל תיבת דואר יעד.</value></data>
+  <data name="Rev_PimNo" xml:space="preserve"><value>לא מועתקים.</value></data>
   <data name="Rev_DedupeOn" xml:space="preserve"><value>דואר שכבר נמצא ביעד מדולג.</value></data>
   <data name="Rev_DedupeOff" xml:space="preserve"><value>לא נבדק אם דואר כבר נמצא ביעד.</value></data>
   <data name="Rev_LeftOut" xml:space="preserve"><value>דולגו: {0}.</value></data>
@@ -226,7 +219,7 @@
   <data name="Est_Reading" xml:space="preserve"><value>קורא את גודל תיבות הדואר ({0}); קריאה בלבד, שום דבר אינו משתנה…</value></data>
   <data name="Est_Skipped" xml:space="preserve"><value>ההערכה דולגה. סרגל ההתקדמות עדיין יציג הערכה לאחר שההעתקה תתחיל.</value></data>
   <data name="Est_Failed" xml:space="preserve"><value>לא ניתן היה לבצע את ההערכה: {0}</value></data>
-  <data name="Est_Summary" xml:space="preserve"><value>כ-{0} הודעות ({1} MB). תיבות דואר: {2}.</value></data>
+  <data name="Est_Summary" xml:space="preserve"><value>כ-{0} הודעות ({1}). תיבות דואר: {2}.</value></data>
   <data name="Est_Time" xml:space="preserve"><value>זמן משוער: {0}.</value></data>
   <data name="Est_Basis" xml:space="preserve"><value>מבוסס על מהירויות שנמדדו בבדיקות שלנו עם הודעות רגילות; קבצים מצורפים גדולים מאוד לוקחים יותר זמן. תיבות הדואר מועתקות זו אחר זו. אם תעצרו, ההרצה הבאה תמשיך מהמקום שבו נעצרה.</value></data>
   <data name="Est_Unreadable" xml:space="preserve"><value>תיבות דואר שלא ניתן היה לקרוא: {0}. הן אינן כלולות בהערכה וכנראה ייכשלו גם בהעתקה. הסיבה הראשונה: {1}</value></data>
@@ -242,7 +235,7 @@
   <data name="Run_ConfirmMerge" xml:space="preserve"><value>הדואר יתווסף לתיקיות האמיתיות של כל תיבת דואר יעד. הכלי אינו יכול להסיר אותו.</value></data>
   <data name="Run_ConfirmContainer" xml:space="preserve"><value>הדואר יתווסף בתיקיה חדשה "{0}" בכל תיבת דואר יעד.</value></data>
   <data name="Run_CannotStart" xml:space="preserve"><value>לא ניתן להתחיל</value></data>
-  <data name="Run_NoSecret" xml:space="preserve"><value>סוד לקוח חסר במחשב זה. הוסיפו אותו תחת רישומי אפליקציות.</value></data>
+  <data name="Run_NoSecret" xml:space="preserve"><value>סוד לקוח או אישור חסר במחשב זה. הוסיפו אותו תחת רישומי אפליקציות.</value></data>
   <data name="Run_FixFirst" xml:space="preserve"><value>תקנו קודם את אלה:</value></data>
   <data name="Run_Headline" xml:space="preserve"><value>מעתיק תיבות דואר: {0}…</value></data>
   <data name="Run_Starting" xml:space="preserve"><value>מתחיל…</value></data>
@@ -273,12 +266,12 @@
   <data name="Part_Problems" xml:space="preserve"><value>דורשים בדיקה: {0}</value></data>
   <data name="Part_Failed" xml:space="preserve"><value>נכשלו: {0}</value></data>
   <data name="Part_NotRun" xml:space="preserve"><value>לא הורצו: {0}</value></data>
-  <data name="Phase_1" xml:space="preserve"><value>כניסה ואימות החשבונות</value></data>
-  <data name="Phase_2" xml:space="preserve"><value>מקור (קריאה בלבד): סריקת עץ התיקיות והצגת רשימת הפריטים</value></data>
-  <data name="Phase_3" xml:space="preserve"><value>יעד: איתור התיקיות שהדואר נכנס אליהן</value></data>
-  <data name="Phase_4" xml:space="preserve"><value>יצירה מחדש של העץ והעתקת פריטים (ייצוא מהמקור, ייבוא ליעד)</value></data>
-  <data name="Phase_5" xml:space="preserve"><value>התאמה: השוואת מספרי הפריטים בכל תיקיה</value></data>
-  <data name="Phase_6" xml:space="preserve"><value>אימות: השוואת כל הודעה שהועתקה למקור שלה, שדה אחר שדה</value></data>
+  <data name="Phase_1" xml:space="preserve"><value>מתחבר</value></data>
+  <data name="Phase_2" xml:space="preserve"><value>קורא את תיקיות המקור</value></data>
+  <data name="Phase_3" xml:space="preserve"><value>מאתר את תיקיות היעד</value></data>
+  <data name="Phase_4" xml:space="preserve"><value>מעתיק</value></data>
+  <data name="Phase_5" xml:space="preserve"><value>משווה את מספר הפריטים</value></data>
+  <data name="Phase_6" xml:space="preserve"><value>משווה כל הודעה למקור שלה</value></data>
   <data name="State_Waiting" xml:space="preserve"><value>ממתין</value></data>
   <data name="State_Copying" xml:space="preserve"><value>מעתיק…</value></data>
   <data name="State_Done" xml:space="preserve"><value>הסתיים</value></data>
@@ -382,7 +375,7 @@
   <data name="Reg_Test" xml:space="preserve"><value>בדוק חיבור</value></data>
   <data name="Reg_Testing" xml:space="preserve"><value>מתחבר…</value></data>
   <data name="Reg_TestOk" xml:space="preserve"><value>מחובר. הרשאות יישום שהוענקו: {0}</value></data>
-  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>הזן ושמור תחילה סוד לקוח, ואז בדוק.</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>הזינו תחילה סוד לקוח או בחרו אישור, ולאחר מכן בדקו.</value></data>
   <data name="Reg_TestNeedIds" xml:space="preserve"><value>הזן תחילה מזהה דייר ומזהה יישום (לקוח) תקינים.</value></data>
   <data name="Mig_FileFilter" xml:space="preserve"><value>העברת Smart Mailbox Copy (*.smcmigration)|*.smcmigration</value></data>
   <data name="Mig_SaveTitle" xml:space="preserve"><value>שמור העברה זו</value></data>
@@ -402,13 +395,12 @@
   <data name="Col_InTarget" xml:space="preserve"><value>ביעד</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>הצג את כל השורות</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>הותאמו אוטומטית ומוסתרות: {0}. סמנו ״הצג את כל השורות״ כדי לראות אותן.</value></data>
-  <data name="Opt_IncludeOther" xml:space="preserve"><value>העתק גם משימות, פתקים ויומן</value></data>
-  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>נדרשת ההרשאה MailboxFolder.ReadWrite.All באפליקציית היעד.</value></data>
-  <data name="Opt_IncludeArchive" xml:space="preserve"><value>העתק גם את תיבת הדואר לארכיון</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>משימות, פתקים ויומן</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>הפריטים נספרים ואינם מושווים.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>תיבת דואר ארכיון במקום</value></data>
   <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>לשתי תיבות הדואר צריך להיות ארכיון. נעשה שימוש ב-API בתצוגה מקדימה של Microsoft; הפריטים נספרים ואינם מושווים.</value></data>
-  <data name="Opt_IncludeRules" xml:space="preserve"><value>העתק גם את כללי תיבת הדואר הנכנס</value></data>
-  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>כל כלל נוצר במצב כבוי כדי שתוכל לבדוק אותו. נדרשות הרשאות MailboxSettings.</value></data>
-  <data name="Rev_Also" xml:space="preserve"><value>מועתקים גם: {0}</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>כללי תיבת הדואר הנכנס</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>כל כלל נוצר כבוי, כדי שתוכלו לבדוק אותו תחילה.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>מעתיק הרשאות גישה מלאה, שליחה בשם, שליחה מטעם והרשאות לוח שנה ותיבת דואר נכנס בין תיבות הדואר המותאמות. מתחברים לכל דייר כמנהל Exchange. תחילה מוצג מה יוענק; שום דבר לא משתנה עד שבוחרים להעניק.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>מנהל המקור (אופציונלי)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>מנהל היעד (אופציונלי)</value></data>
@@ -423,7 +415,7 @@
   <data name="Grp_Copy" xml:space="preserve"><value>העתקת קבוצה</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>שתי הקבוצות נמצאו. בחר העתקת קבוצה כדי להוסיף את פריטי קבוצת המקור לקבוצת היעד.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>יובאו: {0}. נכשלו: {1}. תיקיות עם מספר שונה: {2}.</value></data>
-  <data name="Opt_IncludeSettings" xml:space="preserve"><value>להעתיק גם את צבעי הקטגוריות ואת הגדרות תיבת הדואר (אזור זמן, שעות עבודה, תיבת דואר ממוקדת; תשובות אוטומטיות נשארות כבויות)</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>קטגוריות והגדרות תיבת הדואר</value></data>
   <data name="Opt_UpdateChanged" xml:space="preserve"><value>לעדכן עותקים של הודעות שהשתנו במקור מאז ההרצה האחרונה</value></data>
   <data name="Opt_ReverifyAll" xml:space="preserve"><value>להשוות שוב את כל ההודעות, כולל אלה שכבר הושוו</value></data>
   <data name="Set_KeepLogs" xml:space="preserve"><value>למחוק קובצי יומן שגילם יותר מ-</value></data>
@@ -441,5 +433,41 @@
   <data name="Ready_Types" xml:space="preserve"><value>תיבות משותפות, חדרים או ציוד: {0}</value></data>
   <data name="Perm_Extras" xml:space="preserve"><value>מוסיף גם את הכתובת הפנימית הישנה ככינוי להשבה (X500), מעתיק כללי הזמנה של חדרים וציוד ואת רשימות השולחים הבטוחים והחסומים, ומדווח על העברה אוטומטית בלי להגדיר אותה. ודאו שאף מדיניות שמירה ביעד לא תעביר לארכיון או תמחק דואר ישן זמן קצר לאחר הגעתו.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>הרשאות והגדרות…</value></data>
-  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>להעתיק גם דואר שנמחק ועדיין ניתן לשחזר (פריטים הניתנים לשחזור) לתיקייה בשם Recovered items</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>דואר שנמחק ועדיין ניתן לשחזור (פריטים הניתנים לשחזור)</value></data>
+  <data name="Conn_CertSaved" xml:space="preserve"><value>נבחר אישור</value></data>
+  <data name="Conn_PermsNeeded" xml:space="preserve"><value>נדרשות תמיד</value></data>
+  <data name="Conn_PermsOptional" xml:space="preserve"><value>רק לחלק מהאפשרויות</value></data>
+  <data name="Boxes_NoneShown" xml:space="preserve"><value>אין תיבות דואר שמתאימות למסננים אלה.</value></data>
+  <data name="Match_AllMatched" xml:space="preserve"><value>לכל תיבת דואר נמצא יעד, ולכן אין כאן מה להחליט.</value></data>
+  <data name="Opt_WhatTitle" xml:space="preserve"><value>מה להעתיק?</value></data>
+  <data name="Opt_CopyMail" xml:space="preserve"><value>דואר</value></data>
+  <data name="Opt_CopyMailNote" xml:space="preserve"><value>כל התיקיות וההודעות. בטלו את הסימון כדי להעתיק רק אירועי לוח שנה ואנשי קשר.</value></data>
+  <data name="Opt_MoreNone" xml:space="preserve"><value>דברים נוספים להעתקה (אופציונלי)</value></data>
+  <data name="Opt_IncludeRecoverableNote" xml:space="preserve"><value>הוא נכנס לתיקייה בשם Recovered items.</value></data>
+  <data name="Opt_IncludeSettingsNote" xml:space="preserve"><value>אזור הזמן, השפה, שעות העבודה וטקסטי התשובה האוטומטית (נשארים כבויים) מחליפים את אלה של תיבת היעד. קטגוריות ובחירות של תיבת דואר ממוקדת רק נוספות.</value></data>
+  <data name="Opt_NoMailNote" xml:space="preserve"><value>אירועים נכנסים ללוח השנה המוגדר כברירת מחדל בכל תיבת יעד, ואנשי קשר לאנשי הקשר המוגדרים כברירת מחדל. הפריטים נוספים לצמיתות: הכלי אינו יכול להסיר אותם לאחר מכן.</value></data>
+  <data name="Hint_NeedsMerge" xml:space="preserve"><value>לא ניתן להכניס אירועי לוח שנה, אנשי קשר ומשימות לתיקייה חדשה. בחרו בתיקיות האמיתיות, או בטלו את סימונם.</value></data>
+  <data name="Hint_NothingToCopy" xml:space="preserve"><value>סמנו דואר, או אירועי לוח שנה ואנשי קשר, כדי להמשיך.</value></data>
+  <data name="Rev_RowAlso" xml:space="preserve"><value>מועתק גם</value></data>
+  <data name="Rev_RowChecks" xml:space="preserve"><value>בדיקות</value></data>
+  <data name="Rev_RowLimits" xml:space="preserve"><value>מגבלות</value></data>
+  <data name="Rev_WarnSettings" xml:space="preserve"><value>הגדרות תיבת הדואר מחליפות את אזור הזמן, השפה, שעות העבודה וטקסטי התשובה האוטומטית של היעד. אזור הזמן, השפה ושעות העבודה הקודמים מפורטים בדוח.</value></data>
+  <data name="Rev_WarnUpdate" xml:space="preserve"><value>הודעות שהשתנו במקור מחליפות את העותקים שכלי זה יצר קודם לכן. עותק שמישהו שינה ביעד נשאר כפי שהוא.</value></data>
+  <data name="Ready_Checking" xml:space="preserve"><value>בודק את תיבות הדואר (לקריאה בלבד)…</value></data>
+  <data name="Ready_Failed" xml:space="preserve"><value>לא ניתן היה להשלים את הבדיקה.</value></data>
+  <data name="Run_StopConfirm" xml:space="preserve"><value>לעצור את ההעתקה? פריטים שהסתיימו נשמרים בזיכרון, כך שאפשר להמשיך מאוחר יותר באמצעות "הרץ שוב".</value></data>
+  <data name="Dlg_OutputHint" xml:space="preserve"><value>התוצאות מופיעות כאן.</value></data>
+  <data name="Dlg_NotAllWorked" xml:space="preserve"><value>לא הכול הצליח. קראו את ההודעות שלמעלה.</value></data>
+  <data name="Perm_Ready" xml:space="preserve"><value>דבר לא השתנה עדיין. קראו את הרשימה ובחרו "הענק", או "סגור" כדי לא לשנות דבר.</value></data>
+  <data name="Perm_Done" xml:space="preserve"><value>הסתיים. בדקו ברשימה שלמעלה אם משהו לא הועתק.</value></data>
+  <data name="Grp_NeedBoth" xml:space="preserve"><value>הזינו תחילה את הכתובות של שתי הקבוצות.</value></data>
+  <data name="Next_Permissions" xml:space="preserve"><value>הרשאות, כגון גישה לתיבת דואר משותפת, מועתקות בנפרד: בחרו "הרשאות והגדרות" למטה.</value></data>
+  <data name="Perm_Steps" xml:space="preserve"><value>1. בחרו "בדוק הרשאות" והתחברו לכל דייר. דבר לא משתנה עדיין.
+2. קראו את רשימת ההרשאות שיוענקו.
+3. בחרו "הענק" כדי לבצע את השינויים, או "סגור" כדי להשאיר הכול כפי שהוא.</value></data>
+  <data name="Grp_Steps" xml:space="preserve"><value>1. הזינו את כתובות שתי הקבוצות, בחרו "איתור קבוצות" והתחברו לכל דייר. דבר לא משתנה עדיין.
+2. לאחר ששתי הקבוצות נמצאו, בחרו "העתקת קבוצה".</value></data>
+  <data name="Opt_MoreSome" xml:space="preserve"><value>דברים נוספים להעתקה (אופציונלי): מופעלים: {0}</value></data>
+  <data name="Opt_AdvancedSome" xml:space="preserve"><value>מתקדם: מופעלים: {0}</value></data>
+  <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
 </root>

@@ -45,10 +45,10 @@
   <data name="Step8_Title" xml:space="preserve"><value>परिणाम</value></data>
   <data name="Step0_Desc" xml:space="preserve"><value>Microsoft 365 टेनेंट के बीच मेल ले जाएँ: एक मेलबॉक्स, कई मेलबॉक्स, या सभी।</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>उस टेनेंट से कनेक्ट करें जिससे आप कॉपी कर रहे हैं। इसे केवल पढ़ा जाता है; इसमें कुछ भी नहीं बदलता।</value></data>
-  <data name="Step2_Desc" xml:space="preserve"><value>उस टेनेंट से कनेक्ट करें जिसमें आप कॉपी कर रहे हैं। यहाँ मेल जोड़ा जाता है; पहले से मौजूद किसी चीज़ को न बदला जाता है, न हटाया जाता है।</value></data>
+  <data name="Step2_Desc" xml:space="preserve"><value>उस टेनेंट से कनेक्ट करें जिसमें आप कॉपी कर रहे हैं। यहाँ आइटम जोड़े जाते हैं; कुछ भी हटाया नहीं जाता।</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>कॉपी करने के लिए मेलबॉक्स चुनें। सूची को सीमित करने के लिए फ़िल्टर का उपयोग करें, फिर जो चाहिए उन्हें चुनें।</value></data>
   <data name="Step4_Desc" xml:space="preserve"><value>टूल को बताएँ कि प्रत्येक स्रोत मेलबॉक्स किस लक्ष्य मेलबॉक्स में जाएगा।</value></data>
-  <data name="Step5_Desc" xml:space="preserve"><value>चुनें कि मेल लक्ष्य में कैसे पहुँचे और कौन-सी सुरक्षा जाँचें चलाई जाएँ।</value></data>
+  <data name="Step5_Desc" xml:space="preserve"><value>चुनें कि क्या कॉपी करना है, वह कहाँ जाएगा और कौन-सी सुरक्षा जाँचें चलेंगी।</value></data>
   <data name="Step6_Desc" xml:space="preserve"><value>योजना जाँचें। अभी तक कुछ भी कॉपी नहीं हुआ है।</value></data>
   <data name="Step7_Desc" xml:space="preserve"><value>अभी कॉपी हो रहा है। आप कभी भी रोक सकते हैं; पूरे हो चुके आइटम याद रखे जाते हैं, इसलिए आप बाद में फिर से शुरू कर सकते हैं।</value></data>
   <data name="Step8_Desc" xml:space="preserve"><value>क्या कॉपी हुआ, क्या जाँचा गया, और आगे क्या करना है।</value></data>
@@ -58,46 +58,43 @@
   <data name="Hint_OneReady" xml:space="preserve"><value>जारी रखने के लिए कम से कम एक पंक्ति में तैयार लिखा होना चाहिए।</value></data>
   <data name="Hint_EnterFolder" xml:space="preserve"><value>जारी रखने के लिए फ़ोल्डर का नाम दर्ज करें।</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>मेल फ़िल्टर जाँचें: कम से कम एक फ़ोल्डर चुनें, एक तारीख चुनें, और 0 से बड़ा आकार दर्ज करें।</value></data>
-  <data name="Hint_Estimating" xml:space="preserve"><value>आकार और समय का अनुमान लगाया जा रहा है (केवल पढ़ना)। पूरा होने पर शुरू करें उपलब्ध होगा, या अनुमान छोड़ें चुनें।</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>जारी रखने के लिए ऊपर का बॉक्स चुनें।</value></data>
   <data name="Welcome_Intro" xml:space="preserve"><value>यह टूल Microsoft 365 टेनेंट के बीच मेल कॉपी करता है। आप एक मेलबॉक्स, चुने हुए कुछ मेलबॉक्स, या सभी को ले जा सकते हैं, और बाद में यह हर संदेश की मूल प्रति से तुलना करता है।</value></data>
   <data name="Welcome_WillTitle" xml:space="preserve"><value>यह क्या करेगा और क्या नहीं</value></data>
   <data name="Welcome_WillBody" xml:space="preserve"><value>• स्रोत टेनेंट को केवल पढ़ा जाता है। उसमें कुछ भी बदला या हटाया नहीं जाता।
-• लक्ष्य में केवल आइटम जोड़े जाते हैं (मेल, और आप चुनें तो कैलेंडर इवेंट और संपर्क)। टूल पहले से मौजूद किसी चीज़ को कभी नहीं हटाता या बदलता।
+• लक्ष्य को आइटम मिलते हैं। उसमें से कभी कुछ नहीं हटाया जाता, और जो पहले से मौजूद है उसे वैसे ही छोड़ दिया जाता है, जब तक आप ऐसा विकल्प चालू न करें जो कहता हो कि वह कुछ बदलता है।
 • दो बार कॉपी किया गया संदेश छोड़ दिया जाता है, इसलिए रन को सुरक्षित रूप से दोहराया या फिर से शुरू किया जा सकता है।
 • कॉपी किए गए हर संदेश की उसके स्रोत से फ़ील्ड-दर-फ़ील्ड तुलना की जाती है और परिणाम रिपोर्ट किया जाता है।</value></data>
   <data name="Welcome_NeedTitle" xml:space="preserve"><value>शुरू करने से पहले आपको क्या चाहिए</value></data>
   <data name="Welcome_NeedBody" xml:space="preserve"><value>1. प्रत्येक टेनेंट (स्रोत और लक्ष्य) में एक ऐप पंजीकरण, जो ग्लोबल एडमिनिस्ट्रेटर द्वारा सेट किया गया हो। अगले चरण दिखाते हैं कि कौन-सी अनुमतियाँ जोड़नी हैं।
-2. प्रत्येक पंजीकरण के लिए एक क्लाइंट सीक्रेट।
+2. हर पंजीकरण के लिए एक क्लाइंट सीक्रेट या प्रमाणपत्र।
 3. जिन मेलबॉक्स को आप ले जाना चाहते हैं वे लक्ष्य टेनेंट में पहले से मौजूद होने चाहिए (पहले उपयोगकर्ता बनाएँ और उन्हें लाइसेंस दें)।</value></data>
   <data name="Welcome_HowTitle" xml:space="preserve"><value>यह कैसे काम करता है</value></data>
   <data name="Welcome_HowBody" xml:space="preserve"><value>टूल किसी व्यक्ति के साइन-इन के बजाय ऐप पंजीकरण का उपयोग करता है, इसलिए यह दूसरे लोगों के मेलबॉक्स तक उनके पासवर्ड के बिना पहुँच सकता है। चूँकि इन अनुमतियों वाला ऐप पंजीकरण अपने टेनेंट के हर मेलबॉक्स तक पहुँच सकता है, इसका सीक्रेट निजी रखें और माइग्रेशन पूरा होने पर पंजीकरण हटा दें।</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>स्रोत टेनेंट से कनेक्ट करने के लिए आगे चुनें। आप ऊपर के चरण बार से किसी भी पूरे हो चुके चरण पर लौट सकते हैं।</value></data>
+  <data name="Welcome_NextHint" xml:space="preserve"><value>स्रोत टेनेंट से कनेक्ट करने के लिए शुरू करें चुनें। आप ऊपर के चरण बार से किसी भी पूरे हो चुके चरण पर लौट सकते हैं।</value></data>
   <data name="Conn_SourceIntro" xml:space="preserve"><value>स्रोत वह टेनेंट है जिसमें मेल अभी मौजूद है। Smart Mailbox Copy ऐप पंजीकरण से साइन इन करता है (कोई व्यक्ति साइन इन नहीं करता) और आपके चुने मेलबॉक्स पढ़ता है।</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>लक्ष्य वह टेनेंट है जिसमें मेल ले जाया जा रहा है। मेलबॉक्स वहाँ लाइसेंस के साथ पहले से मौजूद होने चाहिए। टूल केवल मेल जोड़ता है।</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>लक्ष्य वह टेनेंट है जिसमें मेल ले जाया जा रहा है। मेलबॉक्स वहाँ लाइसेंस के साथ पहले से मौजूद होने चाहिए।</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>Microsoft Entra एडमिन सेंटर में: ऐप पंजीकरण &gt; आपका ऐप &gt; API अनुमतियाँ &gt; अनुमति जोड़ें &gt; Microsoft Graph &gt; एप्लिकेशन अनुमतियाँ। फिर एडमिन सहमति दें चुनें।</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>वही जगह जो स्रोत के लिए है: API अनुमतियाँ &gt; अनुमति जोड़ें &gt; Microsoft Graph &gt; एप्लिकेशन अनुमतियाँ, फिर एडमिन सहमति दें।</value></data>
-  <data name="Conn_PermNoteExport" xml:space="preserve"><value>निर्यात; यदि पोर्टल निर्यात अनुमति दिखाता है तो उसका उपयोग करें</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>ऐप पंजीकरण</value></data>
   <data name="Conn_RegHint" xml:space="preserve"><value>इस टेनेंट के लिए सहेजा गया Microsoft Entra ऐप पंजीकरण। यदि यह अभी सूची में नहीं है, तो प्रबंधित करें चुनें और इसे जोड़ें।</value></data>
   <data name="Conn_Manage" xml:space="preserve"><value>प्रबंधित करें…</value></data>
   <data name="Conn_PermsTitle" xml:space="preserve"><value>इस ऐप पंजीकरण को चाहिए अनुमतियाँ</value></data>
   <data name="Conn_Connect" xml:space="preserve"><value>कनेक्ट करें और मेलबॉक्स सूचीबद्ध करें</value></data>
-  <data name="Conn_TestNote" xml:space="preserve"><value>यह ऐप पंजीकरण से साइन इन करता है, मेलबॉक्स की सूची पढ़ता है, और जाँचता है कि ऐप को कौन-सी एप्लिकेशन अनुमतियाँ दी गई हैं। यह कुछ भी नहीं बदलता। अभी जोड़ी गई अनुमति दिखने में कुछ मिनट लग सकते हैं: प्रतीक्षा करें, फिर दोबारा कनेक्ट करें।</value></data>
+  <data name="Conn_TestNote" xml:space="preserve"><value>यह ऐप पंजीकरण से साइन इन करता है, मेलबॉक्स की सूची पढ़ता है, और जाँचता है कि ऐप को कौन-सी एप्लिकेशन अनुमतियाँ दी गई हैं। यह कुछ भी नहीं बदलता। अभी जोड़ी गई अनुमति को हर जगह काम करने में 10 मिनट या अधिक लग सकते हैं: प्रतीक्षा करें, फिर दोबारा कनेक्ट करें।</value></data>
   <data name="Conn_Detail" xml:space="preserve"><value>टेनेंट {0}  ·  एप्लिकेशन {1}  ·  {2}</value></data>
   <data name="Conn_SecretSaved" xml:space="preserve"><value>क्लाइंट सीक्रेट सहेजा गया</value></data>
-  <data name="Conn_SecretMissing" xml:space="preserve"><value>कोई क्लाइंट सीक्रेट सहेजा नहीं गया: प्रबंधित करें में जोड़ें</value></data>
+  <data name="Conn_SecretMissing" xml:space="preserve"><value>कोई क्लाइंट सीक्रेट या प्रमाणपत्र नहीं: "प्रबंधित करें" में जोड़ें</value></data>
   <data name="Conn_NothingSelected" xml:space="preserve"><value>कुछ भी चयनित नहीं है।</value></data>
   <data name="Conn_Connecting" xml:space="preserve"><value>कनेक्ट हो रहा है…</value></data>
   <data name="Conn_Connected" xml:space="preserve"><value>कनेक्ट हो गया। मेलबॉक्स पते वाले खाते मिले: {0}।</value></data>
   <data name="Conn_ChooseReg" xml:space="preserve"><value>पहले एक ऐप पंजीकरण चुनें।</value></data>
-  <data name="Conn_NoSecret" xml:space="preserve"><value>इस पंजीकरण का क्लाइंट सीक्रेट इस PC पर सहेजा नहीं गया है। प्रबंधित करें चुनें और इसे जोड़ें।</value></data>
+  <data name="Conn_NoSecret" xml:space="preserve"><value>इस PC पर इस पंजीकरण का कोई क्लाइंट सीक्रेट या प्रमाणपत्र नहीं है। "प्रबंधित करें" चुनें और एक जोड़ें।</value></data>
   <data name="Err_SecretInvalid" xml:space="preserve"><value>क्लाइंट सीक्रेट मान्य नहीं है। यह सीक्रेट का मान (Value) होने के बजाय उसकी ID हो सकती है, या किसी दूसरे ऐप का सीक्रेट। नया सीक्रेट बनाएँ और उसे प्रबंधित करें में अपडेट करें।</value></data>
   <data name="Err_SecretExpired" xml:space="preserve"><value>क्लाइंट सीक्रेट की समय-सीमा समाप्त हो गई है। नया बनाएँ और उसे प्रबंधित करें में अपडेट करें।</value></data>
   <data name="Err_ClientNotFound" xml:space="preserve"><value>यह एप्लिकेशन (क्लाइंट) ID इस टेनेंट में नहीं मिली। प्रबंधित करें में टेनेंट और क्लाइंट ID जाँचें।</value></data>
   <data name="Err_TenantNotFound" xml:space="preserve"><value>यह टेनेंट ID नहीं मिली। प्रबंधित करें में इसे जाँचें।</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>ऐप में User.Read.All एप्लिकेशन अनुमति नहीं है, या एडमिन सहमति नहीं दी गई है।</value></data>
-  <data name="Chk_Header" xml:space="preserve"><value>इस ऐप को दी गई एप्लिकेशन अनुमतियाँ:</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>मेल पढ़ने के लिए</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>लक्ष्य में फ़ोल्डर बनाने के लिए</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>मेल आइटम निर्यात और आयात करने के लिए</value></data>
@@ -108,7 +105,7 @@
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>केवल कार्य, नोट, जर्नल और संग्रह कॉपी करने के लिए</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  अनुपलब्ध: इसके लिए आवश्यक: {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  नहीं दी गई ({1})</value></data>
-  <data name="Chk_AddMissing" xml:space="preserve"><value>अनुपलब्ध अनुमतियों को एप्लिकेशन अनुमतियों के रूप में जोड़ें और एडमिन सहमति दें। उन्हें दिखने में कुछ मिनट लग सकते हैं।</value></data>
+  <data name="Chk_AddMissing" xml:space="preserve"><value>अनुपलब्ध अनुमतियों को एप्लिकेशन अनुमतियों के रूप में जोड़ें और एडमिन सहमति दें। उन्हें हर जगह काम करने में 10 मिनट या अधिक लग सकते हैं।</value></data>
   <data name="Boxes_Intro" xml:space="preserve"><value>जिन प्रकार के मेलबॉक्स चाहिए उन्हें दिखाएँ, डोमेन या टेक्स्ट से सीमित करें, फिर कॉपी करने वालों को चुनें। फ़िल्टर बदलने पर भी आपके चयन बने रहते हैं। बिना लाइसेंस वाले खाते साझा, रूम या उपकरण मेलबॉक्स होते हैं; Microsoft यह नहीं बताता कि कौन-सा कौन-सा है।</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>उपयोगकर्ता</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>साझा, रूम, उपकरण (लाइसेंस नहीं)</value></data>
@@ -159,17 +156,15 @@
   <data name="Match_ReadFail" xml:space="preserve"><value>मैप पढ़ा नहीं जा सका</value></data>
   <data name="Match_AutoDomain" xml:space="preserve"><value>लक्ष्य डोमेन</value></data>
   <data name="Match_AutoGrid" xml:space="preserve"><value>मेलबॉक्स मैप</value></data>
-  <data name="Opt_PimOnly" xml:space="preserve"><value>केवल कैलेंडर इवेंट और संपर्क (कोई मेल कॉपी न करें)</value></data>
-  <data name="Opt_PimOnlyNote" xml:space="preserve"><value>एक अच्छा पहला परीक्षण, या कैलेंडर अलग से कॉपी करने का तरीका। इवेंट प्रत्येक लक्ष्य मेलबॉक्स के डिफ़ॉल्ट कैलेंडर में और संपर्क उसके डिफ़ॉल्ट संपर्क में जाते हैं। यह आइटम स्थायी रूप से जोड़ता है: टूल उन्हें बाद में हटा नहीं सकता।</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>मेल कहाँ जाना चाहिए?</value></data>
-  <data name="Opt_Container" xml:space="preserve"><value>केवल मेल, प्रत्येक लक्ष्य मेलबॉक्स में एक नए फ़ोल्डर में (अनुशंसित)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>फ़ोल्डर संरचना सहित सारा मेल एक नए फ़ोल्डर में कॉपी होता है। सबसे सुरक्षित, और किसी के मेलबॉक्स का उपयोग शुरू करने से पहले Outlook में समीक्षा या हटाना आसान। कैलेंडर इवेंट और संपर्क इसमें नहीं रखे जा सकते, इसलिए इस मोड में वे कॉपी नहीं होते।</value></data>
+  <data name="Opt_Container" xml:space="preserve"><value>हर लक्ष्य मेलबॉक्स में एक नए फ़ोल्डर में (अनुशंसित)</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>पूरी फ़ोल्डर संरचना एक ही नए फ़ोल्डर में जाती है। सबसे सुरक्षित, और किसी के मेलबॉक्स का उपयोग शुरू करने से पहले Outlook में इसकी समीक्षा करना या इसे हटाना आसान है। कैलेंडर इवेंट, संपर्क और कार्य इसमें नहीं जा सकते।</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>फ़ोल्डर का नाम</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>माइग्रेट किया गया मेल</value></data>
-  <data name="Opt_Merge" xml:space="preserve"><value>वास्तविक फ़ोल्डरों में मर्ज किया गया, कैलेंडर और संपर्क सहित</value></data>
+  <data name="Opt_Merge" xml:space="preserve"><value>हर लक्ष्य मेलबॉक्स के वास्तविक फ़ोल्डरों में</value></data>
   <data name="Opt_MergeNote" xml:space="preserve"><value>मेल वहाँ पहुँचता है जहाँ व्यक्ति उसे ढूँढता है (इनबॉक्स इनबॉक्स में, भेजे गए आइटम भेजे गए आइटम में) और बाकी फ़ोल्डर उनके बगल में फिर से बनाए जाते हैं। यह आइटम स्थायी रूप से जोड़ता है: टूल के पास उन्हें बाद में हटाने का कोई तरीका नहीं है।</value></data>
-  <data name="Opt_IncludePim" xml:space="preserve"><value>कैलेंडर इवेंट और संपर्क भी कॉपी करें (डिफ़ॉल्ट और कोई भी अतिरिक्त कैलेंडर और संपर्क फ़ोल्डर)</value></data>
-  <data name="Opt_IncludePimNote" xml:space="preserve"><value>केवल मेल कॉपी करने के लिए चयन हटाएँ। आवर्ती मीटिंग सहित इवेंट की गिनती होती है, लेकिन फ़ील्ड-दर-फ़ील्ड तुलना अभी नहीं होती।</value></data>
+  <data name="Opt_IncludePim" xml:space="preserve"><value>कैलेंडर इवेंट और संपर्क</value></data>
+  <data name="Opt_IncludePimNote" xml:space="preserve"><value>अतिरिक्त कैलेंडर और संपर्क फ़ोल्डर शामिल हैं। आइटम गिने जाते हैं, लेकिन अभी फ़ील्ड-दर-फ़ील्ड तुलना नहीं होती।</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>क्या कॉपी हो इसे सीमित करें (वैकल्पिक): कोई सीमा नहीं, सब कुछ कॉपी होता है</value></data>
   <data name="Opt_LimitSome" xml:space="preserve"><value>क्या कॉपी हो इसे सीमित करें (वैकल्पिक): सीमाएँ चालू हैं: {0}</value></data>
   <data name="Opt_LimitIntro" xml:space="preserve"><value>डिफ़ॉल्ट रूप से हर फ़ोल्डर और हर संदेश कॉपी होता है। इनका उपयोग केवल कम कॉपी करने के लिए करें। ये हर मेलबॉक्स पर लागू होती हैं, कैलेंडर इवेंट और संपर्कों पर कभी नहीं, और छोड़े गए मेल को स्रोत में कभी बदला या हटाया नहीं जाता।</value></data>
@@ -200,13 +195,11 @@
   <data name="Opt_AutoFolderName" xml:space="preserve"><value>नए फ़ोल्डर का नाम</value></data>
   <data name="Opt_AutoEarliest" xml:space="preserve"><value>सबसे पुरानी तारीख</value></data>
   <data name="Opt_AutoMaxMb" xml:space="preserve"><value>सबसे बड़ा संदेश मेगाबाइट में</value></data>
-  <data name="Rev_Copy" xml:space="preserve"><value>कॉपी करने के लिए मेलबॉक्स: {0}, "{1}" से "{2}" में।</value></data>
-  <data name="Rev_PimOnly" xml:space="preserve"><value>केवल कैलेंडर इवेंट और संपर्क कॉपी होते हैं, प्रत्येक लक्ष्य मेलबॉक्स के डिफ़ॉल्ट कैलेंडर और संपर्क में। कोई मेल कॉपी नहीं होता।</value></data>
   <data name="Rev_Merge" xml:space="preserve"><value>मेल प्रत्येक लक्ष्य मेलबॉक्स के वास्तविक फ़ोल्डरों (इनबॉक्स, भेजे गए आइटम, ड्राफ़्ट…) में जाता है; बाकी फ़ोल्डर उनके बगल में फिर से बनाए जाते हैं।</value></data>
   <data name="Rev_Container" xml:space="preserve"><value>केवल मेल, प्रत्येक लक्ष्य मेलबॉक्स में "{0}" नाम के नए फ़ोल्डर में जाता है, फ़ोल्डर संरचना सहित।</value></data>
   <data name="Rev_LeftOutCal" xml:space="preserve"><value>नाम से छोड़े गए कैलेंडर और संपर्क फ़ोल्डर: {0}।</value></data>
-  <data name="Rev_PimYes" xml:space="preserve"><value>कैलेंडर इवेंट और संपर्क: प्रत्येक लक्ष्य मेलबॉक्स के डिफ़ॉल्ट कैलेंडर और संपर्क में कॉपी होते हैं।</value></data>
-  <data name="Rev_PimNo" xml:space="preserve"><value>कैलेंडर इवेंट और संपर्क: कॉपी नहीं होते।</value></data>
+  <data name="Rev_PimYes" xml:space="preserve"><value>प्रत्येक लक्ष्य मेलबॉक्स के डिफ़ॉल्ट कैलेंडर और संपर्क में कॉपी होते हैं।</value></data>
+  <data name="Rev_PimNo" xml:space="preserve"><value>कॉपी नहीं किए जाते।</value></data>
   <data name="Rev_DedupeOn" xml:space="preserve"><value>लक्ष्य में पहले से मौजूद मेल छोड़ दिया जाता है।</value></data>
   <data name="Rev_DedupeOff" xml:space="preserve"><value>लक्ष्य में पहले से मौजूद मेल की जाँच नहीं की जाती।</value></data>
   <data name="Rev_LeftOut" xml:space="preserve"><value>छोड़ा गया: {0}।</value></data>
@@ -226,7 +219,7 @@
   <data name="Est_Reading" xml:space="preserve"><value>मेलबॉक्स का आकार पढ़ा जा रहा है ({0}); केवल पढ़ना, कुछ भी नहीं बदलता…</value></data>
   <data name="Est_Skipped" xml:space="preserve"><value>अनुमान छोड़ा गया। कॉपी शुरू होने के बाद भी प्रगति बार एक अनुमान दिखाएगा।</value></data>
   <data name="Est_Failed" xml:space="preserve"><value>अनुमान नहीं लगाया जा सका: {0}</value></data>
-  <data name="Est_Summary" xml:space="preserve"><value>लगभग {0} संदेश ({1} MB)। मेलबॉक्स: {2}।</value></data>
+  <data name="Est_Summary" xml:space="preserve"><value>लगभग {0} संदेश ({1})। मेलबॉक्स: {2}।</value></data>
   <data name="Est_Time" xml:space="preserve"><value>अनुमानित समय: {0}।</value></data>
   <data name="Est_Basis" xml:space="preserve"><value>सामान्य संदेशों के साथ हमारे परीक्षणों में मापी गई गति पर आधारित; बहुत बड़े अनुलग्नकों में अधिक समय लगता है। मेलबॉक्स एक के बाद एक कॉपी होते हैं। यदि आप रोकते हैं, तो अगला रन वहीं से जारी रहता है जहाँ रुका था।</value></data>
   <data name="Est_Unreadable" xml:space="preserve"><value>जो मेलबॉक्स पढ़े नहीं जा सके: {0}। वे अनुमान में शामिल नहीं हैं और संभवतः कॉपी में भी विफल होंगे। पहला कारण: {1}</value></data>
@@ -242,7 +235,7 @@
   <data name="Run_ConfirmMerge" xml:space="preserve"><value>मेल प्रत्येक लक्ष्य मेलबॉक्स के वास्तविक फ़ोल्डरों में जोड़ा जाएगा। इस टूल से उसे हटाया नहीं जा सकता।</value></data>
   <data name="Run_ConfirmContainer" xml:space="preserve"><value>मेल प्रत्येक लक्ष्य मेलबॉक्स में नए फ़ोल्डर "{0}" में जोड़ा जाएगा।</value></data>
   <data name="Run_CannotStart" xml:space="preserve"><value>शुरू नहीं किया जा सकता</value></data>
-  <data name="Run_NoSecret" xml:space="preserve"><value>इस PC पर क्लाइंट सीक्रेट अनुपलब्ध है। इसे ऐप पंजीकरण में जोड़ें।</value></data>
+  <data name="Run_NoSecret" xml:space="preserve"><value>इस PC पर क्लाइंट सीक्रेट या प्रमाणपत्र अनुपलब्ध है। इसे ऐप पंजीकरण में जोड़ें।</value></data>
   <data name="Run_FixFirst" xml:space="preserve"><value>पहले इन्हें ठीक करें:</value></data>
   <data name="Run_Headline" xml:space="preserve"><value>मेलबॉक्स कॉपी हो रहे हैं: {0}…</value></data>
   <data name="Run_Starting" xml:space="preserve"><value>शुरू हो रहा है…</value></data>
@@ -273,12 +266,12 @@
   <data name="Part_Problems" xml:space="preserve"><value>जाँच की आवश्यकता: {0}</value></data>
   <data name="Part_Failed" xml:space="preserve"><value>विफल: {0}</value></data>
   <data name="Part_NotRun" xml:space="preserve"><value>नहीं चले: {0}</value></data>
-  <data name="Phase_1" xml:space="preserve"><value>साइन इन करें और खातों को सत्यापित करें</value></data>
-  <data name="Phase_2" xml:space="preserve"><value>स्रोत (केवल पढ़ना): फ़ोल्डर ट्री खंगालें और आइटम सूचीबद्ध करें</value></data>
-  <data name="Phase_3" xml:space="preserve"><value>लक्ष्य: वे फ़ोल्डर ढूँढें जिनमें मेल जाएगा</value></data>
-  <data name="Phase_4" xml:space="preserve"><value>ट्री फिर से बनाएँ और आइटम कॉपी करें (स्रोत से निर्यात, लक्ष्य में आयात)</value></data>
-  <data name="Phase_5" xml:space="preserve"><value>मिलान: प्रति फ़ोल्डर आइटम की गिनती की तुलना करें</value></data>
-  <data name="Phase_6" xml:space="preserve"><value>सत्यापन: कॉपी किए गए हर संदेश की उसके स्रोत से फ़ील्ड-दर-फ़ील्ड तुलना करें</value></data>
+  <data name="Phase_1" xml:space="preserve"><value>साइन इन हो रहा है</value></data>
+  <data name="Phase_2" xml:space="preserve"><value>स्रोत फ़ोल्डर पढ़े जा रहे हैं</value></data>
+  <data name="Phase_3" xml:space="preserve"><value>लक्ष्य फ़ोल्डर खोजे जा रहे हैं</value></data>
+  <data name="Phase_4" xml:space="preserve"><value>कॉपी हो रहा है</value></data>
+  <data name="Phase_5" xml:space="preserve"><value>आइटम की संख्या की तुलना हो रही है</value></data>
+  <data name="Phase_6" xml:space="preserve"><value>हर संदेश की उसके स्रोत से तुलना हो रही है</value></data>
   <data name="State_Waiting" xml:space="preserve"><value>प्रतीक्षा में</value></data>
   <data name="State_Copying" xml:space="preserve"><value>कॉपी हो रहा है…</value></data>
   <data name="State_Done" xml:space="preserve"><value>हो गया</value></data>
@@ -382,7 +375,7 @@
   <data name="Reg_Test" xml:space="preserve"><value>कनेक्शन जाँचें</value></data>
   <data name="Reg_Testing" xml:space="preserve"><value>कनेक्ट हो रहा है…</value></data>
   <data name="Reg_TestOk" xml:space="preserve"><value>कनेक्ट हो गया। दी गई एप्लिकेशन अनुमतियाँ: {0}</value></data>
-  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>पहले क्लाइंट सीक्रेट दर्ज करके सहेजें, फिर जाँच करें।</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>पहले क्लाइंट सीक्रेट दर्ज करें या प्रमाणपत्र चुनें, फिर परीक्षण करें।</value></data>
   <data name="Reg_TestNeedIds" xml:space="preserve"><value>पहले मान्य टेनेंट ID और एप्लिकेशन (क्लाइंट) ID दर्ज करें।</value></data>
   <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy माइग्रेशन (*.smcmigration)|*.smcmigration</value></data>
   <data name="Mig_SaveTitle" xml:space="preserve"><value>इस माइग्रेशन को सहेजें</value></data>
@@ -402,13 +395,12 @@
   <data name="Col_InTarget" xml:space="preserve"><value>लक्ष्य में</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>सभी पंक्तियाँ दिखाएँ</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>अपने आप मिलान हुए और छिपे हुए: {0}। उन्हें देखने के लिए “सभी पंक्तियाँ दिखाएँ” चुनें।</value></data>
-  <data name="Opt_IncludeOther" xml:space="preserve"><value>कार्य, नोट्स और जर्नल भी कॉपी करें</value></data>
-  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>लक्ष्य ऐप पर MailboxFolder.ReadWrite.All अनुमति आवश्यक है।</value></data>
-  <data name="Opt_IncludeArchive" xml:space="preserve"><value>इन-प्लेस आर्काइव मेलबॉक्स भी कॉपी करें</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>कार्य, नोट्स और जर्नल</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>आइटम गिने जाते हैं, तुलना नहीं की जाती।</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>इन-प्लेस संग्रह मेलबॉक्स</value></data>
   <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>दोनों मेलबॉक्स में आर्काइव होना चाहिए। Microsoft के प्रीव्यू API का उपयोग होता है; आइटम गिने जाते हैं, तुलना नहीं होती।</value></data>
-  <data name="Opt_IncludeRules" xml:space="preserve"><value>इनबॉक्स नियम भी कॉपी करें</value></data>
-  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>हर नियम बंद स्थिति में बनाया जाता है ताकि आप उसकी समीक्षा कर सकें। MailboxSettings अनुमतियाँ आवश्यक हैं।</value></data>
-  <data name="Rev_Also" xml:space="preserve"><value>यह भी कॉपी होगा: {0}</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>इनबॉक्स नियम</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>हर नियम बंद स्थिति में बनाया जाता है, ताकि आप पहले उसकी समीक्षा कर सकें।</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>मिलान किए गए मेलबॉक्स के बीच पूर्ण पहुँच, इस रूप में भेजें, की ओर से भेजें तथा कैलेंडर और इनबॉक्स अनुमतियाँ कॉपी करता है। आप हर टेनेंट में Exchange व्यवस्थापक के रूप में साइन इन करते हैं। पहले दिखाया जाता है कि क्या दिया जाएगा; जब तक आप अनुमति देना नहीं चुनते, कुछ नहीं बदलता।</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>स्रोत व्यवस्थापक (वैकल्पिक)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>लक्ष्य व्यवस्थापक (वैकल्पिक)</value></data>
@@ -423,7 +415,7 @@
   <data name="Grp_Copy" xml:space="preserve"><value>समूह कॉपी करें</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>दोनों समूह मिल गए। स्रोत समूह के आइटम लक्ष्य समूह में जोड़ने के लिए समूह कॉपी करें चुनें।</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>आयात हुए: {0}। विफल: {1}। अलग गिनती वाले फ़ोल्डर: {2}।</value></data>
-  <data name="Opt_IncludeSettings" xml:space="preserve"><value>श्रेणी के रंग और मेलबॉक्स सेटिंग भी कॉपी करें (समय क्षेत्र, कार्य समय, फ़ोकस्ड इनबॉक्स; स्वचालित उत्तर बंद रहते हैं)</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>श्रेणियाँ और मेलबॉक्स सेटिंग</value></data>
   <data name="Opt_UpdateChanged" xml:space="preserve"><value>पिछली बार के बाद स्रोत में बदले संदेशों की प्रतियाँ अपडेट करें</value></data>
   <data name="Opt_ReverifyAll" xml:space="preserve"><value>सभी संदेशों की फिर से तुलना करें, पहले से तुलना किए गए भी</value></data>
   <data name="Set_KeepLogs" xml:space="preserve"><value>इससे पुरानी लॉग फ़ाइलें हटाएँ</value></data>
@@ -441,5 +433,41 @@
   <data name="Ready_Types" xml:space="preserve"><value>साझा, कक्ष या उपकरण मेलबॉक्स: {0}</value></data>
   <data name="Perm_Extras" xml:space="preserve"><value>यह पुराने आंतरिक पते को उत्तर उपनाम (X500) के रूप में भी जोड़ता है, कक्ष और उपकरण बुकिंग नियम तथा सुरक्षित और अवरुद्ध प्रेषक सूचियाँ कॉपी करता है, और अग्रेषण को सेट किए बिना केवल बताता है। जाँचें कि लक्ष्य की कोई प्रतिधारण नीति पुराने मेल को आते ही आर्काइव या डिलीट न करे।</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>अनुमतियाँ और सेटिंग…</value></data>
-  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>हटाया गया वह मेल भी कॉपी करें जिसे अभी भी वापस पाया जा सकता है, Recovered items नाम के फ़ोल्डर में</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>हटाया गया मेल जो अभी भी पुनर्प्राप्त हो सकता है (पुनर्प्राप्त करने योग्य आइटम)</value></data>
+  <data name="Conn_CertSaved" xml:space="preserve"><value>प्रमाणपत्र चुना गया</value></data>
+  <data name="Conn_PermsNeeded" xml:space="preserve"><value>हमेशा आवश्यक</value></data>
+  <data name="Conn_PermsOptional" xml:space="preserve"><value>केवल कुछ विकल्पों के लिए</value></data>
+  <data name="Boxes_NoneShown" xml:space="preserve"><value>इन फ़िल्टर से कोई मेलबॉक्स मेल नहीं खाता।</value></data>
+  <data name="Match_AllMatched" xml:space="preserve"><value>हर मेलबॉक्स को उसका लक्ष्य मिल गया, इसलिए यहाँ तय करने के लिए कुछ नहीं है।</value></data>
+  <data name="Opt_WhatTitle" xml:space="preserve"><value>क्या कॉपी करना है?</value></data>
+  <data name="Opt_CopyMail" xml:space="preserve"><value>मेल</value></data>
+  <data name="Opt_CopyMailNote" xml:space="preserve"><value>सभी फ़ोल्डर और संदेश। केवल कैलेंडर इवेंट और संपर्क कॉपी करने के लिए इसे अचयनित करें।</value></data>
+  <data name="Opt_MoreNone" xml:space="preserve"><value>कॉपी करने के लिए और चीज़ें (वैकल्पिक)</value></data>
+  <data name="Opt_IncludeRecoverableNote" xml:space="preserve"><value>यह Recovered items नाम के फ़ोल्डर में जाता है।</value></data>
+  <data name="Opt_IncludeSettingsNote" xml:space="preserve"><value>समय क्षेत्र, भाषा, कार्य समय और स्वचालित उत्तर के पाठ (बंद रहते हैं) लक्ष्य मेलबॉक्स की अपनी सेटिंग की जगह लेते हैं। श्रेणियाँ और फ़ोकस्ड इनबॉक्स के विकल्प केवल जोड़े जाते हैं।</value></data>
+  <data name="Opt_NoMailNote" xml:space="preserve"><value>इवेंट हर लक्ष्य मेलबॉक्स के डिफ़ॉल्ट कैलेंडर में और संपर्क उसके डिफ़ॉल्ट संपर्कों में जाते हैं। आइटम स्थायी रूप से जुड़ते हैं: टूल बाद में उन्हें हटा नहीं सकता।</value></data>
+  <data name="Hint_NeedsMerge" xml:space="preserve"><value>कैलेंडर इवेंट, संपर्क और कार्य नए फ़ोल्डर में नहीं जा सकते। वास्तविक फ़ोल्डर चुनें, या उन्हें अचयनित करें।</value></data>
+  <data name="Hint_NothingToCopy" xml:space="preserve"><value>जारी रखने के लिए मेल, या कैलेंडर इवेंट और संपर्क चुनें।</value></data>
+  <data name="Rev_RowAlso" xml:space="preserve"><value>यह भी कॉपी होगा</value></data>
+  <data name="Rev_RowChecks" xml:space="preserve"><value>जाँचें</value></data>
+  <data name="Rev_RowLimits" xml:space="preserve"><value>सीमाएँ</value></data>
+  <data name="Rev_WarnSettings" xml:space="preserve"><value>मेलबॉक्स सेटिंग लक्ष्य के अपने समय क्षेत्र, भाषा, कार्य समय और स्वचालित उत्तर के पाठ की जगह लेती हैं। पहले का समय क्षेत्र, भाषा और कार्य समय रिपोर्ट में दिए जाते हैं।</value></data>
+  <data name="Rev_WarnUpdate" xml:space="preserve"><value>स्रोत में बदले गए संदेश इस टूल द्वारा पहले बनाई गई प्रतियों की जगह लेते हैं। लक्ष्य में किसी के द्वारा बदली गई प्रति वैसे ही छोड़ दी जाती है।</value></data>
+  <data name="Ready_Checking" xml:space="preserve"><value>मेलबॉक्स जाँचे जा रहे हैं (केवल पढ़ना)…</value></data>
+  <data name="Ready_Failed" xml:space="preserve"><value>जाँच पूरी नहीं हो सकी।</value></data>
+  <data name="Run_StopConfirm" xml:space="preserve"><value>कॉपी रोकें? पूरे हो चुके आइटम याद रखे जाते हैं, इसलिए आप बाद में "दोबारा चलाएँ" से जारी रख सकते हैं।</value></data>
+  <data name="Dlg_OutputHint" xml:space="preserve"><value>परिणाम यहाँ दिखते हैं।</value></data>
+  <data name="Dlg_NotAllWorked" xml:space="preserve"><value>सब कुछ सफल नहीं हुआ। ऊपर दिए गए संदेश पढ़ें।</value></data>
+  <data name="Perm_Ready" xml:space="preserve"><value>अभी कुछ नहीं बदला गया है। सूची पढ़ें, फिर "ये अनुमतियाँ दें" चुनें, या कुछ न बदलने के लिए "बंद करें" चुनें।</value></data>
+  <data name="Perm_Done" xml:space="preserve"><value>पूरा हुआ। ऊपर दी गई सूची में देखें कि कुछ कॉपी होने से रह तो नहीं गया।</value></data>
+  <data name="Grp_NeedBoth" xml:space="preserve"><value>पहले दोनों समूहों के पते दर्ज करें।</value></data>
+  <data name="Next_Permissions" xml:space="preserve"><value>अनुमतियाँ, जैसे साझा मेलबॉक्स की पहुँच, अलग से कॉपी की जाती हैं: नीचे "अनुमतियाँ और सेटिंग" चुनें।</value></data>
+  <data name="Perm_Steps" xml:space="preserve"><value>1. "अनुमतियाँ जाँचें" चुनें और हर टेनेंट में साइन इन करें। अभी कुछ नहीं बदलता।
+2. जो अनुमतियाँ दी जाएँगी उनकी सूची पढ़ें।
+3. बदलाव करने के लिए "ये अनुमतियाँ दें" चुनें, या सब कुछ वैसा ही छोड़ने के लिए "बंद करें" चुनें।</value></data>
+  <data name="Grp_Steps" xml:space="preserve"><value>1. दोनों समूहों के पते दर्ज करें, "समूह खोजें" चुनें और हर टेनेंट में साइन इन करें। अभी कुछ नहीं बदलता।
+2. दोनों समूह मिल जाने पर "समूह कॉपी करें" चुनें।</value></data>
+  <data name="Opt_MoreSome" xml:space="preserve"><value>कॉपी करने के लिए और चीज़ें (वैकल्पिक): चालू: {0}</value></data>
+  <data name="Opt_AdvancedSome" xml:space="preserve"><value>उन्नत: चालू: {0}</value></data>
+  <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
 </root>

@@ -45,10 +45,10 @@
   <data name="Step8_Title" xml:space="preserve"><value>Resultat</value></data>
   <data name="Step0_Desc" xml:space="preserve"><value>Flytta e-post mellan Microsoft 365-klientorganisationer: en postlåda, flera eller alla.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>Anslut till den klientorganisation du kopierar FRÅN. Den läses bara; inget i den ändras.</value></data>
-  <data name="Step2_Desc" xml:space="preserve"><value>Anslut till den klientorganisation du kopierar TILL. E-post läggs till här; inget som redan finns ändras eller tas bort.</value></data>
+  <data name="Step2_Desc" xml:space="preserve"><value>Anslut till den klientorganisation du kopierar TILL. Objekt läggs till här; ingenting tas bort.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>Välj de postlådor som ska kopieras. Använd filtren för att begränsa listan och markera sedan dem du vill ha.</value></data>
   <data name="Step4_Desc" xml:space="preserve"><value>Ange vilken målpostlåda varje källpostlåda ska kopieras till.</value></data>
-  <data name="Step5_Desc" xml:space="preserve"><value>Välj hur e-posten placeras i målet och vilka säkerhetskontroller som ska köras.</value></data>
+  <data name="Step5_Desc" xml:space="preserve"><value>Välj vad som ska kopieras, var det ska hamna och vilka säkerhetskontroller som ska köras.</value></data>
   <data name="Step6_Desc" xml:space="preserve"><value>Kontrollera planen. Inget har kopierats än.</value></data>
   <data name="Step7_Desc" xml:space="preserve"><value>Kopierar nu. Du kan stoppa när som helst; slutförda objekt kommer ihåg, så du kan återuppta senare.</value></data>
   <data name="Step8_Desc" xml:space="preserve"><value>Vad som kopierades, vad som kontrollerades och vad du bör göra härnäst.</value></data>
@@ -58,46 +58,43 @@
   <data name="Hint_OneReady" xml:space="preserve"><value>Minst en rad måste ha statusen Klar för att fortsätta.</value></data>
   <data name="Hint_EnterFolder" xml:space="preserve"><value>Ange ett mappnamn för att fortsätta.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>Kontrollera e-postfiltren: markera minst en mapp, välj ett datum och ange en storlek större än 0.</value></data>
-  <data name="Hint_Estimating" xml:space="preserve"><value>Uppskattar storlek och tid (skrivskyddat). Starta blir tillgängligt när det är klart, eller välj Hoppa över uppskattningen.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>Markera rutan ovan för att fortsätta.</value></data>
   <data name="Welcome_Intro" xml:space="preserve"><value>Det här verktyget kopierar e-post mellan Microsoft 365-klientorganisationer. Du kan flytta en postlåda, ett fåtal utvalda eller alla, och verktyget kontrollerar varje meddelande mot originalet efteråt.</value></data>
   <data name="Welcome_WillTitle" xml:space="preserve"><value>Vad det gör och inte gör</value></data>
   <data name="Welcome_WillBody" xml:space="preserve"><value>• Källklientorganisationen läses bara. Inget i den ändras eller tas bort.
-• Målet tar bara emot objekt (e-post, samt kalenderhändelser och kontakter om du väljer det). Verktyget tar aldrig bort eller ändrar något som redan finns där.
+• Målet tar emot objekt. Ingenting där tas någonsin bort, och det som redan finns lämnas orört om du inte slår på ett alternativ som säger att det ersätter något.
 • Ett meddelande som kopierats två gånger hoppas över, så en körning kan upprepas eller återupptas på ett säkert sätt.
 • Varje kopierat meddelande jämförs fält för fält med källan, och resultatet rapporteras.</value></data>
   <data name="Welcome_NeedTitle" xml:space="preserve"><value>Det här behöver du innan du börjar</value></data>
   <data name="Welcome_NeedBody" xml:space="preserve"><value>1. En appregistrering i varje klientorganisation (källa och mål), skapad av en global administratör. De nästa stegen visar exakt vilka behörigheter som ska läggas till.
-2. En klienthemlighet för varje registrering.
+2. En klienthemlighet eller ett certifikat för varje registrering.
 3. De postlådor du vill flytta måste redan finnas i målklientorganisationen (skapa användarna och ge dem licenser först).</value></data>
   <data name="Welcome_HowTitle" xml:space="preserve"><value>Så fungerar det</value></data>
   <data name="Welcome_HowBody" xml:space="preserve"><value>Verktyget använder appregistreringen, inte en persons inloggning, så det kan nå andras postlådor utan deras lösenord. Eftersom en appregistrering med dessa behörigheter kan nå alla postlådor i sin klientorganisation bör du hålla hemligheten privat och ta bort registreringen när migreringen är klar.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>Välj Nästa för att ansluta till källklientorganisationen. Du kan gå tillbaka till vilket slutfört steg som helst från stegraden högst upp.</value></data>
+  <data name="Welcome_NextHint" xml:space="preserve"><value>Välj Kom igång för att ansluta till källklientorganisationen. Du kan gå tillbaka till vilket slutfört steg som helst från stegraden högst upp.</value></data>
   <data name="Conn_SourceIntro" xml:space="preserve"><value>Källan är den klientorganisation där e-posten finns just nu. Smart Mailbox Copy loggar in med en appregistrering (ingen person loggar in) och läser de postlådor du väljer.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>Målet är den klientorganisation som e-posten flyttas till. Postlådorna måste redan finnas där, med licenser. Verktyget lägger bara till e-post.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>Målet är den klientorganisation som e-posten flyttas till. Postlådorna måste redan finnas där, med licenser.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>I administrationscentret för Microsoft Entra: Appregistreringar &gt; din app &gt; API-behörigheter &gt; Lägg till en behörighet &gt; Microsoft Graph &gt; Programbehörigheter. Välj sedan Bevilja administratörsmedgivande.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>Samma ställe som för källan: API-behörigheter &gt; Lägg till en behörighet &gt; Microsoft Graph &gt; Programbehörigheter, och välj sedan Bevilja administratörsmedgivande.</value></data>
-  <data name="Conn_PermNoteExport" xml:space="preserve"><value>export; använd exportbehörigheten om portalen visar en</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>Appregistrering</value></data>
   <data name="Conn_RegHint" xml:space="preserve"><value>Den sparade Microsoft Entra-appregistreringen för den här klientorganisationen. Om den inte finns i listan än väljer du Hantera och lägger till den.</value></data>
   <data name="Conn_Manage" xml:space="preserve"><value>Hantera…</value></data>
   <data name="Conn_PermsTitle" xml:space="preserve"><value>Behörigheter som den här appregistreringen behöver</value></data>
   <data name="Conn_Connect" xml:space="preserve"><value>Anslut och lista postlådor</value></data>
-  <data name="Conn_TestNote" xml:space="preserve"><value>Detta loggar in med appregistreringen, läser listan över postlådor och kontrollerar vilka programbehörigheter appen har beviljats. Det ändrar ingenting. En behörighet som du nyss lade till kan ta några minuter på sig att visas: vänta och anslut sedan igen.</value></data>
+  <data name="Conn_TestNote" xml:space="preserve"><value>Detta loggar in med appregistreringen, läser listan över postlådor och kontrollerar vilka programbehörigheter appen har beviljats. Det ändrar ingenting. En behörighet som du just lade till kan behöva 10 minuter eller mer för att fungera överallt: vänta och anslut sedan igen.</value></data>
   <data name="Conn_Detail" xml:space="preserve"><value>Klientorganisation {0}  ·  program {1}  ·  {2}</value></data>
   <data name="Conn_SecretSaved" xml:space="preserve"><value>klienthemlighet sparad</value></data>
-  <data name="Conn_SecretMissing" xml:space="preserve"><value>INGEN klienthemlighet sparad: lägg till en under Hantera</value></data>
+  <data name="Conn_SecretMissing" xml:space="preserve"><value>INGEN klienthemlighet eller certifikat: lägg till under Hantera</value></data>
   <data name="Conn_NothingSelected" xml:space="preserve"><value>Inget markerat.</value></data>
   <data name="Conn_Connecting" xml:space="preserve"><value>Ansluter…</value></data>
   <data name="Conn_Connected" xml:space="preserve"><value>Ansluten. Konton med en postlådeadress hittades: {0}.</value></data>
   <data name="Conn_ChooseReg" xml:space="preserve"><value>Välj en appregistrering först.</value></data>
-  <data name="Conn_NoSecret" xml:space="preserve"><value>Den här registreringen har ingen klienthemlighet sparad på den här datorn. Välj Hantera och lägg till den.</value></data>
+  <data name="Conn_NoSecret" xml:space="preserve"><value>Den här registreringen har ingen klienthemlighet eller certifikat på den här datorn. Välj Hantera och lägg till.</value></data>
   <data name="Err_SecretInvalid" xml:space="preserve"><value>Klienthemligheten är inte giltig. Det kan vara hemlighetens ID i stället för dess värde, eller en annan apps hemlighet. Skapa en ny hemlighet och uppdatera den under Hantera.</value></data>
   <data name="Err_SecretExpired" xml:space="preserve"><value>Klienthemligheten har gått ut. Skapa en ny och uppdatera den under Hantera.</value></data>
   <data name="Err_ClientNotFound" xml:space="preserve"><value>Det program-ID:t (klient-ID:t) hittades inte i den här klientorganisationen. Kontrollera klientorganisations- och klient-ID:n under Hantera.</value></data>
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Det klientorganisations-ID:t hittades inte. Kontrollera det under Hantera.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>Appen saknar programbehörigheten User.Read.All, eller så har administratörsmedgivande inte beviljats.</value></data>
-  <data name="Chk_Header" xml:space="preserve"><value>Programbehörigheter som beviljats den här appen:</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>läsa e-post</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>skapa mappar i målet</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>exportera och importera e-postobjekt</value></data>
@@ -108,7 +105,7 @@
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>endast för att kopiera uppgifter, anteckningar, journal och arkiv</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  SAKNAS: behövs för att {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  inte beviljad ({1})</value></data>
-  <data name="Chk_AddMissing" xml:space="preserve"><value>Lägg till de saknade behörigheterna som programbehörigheter och bevilja administratörsmedgivande. Det kan ta några minuter innan de visas.</value></data>
+  <data name="Chk_AddMissing" xml:space="preserve"><value>Lägg till de saknade behörigheterna som programbehörigheter och bevilja administratörsmedgivande. Det kan ta 10 minuter eller mer innan de fungerar överallt.</value></data>
   <data name="Boxes_Intro" xml:space="preserve"><value>Visa de typer av postlådor du vill ha, begränsa efter domän eller text och markera sedan de som ska kopieras. Dina markeringar behålls medan du ändrar filtren. Konton utan licens är delade postlådor samt rums- och utrustningspostlådor; Microsoft anger inte vilken typ det är.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>Användare</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>Delad, rum, utrustning (ingen licens)</value></data>
@@ -159,17 +156,15 @@
   <data name="Match_ReadFail" xml:space="preserve"><value>Det gick inte att läsa mappningen</value></data>
   <data name="Match_AutoDomain" xml:space="preserve"><value>Måldomän</value></data>
   <data name="Match_AutoGrid" xml:space="preserve"><value>Postlådemappning</value></data>
-  <data name="Opt_PimOnly" xml:space="preserve"><value>Endast kalenderhändelser och kontakter (kopiera ingen e-post)</value></data>
-  <data name="Opt_PimOnlyNote" xml:space="preserve"><value>Ett bra första test, eller ett sätt att kopiera kalendrar separat. Händelser hamnar i varje målpostlådas standardkalender och kontakter i dess standardmapp Kontakter. Detta lägger till objekt permanent: verktyget kan inte ta bort dem efteråt.</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>Var ska e-posten hamna?</value></data>
-  <data name="Opt_Container" xml:space="preserve"><value>Endast e-post, i en ny mapp i varje målpostlåda (rekommenderas)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>All e-post, inklusive mappstrukturen, kopieras in i en enda ny mapp. Säkrast, och enkelt att granska eller ta bort i Outlook innan någon börjar använda postlådan. Kalenderhändelser och kontakter kan inte placeras i den, så de kopieras inte i det här läget.</value></data>
+  <data name="Opt_Container" xml:space="preserve"><value>I en ny mapp i varje målpostlåda (rekommenderas)</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>Hela mappstrukturen hamnar i en enda ny mapp. Säkrast, och lätt att granska eller ta bort i Outlook innan någon börjar använda postlådan. Kalenderhändelser, kontakter och uppgifter kan inte läggas i den.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>Mappnamn</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>Migrerad e-post</value></data>
-  <data name="Opt_Merge" xml:space="preserve"><value>Sammanfogad med de riktiga mapparna, med kalender och kontakter</value></data>
+  <data name="Opt_Merge" xml:space="preserve"><value>I de riktiga mapparna i varje målpostlåda</value></data>
   <data name="Opt_MergeNote" xml:space="preserve"><value>E-posten hamnar där personen förväntar sig den (Inkorgen i Inkorgen, Skickat i Skickat) och de andra mapparna skapas bredvid. Detta lägger till objekt permanent: verktyget har inget sätt att ta bort dem efteråt.</value></data>
-  <data name="Opt_IncludePim" xml:space="preserve"><value>Kopiera även kalenderhändelser och kontakter (standardkalendern och standardmappen för kontakter samt eventuella ytterligare kalendrar och kontaktmappar)</value></data>
-  <data name="Opt_IncludePimNote" xml:space="preserve"><value>Avmarkera för att bara kopiera e-post. Händelser, inklusive återkommande möten, räknas men jämförs ännu inte fält för fält.</value></data>
+  <data name="Opt_IncludePim" xml:space="preserve"><value>Kalenderhändelser och kontakter</value></data>
+  <data name="Opt_IncludePimNote" xml:space="preserve"><value>Ytterligare kalendrar och kontaktmappar ingår. Objekten räknas men jämförs ännu inte fält för fält.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>Begränsa vad som kopieras (valfritt): inget är begränsat, allt kopieras</value></data>
   <data name="Opt_LimitSome" xml:space="preserve"><value>Begränsa vad som kopieras (valfritt): begränsningar aktiverade: {0}</value></data>
   <data name="Opt_LimitIntro" xml:space="preserve"><value>Som standard kopieras alla mappar och alla meddelanden. Använd dessa bara för att kopiera mindre. De gäller för alla postlådor, aldrig för kalenderhändelser och kontakter, och utelämnad e-post ändras eller tas aldrig bort i källan.</value></data>
@@ -200,13 +195,11 @@
   <data name="Opt_AutoFolderName" xml:space="preserve"><value>Nytt mappnamn</value></data>
   <data name="Opt_AutoEarliest" xml:space="preserve"><value>Tidigaste datum</value></data>
   <data name="Opt_AutoMaxMb" xml:space="preserve"><value>Största meddelande i megabyte</value></data>
-  <data name="Rev_Copy" xml:space="preserve"><value>Postlådor att kopiera: {0}, från "{1}" till "{2}".</value></data>
-  <data name="Rev_PimOnly" xml:space="preserve"><value>Endast kalenderhändelser och kontakter kopieras, till varje målpostlådas standardkalender och standardmapp Kontakter. Ingen e-post kopieras.</value></data>
   <data name="Rev_Merge" xml:space="preserve"><value>E-post hamnar i varje målpostlådas riktiga mappar (Inkorgen, Skickat, Utkast…); andra mappar skapas bredvid.</value></data>
   <data name="Rev_Container" xml:space="preserve"><value>Endast e-post hamnar i en ny mapp med namnet "{0}" i varje målpostlåda, inklusive mappstrukturen.</value></data>
   <data name="Rev_LeftOutCal" xml:space="preserve"><value>Kalendrar och kontaktmappar som utelämnats efter namn: {0}.</value></data>
-  <data name="Rev_PimYes" xml:space="preserve"><value>Kalenderhändelser och kontakter: kopieras till varje målpostlådas standardkalender och standardmapp Kontakter.</value></data>
-  <data name="Rev_PimNo" xml:space="preserve"><value>Kalenderhändelser och kontakter: kopieras inte.</value></data>
+  <data name="Rev_PimYes" xml:space="preserve"><value>Kopieras till varje målpostlådas standardkalender och standardmapp Kontakter.</value></data>
+  <data name="Rev_PimNo" xml:space="preserve"><value>Kopieras inte.</value></data>
   <data name="Rev_DedupeOn" xml:space="preserve"><value>E-post som redan finns i målet hoppas över.</value></data>
   <data name="Rev_DedupeOff" xml:space="preserve"><value>Det kontrolleras INTE om e-post redan finns i målet.</value></data>
   <data name="Rev_LeftOut" xml:space="preserve"><value>Utelämnat: {0}.</value></data>
@@ -226,7 +219,7 @@
   <data name="Est_Reading" xml:space="preserve"><value>Läser storleken på postlådorna ({0}); skrivskyddat, inget ändras…</value></data>
   <data name="Est_Skipped" xml:space="preserve"><value>Uppskattningen hoppades över. Förloppsindikatorn visar ändå en uppskattning när kopieringen pågår.</value></data>
   <data name="Est_Failed" xml:space="preserve"><value>Uppskattningen kunde inte göras: {0}</value></data>
-  <data name="Est_Summary" xml:space="preserve"><value>Cirka {0} meddelanden ({1} MB). Postlådor: {2}.</value></data>
+  <data name="Est_Summary" xml:space="preserve"><value>Cirka {0} meddelanden ({1}). Postlådor: {2}.</value></data>
   <data name="Est_Time" xml:space="preserve"><value>Beräknad tid: {0}.</value></data>
   <data name="Est_Basis" xml:space="preserve"><value>Baserat på hastigheter som uppmätts i våra tester med vanliga meddelanden; mycket stora bilagor tar längre tid. Postlådorna kopieras en i taget. Om du stoppar återupptar nästa körning där den slutade.</value></data>
   <data name="Est_Unreadable" xml:space="preserve"><value>Postlådor som inte kunde läsas: {0}. De ingår inte i uppskattningen och kommer sannolikt också att misslyckas vid kopieringen. Första orsak: {1}</value></data>
@@ -242,7 +235,7 @@ Inget i källan ändras. Du kan stoppa när som helst.</value></data>
   <data name="Run_ConfirmMerge" xml:space="preserve"><value>E-post läggs till i de riktiga mapparna i varje målpostlåda. Det här verktyget kan inte ta bort den.</value></data>
   <data name="Run_ConfirmContainer" xml:space="preserve"><value>E-post läggs till i en ny mapp "{0}" i varje målpostlåda.</value></data>
   <data name="Run_CannotStart" xml:space="preserve"><value>Det går inte att starta</value></data>
-  <data name="Run_NoSecret" xml:space="preserve"><value>En klienthemlighet saknas på den här datorn. Lägg till den under Appregistreringar.</value></data>
+  <data name="Run_NoSecret" xml:space="preserve"><value>En klienthemlighet eller ett certifikat saknas på den här datorn. Lägg till det under Appregistreringar.</value></data>
   <data name="Run_FixFirst" xml:space="preserve"><value>Åtgärda dessa först:</value></data>
   <data name="Run_Headline" xml:space="preserve"><value>Kopierar postlådor: {0}…</value></data>
   <data name="Run_Starting" xml:space="preserve"><value>Startar…</value></data>
@@ -273,12 +266,12 @@ Stäng ändå?</value></data>
   <data name="Part_Problems" xml:space="preserve"><value>Behöver granskas: {0}</value></data>
   <data name="Part_Failed" xml:space="preserve"><value>Misslyckades: {0}</value></data>
   <data name="Part_NotRun" xml:space="preserve"><value>Inte körda: {0}</value></data>
-  <data name="Phase_1" xml:space="preserve"><value>Logga in och verifiera kontona</value></data>
-  <data name="Phase_2" xml:space="preserve"><value>Källa (skrivskyddad): gå igenom mappstrukturen och lista objekt</value></data>
-  <data name="Phase_3" xml:space="preserve"><value>Mål: hitta mapparna som e-posten ska hamna i</value></data>
-  <data name="Phase_4" xml:space="preserve"><value>Återskapa strukturen och kopiera objekt (exportera från källan, importera till målet)</value></data>
-  <data name="Phase_5" xml:space="preserve"><value>Stäm av: jämför antalet objekt per mapp</value></data>
-  <data name="Phase_6" xml:space="preserve"><value>Verifiera: jämför varje kopierat meddelande med källan, fält för fält</value></data>
+  <data name="Phase_1" xml:space="preserve"><value>Loggar in</value></data>
+  <data name="Phase_2" xml:space="preserve"><value>Läser källmapparna</value></data>
+  <data name="Phase_3" xml:space="preserve"><value>Hittar målmapparna</value></data>
+  <data name="Phase_4" xml:space="preserve"><value>Kopierar</value></data>
+  <data name="Phase_5" xml:space="preserve"><value>Jämför antalet objekt</value></data>
+  <data name="Phase_6" xml:space="preserve"><value>Jämför varje meddelande med källan</value></data>
   <data name="State_Waiting" xml:space="preserve"><value>Väntar</value></data>
   <data name="State_Copying" xml:space="preserve"><value>Kopierar…</value></data>
   <data name="State_Done" xml:space="preserve"><value>Klart</value></data>
@@ -382,7 +375,7 @@ Detta glömmer den bara här. Appregistreringen i Microsoft Entra påverkas inte
   <data name="Reg_Test" xml:space="preserve"><value>Testa anslutning</value></data>
   <data name="Reg_Testing" xml:space="preserve"><value>Ansluter…</value></data>
   <data name="Reg_TestOk" xml:space="preserve"><value>Ansluten. Beviljade programbehörigheter: {0}</value></data>
-  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Ange och spara först en klienthemlighet och testa sedan.</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Ange en klienthemlighet eller välj ett certifikat först, och testa sedan.</value></data>
   <data name="Reg_TestNeedIds" xml:space="preserve"><value>Ange först ett giltigt klientorganisations-ID och program-ID (klient-ID).</value></data>
   <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy-migrering (*.smcmigration)|*.smcmigration</value></data>
   <data name="Mig_SaveTitle" xml:space="preserve"><value>Spara den här migreringen</value></data>
@@ -402,13 +395,12 @@ Detta glömmer den bara här. Appregistreringen i Microsoft Entra påverkas inte
   <data name="Col_InTarget" xml:space="preserve"><value>I målet</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Visa alla rader</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Matchade automatiskt och dolda: {0}. Markera Visa alla rader för att se dem.</value></data>
-  <data name="Opt_IncludeOther" xml:space="preserve"><value>Kopiera även uppgifter, anteckningar och journal</value></data>
-  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Kräver behörigheten MailboxFolder.ReadWrite.All för målappen.</value></data>
-  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Kopiera även arkivbrevlådan</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Uppgifter, anteckningar och journal</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Objekten räknas, de jämförs inte.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Arkivpostlåda på plats</value></data>
   <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Båda brevlådorna måste ha ett arkiv. Använder ett förhandsversions-API från Microsoft; objekt räknas, men jämförs inte.</value></data>
-  <data name="Opt_IncludeRules" xml:space="preserve"><value>Kopiera även inkorgsregler</value></data>
-  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Varje regel skapas avstängd så att du kan granska den. Kräver MailboxSettings-behörigheterna.</value></data>
-  <data name="Rev_Also" xml:space="preserve"><value>Kopieras även: {0}</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Inkorgsregler</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Varje regel skapas avstängd så att du kan granska den först.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Kopierar Fullständig åtkomst, Skicka som, Skicka för någons räkning samt behörigheter för kalender och inkorg mellan de matchade postlådorna. Du loggar in i varje klientorganisation som Exchange-administratör. Först ser du vad som skulle beviljas; inget ändras förrän du väljer Bevilja.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Källadministratör (valfritt)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Måladministratör (valfritt)</value></data>
@@ -423,7 +415,7 @@ Detta glömmer den bara här. Appregistreringen i Microsoft Entra påverkas inte
   <data name="Grp_Copy" xml:space="preserve"><value>Kopiera grupp</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Båda grupperna hittades. Välj Kopiera grupp för att lägga till källgruppens objekt i målgruppen.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Importerade: {0}. Misslyckade: {1}. Mappar med annat antal: {2}.</value></data>
-  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Kopiera även kategorifärger och brevlådeinställningar (tidszon, arbetstid, Prioriterad inkorg; automatiska svar förblir avstängda)</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Kategorier och postlådeinställningar</value></data>
   <data name="Opt_UpdateChanged" xml:space="preserve"><value>Uppdatera kopior av meddelanden som ändrats i källan sedan förra körningen</value></data>
   <data name="Opt_ReverifyAll" xml:space="preserve"><value>Jämför alla meddelanden igen, även redan jämförda</value></data>
   <data name="Set_KeepLogs" xml:space="preserve"><value>Ta bort loggfiler som är äldre än</value></data>
@@ -441,5 +433,41 @@ Detta glömmer den bara här. Appregistreringen i Microsoft Entra påverkas inte
   <data name="Ready_Types" xml:space="preserve"><value>Delade brevlådor, rum eller utrustning: {0}</value></data>
   <data name="Perm_Extras" xml:space="preserve"><value>Lägger också till den gamla interna adressen som svarsalias (X500), kopierar bokningsregler för rum och utrustning samt listorna över betrodda och blockerade avsändare och rapporterar vidarebefordran utan att ställa in den. Kontrollera att ingen bevarandeprincip i målet arkiverar eller tar bort äldre e-post kort efter att den kommit.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>Behörigheter och inställningar…</value></data>
-  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Kopiera även borttagen e-post som fortfarande kan återställas (återställningsbara objekt) till mappen Recovered items</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Borttagen e-post som fortfarande kan återställas (Återställningsbara objekt)</value></data>
+  <data name="Conn_CertSaved" xml:space="preserve"><value>certifikat valt</value></data>
+  <data name="Conn_PermsNeeded" xml:space="preserve"><value>Behövs alltid</value></data>
+  <data name="Conn_PermsOptional" xml:space="preserve"><value>Bara för vissa val</value></data>
+  <data name="Boxes_NoneShown" xml:space="preserve"><value>Inga postlådor matchar dessa filter.</value></data>
+  <data name="Match_AllMatched" xml:space="preserve"><value>Alla postlådor har hittat sitt mål, så det finns inget att bestämma här.</value></data>
+  <data name="Opt_WhatTitle" xml:space="preserve"><value>Vad ska kopieras?</value></data>
+  <data name="Opt_CopyMail" xml:space="preserve"><value>E-post</value></data>
+  <data name="Opt_CopyMailNote" xml:space="preserve"><value>Alla mappar och meddelanden. Avmarkera om du bara vill kopiera kalenderhändelser och kontakter.</value></data>
+  <data name="Opt_MoreNone" xml:space="preserve"><value>Mer att kopiera (valfritt)</value></data>
+  <data name="Opt_IncludeRecoverableNote" xml:space="preserve"><value>Den hamnar i en mapp med namnet Recovered items.</value></data>
+  <data name="Opt_IncludeSettingsNote" xml:space="preserve"><value>Tidszon, språk, arbetstid och texter för automatiska svar (förblir avstängda) ersätter målpostlådans egna. Kategorier och val för Prioriterad inkorg läggs bara till.</value></data>
+  <data name="Opt_NoMailNote" xml:space="preserve"><value>Händelser hamnar i standardkalendern i varje målpostlåda och kontakter i dess standardkontakter. Objekten läggs till permanent: verktyget kan inte ta bort dem efteråt.</value></data>
+  <data name="Hint_NeedsMerge" xml:space="preserve"><value>Kalenderhändelser, kontakter och uppgifter kan inte läggas i en ny mapp. Välj de riktiga mapparna eller avmarkera dem.</value></data>
+  <data name="Hint_NothingToCopy" xml:space="preserve"><value>Markera e-post, eller kalenderhändelser och kontakter, för att fortsätta.</value></data>
+  <data name="Rev_RowAlso" xml:space="preserve"><value>Kopieras också</value></data>
+  <data name="Rev_RowChecks" xml:space="preserve"><value>Kontroller</value></data>
+  <data name="Rev_RowLimits" xml:space="preserve"><value>Begränsningar</value></data>
+  <data name="Rev_WarnSettings" xml:space="preserve"><value>Postlådeinställningarna ersätter målets egen tidszon, språk, arbetstid och texter för automatiska svar. Tidigare tidszon, språk och arbetstid anges i rapporten.</value></data>
+  <data name="Rev_WarnUpdate" xml:space="preserve"><value>Meddelanden som har ändrats i källan ersätter de kopior som verktyget gjort tidigare. En kopia som någon har ändrat i målet lämnas orörd.</value></data>
+  <data name="Ready_Checking" xml:space="preserve"><value>Kontrollerar postlådorna (skrivskyddat)…</value></data>
+  <data name="Ready_Failed" xml:space="preserve"><value>Kontrollen kunde inte slutföras.</value></data>
+  <data name="Run_StopConfirm" xml:space="preserve"><value>Stoppa kopieringen? Färdiga objekt sparas i minnet, så du kan fortsätta senare med Kör igen.</value></data>
+  <data name="Dlg_OutputHint" xml:space="preserve"><value>Resultaten visas här.</value></data>
+  <data name="Dlg_NotAllWorked" xml:space="preserve"><value>Allt lyckades inte. Läs meddelandena ovan.</value></data>
+  <data name="Perm_Ready" xml:space="preserve"><value>Ingenting har ändrats ännu. Läs listan och välj sedan Bevilja dessa, eller Stäng för att inte ändra något.</value></data>
+  <data name="Perm_Done" xml:space="preserve"><value>Klart. Se i listan ovan om något inte kopierades.</value></data>
+  <data name="Grp_NeedBoth" xml:space="preserve"><value>Ange adresserna till båda grupperna först.</value></data>
+  <data name="Next_Permissions" xml:space="preserve"><value>Behörigheter, till exempel åtkomst till delade postlådor, kopieras separat: välj Behörigheter och inställningar nedan.</value></data>
+  <data name="Perm_Steps" xml:space="preserve"><value>1. Välj Kontrollera behörigheter och logga in i varje klientorganisation. Ingenting ändras ännu.
+2. Läs listan över vad som skulle beviljas.
+3. Välj Bevilja dessa för att göra ändringarna, eller Stäng för att lämna allt som det är.</value></data>
+  <data name="Grp_Steps" xml:space="preserve"><value>1. Ange båda gruppadresserna, välj Hitta grupper och logga in i varje klientorganisation. Ingenting ändras ännu.
+2. När båda grupperna har hittats väljer du Kopiera grupp.</value></data>
+  <data name="Opt_MoreSome" xml:space="preserve"><value>Mer att kopiera (valfritt): påslaget: {0}</value></data>
+  <data name="Opt_AdvancedSome" xml:space="preserve"><value>Avancerat: påslaget: {0}</value></data>
+  <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
 </root>

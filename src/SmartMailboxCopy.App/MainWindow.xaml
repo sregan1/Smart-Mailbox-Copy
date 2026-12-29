@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:SmartMailboxCopy.App"
         xmlns:loc="clr-namespace:SmartMailboxCopy.App.Localization"
+        xmlns:glob="clr-namespace:System.Globalization;assembly=System.Runtime"
         Title="{loc:Loc App_Name}" Width="1200" Height="820" MinWidth="1000" MinHeight="680"
         Background="{DynamicResource WindowBgBrush}"
         FlowDirection="{x:Static loc:Loc.FlowDirection}"
@@ -14,9 +15,13 @@
         <WindowChrome CaptionHeight="52" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
     </WindowChrome.WindowChrome>
 
+    <Window.TaskbarItemInfo>
+        <TaskbarItemInfo x:Name="Taskbar"/>
+    </Window.TaskbarItemInfo>
+
     <Window.Resources>
         <!-- One step in the step bar. The bubble is gray when upcoming, light accent with a check once done, accent when current, and
-             green for the last step (Results) when it is current. DataContext is a NavItem. -->
+             green for the last step (Results) when it is current, or amber or red when the copy did not finish cleanly. DataContext is a NavItem. -->
         <Style x:Key="StepBubble" TargetType="Border">
             <Setter Property="Width" Value="28"/>
             <Setter Property="Height" Value="28"/>
@@ -36,6 +41,20 @@
                         <Condition Binding="{Binding IsLast}" Value="True"/>
                     </MultiDataTrigger.Conditions>
                     <Setter Property="Background" Value="{DynamicResource SuccessBrush}"/>
+                </MultiDataTrigger>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding Current}" Value="True"/>
+                        <Condition Binding="{Binding Level}" Value="Look"/>
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Background" Value="#9A6700"/>
+                </MultiDataTrigger>
+                <MultiDataTrigger>
+                    <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding Current}" Value="True"/>
+                        <Condition Binding="{Binding Level}" Value="Error"/>
+                    </MultiDataTrigger.Conditions>
+                    <Setter Property="Background" Value="{DynamicResource DangerBrush}"/>
                 </MultiDataTrigger>
             </Style.Triggers>
         </Style>
@@ -160,14 +179,22 @@
             </Setter>
         </Style>
 
-        <!-- A card header: a blue glyph and a title -->
+        <!-- One figure on the results screen. DataContext is a StatItem. -->
         <DataTemplate x:Key="StatTile">
-            <Border Style="{StaticResource Card}" Padding="16,10" Margin="0,0,10,10" MinWidth="150">
+            <Border x:Name="Tile" Style="{StaticResource Card}" Padding="16,10" Margin="0,0,10,10" MinWidth="150">
                 <StackPanel>
-                    <TextBlock Text="{Binding Value}" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                    <TextBlock Text="{Binding Label}" Style="{StaticResource Note}"/>
+                    <TextBlock x:Name="Figure" Text="{Binding Value}" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                    <TextBlock x:Name="Caption" Text="{Binding Label}" Style="{StaticResource Note}"/>
                 </StackPanel>
             </Border>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding Level}" Value="Error">
+                    <Setter TargetName="Tile" Property="Background" Value="{DynamicResource DangerBgBrush}"/>
+                    <Setter TargetName="Tile" Property="BorderBrush" Value="{DynamicResource DangerBrush}"/>
+                    <Setter TargetName="Figure" Property="Foreground" Value="{DynamicResource DangerTextBrush}"/>
+                    <Setter TargetName="Caption" Property="Foreground" Value="{DynamicResource TextPrimaryBrush}"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
         </DataTemplate>
     </Window.Resources>
 
@@ -345,16 +372,20 @@
                     <Border Grid.Row="1" Style="{StaticResource Card}" Padding="14,8" Margin="0,0,0,10">
                         <StackPanel>
                             <WrapPanel>
-                                <CheckBox x:Name="KindUsers" Content="{loc:Loc Boxes_Users}" IsChecked="True" Margin="0,3,18,3" Click="Filter_Changed"/>
-                                <CheckBox x:Name="KindResources" Content="{loc:Loc Boxes_Resources}" Margin="0,3,18,3" Click="Filter_Changed"/>
-                                <CheckBox x:Name="KindGuests" Content="{loc:Loc Boxes_Guests}" Margin="0,3,18,3" Click="Filter_Changed"/>
-                                <CheckBox x:Name="EnabledOnly" Content="{loc:Loc Boxes_EnabledOnly}" Margin="0,3,18,3" Click="Filter_Changed"/>
+                                <CheckBox x:Name="KindUsers" Content="{loc:Loc Boxes_Users}" IsChecked="True" Margin="0,3,18,3" Checked="Filter_Changed" Unchecked="Filter_Changed"/>
+                                <CheckBox x:Name="KindResources" Content="{loc:Loc Boxes_Resources}" Margin="0,3,18,3" Checked="Filter_Changed" Unchecked="Filter_Changed"/>
+                                <CheckBox x:Name="KindGuests" Content="{loc:Loc Boxes_Guests}" Margin="0,3,18,3" Checked="Filter_Changed" Unchecked="Filter_Changed"/>
+                                <CheckBox x:Name="EnabledOnly" Content="{loc:Loc Boxes_EnabledOnly}" Margin="0,3,18,3" Checked="Filter_Changed" Unchecked="Filter_Changed"/>
                             </WrapPanel>
                             <WrapPanel Margin="0,6,0,0">
                                 <TextBlock Text="{loc:Loc Boxes_Domain}" Style="{StaticResource FieldLabel}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                 <ComboBox x:Name="DomainFilter" Width="200" Margin="0,0,18,0" SelectionChanged="Filter_Changed" AutomationProperties.Name="{loc:Loc Boxes_AutoDomain}"/>
                                 <TextBlock Text="{loc:Loc Boxes_Search}" Style="{StaticResource FieldLabel}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                 <TextBox x:Name="SearchBox" Width="240" FlowDirection="LeftToRight" TextChanged="Search_Changed" AutomationProperties.Name="{loc:Loc Boxes_AutoSearch}"/>
+                            </WrapPanel>
+                            <WrapPanel Margin="0,10,0,2">
+                                <Button Content="{loc:Loc Boxes_TickAll}" Click="SelectShown_Click" Margin="0,0,8,0"/>
+                                <Button Content="{loc:Loc Boxes_UntickAll}" Click="UnselectShown_Click" Margin="0,0,8,0"/>
                             </WrapPanel>
                         </StackPanel>
                     </Border>
@@ -374,14 +405,16 @@
                             <DataGridTextColumn Header="{loc:Loc Boxes_ColAccount}" Binding="{Binding EnabledText}" IsReadOnly="True" Width="100"/>
                         </DataGrid.Columns>
                     </DataGrid>
-                    <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,10,0,0">
-                        <Button Content="{loc:Loc Boxes_TickAll}" Click="SelectShown_Click" Margin="0,0,8,0"/>
-                        <Button Content="{loc:Loc Boxes_UntickAll}" Click="UnselectShown_Click" Margin="0,0,8,0"/>
-                        <Button Content="{loc:Loc Boxes_TickHighlighted}" Click="TickHighlighted_Click" Margin="0,0,8,0"/>
-                        <Button Content="{loc:Loc Boxes_Refresh}" Click="RefreshSource_Click" Margin="0,0,8,0"/>
-                        <Button Content="{loc:Loc Grp_Button}" Click="Groups_Click" Margin="0,0,16,0"/>
-                        <TextBlock x:Name="SelectionText" VerticalAlignment="Center" FontWeight="SemiBold"/>
-                    </StackPanel>
+                    <TextBlock x:Name="NoneShownText" Grid.Row="2" Text="{loc:Loc Boxes_NoneShown}" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Visibility="Collapsed"/>
+                    <DockPanel Grid.Row="3" Margin="0,10,0,0">
+                        <!-- Set apart: copying a group is a separate task, not a choice for this list -->
+                        <Button Content="{loc:Loc Grp_Button}" Click="Groups_Click" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="16,0,0,0"/>
+                        <WrapPanel>
+                            <Button Content="{loc:Loc Boxes_TickHighlighted}" Click="TickHighlighted_Click" Margin="0,0,8,0"/>
+                            <Button Content="{loc:Loc Boxes_Refresh}" Click="RefreshSource_Click" Margin="0,0,16,0"/>
+                            <TextBlock x:Name="SelectionText" VerticalAlignment="Center" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        </WrapPanel>
+                    </DockPanel>
                 </Grid>
 
                 <!-- 4 Match -->
@@ -390,10 +423,10 @@
                     <TextBlock Style="{StaticResource Note}" Margin="0,0,0,10" Text="{loc:Loc Match_Intro}"/>
                     <WrapPanel Grid.Row="1" Margin="0,0,0,10">
                         <TextBlock Text="{loc:Loc Match_TargetDomain}" Style="{StaticResource FieldLabel}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                        <ComboBox x:Name="TargetDomain" IsEditable="True" Width="240" Margin="0,0,10,0" FlowDirection="LeftToRight" AutomationProperties.Name="{loc:Loc Match_AutoDomain}"/>
-                        <Button Content="{loc:Loc Match_ApplyDomain}" Click="ApplyDomain_Click" Margin="0,0,16,0"/>
-                        <Button Content="{loc:Loc Match_Import}" Click="ImportMap_Click" Margin="0,0,8,0"/>
-                        <Button Content="{loc:Loc Match_Export}" Click="ExportMap_Click" Margin="0,0,16,0"/>
+                        <ComboBox x:Name="TargetDomain" IsEditable="True" Width="240" Margin="0,3,10,3" FlowDirection="LeftToRight" AutomationProperties.Name="{loc:Loc Match_AutoDomain}"/>
+                        <Button Content="{loc:Loc Match_ApplyDomain}" Click="ApplyDomain_Click" Margin="0,3,16,3"/>
+                        <Button Content="{loc:Loc Match_Import}" Click="ImportMap_Click" Margin="0,3,8,3"/>
+                        <Button Content="{loc:Loc Match_Export}" Click="ExportMap_Click" Margin="0,3,16,3"/>
                         <CheckBox x:Name="ShowAllRows" Content="{loc:Loc Match_ShowAll}" VerticalAlignment="Center" Checked="ShowAllRows_Changed" Unchecked="ShowAllRows_Changed"/>
                     </WrapPanel>
                     <DataGrid x:Name="MapGrid" Grid.Row="2" AutomationProperties.Name="{loc:Loc Match_AutoGrid}">
@@ -411,6 +444,7 @@
                             </DataGridTemplateColumn>
                         </DataGrid.Columns>
                     </DataGrid>
+                    <TextBlock x:Name="AllMatchedText" Grid.Row="2" Text="{loc:Loc Match_AllMatched}" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" Visibility="Collapsed"/>
                     <StackPanel Grid.Row="3" Margin="0,10,0,0">
                         <TextBlock x:Name="MapSummary" FontWeight="SemiBold"/>
                         <TextBlock x:Name="MapHidden" Style="{StaticResource Note}" Margin="0,2,0,0"/>
@@ -421,114 +455,149 @@
                 <ScrollViewer x:Name="Step5" VerticalScrollBarVisibility="Auto">
                     <StackPanel Margin="0,0,12,0">
 
-                        <Border Style="{StaticResource StackCard}">
+                        <!-- what to copy -->
+                        <Border Style="{StaticResource StackCard}" Margin="0">
                             <StackPanel>
-                                <CheckBox x:Name="PimOnly" FontWeight="SemiBold" Click="Mode_Changed" Content="{loc:Loc Opt_PimOnly}"/>
-                                <TextBlock Style="{StaticResource Note}" Margin="26,0,0,0" Text="{loc:Loc Opt_PimOnlyNote}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                    <TextBlock Text="&#xE8C8;" Style="{StaticResource CardHeaderGlyph}"/>
+                                    <TextBlock Text="{loc:Loc Opt_WhatTitle}" Style="{StaticResource CardHeader}"/>
+                                </StackPanel>
+                                <CheckBox x:Name="CopyMail" IsChecked="True" Checked="Option_Changed" Unchecked="Option_Changed" Content="{loc:Loc Opt_CopyMail}"/>
+                                <TextBlock Style="{StaticResource ChoiceNote}" Text="{loc:Loc Opt_CopyMailNote}"/>
+                                <CheckBox x:Name="IncludePim" Checked="Option_Changed" Unchecked="Option_Changed" Content="{loc:Loc Opt_IncludePim}"/>
+                                <TextBlock Style="{StaticResource ChoiceNote}" Text="{loc:Loc Opt_IncludePimNote}"/>
+                                <TextBlock x:Name="PimHint" Style="{StaticResource ChoiceHint}"/>
+                                <CheckBox x:Name="IncludeOther" Checked="Option_Changed" Unchecked="Option_Changed" Content="{loc:Loc Opt_IncludeOther}"/>
+                                <TextBlock Style="{StaticResource ChoiceNote}" Text="{loc:Loc Opt_IncludeOtherNote}"/>
+                                <TextBlock x:Name="OtherHint" Style="{StaticResource ChoiceHint}"/>
+                                <CheckBox x:Name="IncludeRules" Checked="Option_Changed" Unchecked="Option_Changed" Content="{loc:Loc Opt_IncludeRules}"/>
+                                <TextBlock Style="{StaticResource ChoiceNote}" Margin="26,0,0,0" Text="{loc:Loc Opt_IncludeRulesNote}"/>
+                                <TextBlock x:Name="RulesHint" Style="{StaticResource ChoiceHint}" Margin="26,0,0,0"/>
                             </StackPanel>
                         </Border>
-
-                        <StackPanel x:Name="MailSection">
-                            <TextBlock Style="{StaticResource Heading}" Text="{loc:Loc Opt_WhereTitle}" Margin="0,6,0,8"/>
-                            <Border Style="{StaticResource StackCard}">
-                                <StackPanel>
-                                    <RadioButton x:Name="ModeContainer" GroupName="MailMode" IsChecked="True" Checked="Mode_Changed" FontWeight="SemiBold" Content="{loc:Loc Opt_Container}"/>
-                                    <TextBlock Style="{StaticResource Note}" Margin="26,0,0,8" Text="{loc:Loc Opt_ContainerNote}"/>
-                                    <DockPanel Margin="26,0,0,0">
-                                        <TextBlock Text="{loc:Loc Opt_FolderName}" DockPanel.Dock="Left" Style="{StaticResource FieldLabel}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                        <TextBox x:Name="ContainerName" TextChanged="Option_Changed" AutomationProperties.Name="{loc:Loc Opt_AutoFolderName}"/>
-                                    </DockPanel>
-                                </StackPanel>
-                            </Border>
-                            <Border Style="{StaticResource StackCard}">
-                                <StackPanel>
-                                    <RadioButton x:Name="ModeMerge" GroupName="MailMode" Checked="Mode_Changed" FontWeight="SemiBold" Content="{loc:Loc Opt_Merge}"/>
-                                    <TextBlock Style="{StaticResource Note}" Margin="26,0,0,8" Text="{loc:Loc Opt_MergeNote}"/>
-                                    <CheckBox x:Name="IncludePim" IsChecked="True" Margin="26,3,0,0" Click="Option_Changed" IsEnabled="False" Content="{loc:Loc Opt_IncludePim}"/>
-                                    <TextBlock Style="{StaticResource Note}" Margin="52,0,0,0" Text="{loc:Loc Opt_IncludePimNote}"/>
-                                    <CheckBox x:Name="IncludeOther" Margin="26,8,0,0" Click="Option_Changed" IsEnabled="False" Content="{loc:Loc Opt_IncludeOther}"/>
-                                    <TextBlock Style="{StaticResource Note}" Margin="52,0,0,0" Text="{loc:Loc Opt_IncludeOtherNote}"/>
-                                </StackPanel>
-                            </Border>
-
-                            <Border Style="{StaticResource StackCard}">
-                                <StackPanel>
-                                    <CheckBox x:Name="IncludeArchive" Click="Option_Changed" Content="{loc:Loc Opt_IncludeArchive}"/>
-                                    <TextBlock Style="{StaticResource Note}" Margin="26,0,0,8" Text="{loc:Loc Opt_IncludeArchiveNote}"/>
-                                    <CheckBox x:Name="IncludeRules" Click="Option_Changed" Content="{loc:Loc Opt_IncludeRules}"/>
-                                    <TextBlock Style="{StaticResource Note}" Margin="26,0,0,0" Text="{loc:Loc Opt_IncludeRulesNote}"/>
-                                    <CheckBox x:Name="IncludeRecoverable" Margin="0,8,0,0" Click="Option_Changed" Content="{loc:Loc Opt_IncludeRecoverable}"/>
-                                    <CheckBox x:Name="IncludeSettings" Margin="0,8,0,0" Click="Option_Changed" Content="{loc:Loc Opt_IncludeSettings}"/>
-                                </StackPanel>
-                            </Border>
-
-                            <Expander x:Name="FilterExpander" Style="{StaticResource OptionsExpander}" Margin="0,0,0,10">
-                                <StackPanel>
-                                    <TextBlock Style="{StaticResource Note}" Text="{loc:Loc Opt_LimitIntro}"/>
-                                    <TextBlock Text="{loc:Loc Opt_LeaveOutFolders}" Style="{StaticResource FieldLabel}" Margin="0,12,0,4"/>
-                                    <WrapPanel>
-                                        <CheckBox x:Name="FolderInbox" Content="{loc:Loc Folder_Inbox}" Margin="0,3,18,3" Click="Option_Changed"/>
-                                        <CheckBox x:Name="FolderSent" Content="{loc:Loc Folder_Sent}" Margin="0,3,18,3" Click="Option_Changed"/>
-                                        <CheckBox x:Name="FolderDrafts" Content="{loc:Loc Folder_Drafts}" Margin="0,3,18,3" Click="Option_Changed"/>
-                                        <CheckBox x:Name="FolderDeleted" Content="{loc:Loc Folder_Deleted}" Margin="0,3,18,3" Click="Option_Changed"/>
-                                        <CheckBox x:Name="FolderJunk" Content="{loc:Loc Folder_Junk}" Margin="0,3,18,3" Click="Option_Changed"/>
-                                        <CheckBox x:Name="FolderArchive" Content="{loc:Loc Folder_Archive}" Margin="0,3,18,3" Click="Option_Changed"/>
-                                        <CheckBox x:Name="FolderUser" Content="{loc:Loc Folder_User}" Margin="0,3,18,3" Click="Option_Changed"/>
-                                    </WrapPanel>
-                                    <TextBlock Style="{StaticResource Note}" Text="{loc:Loc Opt_LeaveOutNote}"/>
-                                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
-                                        <CheckBox x:Name="DateFilter" Content="{loc:Loc Opt_DateFilter}" VerticalAlignment="Center" Click="Option_Changed"/>
-                                        <DatePicker x:Name="SinceDate" Margin="12,0,0,0" Width="160" IsEnabled="False" SelectedDateChanged="DateChanged" AutomationProperties.Name="{loc:Loc Opt_AutoEarliest}"/>
-                                    </StackPanel>
-                                    <TextBlock Style="{StaticResource Note}" Margin="26,0,0,0" Text="{loc:Loc Opt_DateNote}"/>
-                                    <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
-                                        <CheckBox x:Name="SizeFilter" Content="{loc:Loc Opt_SizeFilter}" VerticalAlignment="Center" Click="Option_Changed"/>
-                                        <TextBox x:Name="MaxMb" Text="25" Width="64" Margin="12,0,6,0" IsEnabled="False" FlowDirection="LeftToRight" TextChanged="Option_Changed" AutomationProperties.Name="{loc:Loc Opt_AutoMaxMb}"/>
-                                        <TextBlock Text="{loc:Loc Opt_MB}" VerticalAlignment="Center"/>
-                                    </StackPanel>
-                                </StackPanel>
-                            </Expander>
-                        </StackPanel>
-
-                        <Border Style="{StaticResource StackCard}">
+                        <Expander x:Name="MoreExpander" Style="{StaticResource OptionsExpander}" Margin="0,6,0,18">
                             <StackPanel>
-                                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <CheckBox x:Name="IncludeArchive" Checked="Option_Changed" Unchecked="Option_Changed" Content="{loc:Loc Opt_IncludeArchive}"/>
+                                <TextBlock Style="{StaticResource ChoiceNote}" Text="{loc:Loc Opt_IncludeArchiveNote}"/>
+                                <TextBlock x:Name="ArchiveHint" Style="{StaticResource ChoiceHint}"/>
+                                <CheckBox x:Name="IncludeRecoverable" Checked="Option_Changed" Unchecked="Option_Changed" Content="{loc:Loc Opt_IncludeRecoverable}"/>
+                                <TextBlock Style="{StaticResource ChoiceNote}" Text="{loc:Loc Opt_IncludeRecoverableNote}"/>
+                                <CheckBox x:Name="IncludeSettings" Checked="Option_Changed" Unchecked="Option_Changed" Content="{loc:Loc Opt_IncludeSettings}"/>
+                                <TextBlock Style="{StaticResource ChoiceNote}" Margin="26,0,0,0" Text="{loc:Loc Opt_IncludeSettingsNote}"/>
+                                <TextBlock x:Name="SettingsHint" Style="{StaticResource ChoiceHint}" Margin="26,0,0,0"/>
+                            </StackPanel>
+                        </Expander>
+
+                        <!-- where it goes -->
+                        <Border x:Name="WhereSection" Style="{StaticResource StackCard}" Margin="0,0,0,18">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                                    <TextBlock Text="&#xE8B7;" Style="{StaticResource CardHeaderGlyph}"/>
+                                    <TextBlock Text="{loc:Loc Opt_WhereTitle}" Style="{StaticResource CardHeader}"/>
+                                </StackPanel>
+                                <RadioButton x:Name="ModeContainer" GroupName="MailMode" IsChecked="True" Checked="Mode_Changed" Content="{loc:Loc Opt_Container}"/>
+                                <TextBlock Style="{StaticResource ChoiceNote}" Text="{loc:Loc Opt_ContainerNote}"/>
+                                <DockPanel Margin="26,0,0,10">
+                                    <TextBlock Text="{loc:Loc Opt_FolderName}" DockPanel.Dock="Left" Style="{StaticResource FieldLabel}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBox x:Name="ContainerName" TextChanged="Option_Changed" AutomationProperties.Name="{loc:Loc Opt_AutoFolderName}"/>
+                                </DockPanel>
+                                <TextBlock x:Name="NeedsMergeHint" Style="{StaticResource ChoiceHint}" Text="{loc:Loc Hint_NeedsMerge}"/>
+                                <RadioButton x:Name="ModeMerge" GroupName="MailMode" Checked="Mode_Changed" Content="{loc:Loc Opt_Merge}"/>
+                                <TextBlock Style="{StaticResource ChoiceNote}" Margin="26,0,0,0" Text="{loc:Loc Opt_MergeNote}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border x:Name="NoMailNote" Style="{StaticResource InfoBanner}" Padding="16,12" Margin="0,0,0,18" Visibility="Collapsed">
+                            <TextBlock TextWrapping="Wrap" Text="{loc:Loc Opt_NoMailNote}"/>
+                        </Border>
+
+                        <!-- safety -->
+                        <Border Style="{StaticResource StackCard}" Margin="0,0,0,6">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                                     <TextBlock Text="&#xE73E;" Style="{StaticResource CardHeaderGlyph}"/>
                                     <TextBlock Text="{loc:Loc Opt_SafetyTitle}" Style="{StaticResource CardHeader}"/>
                                 </StackPanel>
                                 <CheckBox x:Name="Dedupe" IsChecked="True" Content="{loc:Loc Opt_Dedupe}"/>
                                 <CheckBox x:Name="Verify" IsChecked="True" Content="{loc:Loc Opt_Verify}"/>
-                                <CheckBox x:Name="UpdateChanged" Content="{loc:Loc Opt_UpdateChanged}"/>
                                 <CheckBox x:Name="AllowNonEmpty" IsEnabled="False" Content="{loc:Loc Opt_AllowNonEmpty}"/>
-                                <TextBlock Style="{StaticResource Note}" Margin="26,0,0,0" Text="{loc:Loc Opt_AllowNonEmptyNote}"/>
+                                <TextBlock Style="{StaticResource ChoiceNote}" Margin="26,0,0,0" Text="{loc:Loc Opt_AllowNonEmptyNote}"/>
                             </StackPanel>
                         </Border>
-
-                        <Expander Header="{loc:Loc Opt_Advanced}" Style="{StaticResource OptionsExpander}" Margin="0,0,0,10">
+                        <Expander x:Name="FilterExpander" Style="{StaticResource OptionsExpander}" Margin="0,0,0,6">
                             <StackPanel>
-                                <CheckBox x:Name="Fresh" Content="{loc:Loc Opt_Fresh}"/>
-                                <CheckBox x:Name="ReverifyAll" Content="{loc:Loc Opt_ReverifyAll}"/>
+                                <TextBlock Style="{StaticResource Note}" Text="{loc:Loc Opt_LimitIntro}"/>
+                                <TextBlock Text="{loc:Loc Opt_LeaveOutFolders}" Style="{StaticResource FieldLabel}" Margin="0,12,0,4"/>
+                                <WrapPanel>
+                                    <CheckBox x:Name="FolderInbox" Content="{loc:Loc Folder_Inbox}" Margin="0,3,18,3" Checked="Option_Changed" Unchecked="Option_Changed"/>
+                                    <CheckBox x:Name="FolderSent" Content="{loc:Loc Folder_Sent}" Margin="0,3,18,3" Checked="Option_Changed" Unchecked="Option_Changed"/>
+                                    <CheckBox x:Name="FolderDrafts" Content="{loc:Loc Folder_Drafts}" Margin="0,3,18,3" Checked="Option_Changed" Unchecked="Option_Changed"/>
+                                    <CheckBox x:Name="FolderDeleted" Content="{loc:Loc Folder_Deleted}" Margin="0,3,18,3" Checked="Option_Changed" Unchecked="Option_Changed"/>
+                                    <CheckBox x:Name="FolderJunk" Content="{loc:Loc Folder_Junk}" Margin="0,3,18,3" Checked="Option_Changed" Unchecked="Option_Changed"/>
+                                    <CheckBox x:Name="FolderArchive" Content="{loc:Loc Folder_Archive}" Margin="0,3,18,3" Checked="Option_Changed" Unchecked="Option_Changed"/>
+                                    <CheckBox x:Name="FolderUser" Content="{loc:Loc Folder_User}" Margin="0,3,18,3" Checked="Option_Changed" Unchecked="Option_Changed"/>
+                                </WrapPanel>
+                                <TextBlock Style="{StaticResource Note}" Text="{loc:Loc Opt_LeaveOutNote}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                    <CheckBox x:Name="DateFilter" Content="{loc:Loc Opt_DateFilter}" VerticalAlignment="Center" Checked="Option_Changed" Unchecked="Option_Changed"/>
+                                    <DatePicker x:Name="SinceDate" Margin="12,0,0,0" Width="160" IsEnabled="False" SelectedDateChanged="DateChanged" AutomationProperties.Name="{loc:Loc Opt_AutoEarliest}"/>
+                                </StackPanel>
+                                <TextBlock Style="{StaticResource Note}" Margin="26,0,0,0" Text="{loc:Loc Opt_DateNote}"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
+                                    <CheckBox x:Name="SizeFilter" Content="{loc:Loc Opt_SizeFilter}" VerticalAlignment="Center" Checked="Option_Changed" Unchecked="Option_Changed"/>
+                                    <TextBox x:Name="MaxMb" Text="25" Width="64" Margin="12,0,6,0" IsEnabled="False" FlowDirection="LeftToRight" TextChanged="Option_Changed" AutomationProperties.Name="{loc:Loc Opt_AutoMaxMb}"/>
+                                    <TextBlock Text="{loc:Loc Opt_MB}" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </Expander>
+                        <Expander x:Name="AdvancedExpander" Style="{StaticResource OptionsExpander}" Margin="0,0,0,10">
+                            <StackPanel>
+                                <CheckBox x:Name="UpdateChanged" Checked="Option_Changed" Unchecked="Option_Changed" Content="{loc:Loc Opt_UpdateChanged}"/>
+                                <CheckBox x:Name="Fresh" Checked="Option_Changed" Unchecked="Option_Changed" Content="{loc:Loc Opt_Fresh}"/>
+                                <CheckBox x:Name="ReverifyAll" Checked="Option_Changed" Unchecked="Option_Changed" Content="{loc:Loc Opt_ReverifyAll}"/>
                                 <TextBlock Style="{StaticResource Heading}" Text="{loc:Loc Opt_ParallelTitle}"/>
                                 <TextBlock Style="{StaticResource Note}" Text="{loc:Loc Opt_ParallelNote}"/>
-                                <ComboBox x:Name="ParallelBox" SelectedIndex="0" Width="80" HorizontalAlignment="Left" Margin="0,6,0,0" AutomationProperties.Name="{loc:Loc Opt_ParallelTitle}">
+                                <ComboBox x:Name="ParallelBox" SelectedIndex="0" SelectionChanged="Parallel_Changed" Width="80" HorizontalAlignment="Left" Margin="0,6,0,0" AutomationProperties.Name="{loc:Loc Opt_ParallelTitle}">
                                     <ComboBoxItem Content="1"/><ComboBoxItem Content="2"/><ComboBoxItem Content="3"/><ComboBoxItem Content="4"/>
                                 </ComboBox>
                                 <TextBlock Style="{StaticResource Heading}" Text="{loc:Loc Opt_LeaveOutCalTitle}"/>
                                 <TextBlock Style="{StaticResource Note}" Text="{loc:Loc Opt_LeaveOutCalNote}"/>
-                                <TextBox x:Name="LeaveOutCal" AcceptsReturn="True" Height="64" VerticalScrollBarVisibility="Auto" Margin="0,6,0,0" AutomationProperties.Name="{loc:Loc Opt_LeaveOutCalTitle}"/>
+                                <TextBox x:Name="LeaveOutCal" AcceptsReturn="True" TextChanged="Option_Changed" Height="64" VerticalScrollBarVisibility="Auto" Margin="0,6,0,0" AutomationProperties.Name="{loc:Loc Opt_LeaveOutCalTitle}"/>
                                 <TextBlock Style="{StaticResource Heading}" Text="{loc:Loc Opt_ProtectedTitle}"/>
                                 <TextBlock Style="{StaticResource Note}" Text="{loc:Loc Opt_ProtectedNote}"/>
-                                <TextBox x:Name="Protected" AcceptsReturn="True" Height="74" FlowDirection="LeftToRight" VerticalScrollBarVisibility="Auto" Margin="0,6,0,0" AutomationProperties.Name="{loc:Loc Opt_ProtectedTitle}"/>
+                                <TextBox x:Name="Protected" AcceptsReturn="True" TextChanged="Option_Changed" Height="74" FlowDirection="LeftToRight" VerticalScrollBarVisibility="Auto" Margin="0,6,0,0" AutomationProperties.Name="{loc:Loc Opt_ProtectedTitle}"/>
                             </StackPanel>
                         </Expander>
                     </StackPanel>
                 </ScrollViewer>
 
                 <!-- 6 Review -->
-                <ScrollViewer x:Name="Step6" VerticalScrollBarVisibility="Auto">
+                <ScrollViewer x:Name="Step6" VerticalScrollBarVisibility="Auto" Focusable="True" FocusVisualStyle="{x:Null}" AutomationProperties.Name="{loc:Loc Step6_Title}">
                     <StackPanel Margin="0,0,12,0">
                         <Border Style="{StaticResource StackCard}" Background="{DynamicResource InfoBgBrush}" BorderBrush="{DynamicResource AccentBrush}">
-                            <TextBlock x:Name="PlanText" TextWrapping="Wrap" LineHeight="22"/>
+                            <ItemsControl x:Name="PlanList" IsTabStop="False" Grid.IsSharedSizeScope="True">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Grid Margin="0,4">
+                                            <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" SharedSizeGroup="PlanLabel"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                            <TextBlock Text="{Binding Label}" FontWeight="SemiBold" TextWrapping="Wrap" MaxWidth="220" Margin="0,0,24,0"/>
+                                            <TextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap" LineHeight="20"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </Border>
+                        <Border x:Name="WarnCard" Style="{StaticResource WarningBanner}" Padding="16,12" Margin="0,0,0,10" Visibility="Collapsed">
+                            <TextBlock x:Name="WarnText" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        </Border>
+                        <CheckBox x:Name="Understand" Visibility="Collapsed" Margin="0,2,0,14" Checked="Option_Changed" Unchecked="Option_Changed" TextBlock.FontWeight="SemiBold" Content="{loc:Loc Rev_Understand}"/>
+                        <Border x:Name="ReadyCard" Style="{StaticResource StackCard}" Padding="16,14" Margin="0,0,0,10" Visibility="Collapsed">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock x:Name="ReadyGlyph" Text="&#xE9D5;" Style="{StaticResource CardHeaderGlyph}"/>
+                                    <TextBlock Text="{loc:Loc Ready_Title}" Style="{StaticResource CardHeader}"/>
+                                </StackPanel>
+                                <TextBlock x:Name="ReadyText" TextWrapping="Wrap" Margin="0,6,0,0" AutomationProperties.LiveSetting="Polite"/>
+                            </StackPanel>
                         </Border>
                         <Border Style="{StaticResource StackCard}">
                             <StackPanel>
@@ -541,16 +610,11 @@
                                 <Button x:Name="SkipEstimateButton" Content="{loc:Loc Rev_SkipEstimate}" Click="SkipEstimate_Click" HorizontalAlignment="Left" Margin="0,10,0,0" Visibility="Collapsed"/>
                             </StackPanel>
                         </Border>
-                        <Border x:Name="WarnCard" Style="{StaticResource WarningBanner}" Padding="16,12" Margin="0,0,0,10" Visibility="Collapsed">
-                            <TextBlock x:Name="WarnText" TextWrapping="Wrap" Foreground="{DynamicResource TextPrimaryBrush}"/>
-                        </Border>
-                        <CheckBox x:Name="Understand" Visibility="Collapsed" Margin="0,6,0,0" Click="Option_Changed" TextBlock.FontWeight="SemiBold" Content="{loc:Loc Rev_Understand}"/>
-                        <Button Content="{loc:Loc Btn_SaveMigration}" Click="SaveMigration_Click" HorizontalAlignment="Left" Margin="0,14,0,8"/>
                     </StackPanel>
                 </ScrollViewer>
 
                 <!-- 8 Results -->
-                <ScrollViewer x:Name="Step8" VerticalScrollBarVisibility="Auto">
+                <ScrollViewer x:Name="Step8" VerticalScrollBarVisibility="Auto" Focusable="True" FocusVisualStyle="{x:Null}" AutomationProperties.Name="{loc:Loc Step8_Title}">
                     <StackPanel Margin="0,0,12,0">
                         <Border x:Name="ResultBanner" Padding="18,14" Margin="0,0,0,14" BorderThickness="1" CornerRadius="6">
                             <StackPanel>
@@ -567,7 +631,6 @@
                             <Button x:Name="OpenResultsButton" Content="{loc:Loc Btn_OpenResults}" Click="OpenResults_Click" Margin="0,0,8,8"/>
                             <Button x:Name="OpenItemsButton" Content="{loc:Loc Btn_OpenItems}" Click="OpenItems_Click" Margin="0,0,8,8"/>
                             <Button x:Name="OpenLogButton" Content="{loc:Loc Btn_OpenLog}" Click="OpenLog_Click" Margin="0,0,8,8"/>
-                            <Button x:Name="PermissionsButton" Content="{loc:Loc Perm_Button}" Click="Permissions_Click" Margin="0,0,8,8"/>
                         </WrapPanel>
                         <TextBlock Style="{StaticResource Heading}" Text="{loc:Loc Res_ByMailbox}"/>
                         <DataGrid x:Name="ResultGrid" MaxHeight="380" IsReadOnly="True" SelectionChanged="ResultGrid_SelectionChanged" RowStyle="{StaticResource ProblemRow}" AutomationProperties.Name="{loc:Loc Res_AutoGrid}">
@@ -587,7 +650,7 @@
                                 <DataGridTextColumn Header="{loc:Loc Col_Already}" Binding="{Binding AlreadyThere}" Width="Auto"/>
                                 <DataGridTextColumn Header="{loc:Loc Col_Failed}" Binding="{Binding Failed}" Width="Auto"/>
                                 <DataGridTextColumn Header="{loc:Loc Col_Verified}" Binding="{Binding Verified}" Width="Auto"/>
-                                <DataGridTemplateColumn Header="{loc:Loc Col_Notes}" Width="2*" ClipboardContentBinding="{Binding Notes}">
+                                <DataGridTemplateColumn Header="{loc:Loc Col_Notes}" Width="2*" MinWidth="200" ClipboardContentBinding="{Binding Notes}">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <TextBox Style="{StaticResource SelectableText}" Text="{Binding Notes, Mode=OneWay}" AutomationProperties.Name="{loc:Loc Col_AutoNotes}"/>
@@ -600,12 +663,12 @@
                             <DataGrid x:Name="ResultFolderGrid" MaxHeight="260" IsReadOnly="True" AutomationProperties.Name="{loc:Loc Res_FolderDetail}">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="{loc:Loc Col_Folder}" Binding="{Binding Display}" Width="200"/>
-                                    <DataGridTextColumn Header="{loc:Loc Col_Kind}" Binding="{Binding Kind}" Width="130"/>
-                                    <DataGridTextColumn Header="{loc:Loc Col_Items}" Binding="{Binding Items}" Width="70"/>
-                                    <DataGridTextColumn Header="{loc:Loc Col_Copied}" Binding="{Binding Imported}" Width="80"/>
-                                    <DataGridTextColumn Header="{loc:Loc Col_Already}" Binding="{Binding AlreadyDone}" Width="110"/>
-                                    <DataGridTextColumn Header="{loc:Loc Col_Failed}" Binding="{Binding Failed}" Width="70"/>
-                                    <DataGridTextColumn Header="{loc:Loc Col_InTarget}" Binding="{Binding InTarget}" Width="110"/>
+                                    <DataGridTextColumn Header="{loc:Loc Col_Kind}" Binding="{Binding Kind}" Width="Auto" MinWidth="130"/>
+                                    <DataGridTextColumn Header="{loc:Loc Col_Items}" Binding="{Binding Items, StringFormat='{}{0:N0}', ConverterCulture={x:Static glob:CultureInfo.CurrentCulture}}" Width="Auto" MinWidth="70"/>
+                                    <DataGridTextColumn Header="{loc:Loc Col_Copied}" Binding="{Binding Imported, StringFormat='{}{0:N0}', ConverterCulture={x:Static glob:CultureInfo.CurrentCulture}}" Width="Auto" MinWidth="80"/>
+                                    <DataGridTextColumn Header="{loc:Loc Col_Already}" Binding="{Binding AlreadyDone, StringFormat='{}{0:N0}', ConverterCulture={x:Static glob:CultureInfo.CurrentCulture}}" Width="Auto" MinWidth="110"/>
+                                    <DataGridTextColumn Header="{loc:Loc Col_Failed}" Binding="{Binding Failed, StringFormat='{}{0:N0}', ConverterCulture={x:Static glob:CultureInfo.CurrentCulture}}" Width="Auto" MinWidth="70"/>
+                                    <DataGridTextColumn Header="{loc:Loc Col_InTarget}" Binding="{Binding InTarget}" Width="Auto" MinWidth="110"/>
                                     <DataGridTemplateColumn Header="{loc:Loc Col_Status}" Width="*" SortMemberPath="Status">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
@@ -620,16 +683,21 @@
                         </Expander>
                         <TextBlock Style="{StaticResource Heading}" Text="{loc:Loc Res_NextTitle}"/>
                         <Border Style="{StaticResource Card}">
-                            <TextBlock x:Name="NextSteps" TextWrapping="Wrap" LineHeight="22"/>
+                            <StackPanel>
+                                <TextBlock x:Name="NextSteps" TextWrapping="Wrap" LineHeight="22"/>
+                                <Button x:Name="PermissionsButton" Content="{loc:Loc Perm_Button}" Click="Permissions_Click" HorizontalAlignment="Left" Margin="0,12,0,0"/>
+                            </StackPanel>
                         </Border>
                         <Button Content="{loc:Loc Res_CopySummary}" Click="CopySummary_Click" HorizontalAlignment="Left" Margin="0,14,0,8"/>
                     </StackPanel>
                 </ScrollViewer>
 
                 <!-- 7 Copy -->
-                <Grid x:Name="Step7">
+                <!-- Scrolls only when the window is too small for the mailbox list and an open section; see FitCopyStep -->
+                <ScrollViewer x:Name="Step7" VerticalScrollBarVisibility="Auto" Focusable="False" SizeChanged="CopyPart_SizeChanged">
+                <Grid x:Name="CopyGrid">
                     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="2*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                    <Border Style="{StaticResource Card}">
+                    <Border Style="{StaticResource Card}" SizeChanged="CopyPart_SizeChanged">
                         <StackPanel>
                             <TextBlock x:Name="RunHeadline" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"/>
                             <ProgressBar x:Name="MailboxBar" Height="10" Margin="0,10,0,6" Minimum="0" Maximum="1000" AutomationProperties.Name="{loc:Loc Run_AutoProgress}"/>
@@ -662,17 +730,17 @@
                             </DataGridTemplateColumn>
                         </DataGrid.Columns>
                     </DataGrid>
-                    <Expander x:Name="FolderExpander" Grid.Row="3" Header="{loc:Loc Run_FolderDetail}" Style="{StaticResource OptionsExpander}" Margin="0,10,0,0">
+                    <Expander x:Name="FolderExpander" SizeChanged="CopyPart_SizeChanged" Grid.Row="3" Header="{loc:Loc Run_FolderDetail}" Style="{StaticResource OptionsExpander}" Margin="0,10,0,0">
                         <StackPanel>
                             <TextBlock x:Name="TotalsText" Margin="0,0,0,6" TextWrapping="Wrap"/>
                             <DataGrid x:Name="FolderGrid" Height="170" IsReadOnly="True">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="{loc:Loc Col_Folder}" Binding="{Binding Display}" Width="200"/>
-                                    <DataGridTextColumn Header="{loc:Loc Col_Kind}" Binding="{Binding Kind}" Width="130"/>
-                                    <DataGridTextColumn Header="{loc:Loc Col_Items}" Binding="{Binding Items}" Width="70"/>
-                                    <DataGridTextColumn Header="{loc:Loc Col_Copied}" Binding="{Binding Imported}" Width="80"/>
-                                    <DataGridTextColumn Header="{loc:Loc Col_Already}" Binding="{Binding AlreadyDone}" Width="110"/>
-                                    <DataGridTextColumn Header="{loc:Loc Col_Failed}" Binding="{Binding Failed}" Width="70"/>
+                                    <DataGridTextColumn Header="{loc:Loc Col_Kind}" Binding="{Binding Kind}" Width="Auto" MinWidth="130"/>
+                                    <DataGridTextColumn Header="{loc:Loc Col_Items}" Binding="{Binding Items, StringFormat='{}{0:N0}', ConverterCulture={x:Static glob:CultureInfo.CurrentCulture}}" Width="Auto" MinWidth="70"/>
+                                    <DataGridTextColumn Header="{loc:Loc Col_Copied}" Binding="{Binding Imported, StringFormat='{}{0:N0}', ConverterCulture={x:Static glob:CultureInfo.CurrentCulture}}" Width="Auto" MinWidth="80"/>
+                                    <DataGridTextColumn Header="{loc:Loc Col_Already}" Binding="{Binding AlreadyDone, StringFormat='{}{0:N0}', ConverterCulture={x:Static glob:CultureInfo.CurrentCulture}}" Width="Auto" MinWidth="110"/>
+                                    <DataGridTextColumn Header="{loc:Loc Col_Failed}" Binding="{Binding Failed, StringFormat='{}{0:N0}', ConverterCulture={x:Static glob:CultureInfo.CurrentCulture}}" Width="Auto" MinWidth="70"/>
                                     <DataGridTemplateColumn Header="{loc:Loc Col_Status}" Width="*" SortMemberPath="Status">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
@@ -686,10 +754,10 @@
                             </DataGrid>
                         </StackPanel>
                     </Expander>
-                    <Expander x:Name="LogExpander" Grid.Row="4" Header="{loc:Loc Run_Log}" Style="{StaticResource OptionsExpander}" Margin="0,8,0,0">
+                    <Expander x:Name="LogExpander" SizeChanged="CopyPart_SizeChanged" Grid.Row="4" Header="{loc:Loc Run_Log}" Style="{StaticResource OptionsExpander}" Margin="0,8,0,0">
                         <DockPanel Height="170">
                             <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
-                                <CheckBox x:Name="OnlyProblems" Content="{loc:Loc Run_OnlyProblems}" Margin="0,0,16,0" VerticalAlignment="Center" Click="LogFilter_Click"/>
+                                <CheckBox x:Name="OnlyProblems" Content="{loc:Loc Run_OnlyProblems}" Margin="0,0,16,0" VerticalAlignment="Center" Checked="LogFilter_Changed" Unchecked="LogFilter_Changed"/>
                                 <TextBlock x:Name="CountsText" Style="{StaticResource Note}" VerticalAlignment="Center"/>
                             </StackPanel>
                             <ListBox x:Name="LogList" FontFamily="Consolas" FontSize="12" FlowDirection="LeftToRight" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
@@ -698,6 +766,7 @@
                         </DockPanel>
                     </Expander>
                 </Grid>
+                </ScrollViewer>
             </Grid>
         </Grid>
 
@@ -707,6 +776,7 @@
                 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                 <TextBlock x:Name="NavHint" VerticalAlignment="Center" Style="{StaticResource Note}" Margin="0,0,16,0"/>
                 <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button x:Name="SaveMigrationButton" Content="{loc:Loc Btn_SaveMigration}" Click="SaveMigration_Click" Visibility="Collapsed" Margin="0,0,8,0"/>
                     <Button x:Name="RetryProblemsButton" Content="{loc:Loc Btn_RetryProblems}" Click="RetryProblems_Click" Visibility="Collapsed" Margin="0,0,8,0"/>
                     <Button x:Name="RunAgainButton" Content="{loc:Loc Btn_RunAgain}" Click="RunAgain_Click" Visibility="Collapsed" Margin="0,0,8,0"/>
                     <Button x:Name="StopButton" Content="{loc:Loc Btn_Stop}" Style="{StaticResource DangerBtn}" Click="Stop_Click" Visibility="Collapsed" Margin="0,0,8,0"/>

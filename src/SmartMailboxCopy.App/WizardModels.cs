@@ -14,14 +14,16 @@ public abstract class Notifier : INotifyPropertyChanged
 /// <summary>One step in the step bar at the top. The bubble shows its number, or a check once the step is behind you.</summary>
 public sealed class NavItem : Notifier
 {
-    private bool _current, _done;
+    private bool _current, _done; private string _level = "";
     public required string Label { get; init; }
     public required int Number { get; init; }
     public bool IsFirst => Number == 1;
     public bool IsLast { get; init; }
     public bool Current { get => _current; set { _current = value; Changed(nameof(Mark)); Changed(); } }
     public bool Done { get => _done; set { _done = value; Changed(nameof(Mark)); Changed(); } }
-    public string Mark => Done && !Current ? "✓" : Number.ToString();
+    /// <summary>For the last step: "Look" or "Error" when the copy did not finish cleanly.</summary>
+    public string Level { get => _level; set { _level = value; Changed(nameof(Mark)); Changed(); } }
+    public string Mark => Current && IsLast && Level != "" ? "!" : Done && !Current ? "✓" : Number.ToString();
 }
 
 public sealed class MailboxItem : Notifier
@@ -104,10 +106,22 @@ public sealed class LogLine
 {
     public LogLevel Level { get; init; }
     public string Text { get; init; } = "";
-    public Brush Brush => ThemeManager.Brush(Level switch { LogLevel.Error => "DangerBrush", LogLevel.Warn => "WarningTextBrush", LogLevel.Debug => "TextTertiaryBrush", _ => "TextPrimaryBrush" });
+    public Brush Brush => ThemeManager.Brush(Level switch { LogLevel.Error => "DangerTextBrush", LogLevel.Warn => "WarningTextBrush", LogLevel.Debug => "TextTertiaryBrush", _ => "TextPrimaryBrush" });
 }
 
-public sealed record StatItem(string Label, string Value);
+/// <summary>One figure on the results screen. Level "Error" shows it in red.</summary>
+public sealed record StatItem(string Label, string Value, string Level = "");
+
+/// <summary>One line of the plan on the Review screen.</summary>
+public sealed record PlanRow(string Label, string Value);
+
+/// <summary>One application permission and whether the app has it; Granted is null until the connection has been checked.</summary>
+public sealed record PermissionRow(string Name, string Why, bool Required, bool? Granted)
+{
+    public string Mark => Granted switch { null => "•", true => "✓", _ => Required ? "✗" : "–" };
+    public string Text => Granted == false ? Loc.T(Required ? "Chk_Missing" : "Chk_NotGranted", Name, Why) : $"{Name}  ({Why})";
+    public Brush Brush => ThemeManager.Brush(Granted switch { null => "TextPrimaryBrush", true => "SuccessBrush", _ => Required ? "DangerTextBrush" : "TextTertiaryBrush" });
+}
 
 public sealed class ResultRow
 {

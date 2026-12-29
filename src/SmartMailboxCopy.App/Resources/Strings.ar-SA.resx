@@ -45,10 +45,10 @@
   <data name="Step8_Title" xml:space="preserve"><value>النتائج</value></data>
   <data name="Step0_Desc" xml:space="preserve"><value>انقل البريد بين مستأجري Microsoft 365: صندوق بريد واحد أو عدة صناديق أو الجميع.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>اتصل بالمستأجر الذي تنسخ منه. تتم قراءته فقط ولا يتغير فيه أي شيء.</value></data>
-  <data name="Step2_Desc" xml:space="preserve"><value>اتصل بالمستأجر الذي تنسخ إليه. تتم إضافة البريد هنا، ولا يتغير أو يُحذف أي شيء موجود فيه.</value></data>
+  <data name="Step2_Desc" xml:space="preserve"><value>اتصل بالمستأجر الذي تنسخ إليه. تُضاف العناصر هنا؛ ولا يُحذف شيء.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>اختر صناديق البريد المراد نسخها. استخدم عوامل التصفية لتضييق القائمة، ثم حدد الصناديق المطلوبة.</value></data>
   <data name="Step4_Desc" xml:space="preserve"><value>حدد لأداة النسخ صندوق البريد الهدف الذي سيستقبل بريد كل صندوق بريد مصدر.</value></data>
-  <data name="Step5_Desc" xml:space="preserve"><value>اختر كيفية وصول البريد إلى الهدف وأي عمليات تحقق للسلامة يجب تشغيلها.</value></data>
+  <data name="Step5_Desc" xml:space="preserve"><value>اختر ما يُنسخ، وأين يذهب، وفحوصات الأمان التي تُجرى.</value></data>
   <data name="Step6_Desc" xml:space="preserve"><value>راجع الخطة. لم يتم نسخ أي شيء بعد.</value></data>
   <data name="Step7_Desc" xml:space="preserve"><value>جارٍ النسخ الآن. يمكنك الإيقاف في أي وقت؛ يتم تذكر العناصر المكتملة، لذا يمكنك الاستئناف لاحقاً.</value></data>
   <data name="Step8_Desc" xml:space="preserve"><value>ما تم نسخه، وما تم التحقق منه، وما يجب فعله بعد ذلك.</value></data>
@@ -58,46 +58,43 @@
   <data name="Hint_OneReady" xml:space="preserve"><value>يجب أن يكون صف واحد على الأقل بحالة جاهز للمتابعة.</value></data>
   <data name="Hint_EnterFolder" xml:space="preserve"><value>أدخل اسم مجلد للمتابعة.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>راجع عوامل تصفية البريد: حدد مجلداً واحداً على الأقل، واختر تاريخاً، وأدخل حجماً أكبر من 0.</value></data>
-  <data name="Hint_Estimating" xml:space="preserve"><value>جارٍ تقدير الحجم والوقت (للقراءة فقط). يتوفر زر البدء عند الانتهاء، أو اختر تخطي التقدير.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>حدد المربع أعلاه للمتابعة.</value></data>
   <data name="Welcome_Intro" xml:space="preserve"><value>تنسخ هذه الأداة البريد بين مستأجري Microsoft 365. يمكنك نقل صندوق بريد واحد أو عدد محدد منها أو الجميع، وتتحقق من كل رسالة مقارنةً بالأصل بعد ذلك.</value></data>
   <data name="Welcome_WillTitle" xml:space="preserve"><value>ما ستفعله الأداة وما لن تفعله</value></data>
   <data name="Welcome_WillBody" xml:space="preserve"><value>• تتم قراءة المستأجر المصدر فقط. لا يتغير فيه أو يُحذف أي شيء.
-• لا يستقبل الهدف سوى العناصر (البريد، وأحداث التقويم وجهات الاتصال إذا اخترت ذلك). لا تحذف الأداة أو تغير أي شيء موجود فيه مطلقاً.
+• يستقبل المستأجر الهدف العناصر. لا يُحذف منه شيء أبداً، ويبقى ما هو موجود فيه كما هو ما لم تشغّل خياراً ينص على أنه يستبدل شيئاً.
 • يتم تخطي الرسالة المنسوخة مرتين، لذا يمكن تكرار التشغيل أو استئنافه بأمان.
 • تتم مقارنة كل رسالة منسوخة بمصدرها، حقلاً بحقل، ويتم الإبلاغ بالنتيجة.</value></data>
   <data name="Welcome_NeedTitle" xml:space="preserve"><value>ما تحتاج إليه قبل البدء</value></data>
   <data name="Welcome_NeedBody" xml:space="preserve"><value>1. تسجيل تطبيق في كل مستأجر (المصدر والهدف)، يُعِدّه مسؤول عام. تعرض الخطوات التالية الأذونات المطلوب إضافتها بالضبط.
-2. سر عميل لكل تسجيل.
+2. سر عميل أو شهادة لكل تسجيل.
 3. يجب أن تكون صناديق البريد المراد نقلها موجودة مسبقاً في المستأجر الهدف (أنشئ المستخدمين وامنحهم التراخيص أولاً).</value></data>
   <data name="Welcome_HowTitle" xml:space="preserve"><value>كيف تعمل الأداة</value></data>
   <data name="Welcome_HowBody" xml:space="preserve"><value>تستخدم الأداة تسجيل التطبيق وليس تسجيل دخول شخص، لذا يمكنها الوصول إلى صناديق بريد الآخرين دون كلمات مرورهم. ولأن تسجيل التطبيق الذي يملك هذه الأذونات يمكنه الوصول إلى كل صندوق بريد في مستأجره، فاحتفظ بسره خاصاً واحذف التسجيل عند انتهاء الترحيل.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>حدد التالي للاتصال بالمستأجر المصدر. يمكنك العودة إلى أي خطوة مكتملة من شريط الخطوات في الأعلى.</value></data>
+  <data name="Welcome_NextHint" xml:space="preserve"><value>حدد ابدأ الآن للاتصال بالمستأجر المصدر. يمكنك العودة إلى أي خطوة مكتملة من شريط الخطوات في الأعلى.</value></data>
   <data name="Conn_SourceIntro" xml:space="preserve"><value>المصدر هو المستأجر الذي يوجد فيه البريد حالياً. يسجل Smart Mailbox Copy الدخول باستخدام تسجيل تطبيق (لا يسجل أي شخص الدخول) ويقرأ صناديق البريد التي تختارها.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>الهدف هو المستأجر الذي سيُنقل إليه البريد. يجب أن تكون صناديق البريد موجودة فيه مسبقاً، مع تراخيص. تضيف الأداة البريد فقط.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>الهدف هو المستأجر الذي سيُنقل إليه البريد. يجب أن تكون صناديق البريد موجودة فيه مسبقاً، مع تراخيص.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>في مركز إدارة Microsoft Entra: تسجيلات التطبيقات &gt; تطبيقك &gt; أذونات واجهة برمجة التطبيقات &gt; إضافة إذن &gt; Microsoft Graph &gt; أذونات التطبيق. ثم حدد منح موافقة المسؤول.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>في المكان نفسه المستخدم للمصدر: أذونات واجهة برمجة التطبيقات &gt; إضافة إذن &gt; Microsoft Graph &gt; أذونات التطبيق، ثم منح موافقة المسؤول.</value></data>
-  <data name="Conn_PermNoteExport" xml:space="preserve"><value>التصدير؛ استخدم إذن التصدير إذا عرضته البوابة</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>تسجيل التطبيق</value></data>
   <data name="Conn_RegHint" xml:space="preserve"><value>تسجيل تطبيق Microsoft Entra المحفوظ لهذا المستأجر. إذا لم يكن في القائمة بعد، فاختر إدارة وأضفه.</value></data>
   <data name="Conn_Manage" xml:space="preserve"><value>إدارة…</value></data>
   <data name="Conn_PermsTitle" xml:space="preserve"><value>الأذونات التي يحتاج إليها تسجيل التطبيق هذا</value></data>
   <data name="Conn_Connect" xml:space="preserve"><value>اتصال وسرد صناديق البريد</value></data>
-  <data name="Conn_TestNote" xml:space="preserve"><value>يسجل هذا الدخول باستخدام تسجيل التطبيق، ويقرأ قائمة صناديق البريد، ويتحقق من أذونات التطبيق الممنوحة للتطبيق. لا يغير أي شيء. قد يستغرق ظهور إذن أضفته للتو بضع دقائق: انتظر، ثم اتصل مرة أخرى.</value></data>
+  <data name="Conn_TestNote" xml:space="preserve"><value>يسجل هذا الدخول باستخدام تسجيل التطبيق، ويقرأ قائمة صناديق البريد، ويتحقق من أذونات التطبيق الممنوحة للتطبيق. لا يغير أي شيء. قد يستغرق الإذن الذي أضفته للتو 10 دقائق أو أكثر حتى يعمل في كل مكان: انتظر ثم اتصل مرة أخرى.</value></data>
   <data name="Conn_Detail" xml:space="preserve"><value>المستأجر {0}  ·  التطبيق {1}  ·  {2}</value></data>
   <data name="Conn_SecretSaved" xml:space="preserve"><value>تم حفظ سر العميل</value></data>
-  <data name="Conn_SecretMissing" xml:space="preserve"><value>لا يوجد سر عميل محفوظ: أضف واحداً ضمن إدارة</value></data>
+  <data name="Conn_SecretMissing" xml:space="preserve"><value>لا يوجد سر عميل أو شهادة: أضف واحداً ضمن إدارة</value></data>
   <data name="Conn_NothingSelected" xml:space="preserve"><value>لم يتم تحديد أي شيء.</value></data>
   <data name="Conn_Connecting" xml:space="preserve"><value>جارٍ الاتصال…</value></data>
   <data name="Conn_Connected" xml:space="preserve"><value>تم الاتصال. الحسابات التي لها عنوان صندوق بريد: {0}.</value></data>
   <data name="Conn_ChooseReg" xml:space="preserve"><value>اختر تسجيل تطبيق أولاً.</value></data>
-  <data name="Conn_NoSecret" xml:space="preserve"><value>لا يوجد سر عميل محفوظ لهذا التسجيل على هذا الكمبيوتر. اختر إدارة وأضفه.</value></data>
+  <data name="Conn_NoSecret" xml:space="preserve"><value>لا يوجد لهذا التسجيل سر عميل أو شهادة على هذا الكمبيوتر. اختر إدارة وأضف واحداً.</value></data>
   <data name="Err_SecretInvalid" xml:space="preserve"><value>سر العميل غير صالح. ربما يكون معرّف السر بدلاً من قيمته، أو سر تطبيق آخر. أنشئ سراً جديداً وحدّثه ضمن إدارة.</value></data>
   <data name="Err_SecretExpired" xml:space="preserve"><value>انتهت صلاحية سر العميل. أنشئ سراً جديداً وحدّثه ضمن إدارة.</value></data>
   <data name="Err_ClientNotFound" xml:space="preserve"><value>لم يتم العثور على معرّف التطبيق (العميل) هذا في هذا المستأجر. تحقق من معرّفي المستأجر والعميل ضمن إدارة.</value></data>
   <data name="Err_TenantNotFound" xml:space="preserve"><value>لم يتم العثور على معرّف المستأجر هذا. تحقق منه ضمن إدارة.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>إذن التطبيق User.Read.All غير موجود في التطبيق، أو لم تتم الموافقة من المسؤول.</value></data>
-  <data name="Chk_Header" xml:space="preserve"><value>أذونات التطبيق الممنوحة لهذا التطبيق:</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>قراءة البريد</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>إنشاء المجلدات في الهدف</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>تصدير عناصر البريد واستيرادها</value></data>
@@ -108,7 +105,7 @@
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>فقط لنسخ المهام والملاحظات ودفتر اليومية والأرشيف</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  مفقود: مطلوب من أجل {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  غير ممنوح ({1})</value></data>
-  <data name="Chk_AddMissing" xml:space="preserve"><value>أضف الأذونات المفقودة كأذونات تطبيق وامنح موافقة المسؤول. قد يستغرق ظهورها بضع دقائق.</value></data>
+  <data name="Chk_AddMissing" xml:space="preserve"><value>أضف الأذونات المفقودة كأذونات تطبيق وامنح موافقة المسؤول. قد يستغرق عملها في كل مكان 10 دقائق أو أكثر.</value></data>
   <data name="Boxes_Intro" xml:space="preserve"><value>اعرض أنواع صناديق البريد التي تريدها، وضيّق النتائج حسب المجال أو النص، ثم حدد الصناديق المراد نسخها. تُحفظ تحديداتك أثناء تغيير عوامل التصفية. الحسابات غير المرخصة هي صناديق بريد مشتركة أو غرف أو معدات؛ ولا تحدد Microsoft أيها.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>المستخدمون</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>مشترك أو غرفة أو معدات (بدون ترخيص)</value></data>
@@ -159,17 +156,15 @@
   <data name="Match_ReadFail" xml:space="preserve"><value>تعذرت قراءة التعيين</value></data>
   <data name="Match_AutoDomain" xml:space="preserve"><value>المجال الهدف</value></data>
   <data name="Match_AutoGrid" xml:space="preserve"><value>تعيين صناديق البريد</value></data>
-  <data name="Opt_PimOnly" xml:space="preserve"><value>أحداث التقويم وجهات الاتصال فقط (دون نسخ أي بريد)</value></data>
-  <data name="Opt_PimOnlyNote" xml:space="preserve"><value>اختبار أول جيد، أو طريقة لنسخ التقاويم بشكل منفصل. تذهب الأحداث إلى التقويم الافتراضي لكل صندوق بريد هدف وجهات الاتصال إلى جهات الاتصال الافتراضية فيه. تضيف هذه العملية عناصر بشكل دائم: لا تستطيع الأداة إزالتها بعد ذلك.</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>أين يجب أن يذهب البريد؟</value></data>
-  <data name="Opt_Container" xml:space="preserve"><value>البريد فقط، في مجلد جديد واحد في كل صندوق بريد هدف (مستحسن)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>يُنسخ كل البريد، بما في ذلك بنية المجلدات، إلى مجلد جديد واحد. هذا هو الخيار الأكثر أماناً، ومن السهل مراجعته أو حذفه في Outlook قبل أن يبدأ أي شخص باستخدام صندوق البريد. لا يمكن وضع أحداث التقويم وجهات الاتصال فيه، لذا لا تُنسخ في هذا الوضع.</value></data>
+  <data name="Opt_Container" xml:space="preserve"><value>في مجلد جديد واحد في كل صندوق بريد هدف (مستحسن)</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>توضع بنية المجلدات بالكامل في مجلد جديد واحد. الخيار الأكثر أماناً، ومن السهل مراجعته أو حذفه في Outlook قبل أن يبدأ أي شخص استخدام صندوق البريد. لا يمكن وضع أحداث التقويم وجهات الاتصال والمهام فيه.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>اسم المجلد</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>البريد المرحَّل</value></data>
-  <data name="Opt_Merge" xml:space="preserve"><value>دمج في المجلدات الفعلية، مع التقويم وجهات الاتصال</value></data>
+  <data name="Opt_Merge" xml:space="preserve"><value>في المجلدات الفعلية لكل صندوق بريد هدف</value></data>
   <data name="Opt_MergeNote" xml:space="preserve"><value>يصل البريد حيث يتوقعه الشخص (البريد الوارد إلى البريد الوارد، والعناصر المرسلة إلى العناصر المرسلة) وتُنشأ المجلدات الأخرى بجانبها. تضيف هذه العملية عناصر بشكل دائم: لا تملك الأداة وسيلة لإزالتها بعد ذلك.</value></data>
-  <data name="Opt_IncludePim" xml:space="preserve"><value>انسخ أيضاً أحداث التقويم وجهات الاتصال (الافتراضية وأي تقاويم ومجلدات جهات اتصال إضافية)</value></data>
-  <data name="Opt_IncludePimNote" xml:space="preserve"><value>ألغِ التحديد لنسخ البريد فقط. يتم عدّ الأحداث، بما فيها الاجتماعات المتكررة، لكن لا تتم مقارنتها حقلاً بحقل بعد.</value></data>
+  <data name="Opt_IncludePim" xml:space="preserve"><value>أحداث التقويم وجهات الاتصال</value></data>
+  <data name="Opt_IncludePimNote" xml:space="preserve"><value>تشمل التقاويم ومجلدات جهات الاتصال الإضافية. تُحصى العناصر، لكن لا تُقارن بعد حقلاً بحقل.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>تحديد ما يتم نسخه (اختياري): لا توجد حدود، يتم نسخ كل شيء</value></data>
   <data name="Opt_LimitSome" xml:space="preserve"><value>تحديد ما يتم نسخه (اختياري): الحدود المفعّلة: {0}</value></data>
   <data name="Opt_LimitIntro" xml:space="preserve"><value>يتم افتراضياً نسخ كل مجلد وكل رسالة. استخدم هذه الخيارات فقط لنسخ كمية أقل. تنطبق على كل صناديق البريد، ولا تنطبق أبداً على أحداث التقويم وجهات الاتصال، ولا يتغير البريد المستبعد أو يُحذف أبداً في المصدر.</value></data>
@@ -200,13 +195,11 @@
   <data name="Opt_AutoFolderName" xml:space="preserve"><value>اسم المجلد الجديد</value></data>
   <data name="Opt_AutoEarliest" xml:space="preserve"><value>أقدم تاريخ</value></data>
   <data name="Opt_AutoMaxMb" xml:space="preserve"><value>أكبر رسالة بالميغابايت</value></data>
-  <data name="Rev_Copy" xml:space="preserve"><value>صناديق البريد المراد نسخها: {0}، من "{1}" إلى "{2}".</value></data>
-  <data name="Rev_PimOnly" xml:space="preserve"><value>يتم نسخ أحداث التقويم وجهات الاتصال فقط، إلى التقويم وجهات الاتصال الافتراضيين في كل صندوق بريد هدف. لا يتم نسخ أي بريد.</value></data>
   <data name="Rev_Merge" xml:space="preserve"><value>يذهب البريد إلى المجلدات الفعلية في كل صندوق بريد هدف (البريد الوارد، العناصر المرسلة، المسودات…)؛ وتُنشأ المجلدات الأخرى بجانبها.</value></data>
   <data name="Rev_Container" xml:space="preserve"><value>يذهب البريد فقط إلى مجلد جديد باسم "{0}" في كل صندوق بريد هدف، مع بنية المجلدات.</value></data>
   <data name="Rev_LeftOutCal" xml:space="preserve"><value>التقاويم ومجلدات جهات الاتصال المستبعدة بالاسم: {0}.</value></data>
-  <data name="Rev_PimYes" xml:space="preserve"><value>أحداث التقويم وجهات الاتصال: تُنسخ إلى التقويم وجهات الاتصال الافتراضيين في كل صندوق بريد هدف.</value></data>
-  <data name="Rev_PimNo" xml:space="preserve"><value>أحداث التقويم وجهات الاتصال: لا تُنسخ.</value></data>
+  <data name="Rev_PimYes" xml:space="preserve"><value>تُنسخ إلى التقويم وجهات الاتصال الافتراضيين في كل صندوق بريد هدف.</value></data>
+  <data name="Rev_PimNo" xml:space="preserve"><value>لا تُنسخ.</value></data>
   <data name="Rev_DedupeOn" xml:space="preserve"><value>يتم تخطي البريد الموجود مسبقاً في الهدف.</value></data>
   <data name="Rev_DedupeOff" xml:space="preserve"><value>لا يتم التحقق من البريد الموجود مسبقاً في الهدف.</value></data>
   <data name="Rev_LeftOut" xml:space="preserve"><value>مستبعد: {0}.</value></data>
@@ -226,7 +219,7 @@
   <data name="Est_Reading" xml:space="preserve"><value>جارٍ قراءة حجم صناديق البريد ({0})؛ للقراءة فقط، ولا يتغير أي شيء…</value></data>
   <data name="Est_Skipped" xml:space="preserve"><value>تم تخطي التقدير. سيظهر شريط التقدم تقديراً بمجرد بدء النسخ.</value></data>
   <data name="Est_Failed" xml:space="preserve"><value>تعذر إجراء التقدير: {0}</value></data>
-  <data name="Est_Summary" xml:space="preserve"><value>حوالي {0} رسالة ({1} MB). صناديق البريد: {2}.</value></data>
+  <data name="Est_Summary" xml:space="preserve"><value>حوالي {0} رسالة ({1}). صناديق البريد: {2}.</value></data>
   <data name="Est_Time" xml:space="preserve"><value>الوقت المقدر: {0}.</value></data>
   <data name="Est_Basis" xml:space="preserve"><value>بناءً على السرعات المقاسة في اختباراتنا مع رسائل عادية؛ وتستغرق المرفقات الكبيرة جداً وقتاً أطول. تُنسخ صناديق البريد واحداً تلو الآخر. إذا أوقفت العملية، فسيستأنف التشغيل التالي من حيث توقف.</value></data>
   <data name="Est_Unreadable" xml:space="preserve"><value>صناديق البريد التي تعذرت قراءتها: {0}. وهي غير مشمولة في التقدير ومن المرجح أن تفشل في النسخ أيضاً. السبب الأول: {1}</value></data>
@@ -242,7 +235,7 @@
   <data name="Run_ConfirmMerge" xml:space="preserve"><value>ستتم إضافة البريد إلى المجلدات الفعلية في كل صندوق بريد هدف. لا يمكن لهذه الأداة إزالته.</value></data>
   <data name="Run_ConfirmContainer" xml:space="preserve"><value>ستتم إضافة البريد في مجلد جديد "{0}" في كل صندوق بريد هدف.</value></data>
   <data name="Run_CannotStart" xml:space="preserve"><value>يتعذر البدء</value></data>
-  <data name="Run_NoSecret" xml:space="preserve"><value>سر العميل مفقود على هذا الكمبيوتر. أضفه ضمن تسجيلات التطبيقات.</value></data>
+  <data name="Run_NoSecret" xml:space="preserve"><value>سر العميل أو الشهادة مفقود على هذا الكمبيوتر. أضفه ضمن تسجيلات التطبيقات.</value></data>
   <data name="Run_FixFirst" xml:space="preserve"><value>أصلح هذه الأمور أولاً:</value></data>
   <data name="Run_Headline" xml:space="preserve"><value>جارٍ نسخ صناديق البريد: {0}…</value></data>
   <data name="Run_Starting" xml:space="preserve"><value>جارٍ البدء…</value></data>
@@ -273,12 +266,12 @@
   <data name="Part_Problems" xml:space="preserve"><value>يحتاج إلى مراجعة: {0}</value></data>
   <data name="Part_Failed" xml:space="preserve"><value>فشل: {0}</value></data>
   <data name="Part_NotRun" xml:space="preserve"><value>لم يتم التشغيل: {0}</value></data>
-  <data name="Phase_1" xml:space="preserve"><value>تسجيل الدخول والتحقق من الحسابات</value></data>
-  <data name="Phase_2" xml:space="preserve"><value>المصدر (للقراءة فقط): استعراض شجرة المجلدات وسرد العناصر</value></data>
-  <data name="Phase_3" xml:space="preserve"><value>الهدف: تحديد موقع المجلدات التي سيذهب إليها البريد</value></data>
-  <data name="Phase_4" xml:space="preserve"><value>إعادة إنشاء الشجرة ونسخ العناصر (تصدير من المصدر، استيراد إلى الهدف)</value></data>
-  <data name="Phase_5" xml:space="preserve"><value>التسوية: مقارنة أعداد العناصر لكل مجلد</value></data>
-  <data name="Phase_6" xml:space="preserve"><value>التحقق: مقارنة كل رسالة منسوخة بمصدرها، حقلاً بحقل</value></data>
+  <data name="Phase_1" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Phase_2" xml:space="preserve"><value>قراءة مجلدات المصدر</value></data>
+  <data name="Phase_3" xml:space="preserve"><value>البحث عن مجلدات الهدف</value></data>
+  <data name="Phase_4" xml:space="preserve"><value>النسخ</value></data>
+  <data name="Phase_5" xml:space="preserve"><value>مقارنة عدد العناصر</value></data>
+  <data name="Phase_6" xml:space="preserve"><value>مقارنة كل رسالة بمصدرها</value></data>
   <data name="State_Waiting" xml:space="preserve"><value>في الانتظار</value></data>
   <data name="State_Copying" xml:space="preserve"><value>جارٍ النسخ…</value></data>
   <data name="State_Done" xml:space="preserve"><value>تم</value></data>
@@ -382,7 +375,7 @@
   <data name="Reg_Test" xml:space="preserve"><value>اختبار الاتصال</value></data>
   <data name="Reg_Testing" xml:space="preserve"><value>جارٍ الاتصال…</value></data>
   <data name="Reg_TestOk" xml:space="preserve"><value>تم الاتصال. أذونات التطبيق الممنوحة: {0}</value></data>
-  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>أدخل سر العميل واحفظه أولاً، ثم اختبر.</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>أدخل سر عميل أو اختر شهادة أولاً، ثم اختبر.</value></data>
   <data name="Reg_TestNeedIds" xml:space="preserve"><value>أدخل أولاً معرّف مستأجر ومعرّف تطبيق (عميل) صالحين.</value></data>
   <data name="Mig_FileFilter" xml:space="preserve"><value>ترحيل Smart Mailbox Copy (*.smcmigration)|*.smcmigration</value></data>
   <data name="Mig_SaveTitle" xml:space="preserve"><value>حفظ هذا الترحيل</value></data>
@@ -402,13 +395,12 @@
   <data name="Col_InTarget" xml:space="preserve"><value>في الهدف</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>عرض كل الصفوف</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>صناديق البريد المطابقة تلقائياً والمخفية: {0}. حدّد «عرض كل الصفوف» لإظهارها.</value></data>
-  <data name="Opt_IncludeOther" xml:space="preserve"><value>نسخ المهام والملاحظات ودفتر اليومية أيضًا</value></data>
-  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>يتطلب الإذن MailboxFolder.ReadWrite.All في تطبيق الوجهة.</value></data>
-  <data name="Opt_IncludeArchive" xml:space="preserve"><value>نسخ صندوق بريد الأرشيف الموضعي أيضًا</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>المهام والملاحظات ودفتر اليومية</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>تُحصى العناصر ولا تُقارن.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>صندوق بريد الأرشيف الموضعي</value></data>
   <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>يحتاج كلا صندوقي البريد إلى أرشيف. يستخدم واجهة برمجة تطبيقات تجريبية من Microsoft؛ تُحصى العناصر ولا تُقارن.</value></data>
-  <data name="Opt_IncludeRules" xml:space="preserve"><value>نسخ قواعد علبة الوارد أيضًا</value></data>
-  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>تُنشأ كل قاعدة وهي متوقفة حتى تتمكن من مراجعتها. يتطلب أذونات MailboxSettings.</value></data>
-  <data name="Rev_Also" xml:space="preserve"><value>يُنسخ أيضًا: {0}</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>قواعد علبة الوارد</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>تُنشأ كل قاعدة متوقفة، لتتمكن من مراجعتها أولاً.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>ينسخ أذونات الوصول الكامل والإرسال باسم والإرسال بالنيابة وأذونات التقويم وعلبة الوارد بين صناديق البريد المتطابقة. تسجّل الدخول إلى كل مستأجر كمسؤول Exchange. ترى أولاً ما سيُمنح، ولا يتغير شيء حتى تختار المنح.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>مسؤول المصدر (اختياري)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>مسؤول الوجهة (اختياري)</value></data>
@@ -423,7 +415,7 @@
   <data name="Grp_Copy" xml:space="preserve"><value>نسخ المجموعة</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>تم العثور على المجموعتين. اختر نسخ المجموعة لإضافة عناصر المجموعة المصدر إلى المجموعة الهدف.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>تم الاستيراد: {0}. فشل: {1}. مجلدات بعدد مختلف: {2}.</value></data>
-  <data name="Opt_IncludeSettings" xml:space="preserve"><value>نسخ ألوان الفئات وإعدادات صندوق البريد أيضًا (المنطقة الزمنية وساعات العمل وعلبة الوارد المركز عليها؛ تبقى الردود التلقائية متوقفة)</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>الفئات وإعدادات صندوق البريد</value></data>
   <data name="Opt_UpdateChanged" xml:space="preserve"><value>تحديث نسخ الرسائل التي تغيّرت في المصدر منذ التشغيل الأخير</value></data>
   <data name="Opt_ReverifyAll" xml:space="preserve"><value>مقارنة كل الرسائل من جديد، بما فيها التي سبقت مقارنتها</value></data>
   <data name="Set_KeepLogs" xml:space="preserve"><value>حذف ملفات السجل الأقدم من</value></data>
@@ -441,5 +433,41 @@
   <data name="Ready_Types" xml:space="preserve"><value>صناديق البريد المشتركة أو صناديق الغرف أو المعدات: {0}</value></data>
   <data name="Perm_Extras" xml:space="preserve"><value>يضيف أيضًا العنوان الداخلي القديم كاسم مستعار للرد (X500)، وينسخ قواعد حجز الغرف والمعدات وقوائم المرسلين الآمنين والمحظورين، ويُبلغ عن إعادة التوجيه دون ضبطها. تأكد من أن أي سياسة استبقاء في الهدف لن تؤرشف البريد الأقدم أو تحذفه بعد وصوله بوقت قصير.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>الأذونات والإعدادات…</value></data>
-  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>نسخ البريد المحذوف الذي لا يزال بالإمكان استرداده (العناصر القابلة للاسترداد) أيضًا إلى مجلد باسم Recovered items</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>البريد المحذوف الذي لا يزال من الممكن استرداده (العناصر القابلة للاسترداد)</value></data>
+  <data name="Conn_CertSaved" xml:space="preserve"><value>تم اختيار شهادة</value></data>
+  <data name="Conn_PermsNeeded" xml:space="preserve"><value>مطلوبة دائماً</value></data>
+  <data name="Conn_PermsOptional" xml:space="preserve"><value>لبعض الخيارات فقط</value></data>
+  <data name="Boxes_NoneShown" xml:space="preserve"><value>لا توجد صناديق بريد تطابق عوامل التصفية هذه.</value></data>
+  <data name="Match_AllMatched" xml:space="preserve"><value>عثر كل صندوق بريد على هدفه، فلا يوجد ما تقرره هنا.</value></data>
+  <data name="Opt_WhatTitle" xml:space="preserve"><value>ما الذي يجب نسخه؟</value></data>
+  <data name="Opt_CopyMail" xml:space="preserve"><value>البريد</value></data>
+  <data name="Opt_CopyMailNote" xml:space="preserve"><value>كل المجلدات والرسائل. ألغِ التحديد لنسخ أحداث التقويم وجهات الاتصال فقط.</value></data>
+  <data name="Opt_MoreNone" xml:space="preserve"><value>أشياء أخرى للنسخ (اختياري)</value></data>
+  <data name="Opt_IncludeRecoverableNote" xml:space="preserve"><value>يوضع في مجلد باسم Recovered items.</value></data>
+  <data name="Opt_IncludeSettingsNote" xml:space="preserve"><value>تحل المنطقة الزمنية واللغة وساعات العمل ونصوص الرد التلقائي (تبقى متوقفة) محل إعدادات صندوق البريد الهدف. أما الفئات وخيارات علبة الوارد المركز عليها فتُضاف فقط.</value></data>
+  <data name="Opt_NoMailNote" xml:space="preserve"><value>تذهب الأحداث إلى التقويم الافتراضي في كل صندوق بريد هدف، وجهات الاتصال إلى جهات الاتصال الافتراضية. تُضاف العناصر بشكل دائم: لا يمكن للأداة إزالتها لاحقاً.</value></data>
+  <data name="Hint_NeedsMerge" xml:space="preserve"><value>لا يمكن وضع أحداث التقويم وجهات الاتصال والمهام في مجلد جديد. اختر المجلدات الفعلية أو ألغِ تحديدها.</value></data>
+  <data name="Hint_NothingToCopy" xml:space="preserve"><value>حدد البريد، أو أحداث التقويم وجهات الاتصال، للمتابعة.</value></data>
+  <data name="Rev_RowAlso" xml:space="preserve"><value>يُنسخ أيضاً</value></data>
+  <data name="Rev_RowChecks" xml:space="preserve"><value>الفحوصات</value></data>
+  <data name="Rev_RowLimits" xml:space="preserve"><value>الحدود</value></data>
+  <data name="Rev_WarnSettings" xml:space="preserve"><value>تحل إعدادات صندوق البريد محل المنطقة الزمنية واللغة وساعات العمل ونصوص الرد التلقائي الخاصة بالهدف. تُدرج المنطقة الزمنية واللغة وساعات العمل السابقة في التقرير.</value></data>
+  <data name="Rev_WarnUpdate" xml:space="preserve"><value>الرسائل التي تغيرت في المصدر تحل محل النسخ التي أنشأتها هذه الأداة سابقاً. وتُترك أي نسخة غيّرها شخص في الهدف كما هي.</value></data>
+  <data name="Ready_Checking" xml:space="preserve"><value>جارٍ فحص صناديق البريد (للقراءة فقط)…</value></data>
+  <data name="Ready_Failed" xml:space="preserve"><value>تعذر إكمال الفحص.</value></data>
+  <data name="Run_StopConfirm" xml:space="preserve"><value>هل تريد إيقاف النسخ؟ يتم تذكر العناصر المكتملة، لذا يمكنك المتابعة لاحقاً باستخدام تشغيل مرة أخرى.</value></data>
+  <data name="Dlg_OutputHint" xml:space="preserve"><value>تظهر النتائج هنا.</value></data>
+  <data name="Dlg_NotAllWorked" xml:space="preserve"><value>لم ينجح كل شيء. اقرأ الرسائل أعلاه.</value></data>
+  <data name="Perm_Ready" xml:space="preserve"><value>لم يتغير شيء بعد. اقرأ القائمة، ثم اختر منح هذه الأذونات، أو إغلاق لعدم تغيير أي شيء.</value></data>
+  <data name="Perm_Done" xml:space="preserve"><value>اكتمل. راجع القائمة أعلاه بحثاً عن أي شيء لم يُنسخ.</value></data>
+  <data name="Grp_NeedBoth" xml:space="preserve"><value>أدخل عنواني المجموعتين أولاً.</value></data>
+  <data name="Next_Permissions" xml:space="preserve"><value>تُنسخ الأذونات، مثل الوصول إلى صندوق بريد مشترك، بشكل منفصل: اختر الأذونات والإعدادات أدناه.</value></data>
+  <data name="Perm_Steps" xml:space="preserve"><value>1. اختر فحص الأذونات وسجّل الدخول إلى كل مستأجر. لا يتغير شيء بعد.
+2. اقرأ قائمة ما سيتم منحه.
+3. اختر منح هذه الأذونات لإجراء التغييرات، أو إغلاق لترك كل شيء كما هو.</value></data>
+  <data name="Grp_Steps" xml:space="preserve"><value>1. أدخل عنواني المجموعتين، واختر البحث عن المجموعات، وسجّل الدخول إلى كل مستأجر. لا يتغير شيء بعد.
+2. عند العثور على المجموعتين، اختر نسخ المجموعة.</value></data>
+  <data name="Opt_MoreSome" xml:space="preserve"><value>أشياء أخرى للنسخ (اختياري): قيد التشغيل: {0}</value></data>
+  <data name="Opt_AdvancedSome" xml:space="preserve"><value>خيارات متقدمة: قيد التشغيل: {0}</value></data>
+  <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
 </root>

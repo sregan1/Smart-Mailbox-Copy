@@ -36,7 +36,7 @@ A guided wizard takes you through nine steps, with a short explanation on every 
 | 3 | Target tenant | Connect to the tenant you are copying **to** |
 | 4 | Choose mailboxes | Pick the mailboxes to copy, with filters |
 | 5 | Match mailboxes | Say which target mailbox each source mailbox goes into |
-| 6 | Options | Choose where the mail lands, what else to copy, and any limits |
+| 6 | Options | Choose what to copy, where the mail lands, and the safety checks and limits |
 | 7 | Review | Check the plan, the size and the time estimate |
 | 8 | Copy | Watch it run; stop and resume whenever you like |
 | 9 | Results | See what was copied and checked, and what to do next |
@@ -185,7 +185,7 @@ Choose the app registration for the tenant you are copying **from**, then select
 
 *Step 2 — Source tenant, connected, with the permission check*
 
-The panel lists the exact permissions the registration needs; **Copy permission list** puts their names on the clipboard, one per line, ready to paste into a ticket or a script. After connecting it also checks which **application permissions the app has actually been granted**, with a ✓ or ✗ for each (permissions that are only needed for additional calendars and contact folders show a dash if missing). A permission you added a moment ago can take a few minutes to appear; wait and connect again. If the connection fails, the message says why; see [Troubleshooting](#10-troubleshooting).
+The panel lists the exact permissions the registration needs; **Copy permission list** puts their names on the clipboard, one per line, ready to paste into a ticket or a script. The ones that are always needed come first, then the ones needed only for some choices. After connecting, the same list shows which **application permissions the app has actually been granted**: ✓ granted, ✗ missing, or a dash for a missing one that only some choices need. A permission you added a moment ago can take 10 minutes or more to work everywhere; wait and connect again. If you limited the app to chosen mailboxes with Exchange, those permissions do not show here, and the copy can still work. If the connection fails, the message says why; see [Troubleshooting](#10-troubleshooting).
 
 Click **Next** once it connects.
 
@@ -196,6 +196,10 @@ The same, for the tenant you are copying **to**. The mailboxes you want to copy 
 ![The Target tenant step](docs/screenshots/03-target-tenant.png)
 
 *Step 3 — Target tenant*
+
+![The Target tenant step with a missing permission](docs/screenshots/19-target-missing-permission.png)
+
+*Step 3 — A permission that is always needed is missing (✗); the ones only some choices need show a dash*
 
 Click **Next** to proceed.
 
@@ -244,24 +248,35 @@ Click **Next** when at least one row is ready.
 
 ### Step 6 — Options
 
-This step decides where the mail goes, what else is copied, and whether to copy less.
+This step asks three questions: what to copy, where the mail goes, and which safety checks to run.
 
 ![The Options step](docs/screenshots/06-options.png)
 
 *Step 6 — Options*
 
-**Calendar events and contacts only** (box at the top). Copies no mail at all: only the default Calendar and Contacts and any additional calendars and contact folders. A good first test of calendar copying, or a way to copy calendars separately. See [Calendar Events and Contacts](#calendar-events-and-contacts).
+**What should be copied?**
 
-![Options with the calendar-only box ticked](docs/screenshots/08-options-calendar-only.png)
+- **Mail** *(on)* — every folder and message. Untick it, with calendar events and contacts ticked, to copy only those: a good first test of calendar copying, or a way to copy calendars separately
+- **Calendar events and contacts** — the default Calendar and Contacts and any additional ones. See [Calendar Events and Contacts](#calendar-events-and-contacts)
+- **Tasks, notes and journal**
+- **Inbox rules** — every rule is created switched off
 
-*Step 6 — Options with calendar events and contacts only ticked*
+Open **More things to copy (optional)** for the in-place archive, deleted mail that can still be recovered, and categories and mailbox settings. When it is closed, its title says how many of them are turned on. See [Tasks, Notes, Journal, Archive and Rules](#tasks-notes-journal-archive-and-rules) and [Categories, Mailbox Settings and Exchange Settings](#categories-mailbox-settings-and-exchange-settings).
+
+![Options with More things to copy opened](docs/screenshots/17-options-more.png)
+
+*Step 6 — More things to copy, opened, with a note about permissions that are not granted*
+
+If a choice needs a permission that the app registration was not granted, a note under it names the permission and the tenant. You can still tick it, because permissions limited to chosen mailboxes with Exchange do not show.
+
+![Options with only calendar events and contacts ticked](docs/screenshots/08-options-calendar-only.png)
+
+*Step 6 — Options with mail unticked, to copy only calendar events and contacts*
 
 **Where should the mail go?**
 
-- **Mail only, into one new folder** *(recommended)* — everything goes into a single new folder you name, with the folder structure preserved underneath. Easy to review or delete in Outlook. Calendar events and contacts cannot go into this folder, so they are not copied in this mode
-- **Merged into the real folders, with calendar and contacts** — mail lands where the person expects it. The box inside this card, ticked by default, also copies calendar events and contacts. Untick it for mail only
-
-**Also copy** (all off by default): tasks, notes and journal (merge option only), the in-place archive, and Inbox rules. See [Tasks, Notes, Journal, Archive and Rules](#tasks-notes-journal-archive-and-rules).
+- **Into one new folder in each target mailbox** *(recommended)* — everything goes into a single new folder you name, with the folder structure preserved underneath. Easy to review or delete in Outlook. Calendar events, contacts and tasks cannot go into this folder: if they are ticked, **Next** stays off until you choose the real folders or untick them
+- **Into the real folders of each target mailbox** (merging) — mail lands where the person expects it. This adds items permanently; the tool cannot remove them
 
 **Limit what is copied (optional).** Collapsed by default, because by default everything is copied. Expand it to leave out folders, copy only mail from a date onward, or skip large messages.
 
@@ -275,24 +290,30 @@ This step decides where the mail goes, what else is copied, and whether to copy 
 - **Compare every copied message with its source afterward** *(on)* — adds time, and is what lets the Results screen say "verified identical"
 - **Allow target folders that already contain items** — merging refuses to start when a target folder such as the Inbox already holds items, unless this is ticked
 
-**Advanced:** *Start over* ignores what earlier runs already copied. *Mailboxes at the same time* (1 to 4, default 1) copies several mailboxes side by side; see the Copy step below. *Calendars and contact folders to leave out* lists additional calendars or contact folders (by name) that should not be copied, such as a subscribed holiday calendar. *Mailboxes that must never be written to* is a list of addresses the tool will refuse as a target.
+**Advanced:** *Update copies of messages that changed* and *Compare every message again* are for later runs (see [Catching Up Later](#catching-up-later)). *Start over* ignores what earlier runs already copied. *Mailboxes at the same time* (1 to 4, default 1) copies several mailboxes side by side; see the Copy step below. *Calendars and contact folders to leave out* lists additional calendars or contact folders (by name) that should not be copied, such as a subscribed holiday calendar. *Mailboxes that must never be written to* is a list of addresses the tool will refuse as a target.
 
 Click **Next** to proceed.
 
 ### Step 7 — Review
 
-A plain-language summary of the plan, a **size and time estimate**, and any warnings. Nothing has been copied yet.
+A plain-language summary of the plan, any warnings, a **readiness check**, and a **size and time estimate**. Nothing has been copied yet.
 
 ![The Review step](docs/screenshots/09-review.png)
 
 *Step 7 — Review, with the size and time estimate and warnings*
 
-- To make the estimate, the tool reads the size of each selected mailbox (read only; it never contacts the target). You do not have to wait for it: **Start copying** cancels an estimate that is still running. Going back and forward again without changing anything keeps the estimate it already made.
+- The **readiness check** looks at the source and target mailboxes (read only) and lists what could get in the way: targets that cannot be reached or already hold mail, missing archives, shared and room mailboxes, and missing permissions. Mailboxes are named by their number in the list, such as `#2`. The card turns amber when something was found.
+- To make the estimate, the tool reads the size of each selected mailbox (read only). You do not have to wait for it: **Start copying** cancels an estimate that is still running. Going back and forward again without changing anything keeps the estimate it already made.
 - The time is a range, based on speeds measured in tests with ordinary messages. Very large attachments take longer, and throttling by Microsoft can slow a run down.
-- Warnings tell you, for example, how many mailboxes will be left out because no target was found, or that merging adds items permanently.
+- Warnings tell you, for example, how many mailboxes will be left out because no target was found, that merging adds items permanently, or that settings or earlier copies in the target will be replaced.
 - If you chose to merge, tick the acknowledgment box.
 - After a **Retry only mailboxes that need a look** (see Step 9), the plan says how many mailboxes are being retried; the others are left as they are.
-- **Save this migration…** writes everything on the plan to a file (see [Saving a Migration](#saving-a-migration)).
+- **Save this migration…**, at the bottom of the window, writes everything on the plan to a file (see [Saving a Migration](#saving-a-migration)).
+- Pressing Enter does not start the copy; select the button.
+
+![Review with a readiness problem](docs/screenshots/18-review-readiness.png)
+
+*Step 7 — Review, with the readiness check listing things to look at*
 
 Click **Start copying** and confirm.
 
@@ -307,7 +328,8 @@ An overall progress bar, the time remaining, and a row for each mailbox. Open **
 - If Microsoft slows the copy down, an amber line under the progress bar says how many requests per mailbox are allowed at once; it disappears when the copy is back to full speed.
 - Mailboxes are copied one after another by default. Within a mailbox, several items are copied at once (up to four). Under **Advanced** on the Options step you can copy up to four mailboxes at the same time, which can finish a big migration sooner. Each mailbox keeps its own request budget, journal and results, but Microsoft also limits what one app may do in one tenant, so start with 2 and watch the log for throttling messages. The folder detail then shows one mailbox at a time: it follows a running mailbox, and clicking a row in the list shows that mailbox instead. Log lines start with the mailbox's number, such as `[#3]`.
 - **Throttling:** if Microsoft answers that it is busy, every request pauses for the time it asks, the copy slows down to fewer items at once, and it speeds back up after a stretch without throttling. The log says when it slows down and speeds up. You do not need to do anything.
-- **Stop** works in every phase, including the comparison afterward. Finished items are remembered, so you can run again later and it continues where it left off.
+- The taskbar button shows the progress, and flashes when the copy finishes while you are in another window.
+- **Stop** asks first, and works in every phase, including the comparison afterward. Finished items are remembered, so you can run again later and it continues where it left off.
 - **Folder detail** shows each folder by name (on screen only). The **Log** follows new lines only while it is scrolled to the bottom, so you can scroll up and read without it jumping.
 
 > **Note:** If you close the window while a copy is running you are asked to confirm. The copy then stops, the results, the Excel report and the log are saved, and the window closes.
@@ -342,7 +364,7 @@ When the copy finishes, the Results screen opens.
 | | New folder | Merged |
 |---|---|---|
 | Where mail goes | One new folder you name, in each target mailbox | The real Inbox, Sent Items, Drafts, Deleted Items, Junk Email and Archive; other folders are recreated beside them |
-| Calendar and contacts | Not copied | Optional (on by default) |
+| Calendar, contacts and tasks | Not copied | Optional (off by default) |
 | Existing mail in the target | Untouched (it is a new folder) | Untouched; copied mail is added alongside |
 | Undo | Delete the folder in Outlook | Not possible with this tool. Remove items yourself in Outlook |
 | Refuses a non-empty target? | No | Yes, unless **Allow target folders that already contain items** is ticked |
@@ -361,7 +383,7 @@ A later run with wider filters only adds what the earlier run left out, because 
 
 ### Calendar Events and Contacts
 
-Events (including recurring meetings) go into each target mailbox's **default Calendar**, and contacts into its **default Contacts**, only in merge mode or with **Calendar events and contacts only**.
+Events (including recurring meetings) go into each target mailbox's **default Calendar**, and contacts into its **default Contacts**, only when mail goes into the real folders, or when **Mail** is unticked.
 
 A person's **additional calendars and contact folders** are copied too. Each is recreated in the target as a real calendar or contact folder with the same name (a same-named one that already exists is reused, so a re-run does not duplicate it). This needs the `Calendars.ReadWrite` and `Contacts.ReadWrite` application permissions on the target app; without them those folders fail with a message saying so, and the rest of the mailbox still copies.
 
@@ -371,9 +393,9 @@ Calendars you merely subscribe to (such as a holiday calendar) cannot be told ap
 
 These are new. Try each on a test mailbox first.
 
-- **Also copy tasks, notes and journal** (merge mode only; `--include-other`): each goes into a target folder of the same name and type, created if missing.
-- **Also copy the in-place archive mailbox** (`--include-archive`): both mailboxes need an archive. It uses Microsoft's preview (beta) API. Items are counted, not compared, and the only duplicate protection is the resume record. Do not tick *Start over* for an archive that was already copied. Auto-expanded (auxiliary) archives are not followed: what they hold is reported as failed or missing.
-- **Also copy Inbox rules** (`--include-rules`): every rule is created **switched off**. Check any that forward or redirect mail, then turn on the ones you want. A rule is left out, and listed in the report, if its folder is not in the target or Outlook marks it read only. A rule whose name already exists in the target is left alone. Rules that exist only in one person's Outlook are not visible to Microsoft 365 and are not copied.
+- **Tasks, notes and journal** (merge mode only; `--include-other`): each goes into a target folder of the same name and type, created if missing.
+- **In-place archive mailbox** (`--include-archive`): both mailboxes need an archive. It uses Microsoft's preview (beta) API. Items are counted, not compared, and the only duplicate protection is the resume record. Do not tick *Start over* for an archive that was already copied. Auto-expanded (auxiliary) archives are not followed: what they hold is reported as failed or missing.
+- **Inbox rules** (`--include-rules`): every rule is created **switched off**. Check any that forward or redirect mail, then turn on the ones you want. A rule is left out, and listed in the report, if its folder is not in the target or Outlook marks it read only. A rule whose name already exists in the target is left alone. Rules that exist only in one person's Outlook are not visible to Microsoft 365 and are not copied.
 
 > **Note:** After your first run, open the Calendar and Contacts of a few target mailboxes and check them, recurring meetings especially. Events keep their original dates, so look at the date they were scheduled for, not today. To confirm a recurring series arrived as one series, open it and look for "this occurrence" or "the series".
 
@@ -388,9 +410,9 @@ These are new. Try each on a test mailbox first.
 
 ### Categories, Mailbox Settings and Exchange Settings
 
-**Also copy deleted mail that can still be recovered** (`--include-recoverable`) copies what is in the mailbox's Recoverable Items (deleted or purged, and kept by Exchange) into an ordinary folder named **Recovered items** in the target.  It goes where people can see it, so check that is what you want, particularly for mailboxes under a legal hold.  Microsoft does not document this use of the API.
+**Deleted mail that can still be recovered** (`--include-recoverable`) copies what is in the mailbox's Recoverable Items (deleted or purged, and kept by Exchange) into an ordinary folder named **Recovered items** in the target.  It goes where people can see it, so check that is what you want, particularly for mailboxes under a legal hold.  Microsoft does not document this use of the API.
 
-**Also copy category colors and mailbox settings** adds the source's categories and Focused Inbox choices, and sets the time zone, language, working hours, date and time formats and automatic reply texts.  Automatic replies are never switched on; if they are on in the target, their text is left alone.  The values replaced are listed in the report.  Needs the `MailboxSettings` permissions.
+**Categories and mailbox settings** (`--include-settings`) adds the source's categories and Focused Inbox choices, and sets the time zone, language, working hours, date and time formats and automatic reply texts.  Automatic replies are never switched on; if they are on in the target, their text is left alone.  The values replaced are listed in the report.  Needs the `MailboxSettings` permissions.
 
 **Permissions and settings…** on Results handles what only Exchange PowerShell can: mailbox permissions, the old address as an X500 reply alias, room and equipment booking rules, safe and blocked senders.  Forwarding is reported, never set.  Before cutting over, check that no retention policy in the target will archive or delete old mail soon after it arrives.
 
@@ -451,8 +473,8 @@ Run the same mailboxes again (same mode and folder) to bring the target up to da
 - New items are copied.  Items already copied are not copied again, including ones **moved** to another source folder.
 - A message that only changed between **read and unread** is not noticed: Exchange does not mark it as changed.
 - Items **changed** or **deleted** in the source are listed on the **Changes** sheet of the Excel report.  Nothing is ever deleted from the target.
-- Tick **Update copies of messages that changed in the source** to overwrite the copies of changed items.  Only copies this tool made can be updated, and Exchange refuses if the target copy was changed too; that is reported, not forced.
-- Messages found identical earlier are not compared again.  Tick **Compare every message again** under Advanced to re-check everything.
+- Tick **Update copies of messages that changed in the source** (Options, Advanced) to overwrite the copies of changed items.  Only copies this tool made can be updated, and Exchange refuses if the target copy was changed too; that is reported, not forced.
+- Messages found identical earlier are not compared again.  Tick **Compare every message again**, also under Advanced, to re-check everything.
 
 Items copied by version 1.3.0 or earlier are tracked for changes from their next run on.
 
@@ -497,11 +519,11 @@ Add `User.Read.All` as an **Application** permission and select **Grant admin co
 
 ### A ✗ next to a permission on the Source or Target step
 
-That application permission was not granted, or admin consent is missing. Add it under API permissions as an **Application** permission, select **Grant admin consent**, wait a few minutes, and connect again.
+That application permission was not granted, or admin consent is missing. Add it under API permissions as an **Application** permission, select **Grant admin consent**, wait 10 minutes or more, and connect again.
 
 ### "Access is denied" when the copy starts (HTTP 403)
 
-A needed **Application** permission is missing or not consented. The target needs `Mail.ReadWrite` and the import/export and read permissions in [section 4](#4-setup--entra-app-registration); additional calendars and contact folders also need `Calendars.ReadWrite` and `Contacts.ReadWrite`. New permissions can take a few minutes to apply.
+A needed **Application** permission is missing or not consented. The target needs `Mail.ReadWrite` and the import/export and read permissions in [section 4](#4-setup--entra-app-registration); additional calendars and contact folders also need `Calendars.ReadWrite` and `Contacts.ReadWrite`. New permissions can take 10 minutes or more to work everywhere.
 
 ### "Not found in the target tenant" in the Match step
 
@@ -571,7 +593,7 @@ Smart Mailbox Copy copies mailbox *items*. Some things people expect in a migrat
 
 | What | Why it is not copied | How to move it |
 |---|---|---|
-| **Auto-expanded archives** | The extra archive mailboxes are not followed by this tool | The primary archive is copied with **Also copy the in-place archive mailbox**; move the rest with another tool |
+| **Auto-expanded archives** | The extra archive mailboxes are not followed by this tool | The primary archive is copied with **In-place archive mailbox**; move the rest with another tool |
 | **Mailbox and folder permissions** (Full Access, Send As, Send on behalf, Calendar, Inbox) | Exchange setting, not an item | Select **Permissions and settings…** on the Results screen, then **Check permissions**, read the list, and select **Grant these**. You need the module (`Install-Module ExchangeOnlineManagement -Scope CurrentUser`) and an Exchange administrator in each tenant. People who have access but are not among the copied mailboxes are skipped and listed |
 | **Room and equipment settings** (booking policy, capacity, delegates) | Exchange setting | `Get-CalendarProcessing -Identity <room> \| Format-List` in the source, then `Set-CalendarProcessing` and `Set-Place` in the target |
 | **Microsoft 365 Groups and Teams** | Microsoft does not document group mailboxes for this API | **Group mailboxes…** on the Choose mailboxes screen copies one experimentally: create the target group, enter both addresses, then **Find groups** (Exchange administrator sign-in, needs the ExchangeOnlineManagement module) and **Copy group**.  On the command line use `copy-group` (create the target group first; get each ID with `Get-UnifiedGroup <name> \| fl ExchangeGuid`; add `--allow-nonempty`, as a new group already holds a welcome message).  Otherwise use a tool for groups and Teams. The group's SharePoint site content can be copied with a SharePoint copy tool |

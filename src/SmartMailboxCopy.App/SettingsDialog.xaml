@@ -24,7 +24,10 @@
 
             <Border Style="{StaticResource StackCard}">
                 <StackPanel>
-                    <TextBlock Text="{loc:Loc Set_KeepLogs}" Style="{StaticResource CardHeader}" Margin="0,0,0,8"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                        <TextBlock Text="&#xE7C3;" Style="{StaticResource CardHeaderGlyph}"/>
+                        <TextBlock Text="{loc:Loc Set_KeepLogs}" Style="{StaticResource CardHeader}"/>
+                    </StackPanel>
                     <ComboBox x:Name="KeepLogsBox" DisplayMemberPath="Text" AutomationProperties.Name="{loc:Loc Set_KeepLogs}"/>
                 </StackPanel>
             </Border>

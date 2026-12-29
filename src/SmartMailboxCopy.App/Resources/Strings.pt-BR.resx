@@ -45,10 +45,10 @@
   <data name="Step8_Title" xml:space="preserve"><value>Resultados</value></data>
   <data name="Step0_Desc" xml:space="preserve"><value>Mova emails entre locatários do Microsoft 365: uma caixa de correio, várias ou todas.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>Conecte-se ao locatário DO qual você vai copiar. Ele é somente lido; nada nele é alterado.</value></data>
-  <data name="Step2_Desc" xml:space="preserve"><value>Conecte-se ao locatário PARA o qual você vai copiar. Os emails são adicionados aqui; nada que já esteja lá é alterado ou excluído.</value></data>
+  <data name="Step2_Desc" xml:space="preserve"><value>Conecte-se ao locatário PARA o qual você está copiando. Itens são adicionados aqui; nada é excluído.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>Escolha as caixas de correio a copiar. Use os filtros para restringir a lista e marque as que você quer.</value></data>
   <data name="Step4_Desc" xml:space="preserve"><value>Informe à ferramenta em qual caixa de correio de destino cada caixa de origem deve entrar.</value></data>
-  <data name="Step5_Desc" xml:space="preserve"><value>Escolha como os emails chegam ao destino e quais verificações de segurança executar.</value></data>
+  <data name="Step5_Desc" xml:space="preserve"><value>Escolha o que copiar, para onde vai e quais verificações de segurança executar.</value></data>
   <data name="Step6_Desc" xml:space="preserve"><value>Confira o plano. Nada foi copiado ainda.</value></data>
   <data name="Step7_Desc" xml:space="preserve"><value>Copiando agora. Você pode parar a qualquer momento; os itens concluídos são lembrados, então você pode retomar depois.</value></data>
   <data name="Step8_Desc" xml:space="preserve"><value>O que foi copiado, o que foi verificado e o que fazer em seguida.</value></data>
@@ -58,46 +58,43 @@
   <data name="Hint_OneReady" xml:space="preserve"><value>Pelo menos uma linha deve indicar Pronto para continuar.</value></data>
   <data name="Hint_EnterFolder" xml:space="preserve"><value>Digite um nome de pasta para continuar.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>Verifique os filtros de email: marque pelo menos uma pasta, escolha uma data e digite um tamanho maior que 0.</value></data>
-  <data name="Hint_Estimating" xml:space="preserve"><value>Estimando o tamanho e o tempo (somente leitura). Iniciar fica disponível quando terminar, ou escolha Ignorar a estimativa.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>Marque a caixa acima para continuar.</value></data>
   <data name="Welcome_Intro" xml:space="preserve"><value>Esta ferramenta copia emails entre locatários do Microsoft 365. Você pode mover uma caixa de correio, algumas escolhidas ou todas, e depois ela confere cada mensagem com o original.</value></data>
   <data name="Welcome_WillTitle" xml:space="preserve"><value>O que ela fará e não fará</value></data>
   <data name="Welcome_WillBody" xml:space="preserve"><value>• O locatário de origem é somente lido. Nada nele é alterado ou excluído.
-• O destino só recebe itens (emails e, se você escolher, eventos de calendário e contatos). A ferramenta nunca exclui nem altera nada que já esteja lá.
+• O destino recebe itens. Nada nele é excluído, e o que já está lá fica como está, a menos que você ative uma opção que diga que substitui algo.
 • Uma mensagem copiada duas vezes é ignorada, então uma execução pode ser repetida ou retomada com segurança.
 • Cada mensagem copiada é comparada com a origem, campo por campo, e o resultado é informado.</value></data>
   <data name="Welcome_NeedTitle" xml:space="preserve"><value>O que você precisa antes de começar</value></data>
   <data name="Welcome_NeedBody" xml:space="preserve"><value>1. Um registro de aplicativo em cada locatário (origem e destino), configurado por um administrador global. As próximas etapas mostram exatamente quais permissões adicionar.
-2. Um segredo do cliente para cada registro.
+2. Um segredo do cliente ou um certificado para cada registro.
 3. As caixas de correio que você quer mover já devem existir no locatário de destino (crie os usuários e atribua licenças primeiro).</value></data>
   <data name="Welcome_HowTitle" xml:space="preserve"><value>Como funciona</value></data>
   <data name="Welcome_HowBody" xml:space="preserve"><value>A ferramenta usa o registro de aplicativo, não o login de uma pessoa, então consegue acessar as caixas de correio de outras pessoas sem as senhas delas. Como um registro de aplicativo com essas permissões pode acessar todas as caixas de correio do locatário, mantenha o segredo em sigilo e remova o registro quando a migração terminar.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>Selecione Avançar para conectar o locatário de origem. Você pode voltar a qualquer etapa concluída pela barra de etapas no alto.</value></data>
+  <data name="Welcome_NextHint" xml:space="preserve"><value>Selecione Começar para conectar o locatário de origem. Você pode voltar a qualquer etapa concluída pela barra de etapas no alto.</value></data>
   <data name="Conn_SourceIntro" xml:space="preserve"><value>A origem é o locatário onde os emails estão hoje. O Smart Mailbox Copy entra com um registro de aplicativo (nenhuma pessoa faz login) e lê as caixas de correio que você escolher.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>O destino é o locatário para onde os emails estão indo. As caixas de correio já devem existir lá, com licenças. A ferramenta só adiciona emails.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>O destino é o locatário para onde os emails estão indo. As caixas de correio já devem existir lá, com licenças.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>No centro de administração do Microsoft Entra: Registros de aplicativo &gt; seu aplicativo &gt; Permissões de API &gt; Adicionar uma permissão &gt; Microsoft Graph &gt; Permissões do aplicativo. Depois, selecione Conceder consentimento do administrador.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>No mesmo lugar da origem: Permissões de API &gt; Adicionar uma permissão &gt; Microsoft Graph &gt; Permissões do aplicativo e, depois, Conceder consentimento do administrador.</value></data>
-  <data name="Conn_PermNoteExport" xml:space="preserve"><value>exportação; use a permissão de exportação se o portal listar uma</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>Registro de aplicativo</value></data>
   <data name="Conn_RegHint" xml:space="preserve"><value>O registro de aplicativo do Microsoft Entra salvo para este locatário. Se ainda não estiver na lista, escolha Gerenciar e adicione-o.</value></data>
   <data name="Conn_Manage" xml:space="preserve"><value>Gerenciar…</value></data>
   <data name="Conn_PermsTitle" xml:space="preserve"><value>Permissões que este registro de aplicativo exige</value></data>
   <data name="Conn_Connect" xml:space="preserve"><value>Conectar e listar caixas de correio</value></data>
-  <data name="Conn_TestNote" xml:space="preserve"><value>Isso entra com o registro de aplicativo, lê a lista de caixas de correio e verifica quais permissões de aplicativo foram concedidas ao aplicativo. Nada é alterado. Uma permissão adicionada há pouco pode levar alguns minutos para aparecer: aguarde e conecte novamente.</value></data>
+  <data name="Conn_TestNote" xml:space="preserve"><value>Isso entra com o registro de aplicativo, lê a lista de caixas de correio e verifica quais permissões de aplicativo foram concedidas ao aplicativo. Nada é alterado. Uma permissão que você acabou de adicionar pode levar 10 minutos ou mais para funcionar em todos os lugares: aguarde e conecte novamente.</value></data>
   <data name="Conn_Detail" xml:space="preserve"><value>Locatário {0}  ·  aplicativo {1}  ·  {2}</value></data>
   <data name="Conn_SecretSaved" xml:space="preserve"><value>segredo do cliente salvo</value></data>
-  <data name="Conn_SecretMissing" xml:space="preserve"><value>NENHUM segredo do cliente salvo: adicione um em Gerenciar</value></data>
+  <data name="Conn_SecretMissing" xml:space="preserve"><value>SEM segredo do cliente ou certificado: adicione em Gerenciar</value></data>
   <data name="Conn_NothingSelected" xml:space="preserve"><value>Nada selecionado.</value></data>
   <data name="Conn_Connecting" xml:space="preserve"><value>Conectando…</value></data>
   <data name="Conn_Connected" xml:space="preserve"><value>Conectado. Contas com endereço de caixa de correio encontradas: {0}.</value></data>
   <data name="Conn_ChooseReg" xml:space="preserve"><value>Escolha primeiro um registro de aplicativo.</value></data>
-  <data name="Conn_NoSecret" xml:space="preserve"><value>Este registro não tem segredo do cliente salvo neste computador. Escolha Gerenciar e adicione um.</value></data>
+  <data name="Conn_NoSecret" xml:space="preserve"><value>Este registro não tem segredo do cliente nem certificado neste computador. Escolha Gerenciar e adicione um.</value></data>
   <data name="Err_SecretInvalid" xml:space="preserve"><value>O segredo do cliente não é válido. Pode ser a ID do segredo em vez do Valor, ou o segredo de outro aplicativo. Crie um novo segredo e atualize-o em Gerenciar.</value></data>
   <data name="Err_SecretExpired" xml:space="preserve"><value>O segredo do cliente expirou. Crie um novo e atualize-o em Gerenciar.</value></data>
   <data name="Err_ClientNotFound" xml:space="preserve"><value>Essa ID do aplicativo (cliente) não foi encontrada neste locatário. Verifique as IDs do locatário e do cliente em Gerenciar.</value></data>
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Essa ID de locatário não foi encontrada. Verifique-a em Gerenciar.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>O aplicativo não tem a permissão de aplicativo User.Read.All, ou o consentimento do administrador não foi concedido.</value></data>
-  <data name="Chk_Header" xml:space="preserve"><value>Permissões de aplicativo concedidas a este aplicativo:</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>ler emails</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>criar pastas no destino</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>exportar e importar itens de email</value></data>
@@ -108,7 +105,7 @@
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>somente para copiar tarefas, anotações, diário e arquivo morto</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  AUSENTE: necessária para {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  não concedida ({1})</value></data>
-  <data name="Chk_AddMissing" xml:space="preserve"><value>Adicione as permissões ausentes como Permissões de aplicativo e conceda o consentimento do administrador. Elas podem levar alguns minutos para aparecer.</value></data>
+  <data name="Chk_AddMissing" xml:space="preserve"><value>Adicione as permissões ausentes como Permissões de aplicativo e conceda o consentimento do administrador. Elas podem levar 10 minutos ou mais para funcionar em todos os lugares.</value></data>
   <data name="Boxes_Intro" xml:space="preserve"><value>Mostre os tipos de caixa de correio que você quer, restrinja por domínio ou texto e marque as que serão copiadas. Suas marcações são mantidas enquanto você altera os filtros. Contas sem licença são caixas de correio compartilhadas, de sala ou de equipamento; a Microsoft não informa qual é qual.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>Usuários</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>Compartilhadas, de sala, de equipamento (sem licença)</value></data>
@@ -159,17 +156,15 @@
   <data name="Match_ReadFail" xml:space="preserve"><value>Não foi possível ler o mapa</value></data>
   <data name="Match_AutoDomain" xml:space="preserve"><value>Domínio de destino</value></data>
   <data name="Match_AutoGrid" xml:space="preserve"><value>Mapa de caixas de correio</value></data>
-  <data name="Opt_PimOnly" xml:space="preserve"><value>Somente eventos de calendário e contatos (não copiar emails)</value></data>
-  <data name="Opt_PimOnlyNote" xml:space="preserve"><value>Um bom primeiro teste, ou uma forma de copiar calendários separadamente. Os eventos vão para o Calendário padrão de cada caixa de correio de destino e os contatos para os Contatos padrão. Isso adiciona itens de forma permanente: a ferramenta não consegue removê-los depois.</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>Para onde os emails devem ir?</value></data>
-  <data name="Opt_Container" xml:space="preserve"><value>Somente emails, em uma nova pasta em cada caixa de correio de destino (recomendado)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>Todos os emails, incluindo a estrutura de pastas, são copiados para uma única pasta nova. É o mais seguro e fácil de revisar ou excluir no Outlook antes que alguém comece a usar a caixa de correio. Eventos de calendário e contatos não podem ser colocados nela, então não são copiados neste modo.</value></data>
+  <data name="Opt_Container" xml:space="preserve"><value>Em uma nova pasta em cada caixa de correio de destino (recomendado)</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>Toda a estrutura de pastas vai para uma única pasta nova. É o mais seguro, e fácil de revisar ou excluir no Outlook antes que alguém comece a usar a caixa. Eventos de calendário, contatos e tarefas não podem ir para ela.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>Nome da pasta</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>Emails migrados</value></data>
-  <data name="Opt_Merge" xml:space="preserve"><value>Mesclados nas pastas reais, com calendário e contatos</value></data>
+  <data name="Opt_Merge" xml:space="preserve"><value>Nas pastas reais de cada caixa de correio de destino</value></data>
   <data name="Opt_MergeNote" xml:space="preserve"><value>Os emails chegam onde a pessoa espera (Caixa de Entrada na Caixa de Entrada, Itens Enviados em Itens Enviados) e as demais pastas são recriadas ao lado delas. Isso adiciona itens de forma permanente: a ferramenta não tem como removê-los depois.</value></data>
-  <data name="Opt_IncludePim" xml:space="preserve"><value>Copiar também eventos de calendário e contatos (o padrão e quaisquer calendários e pastas de contatos adicionais)</value></data>
-  <data name="Opt_IncludePimNote" xml:space="preserve"><value>Desmarque para copiar somente emails. Os eventos, incluindo reuniões recorrentes, são contados, mas ainda não comparados campo por campo.</value></data>
+  <data name="Opt_IncludePim" xml:space="preserve"><value>Eventos de calendário e contatos</value></data>
+  <data name="Opt_IncludePimNote" xml:space="preserve"><value>Calendários e pastas de contatos adicionais estão incluídos. Os itens são contados, mas ainda não comparados campo a campo.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>Limitar o que é copiado (opcional): nada é limitado, tudo é copiado</value></data>
   <data name="Opt_LimitSome" xml:space="preserve"><value>Limitar o que é copiado (opcional): limites ativados: {0}</value></data>
   <data name="Opt_LimitIntro" xml:space="preserve"><value>Por padrão, todas as pastas e todas as mensagens são copiadas. Use isto apenas para copiar menos. Vale para todas as caixas de correio, nunca para eventos de calendário e contatos, e os emails deixados de fora nunca são alterados nem excluídos na origem.</value></data>
@@ -200,13 +195,11 @@
   <data name="Opt_AutoFolderName" xml:space="preserve"><value>Nome da nova pasta</value></data>
   <data name="Opt_AutoEarliest" xml:space="preserve"><value>Data mais antiga</value></data>
   <data name="Opt_AutoMaxMb" xml:space="preserve"><value>Maior mensagem em megabytes</value></data>
-  <data name="Rev_Copy" xml:space="preserve"><value>Caixas de correio a copiar: {0}, de "{1}" para "{2}".</value></data>
-  <data name="Rev_PimOnly" xml:space="preserve"><value>Somente eventos de calendário e contatos são copiados, para o Calendário e os Contatos padrão de cada caixa de correio de destino. Nenhum email é copiado.</value></data>
   <data name="Rev_Merge" xml:space="preserve"><value>Os emails vão para as pastas reais de cada caixa de correio de destino (Caixa de Entrada, Itens Enviados, Rascunhos…); as demais pastas são recriadas ao lado delas.</value></data>
   <data name="Rev_Container" xml:space="preserve"><value>Somente emails vão para uma nova pasta chamada "{0}" em cada caixa de correio de destino, incluindo a estrutura de pastas.</value></data>
   <data name="Rev_LeftOutCal" xml:space="preserve"><value>Calendários e pastas de contatos deixados de fora por nome: {0}.</value></data>
-  <data name="Rev_PimYes" xml:space="preserve"><value>Eventos de calendário e contatos: copiados para o Calendário e os Contatos padrão de cada caixa de correio de destino.</value></data>
-  <data name="Rev_PimNo" xml:space="preserve"><value>Eventos de calendário e contatos: não copiados.</value></data>
+  <data name="Rev_PimYes" xml:space="preserve"><value>Copiados para o Calendário e os Contatos padrão de cada caixa de correio de destino.</value></data>
+  <data name="Rev_PimNo" xml:space="preserve"><value>Não copiados.</value></data>
   <data name="Rev_DedupeOn" xml:space="preserve"><value>Os emails que já estão no destino são ignorados.</value></data>
   <data name="Rev_DedupeOff" xml:space="preserve"><value>NÃO é verificado se os emails já estão no destino.</value></data>
   <data name="Rev_LeftOut" xml:space="preserve"><value>Deixado de fora: {0}.</value></data>
@@ -226,7 +219,7 @@
   <data name="Est_Reading" xml:space="preserve"><value>Lendo o tamanho das caixas de correio ({0}); somente leitura, nada é alterado…</value></data>
   <data name="Est_Skipped" xml:space="preserve"><value>Estimativa ignorada. A barra de progresso ainda mostrará uma estimativa quando a cópia estiver em andamento.</value></data>
   <data name="Est_Failed" xml:space="preserve"><value>Não foi possível fazer a estimativa: {0}</value></data>
-  <data name="Est_Summary" xml:space="preserve"><value>Cerca de {0} mensagens ({1} MB). Caixas de correio: {2}.</value></data>
+  <data name="Est_Summary" xml:space="preserve"><value>Cerca de {0} mensagens ({1}). Caixas de correio: {2}.</value></data>
   <data name="Est_Time" xml:space="preserve"><value>Tempo estimado: {0}.</value></data>
   <data name="Est_Basis" xml:space="preserve"><value>Baseado em velocidades medidas em nossos testes com mensagens comuns; anexos muito grandes levam mais tempo. As caixas de correio são copiadas uma após a outra. Se você parar, a próxima execução continua de onde parou.</value></data>
   <data name="Est_Unreadable" xml:space="preserve"><value>Caixas de correio que não puderam ser lidas: {0}. Elas não estão na estimativa e provavelmente também falharão na cópia. Primeiro motivo: {1}</value></data>
@@ -242,7 +235,7 @@ Nada na origem é alterado. Você pode parar a qualquer momento.</value></data>
   <data name="Run_ConfirmMerge" xml:space="preserve"><value>Os emails serão adicionados às pastas reais de cada caixa de correio de destino. Esta ferramenta não consegue removê-los.</value></data>
   <data name="Run_ConfirmContainer" xml:space="preserve"><value>Os emails serão adicionados em uma nova pasta "{0}" em cada caixa de correio de destino.</value></data>
   <data name="Run_CannotStart" xml:space="preserve"><value>Não é possível iniciar</value></data>
-  <data name="Run_NoSecret" xml:space="preserve"><value>Falta um segredo do cliente neste computador. Adicione-o em Registros de aplicativo.</value></data>
+  <data name="Run_NoSecret" xml:space="preserve"><value>Falta um segredo do cliente ou um certificado neste computador. Adicione-o em Registros de aplicativo.</value></data>
   <data name="Run_FixFirst" xml:space="preserve"><value>Corrija isto primeiro:</value></data>
   <data name="Run_Headline" xml:space="preserve"><value>Copiando caixas de correio: {0}…</value></data>
   <data name="Run_Starting" xml:space="preserve"><value>Iniciando…</value></data>
@@ -273,12 +266,12 @@ Fechar mesmo assim?</value></data>
   <data name="Part_Problems" xml:space="preserve"><value>Precisam de atenção: {0}</value></data>
   <data name="Part_Failed" xml:space="preserve"><value>Com falha: {0}</value></data>
   <data name="Part_NotRun" xml:space="preserve"><value>Não executadas: {0}</value></data>
-  <data name="Phase_1" xml:space="preserve"><value>Entrar e verificar as contas</value></data>
-  <data name="Phase_2" xml:space="preserve"><value>Origem (somente leitura): percorrer a árvore de pastas e listar os itens</value></data>
-  <data name="Phase_3" xml:space="preserve"><value>Destino: localizar as pastas para onde os emails vão</value></data>
-  <data name="Phase_4" xml:space="preserve"><value>Recriar a árvore e copiar itens (exportar da origem, importar no destino)</value></data>
-  <data name="Phase_5" xml:space="preserve"><value>Reconciliar: comparar a contagem de itens por pasta</value></data>
-  <data name="Phase_6" xml:space="preserve"><value>Verificar: comparar cada mensagem copiada com a origem, campo por campo</value></data>
+  <data name="Phase_1" xml:space="preserve"><value>Entrando</value></data>
+  <data name="Phase_2" xml:space="preserve"><value>Lendo as pastas de origem</value></data>
+  <data name="Phase_3" xml:space="preserve"><value>Localizando as pastas de destino</value></data>
+  <data name="Phase_4" xml:space="preserve"><value>Copiando</value></data>
+  <data name="Phase_5" xml:space="preserve"><value>Comparando o número de itens</value></data>
+  <data name="Phase_6" xml:space="preserve"><value>Comparando cada mensagem com a origem</value></data>
   <data name="State_Waiting" xml:space="preserve"><value>Aguardando</value></data>
   <data name="State_Copying" xml:space="preserve"><value>Copiando…</value></data>
   <data name="State_Done" xml:space="preserve"><value>Concluído</value></data>
@@ -382,7 +375,7 @@ Isso apenas o esquece aqui. O registro de aplicativo no Microsoft Entra não é 
   <data name="Reg_Test" xml:space="preserve"><value>Testar conexão</value></data>
   <data name="Reg_Testing" xml:space="preserve"><value>Conectando…</value></data>
   <data name="Reg_TestOk" xml:space="preserve"><value>Conectado. Permissões de aplicativo concedidas: {0}</value></data>
-  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Insira e salve primeiro um segredo do cliente e depois teste.</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Insira primeiro um segredo do cliente ou escolha um certificado e depois teste.</value></data>
   <data name="Reg_TestNeedIds" xml:space="preserve"><value>Insira primeiro uma ID de locatário e uma ID de aplicativo (cliente) válidas.</value></data>
   <data name="Mig_FileFilter" xml:space="preserve"><value>Migração do Smart Mailbox Copy (*.smcmigration)|*.smcmigration</value></data>
   <data name="Mig_SaveTitle" xml:space="preserve"><value>Salvar esta migração</value></data>
@@ -402,13 +395,12 @@ Isso apenas o esquece aqui. O registro de aplicativo no Microsoft Entra não é 
   <data name="Col_InTarget" xml:space="preserve"><value>No destino</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Mostrar todas as linhas</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Correspondidas automaticamente e ocultas: {0}. Marque Mostrar todas as linhas para vê-las.</value></data>
-  <data name="Opt_IncludeOther" xml:space="preserve"><value>Copiar também tarefas, anotações e diário</value></data>
-  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Requer a permissão MailboxFolder.ReadWrite.All no aplicativo de destino.</value></data>
-  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Copiar também a caixa de correio de arquivo morto</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Tarefas, anotações e diário</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Os itens são contados, não comparados.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Caixa de correio de arquivo morto in-loco</value></data>
   <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>As duas caixas precisam de um arquivo morto. Usa uma API da Microsoft em versão prévia; os itens são contados, não comparados.</value></data>
-  <data name="Opt_IncludeRules" xml:space="preserve"><value>Copiar também as regras da Caixa de Entrada</value></data>
-  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Cada regra é criada desativada para você revisar. Requer as permissões MailboxSettings.</value></data>
-  <data name="Rev_Also" xml:space="preserve"><value>Também copiado: {0}</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Regras da Caixa de Entrada</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Cada regra é criada desativada, para que você possa revisá-la primeiro.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Copia Acesso Total, Enviar Como, Enviar em Nome de e as permissões de Calendário e Caixa de Entrada entre as caixas correspondentes. Você entra em cada locatário como administrador do Exchange. Primeiro você vê o que seria concedido; nada muda até escolher Conceder.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Administrador de origem (opcional)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Administrador de destino (opcional)</value></data>
@@ -423,7 +415,7 @@ Isso apenas o esquece aqui. O registro de aplicativo no Microsoft Entra não é 
   <data name="Grp_Copy" xml:space="preserve"><value>Copiar grupo</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Os dois grupos foram encontrados. Escolha Copiar grupo para adicionar os itens do grupo de origem ao de destino.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Importados: {0}. Com falha: {1}. Pastas com contagem diferente: {2}.</value></data>
-  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Copiar também as cores das categorias e as configurações da caixa de correio (fuso horário, horário de trabalho, Caixa de Entrada Destaques; as respostas automáticas continuam desligadas)</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Categorias e configurações da caixa de correio</value></data>
   <data name="Opt_UpdateChanged" xml:space="preserve"><value>Atualizar as cópias das mensagens alteradas na origem desde a última execução</value></data>
   <data name="Opt_ReverifyAll" xml:space="preserve"><value>Comparar novamente todas as mensagens, inclusive as já comparadas</value></data>
   <data name="Set_KeepLogs" xml:space="preserve"><value>Excluir arquivos de log com mais de</value></data>
@@ -441,5 +433,41 @@ Isso apenas o esquece aqui. O registro de aplicativo no Microsoft Entra não é 
   <data name="Ready_Types" xml:space="preserve"><value>Caixas compartilhadas, de salas ou de equipamentos: {0}</value></data>
   <data name="Perm_Extras" xml:space="preserve"><value>Também adiciona o endereço interno antigo como alias de resposta (X500), copia as regras de reserva de salas e equipamentos e as listas de remetentes confiáveis e bloqueados e informa o encaminhamento sem configurá-lo. Verifique se nenhuma política de retenção no destino arquivará ou excluirá e-mails antigos logo após a chegada.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>Permissões e configurações…</value></data>
-  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Copiar também e-mails excluídos que ainda podem ser recuperados (itens recuperáveis) para uma pasta Recovered items</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Emails excluídos que ainda podem ser recuperados (Itens Recuperáveis)</value></data>
+  <data name="Conn_CertSaved" xml:space="preserve"><value>certificado escolhido</value></data>
+  <data name="Conn_PermsNeeded" xml:space="preserve"><value>Sempre necessárias</value></data>
+  <data name="Conn_PermsOptional" xml:space="preserve"><value>Somente para algumas opções</value></data>
+  <data name="Boxes_NoneShown" xml:space="preserve"><value>Nenhuma caixa de correio corresponde a estes filtros.</value></data>
+  <data name="Match_AllMatched" xml:space="preserve"><value>Todas as caixas de correio encontraram seu destino, então não há nada a decidir aqui.</value></data>
+  <data name="Opt_WhatTitle" xml:space="preserve"><value>O que deve ser copiado?</value></data>
+  <data name="Opt_CopyMail" xml:space="preserve"><value>Email</value></data>
+  <data name="Opt_CopyMailNote" xml:space="preserve"><value>Todas as pastas e mensagens. Desmarque para copiar somente eventos de calendário e contatos.</value></data>
+  <data name="Opt_MoreNone" xml:space="preserve"><value>Mais itens para copiar (opcional)</value></data>
+  <data name="Opt_IncludeRecoverableNote" xml:space="preserve"><value>Vão para uma pasta chamada Recovered items.</value></data>
+  <data name="Opt_IncludeSettingsNote" xml:space="preserve"><value>O fuso horário, o idioma, o horário de trabalho e os textos de resposta automática (continuam desligados) substituem os da caixa de destino. As categorias e as escolhas da Caixa de Entrada Destaques são apenas adicionadas.</value></data>
+  <data name="Opt_NoMailNote" xml:space="preserve"><value>Os eventos vão para o calendário padrão de cada caixa de destino e os contatos para os contatos padrão. Os itens são adicionados permanentemente: a ferramenta não pode removê-los depois.</value></data>
+  <data name="Hint_NeedsMerge" xml:space="preserve"><value>Eventos de calendário, contatos e tarefas não podem ir para uma pasta nova. Escolha as pastas reais ou desmarque-os.</value></data>
+  <data name="Hint_NothingToCopy" xml:space="preserve"><value>Marque email, ou eventos de calendário e contatos, para continuar.</value></data>
+  <data name="Rev_RowAlso" xml:space="preserve"><value>Também copiado</value></data>
+  <data name="Rev_RowChecks" xml:space="preserve"><value>Verificações</value></data>
+  <data name="Rev_RowLimits" xml:space="preserve"><value>Limites</value></data>
+  <data name="Rev_WarnSettings" xml:space="preserve"><value>As configurações da caixa substituem o fuso horário, o idioma, o horário de trabalho e os textos de resposta automática do destino. O fuso horário, o idioma e o horário de trabalho anteriores constam no relatório.</value></data>
+  <data name="Rev_WarnUpdate" xml:space="preserve"><value>As mensagens alteradas na origem substituem as cópias que esta ferramenta fez antes. Uma cópia que alguém alterou no destino fica como está.</value></data>
+  <data name="Ready_Checking" xml:space="preserve"><value>Verificando as caixas de correio (somente leitura)…</value></data>
+  <data name="Ready_Failed" xml:space="preserve"><value>Não foi possível concluir a verificação.</value></data>
+  <data name="Run_StopConfirm" xml:space="preserve"><value>Parar a cópia? Os itens concluídos são lembrados, então você pode continuar depois com Executar novamente.</value></data>
+  <data name="Dlg_OutputHint" xml:space="preserve"><value>Os resultados aparecem aqui.</value></data>
+  <data name="Dlg_NotAllWorked" xml:space="preserve"><value>Nem tudo funcionou. Leia as mensagens acima.</value></data>
+  <data name="Perm_Ready" xml:space="preserve"><value>Nada foi alterado ainda. Leia a lista e escolha Conceder, ou Fechar para não alterar nada.</value></data>
+  <data name="Perm_Done" xml:space="preserve"><value>Concluído. Veja na lista acima se algo não foi copiado.</value></data>
+  <data name="Grp_NeedBoth" xml:space="preserve"><value>Insira primeiro os endereços dos dois grupos.</value></data>
+  <data name="Next_Permissions" xml:space="preserve"><value>As permissões, como o acesso a caixas compartilhadas, são copiadas separadamente: escolha Permissões e configurações abaixo.</value></data>
+  <data name="Perm_Steps" xml:space="preserve"><value>1. Escolha Verificar permissões e entre em cada locatário. Nada é alterado ainda.
+2. Leia a lista do que seria concedido.
+3. Escolha Conceder para fazer as alterações, ou Fechar para deixar tudo como está.</value></data>
+  <data name="Grp_Steps" xml:space="preserve"><value>1. Insira os endereços dos dois grupos, escolha Localizar grupos e entre em cada locatário. Nada é alterado ainda.
+2. Quando os dois grupos forem encontrados, escolha Copiar grupo.</value></data>
+  <data name="Opt_MoreSome" xml:space="preserve"><value>Mais itens para copiar (opcional): ativados: {0}</value></data>
+  <data name="Opt_AdvancedSome" xml:space="preserve"><value>Avançado: ativados: {0}</value></data>
+  <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
 </root>

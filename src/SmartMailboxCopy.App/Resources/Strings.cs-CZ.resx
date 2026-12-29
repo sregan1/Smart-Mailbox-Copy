@@ -45,10 +45,10 @@
   <data name="Step8_Title" xml:space="preserve"><value>Výsledky</value></data>
   <data name="Step0_Desc" xml:space="preserve"><value>Přesuňte poštu mezi tenanty Microsoft 365: jednu schránku, několik, nebo všechny.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>Připojte se k tenantovi, ze kterého kopírujete. Pouze se z něj čte; nic se v něm nemění.</value></data>
-  <data name="Step2_Desc" xml:space="preserve"><value>Připojte se k tenantovi, do kterého kopírujete. Pošta se sem přidává; nic, co tu již je, se nemění ani nemaže.</value></data>
+  <data name="Step2_Desc" xml:space="preserve"><value>Připojte se k tenantovi, DO kterého kopírujete. Položky se sem přidávají; nic se neodstraňuje.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>Vyberte schránky ke zkopírování. Seznam zúžíte filtry a pak zaškrtněte ty, které chcete.</value></data>
   <data name="Step4_Desc" xml:space="preserve"><value>Určete, do které cílové schránky patří každá zdrojová schránka.</value></data>
-  <data name="Step5_Desc" xml:space="preserve"><value>Zvolte, jak se pošta v cíli uloží a které kontroly bezpečnosti se provedou.</value></data>
+  <data name="Step5_Desc" xml:space="preserve"><value>Zvolte, co se má kopírovat, kam se to uloží a jaké bezpečnostní kontroly se provedou.</value></data>
   <data name="Step6_Desc" xml:space="preserve"><value>Zkontrolujte plán. Zatím nebylo nic zkopírováno.</value></data>
   <data name="Step7_Desc" xml:space="preserve"><value>Probíhá kopírování. Můžete kdykoli zastavit; dokončené položky se zapamatují, takže můžete později pokračovat.</value></data>
   <data name="Step8_Desc" xml:space="preserve"><value>Co bylo zkopírováno, co bylo zkontrolováno a co dělat dál.</value></data>
@@ -58,46 +58,43 @@
   <data name="Hint_OneReady" xml:space="preserve"><value>Chcete-li pokračovat, alespoň jeden řádek musí mít stav Připraveno.</value></data>
   <data name="Hint_EnterFolder" xml:space="preserve"><value>Chcete-li pokračovat, zadejte název složky.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>Zkontrolujte filtry pošty: zaškrtněte alespoň jednu složku, vyberte datum a zadejte velikost větší než 0.</value></data>
-  <data name="Hint_Estimating" xml:space="preserve"><value>Odhaduje se velikost a čas (pouze čtení). Spuštění bude možné po dokončení, nebo zvolte Přeskočit odhad.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>Chcete-li pokračovat, zaškrtněte políčko výše.</value></data>
   <data name="Welcome_Intro" xml:space="preserve"><value>Tento nástroj kopíruje poštu mezi tenanty Microsoft 365. Můžete přesunout jednu schránku, vybrané schránky nebo všechny a po dokončení nástroj porovná každou zprávu s originálem.</value></data>
   <data name="Welcome_WillTitle" xml:space="preserve"><value>Co nástroj udělá a co neudělá</value></data>
   <data name="Welcome_WillBody" xml:space="preserve"><value>• Ze zdrojového tenanta se pouze čte. Nic se v něm nemění ani nemaže.
-• Cíl pouze přijímá položky (poštu a podle výběru také události kalendáře a kontakty). Nástroj nikdy nemaže ani nemění nic, co tam již je.
+• Cíl přijímá položky. Nic se v něm nikdy neodstraní a to, co tam už je, zůstane beze změny, pokud nezapnete možnost, která uvádí, že něco nahrazuje.
 • Zpráva zkopírovaná dvakrát se přeskočí, takže běh lze bezpečně opakovat nebo obnovit.
 • Každá zkopírovaná zpráva se porovná se zdrojem pole po poli a výsledek se uvede ve zprávě.</value></data>
   <data name="Welcome_NeedTitle" xml:space="preserve"><value>Co potřebujete před zahájením</value></data>
   <data name="Welcome_NeedBody" xml:space="preserve"><value>1. Registraci aplikace v každém tenantovi (zdrojovém i cílovém), kterou vytvoří globální správce. Další kroky přesně ukazují, která oprávnění přidat.
-2. Tajný klíč klienta pro každou registraci.
+2. Tajný klíč klienta nebo certifikát pro každou registraci.
 3. Schránky, které chcete přesunout, již musí v cílovém tenantovi existovat (nejprve vytvořte uživatele a přiřaďte jim licence).</value></data>
   <data name="Welcome_HowTitle" xml:space="preserve"><value>Jak to funguje</value></data>
   <data name="Welcome_HowBody" xml:space="preserve"><value>Nástroj používá registraci aplikace, nikoli přihlášení osoby, takže se dostane do schránek jiných lidí bez jejich hesel. Protože registrace aplikace s těmito oprávněními má přístup ke každé schránce v tenantovi, uchovejte její tajný klíč v soukromí a po dokončení migrace registraci odeberte.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>Výběrem možnosti Další se připojíte ke zdrojovému tenantovi. K dokončenému kroku se můžete vrátit z panelu kroků nahoře.</value></data>
+  <data name="Welcome_NextHint" xml:space="preserve"><value>Výběrem možnosti Začínáme se připojíte ke zdrojovému tenantovi. K dokončenému kroku se můžete vrátit z panelu kroků nahoře.</value></data>
   <data name="Conn_SourceIntro" xml:space="preserve"><value>Zdroj je tenant, ve kterém pošta aktuálně je. Smart Mailbox Copy se přihlašuje pomocí registrace aplikace (nepřihlašuje se žádná osoba) a čte schránky, které vyberete.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>Cíl je tenant, do kterého se pošta přesouvá. Schránky tam již musí existovat, s licencemi. Nástroj pouze přidává poštu.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>Cíl je tenant, do kterého se pošta přesouvá. Schránky tam již musí existovat, s licencemi.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>V centru pro správu Microsoft Entra: Registrace aplikací &gt; vaše aplikace &gt; Oprávnění rozhraní API &gt; Přidat oprávnění &gt; Microsoft Graph &gt; Oprávnění aplikace. Potom vyberte Udělit souhlas správce.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>Stejné místo jako u zdroje: Oprávnění rozhraní API &gt; Přidat oprávnění &gt; Microsoft Graph &gt; Oprávnění aplikace, potom Udělit souhlas správce.</value></data>
-  <data name="Conn_PermNoteExport" xml:space="preserve"><value>export; použijte oprávnění k exportu, pokud je portál nabízí</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>Registrace aplikace</value></data>
   <data name="Conn_RegHint" xml:space="preserve"><value>Uložená registrace aplikace Microsoft Entra pro tento tenant. Pokud ještě není v seznamu, zvolte Spravovat a přidejte ji.</value></data>
   <data name="Conn_Manage" xml:space="preserve"><value>Spravovat…</value></data>
   <data name="Conn_PermsTitle" xml:space="preserve"><value>Oprávnění, která tato registrace aplikace potřebuje</value></data>
   <data name="Conn_Connect" xml:space="preserve"><value>Připojit a vypsat schránky</value></data>
-  <data name="Conn_TestNote" xml:space="preserve"><value>Tím se přihlásíte pomocí registrace aplikace, načte se seznam schránek a zkontroluje se, která oprávnění aplikace byla aplikaci udělena. Nic se nemění. Oprávnění přidané před chvílí se může zobrazit až za několik minut: počkejte a připojte se znovu.</value></data>
+  <data name="Conn_TestNote" xml:space="preserve"><value>Tím se přihlásíte pomocí registrace aplikace, načte se seznam schránek a zkontroluje se, která oprávnění aplikace byla aplikaci udělena. Nic se nemění. Právě přidané oprávnění může začít všude fungovat až za 10 minut nebo déle: počkejte a připojte se znovu.</value></data>
   <data name="Conn_Detail" xml:space="preserve"><value>Tenant {0}  ·  aplikace {1}  ·  {2}</value></data>
   <data name="Conn_SecretSaved" xml:space="preserve"><value>tajný klíč klienta uložen</value></data>
-  <data name="Conn_SecretMissing" xml:space="preserve"><value>NENÍ uložen žádný tajný klíč klienta: přidejte jej v části Spravovat</value></data>
+  <data name="Conn_SecretMissing" xml:space="preserve"><value>ŽÁDNÝ tajný klíč klienta ani certifikát: přidejte jej přes Spravovat</value></data>
   <data name="Conn_NothingSelected" xml:space="preserve"><value>Nic není vybráno.</value></data>
   <data name="Conn_Connecting" xml:space="preserve"><value>Připojování…</value></data>
   <data name="Conn_Connected" xml:space="preserve"><value>Připojeno. Nalezené účty s adresou schránky: {0}.</value></data>
   <data name="Conn_ChooseReg" xml:space="preserve"><value>Nejprve vyberte registraci aplikace.</value></data>
-  <data name="Conn_NoSecret" xml:space="preserve"><value>Tato registrace nemá v tomto počítači uložený tajný klíč klienta. Zvolte Spravovat a přidejte jej.</value></data>
+  <data name="Conn_NoSecret" xml:space="preserve"><value>Tato registrace nemá v tomto počítači tajný klíč klienta ani certifikát. Zvolte Spravovat a přidejte jej.</value></data>
   <data name="Err_SecretInvalid" xml:space="preserve"><value>Tajný klíč klienta není platný. Může jít o ID tajného klíče místo jeho hodnoty, nebo o tajný klíč jiné aplikace. Vytvořte nový tajný klíč a aktualizujte jej v části Spravovat.</value></data>
   <data name="Err_SecretExpired" xml:space="preserve"><value>Platnost tajného klíče klienta vypršela. Vytvořte nový a aktualizujte jej v části Spravovat.</value></data>
   <data name="Err_ClientNotFound" xml:space="preserve"><value>ID aplikace (klienta) nebylo v tomto tenantovi nalezeno. Zkontrolujte ID tenanta a klienta v části Spravovat.</value></data>
   <data name="Err_TenantNotFound" xml:space="preserve"><value>ID tenanta nebylo nalezeno. Zkontrolujte jej v části Spravovat.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>Aplikaci chybí oprávnění aplikace User.Read.All nebo nebyl udělen souhlas správce.</value></data>
-  <data name="Chk_Header" xml:space="preserve"><value>Oprávnění aplikace udělená této aplikaci:</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>čtení pošty</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>vytváření složek v cíli</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>export a import položek pošty</value></data>
@@ -108,7 +105,7 @@
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>pouze pro kopírování úkolů, poznámek, deníku a archivu</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  CHYBÍ: potřebné pro {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  neuděleno ({1})</value></data>
-  <data name="Chk_AddMissing" xml:space="preserve"><value>Přidejte chybějící oprávnění jako Oprávnění aplikace a udělte souhlas správce. Zobrazení může trvat několik minut.</value></data>
+  <data name="Chk_AddMissing" xml:space="preserve"><value>Přidejte chybějící oprávnění jako Oprávnění aplikace a udělte souhlas správce. Může trvat 10 minut i déle, než začnou všude fungovat.</value></data>
   <data name="Boxes_Intro" xml:space="preserve"><value>Zobrazte druhy schránek, které chcete, zúžte výběr podle domény nebo textu a zaškrtněte schránky ke zkopírování. Vaše zaškrtnutí se při změně filtrů zachovají. Účty bez licence jsou sdílené schránky a schránky místností nebo vybavení; Microsoft je nerozlišuje.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>Uživatelé</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>Sdílené, místnosti, vybavení (bez licence)</value></data>
@@ -159,17 +156,15 @@
   <data name="Match_ReadFail" xml:space="preserve"><value>Mapování se nepodařilo načíst</value></data>
   <data name="Match_AutoDomain" xml:space="preserve"><value>Cílová doména</value></data>
   <data name="Match_AutoGrid" xml:space="preserve"><value>Mapování schránek</value></data>
-  <data name="Opt_PimOnly" xml:space="preserve"><value>Pouze události kalendáře a kontakty (nekopírovat žádnou poštu)</value></data>
-  <data name="Opt_PimOnlyNote" xml:space="preserve"><value>Dobrý první test, nebo způsob, jak kopírovat kalendáře zvlášť. Události se uloží do výchozího kalendáře každé cílové schránky a kontakty do jejích výchozích kontaktů. Položky se přidávají trvale: nástroj je poté nemůže odebrat.</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>Kam se má pošta uložit?</value></data>
-  <data name="Opt_Container" xml:space="preserve"><value>Pouze pošta, do jedné nové složky v každé cílové schránce (doporučeno)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>Veškerá pošta včetně struktury složek se zkopíruje do jedné nové složky. Nejbezpečnější a v Outlooku snadno zkontrolovatelné nebo smazatelné dříve, než schránku někdo začne používat. Události kalendáře a kontakty do ní nelze umístit, proto se v tomto režimu nekopírují.</value></data>
+  <data name="Opt_Container" xml:space="preserve"><value>Do jedné nové složky v každé cílové schránce (doporučeno)</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>Celá struktura složek se uloží do jediné nové složky. Nejbezpečnější možnost, kterou lze v Outlooku snadno zkontrolovat nebo odstranit, než začne někdo schránku používat. Události kalendáře, kontakty a úkoly do ní uložit nelze.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>Název složky</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>Migrovaná pošta</value></data>
-  <data name="Opt_Merge" xml:space="preserve"><value>Sloučeno do skutečných složek, včetně kalendáře a kontaktů</value></data>
+  <data name="Opt_Merge" xml:space="preserve"><value>Do skutečných složek každé cílové schránky</value></data>
   <data name="Opt_MergeNote" xml:space="preserve"><value>Pošta skončí tam, kde ji člověk očekává (Doručená pošta do Doručené pošty, Odeslaná pošta do Odeslané pošty) a ostatní složky se vytvoří vedle nich. Položky se přidávají trvale: nástroj je poté nemůže odebrat.</value></data>
-  <data name="Opt_IncludePim" xml:space="preserve"><value>Kopírovat také události kalendáře a kontakty (výchozí i další kalendáře a složky kontaktů)</value></data>
-  <data name="Opt_IncludePimNote" xml:space="preserve"><value>Zrušením zaškrtnutí se zkopíruje pouze pošta. Události včetně opakovaných schůzek se započítají, ale zatím se neporovnávají pole po poli.</value></data>
+  <data name="Opt_IncludePim" xml:space="preserve"><value>Události kalendáře a kontakty</value></data>
+  <data name="Opt_IncludePimNote" xml:space="preserve"><value>Zahrnuje i další kalendáře a složky kontaktů. Položky se počítají, ale zatím se neporovnávají pole po poli.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>Omezit, co se kopíruje (volitelné): nic není omezeno, kopíruje se vše</value></data>
   <data name="Opt_LimitSome" xml:space="preserve"><value>Omezit, co se kopíruje (volitelné): zapnutá omezení: {0}</value></data>
   <data name="Opt_LimitIntro" xml:space="preserve"><value>Ve výchozím nastavení se kopíruje každá složka a každá zpráva. Použijte je jen k tomu, abyste zkopírovali méně. Platí pro každou schránku, nikdy pro události kalendáře a kontakty, a vynechaná pošta se ve zdroji nikdy nemění ani nemaže.</value></data>
@@ -200,13 +195,11 @@
   <data name="Opt_AutoFolderName" xml:space="preserve"><value>Název nové složky</value></data>
   <data name="Opt_AutoEarliest" xml:space="preserve"><value>Nejstarší datum</value></data>
   <data name="Opt_AutoMaxMb" xml:space="preserve"><value>Největší zpráva v megabajtech</value></data>
-  <data name="Rev_Copy" xml:space="preserve"><value>Schránek ke zkopírování: {0}, z „{1}“ do „{2}“.</value></data>
-  <data name="Rev_PimOnly" xml:space="preserve"><value>Kopírují se pouze události kalendáře a kontakty, do výchozího kalendáře a kontaktů každé cílové schránky. Žádná pošta se nekopíruje.</value></data>
   <data name="Rev_Merge" xml:space="preserve"><value>Pošta se ukládá do skutečných složek každé cílové schránky (Doručená pošta, Odeslaná pošta, Koncepty…); ostatní složky se vytvoří vedle nich.</value></data>
   <data name="Rev_Container" xml:space="preserve"><value>Pouze pošta se ukládá do nové složky s názvem „{0}“ v každé cílové schránce, včetně struktury složek.</value></data>
   <data name="Rev_LeftOutCal" xml:space="preserve"><value>Kalendáře a složky kontaktů vynechané podle názvu: {0}.</value></data>
-  <data name="Rev_PimYes" xml:space="preserve"><value>Události kalendáře a kontakty: kopírují se do výchozího kalendáře a kontaktů každé cílové schránky.</value></data>
-  <data name="Rev_PimNo" xml:space="preserve"><value>Události kalendáře a kontakty: nekopírují se.</value></data>
+  <data name="Rev_PimYes" xml:space="preserve"><value>Kopírují se do výchozího kalendáře a kontaktů každé cílové schránky.</value></data>
+  <data name="Rev_PimNo" xml:space="preserve"><value>Nekopírují se.</value></data>
   <data name="Rev_DedupeOn" xml:space="preserve"><value>Pošta, která již v cíli je, se přeskočí.</value></data>
   <data name="Rev_DedupeOff" xml:space="preserve"><value>Pošta, která již v cíli je, se NEKONTROLUJE.</value></data>
   <data name="Rev_LeftOut" xml:space="preserve"><value>Vynecháno: {0}.</value></data>
@@ -226,7 +219,7 @@
   <data name="Est_Reading" xml:space="preserve"><value>Zjišťuje se velikost schránek ({0}); pouze čtení, nic se nemění…</value></data>
   <data name="Est_Skipped" xml:space="preserve"><value>Odhad přeskočen. Ukazatel průběhu odhad zobrazí, jakmile kopírování poběží.</value></data>
   <data name="Est_Failed" xml:space="preserve"><value>Odhad se nepodařilo vytvořit: {0}</value></data>
-  <data name="Est_Summary" xml:space="preserve"><value>Přibližně {0} zpráv ({1} MB). Schránky: {2}.</value></data>
+  <data name="Est_Summary" xml:space="preserve"><value>Přibližně {0} zpráv ({1}). Schránky: {2}.</value></data>
   <data name="Est_Time" xml:space="preserve"><value>Odhadovaný čas: {0}.</value></data>
   <data name="Est_Basis" xml:space="preserve"><value>Vychází z rychlostí naměřených v našich testech s běžnými zprávami; velmi velké přílohy trvají déle. Schránky se kopírují jedna po druhé. Pokud zastavíte, další běh pokračuje tam, kde skončil.</value></data>
   <data name="Est_Unreadable" xml:space="preserve"><value>Schránky, které se nepodařilo přečíst: {0}. Nejsou v odhadu a pravděpodobně selžou i při kopírování. První důvod: {1}</value></data>
@@ -242,7 +235,7 @@ Nic ve zdroji se nemění. Můžete kdykoli zastavit.</value></data>
   <data name="Run_ConfirmMerge" xml:space="preserve"><value>Pošta se přidá do skutečných složek každé cílové schránky. Tento nástroj ji nemůže odebrat.</value></data>
   <data name="Run_ConfirmContainer" xml:space="preserve"><value>Pošta se přidá do nové složky „{0}“ v každé cílové schránce.</value></data>
   <data name="Run_CannotStart" xml:space="preserve"><value>Nelze spustit</value></data>
-  <data name="Run_NoSecret" xml:space="preserve"><value>V tomto počítači chybí tajný klíč klienta. Přidejte jej v části Registrace aplikací.</value></data>
+  <data name="Run_NoSecret" xml:space="preserve"><value>V tomto počítači chybí tajný klíč klienta nebo certifikát. Přidejte jej v části Registrace aplikací.</value></data>
   <data name="Run_FixFirst" xml:space="preserve"><value>Nejprve opravte:</value></data>
   <data name="Run_Headline" xml:space="preserve"><value>Kopírování schránek: {0}…</value></data>
   <data name="Run_Starting" xml:space="preserve"><value>Spouští se…</value></data>
@@ -273,12 +266,12 @@ Přesto zavřít?</value></data>
   <data name="Part_Problems" xml:space="preserve"><value>Vyžaduje kontrolu: {0}</value></data>
   <data name="Part_Failed" xml:space="preserve"><value>Selhalo: {0}</value></data>
   <data name="Part_NotRun" xml:space="preserve"><value>Nespuštěno: {0}</value></data>
-  <data name="Phase_1" xml:space="preserve"><value>Přihlášení a ověření účtů</value></data>
-  <data name="Phase_2" xml:space="preserve"><value>Zdroj (pouze čtení): procházení stromu složek a výpis položek</value></data>
-  <data name="Phase_3" xml:space="preserve"><value>Cíl: vyhledání složek, do kterých pošta patří</value></data>
-  <data name="Phase_4" xml:space="preserve"><value>Obnovení stromu a kopírování položek (export ze zdroje, import do cíle)</value></data>
-  <data name="Phase_5" xml:space="preserve"><value>Odsouhlasení: porovnání počtu položek v každé složce</value></data>
-  <data name="Phase_6" xml:space="preserve"><value>Ověření: porovnání každé zkopírované zprávy se zdrojem, pole po poli</value></data>
+  <data name="Phase_1" xml:space="preserve"><value>Přihlašování</value></data>
+  <data name="Phase_2" xml:space="preserve"><value>Čtení zdrojových složek</value></data>
+  <data name="Phase_3" xml:space="preserve"><value>Hledání cílových složek</value></data>
+  <data name="Phase_4" xml:space="preserve"><value>Kopírování</value></data>
+  <data name="Phase_5" xml:space="preserve"><value>Porovnávání počtu položek</value></data>
+  <data name="Phase_6" xml:space="preserve"><value>Porovnávání každé zprávy s jejím zdrojem</value></data>
   <data name="State_Waiting" xml:space="preserve"><value>Čeká</value></data>
   <data name="State_Copying" xml:space="preserve"><value>Kopíruje se…</value></data>
   <data name="State_Done" xml:space="preserve"><value>Hotovo</value></data>
@@ -382,7 +375,7 @@ Tím se zde pouze zapomene. Registrace aplikace v Microsoft Entra zůstane nedot
   <data name="Reg_Test" xml:space="preserve"><value>Otestovat připojení</value></data>
   <data name="Reg_Testing" xml:space="preserve"><value>Připojování…</value></data>
   <data name="Reg_TestOk" xml:space="preserve"><value>Připojeno. Udělená oprávnění aplikace: {0}</value></data>
-  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Nejprve zadejte a uložte tajný klíč klienta, potom otestujte.</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Nejdříve zadejte tajný klíč klienta nebo zvolte certifikát a potom test spusťte.</value></data>
   <data name="Reg_TestNeedIds" xml:space="preserve"><value>Nejprve zadejte platné ID tenanta a ID aplikace (klienta).</value></data>
   <data name="Mig_FileFilter" xml:space="preserve"><value>Migrace Smart Mailbox Copy (*.smcmigration)|*.smcmigration</value></data>
   <data name="Mig_SaveTitle" xml:space="preserve"><value>Uložit tuto migraci</value></data>
@@ -402,13 +395,12 @@ Tím se zde pouze zapomene. Registrace aplikace v Microsoft Entra zůstane nedot
   <data name="Col_InTarget" xml:space="preserve"><value>V cíli</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Zobrazit všechny řádky</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Automaticky spárováno a skryto: {0}. Zaškrtnutím možnosti Zobrazit všechny řádky je zobrazíte.</value></data>
-  <data name="Opt_IncludeOther" xml:space="preserve"><value>Kopírovat také úkoly, poznámky a deník</value></data>
-  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Vyžaduje oprávnění MailboxFolder.ReadWrite.All v cílové aplikaci.</value></data>
-  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Kopírovat také místní archivní poštovní schránku</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Úkoly, poznámky a deník</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Položky se počítají, neporovnávají se.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Místní archivní schránka</value></data>
   <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Obě schránky musí mít archiv. Používá rozhraní API Microsoftu ve verzi Preview; položky se počítají, neporovnávají.</value></data>
-  <data name="Opt_IncludeRules" xml:space="preserve"><value>Kopírovat také pravidla doručené pošty</value></data>
-  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Každé pravidlo se vytvoří vypnuté, abyste ho mohli zkontrolovat. Vyžaduje oprávnění MailboxSettings.</value></data>
-  <data name="Rev_Also" xml:space="preserve"><value>Kopíruje se také: {0}</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Pravidla doručené pošty</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Každé pravidlo se vytvoří vypnuté, abyste je mohli nejdříve zkontrolovat.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Zkopíruje oprávnění Úplný přístup, Odeslat jako, Odeslat jménem a oprávnění ke kalendáři a doručené poště mezi spárovanými schránkami. Do každého tenanta se přihlásíte jako správce Exchange. Nejdřív uvidíte, co by se udělilo; nic se nezmění, dokud nezvolíte Udělit.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Správce zdroje (volitelné)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Správce cíle (volitelné)</value></data>
@@ -423,7 +415,7 @@ Tím se zde pouze zapomene. Registrace aplikace v Microsoft Entra zůstane nedot
   <data name="Grp_Copy" xml:space="preserve"><value>Kopírovat skupinu</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Obě skupiny byly nalezeny. Volbou Kopírovat skupinu přidáte položky zdrojové skupiny do cílové.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Importováno: {0}. Selhalo: {1}. Složky s odlišným počtem: {2}.</value></data>
-  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Kopírovat také barvy kategorií a nastavení schránky (časové pásmo, pracovní dobu, prioritní poštu; automatické odpovědi zůstanou vypnuté)</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Kategorie a nastavení schránky</value></data>
   <data name="Opt_UpdateChanged" xml:space="preserve"><value>Aktualizovat kopie zpráv, které se od posledního spuštění ve zdroji změnily</value></data>
   <data name="Opt_ReverifyAll" xml:space="preserve"><value>Znovu porovnat všechny zprávy, i ty už porovnané</value></data>
   <data name="Set_KeepLogs" xml:space="preserve"><value>Odstraňovat soubory protokolu starší než</value></data>
@@ -441,5 +433,41 @@ Tím se zde pouze zapomene. Registrace aplikace v Microsoft Entra zůstane nedot
   <data name="Ready_Types" xml:space="preserve"><value>Sdílené schránky, místnosti nebo vybavení: {0}</value></data>
   <data name="Perm_Extras" xml:space="preserve"><value>Také přidá starou interní adresu jako alias pro odpovědi (X500), zkopíruje pravidla rezervací místností a vybavení a seznamy bezpečných a blokovaných odesílatelů a přeposílání jen nahlásí, nenastaví ho. Ověřte, že žádné zásady uchovávání v cíli starší poštu brzy po doručení nearchivují ani neodstraní.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>Oprávnění a nastavení…</value></data>
-  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Kopírovat také smazanou poštu, kterou lze ještě obnovit (Obnovitelné položky), do složky Recovered items</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Odstraněná pošta, kterou lze ještě obnovit (Obnovitelné položky)</value></data>
+  <data name="Conn_CertSaved" xml:space="preserve"><value>certifikát vybrán</value></data>
+  <data name="Conn_PermsNeeded" xml:space="preserve"><value>Vždy potřeba</value></data>
+  <data name="Conn_PermsOptional" xml:space="preserve"><value>Jen pro některé volby</value></data>
+  <data name="Boxes_NoneShown" xml:space="preserve"><value>Těmto filtrům neodpovídá žádná schránka.</value></data>
+  <data name="Match_AllMatched" xml:space="preserve"><value>Každá schránka našla svůj cíl, takže zde není co rozhodovat.</value></data>
+  <data name="Opt_WhatTitle" xml:space="preserve"><value>Co se má kopírovat?</value></data>
+  <data name="Opt_CopyMail" xml:space="preserve"><value>Pošta</value></data>
+  <data name="Opt_CopyMailNote" xml:space="preserve"><value>Všechny složky a zprávy. Zrušte zaškrtnutí, chcete-li kopírovat jen události kalendáře a kontakty.</value></data>
+  <data name="Opt_MoreNone" xml:space="preserve"><value>Další věci ke kopírování (volitelné)</value></data>
+  <data name="Opt_IncludeRecoverableNote" xml:space="preserve"><value>Uloží se do složky s názvem Recovered items.</value></data>
+  <data name="Opt_IncludeSettingsNote" xml:space="preserve"><value>Časové pásmo, jazyk, pracovní doba a texty automatických odpovědí (zůstanou vypnuté) nahradí nastavení cílové schránky. Kategorie a volby prioritní pošty se pouze přidávají.</value></data>
+  <data name="Opt_NoMailNote" xml:space="preserve"><value>Události se ukládají do výchozího kalendáře každé cílové schránky a kontakty do jejích výchozích kontaktů. Položky se přidávají trvale: nástroj je potom nemůže odebrat.</value></data>
+  <data name="Hint_NeedsMerge" xml:space="preserve"><value>Události kalendáře, kontakty a úkoly nelze uložit do nové složky. Zvolte skutečné složky, nebo zrušte jejich zaškrtnutí.</value></data>
+  <data name="Hint_NothingToCopy" xml:space="preserve"><value>Chcete-li pokračovat, zaškrtněte poštu nebo události kalendáře a kontakty.</value></data>
+  <data name="Rev_RowAlso" xml:space="preserve"><value>Také se kopíruje</value></data>
+  <data name="Rev_RowChecks" xml:space="preserve"><value>Kontroly</value></data>
+  <data name="Rev_RowLimits" xml:space="preserve"><value>Omezení</value></data>
+  <data name="Rev_WarnSettings" xml:space="preserve"><value>Nastavení schránky nahradí časové pásmo, jazyk, pracovní dobu a texty automatických odpovědí cíle. Dřívější časové pásmo, jazyk a pracovní doba jsou uvedeny v sestavě.</value></data>
+  <data name="Rev_WarnUpdate" xml:space="preserve"><value>Zprávy, které se ve zdroji změnily, nahradí kopie, které tento nástroj vytvořil dříve. Kopie, kterou někdo v cíli změnil, zůstane beze změny.</value></data>
+  <data name="Ready_Checking" xml:space="preserve"><value>Kontrola schránek (jen pro čtení)…</value></data>
+  <data name="Ready_Failed" xml:space="preserve"><value>Kontrolu se nepodařilo dokončit.</value></data>
+  <data name="Run_StopConfirm" xml:space="preserve"><value>Zastavit kopírování? Dokončené položky se pamatují, takže můžete později pokračovat pomocí Spustit znovu.</value></data>
+  <data name="Dlg_OutputHint" xml:space="preserve"><value>Zde se zobrazí výsledky.</value></data>
+  <data name="Dlg_NotAllWorked" xml:space="preserve"><value>Ne všechno se podařilo. Přečtěte si zprávy výše.</value></data>
+  <data name="Perm_Ready" xml:space="preserve"><value>Zatím se nic nezměnilo. Přečtěte si seznam a potom zvolte Udělit, nebo Zavřít, pokud nechcete nic měnit.</value></data>
+  <data name="Perm_Done" xml:space="preserve"><value>Dokončeno. Zkontrolujte ve výše uvedeném seznamu, zda se něco nezkopírovalo.</value></data>
+  <data name="Grp_NeedBoth" xml:space="preserve"><value>Nejdříve zadejte adresy obou skupin.</value></data>
+  <data name="Next_Permissions" xml:space="preserve"><value>Oprávnění, například přístup ke sdílené schránce, se kopírují zvlášť: níže zvolte Oprávnění a nastavení.</value></data>
+  <data name="Perm_Steps" xml:space="preserve"><value>1. Zvolte Zkontrolovat oprávnění a přihlaste se ke každému tenantovi. Zatím se nic nemění.
+2. Přečtěte si seznam toho, co by se udělilo.
+3. Zvolením Udělit změny provedete, Zavřít ponechá vše beze změny.</value></data>
+  <data name="Grp_Steps" xml:space="preserve"><value>1. Zadejte adresy obou skupin, zvolte Najít skupiny a přihlaste se ke každému tenantovi. Zatím se nic nemění.
+2. Až budou nalezeny obě skupiny, zvolte Kopírovat skupinu.</value></data>
+  <data name="Opt_MoreSome" xml:space="preserve"><value>Další věci ke kopírování (volitelné): zapnuto: {0}</value></data>
+  <data name="Opt_AdvancedSome" xml:space="preserve"><value>Upřesnit: zapnuto: {0}</value></data>
+  <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
 </root>

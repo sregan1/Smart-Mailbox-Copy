@@ -45,10 +45,10 @@
   <data name="Step8_Title" xml:space="preserve"><value>结果</value></data>
   <data name="Step0_Desc" xml:space="preserve"><value>在 Microsoft 365 租户之间迁移邮件:一个邮箱、多个邮箱或所有人。</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>连接到要从中复制的租户。该租户仅被读取,不会更改任何内容。</value></data>
-  <data name="Step2_Desc" xml:space="preserve"><value>连接到要复制到的租户。邮件将添加到此处,其中已有的内容不会被更改或删除。</value></data>
+  <data name="Step2_Desc" xml:space="preserve"><value>连接到要复制到的租户。此处会添加项目；不会删除任何内容。</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>选择要复制的邮箱。使用筛选器缩小列表范围,然后勾选所需的邮箱。</value></data>
   <data name="Step4_Desc" xml:space="preserve"><value>指定每个源邮箱要复制到哪个目标邮箱。</value></data>
-  <data name="Step5_Desc" xml:space="preserve"><value>选择邮件在目标中的存放方式以及要运行的安全检查。</value></data>
+  <data name="Step5_Desc" xml:space="preserve"><value>选择要复制的内容、存放位置以及要运行的安全检查。</value></data>
   <data name="Step6_Desc" xml:space="preserve"><value>检查计划。目前尚未复制任何内容。</value></data>
   <data name="Step7_Desc" xml:space="preserve"><value>正在复制。你可以随时停止;已完成的项目会被记住,因此以后可以继续。</value></data>
   <data name="Step8_Desc" xml:space="preserve"><value>已复制的内容、已检查的内容以及后续操作。</value></data>
@@ -58,46 +58,43 @@
   <data name="Hint_OneReady" xml:space="preserve"><value>至少有一行显示“就绪”才能继续。</value></data>
   <data name="Hint_EnterFolder" xml:space="preserve"><value>输入文件夹名称以继续。</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>请检查邮件筛选器:至少勾选一个文件夹,选择日期,并输入大于 0 的大小。</value></data>
-  <data name="Hint_Estimating" xml:space="preserve"><value>正在估算大小和时间(只读)。完成后即可开始,或选择“跳过估算”。</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>勾选上方的复选框以继续。</value></data>
   <data name="Welcome_Intro" xml:space="preserve"><value>此工具可在 Microsoft 365 租户之间复制邮件。你可以迁移一个邮箱、选定的几个邮箱或所有人,并且之后会将每封邮件与原件进行核对。</value></data>
   <data name="Welcome_WillTitle" xml:space="preserve"><value>它会做什么,不会做什么</value></data>
   <data name="Welcome_WillBody" xml:space="preserve"><value>• 源租户仅被读取。其中的任何内容都不会被更改或删除。
-• 目标仅接收项目(邮件,以及你选择的日历事件和联系人)。此工具绝不会删除或更改其中已有的任何内容。
+• 目标接收项目。其中的任何内容都不会被删除；除非你启用了注明会替换内容的选项，否则已有内容保持不变。
 • 复制过两次的邮件会被跳过,因此可以放心地重复运行或继续运行。
 • 每封复制的邮件都会逐字段与其源邮件进行比较,并报告结果。</value></data>
   <data name="Welcome_NeedTitle" xml:space="preserve"><value>开始之前需要准备的内容</value></data>
   <data name="Welcome_NeedBody" xml:space="preserve"><value>1. 每个租户(源和目标)中各一个应用注册,由全局管理员设置。后续步骤会准确显示要添加哪些权限。
-2. 每个应用注册对应的客户端密码。
+2. 每个注册的客户端密码或证书。
 3. 要迁移的邮箱必须已存在于目标租户中(请先创建用户并分配许可证)。</value></data>
   <data name="Welcome_HowTitle" xml:space="preserve"><value>工作原理</value></data>
   <data name="Welcome_HowBody" xml:space="preserve"><value>此工具使用应用注册,而不是个人登录,因此无需密码即可访问其他人的邮箱。由于具有这些权限的应用注册可以访问其租户中的每个邮箱,请妥善保管其密码,并在迁移完成后删除该应用注册。</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>选择“下一步”以连接源租户。你可以从顶部的步骤栏返回任何已完成的步骤。</value></data>
+  <data name="Welcome_NextHint" xml:space="preserve"><value>选择“开始使用”以连接源租户。你可以从顶部的步骤栏返回任何已完成的步骤。</value></data>
   <data name="Conn_SourceIntro" xml:space="preserve"><value>源是邮件当前所在的租户。Smart Mailbox Copy 使用应用注册登录(无需个人登录),并读取你选择的邮箱。</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>目标是邮件要迁移到的租户。邮箱必须已存在于其中并已分配许可证。此工具只会添加邮件。</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>目标是邮件要迁移到的租户。邮箱必须已存在于其中并已分配许可证。</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>在 Microsoft Entra 管理中心:应用注册 &gt; 你的应用 &gt; API 权限 &gt; 添加权限 &gt; Microsoft Graph &gt; 应用程序权限。然后选择“授予管理员同意”。</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>位置与源相同:API 权限 &gt; 添加权限 &gt; Microsoft Graph &gt; 应用程序权限,然后“授予管理员同意”。</value></data>
-  <data name="Conn_PermNoteExport" xml:space="preserve"><value>导出;如果门户中列出了导出权限,请使用该权限</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>应用注册</value></data>
   <data name="Conn_RegHint" xml:space="preserve"><value>为此租户保存的 Microsoft Entra 应用注册。如果列表中尚无,请选择“管理”并添加。</value></data>
   <data name="Conn_Manage" xml:space="preserve"><value>管理…</value></data>
   <data name="Conn_PermsTitle" xml:space="preserve"><value>此应用注册所需的权限</value></data>
   <data name="Conn_Connect" xml:space="preserve"><value>连接并列出邮箱</value></data>
-  <data name="Conn_TestNote" xml:space="preserve"><value>这将使用应用注册登录,读取邮箱列表,并检查该应用已被授予哪些应用程序权限。它不会更改任何内容。刚添加的权限可能需要几分钟才会显示:请稍候,然后重新连接。</value></data>
+  <data name="Conn_TestNote" xml:space="preserve"><value>这将使用应用注册登录,读取邮箱列表,并检查该应用已被授予哪些应用程序权限。它不会更改任何内容。刚刚添加的权限可能需要 10 分钟或更长时间才能在所有位置生效：请稍候，然后重新连接。</value></data>
   <data name="Conn_Detail" xml:space="preserve"><value>租户 {0}  ·  应用程序 {1}  ·  {2}</value></data>
   <data name="Conn_SecretSaved" xml:space="preserve"><value>已保存客户端密码</value></data>
-  <data name="Conn_SecretMissing" xml:space="preserve"><value>未保存客户端密码:请在“管理”中添加</value></data>
+  <data name="Conn_SecretMissing" xml:space="preserve"><value>没有客户端密码或证书：请在“管理”中添加</value></data>
   <data name="Conn_NothingSelected" xml:space="preserve"><value>未选择任何内容。</value></data>
   <data name="Conn_Connecting" xml:space="preserve"><value>正在连接…</value></data>
   <data name="Conn_Connected" xml:space="preserve"><value>已连接。找到具有邮箱地址的帐户:{0}。</value></data>
   <data name="Conn_ChooseReg" xml:space="preserve"><value>请先选择一个应用注册。</value></data>
-  <data name="Conn_NoSecret" xml:space="preserve"><value>此注册在这台电脑上没有保存客户端密码。请选择“管理”并添加。</value></data>
+  <data name="Conn_NoSecret" xml:space="preserve"><value>此注册在这台电脑上没有客户端密码或证书。请选择“管理”并添加。</value></data>
   <data name="Err_SecretInvalid" xml:space="preserve"><value>客户端密码无效。可能是填入了密码的 ID 而不是其值,或者是其他应用的密码。请创建新密码,并在“管理”中更新。</value></data>
   <data name="Err_SecretExpired" xml:space="preserve"><value>客户端密码已过期。请创建新密码,并在“管理”中更新。</value></data>
   <data name="Err_ClientNotFound" xml:space="preserve"><value>在此租户中找不到该应用程序(客户端) ID。请在“管理”中检查租户 ID 和客户端 ID。</value></data>
   <data name="Err_TenantNotFound" xml:space="preserve"><value>找不到该租户 ID。请在“管理”中检查。</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>该应用缺少 User.Read.All 应用程序权限,或尚未授予管理员同意。</value></data>
-  <data name="Chk_Header" xml:space="preserve"><value>已授予此应用的应用程序权限:</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>读取邮件</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>在目标中创建文件夹</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>导出和导入邮件项目</value></data>
@@ -108,7 +105,7 @@
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>仅用于复制任务、便笺、日记和存档</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  缺失:需要用于{1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  未授予 ({1})</value></data>
-  <data name="Chk_AddMissing" xml:space="preserve"><value>请将缺失的权限添加为应用程序权限并授予管理员同意。它们可能需要几分钟才会显示。</value></data>
+  <data name="Chk_AddMissing" xml:space="preserve"><value>请将缺失的权限添加为应用程序权限并授予管理员同意。它们可能需要 10 分钟或更长时间才能在所有位置生效。</value></data>
   <data name="Boxes_Intro" xml:space="preserve"><value>显示所需类型的邮箱,按域或文本缩小范围,然后勾选要复制的邮箱。更改筛选器时,你的勾选会保留。未分配许可证的帐户是共享邮箱、会议室邮箱或设备邮箱;Microsoft 不会说明具体是哪一种。</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>用户</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>共享、会议室、设备(无许可证)</value></data>
@@ -159,17 +156,15 @@
   <data name="Match_ReadFail" xml:space="preserve"><value>无法读取映射</value></data>
   <data name="Match_AutoDomain" xml:space="preserve"><value>目标域</value></data>
   <data name="Match_AutoGrid" xml:space="preserve"><value>邮箱映射</value></data>
-  <data name="Opt_PimOnly" xml:space="preserve"><value>仅日历事件和联系人(不复制任何邮件)</value></data>
-  <data name="Opt_PimOnlyNote" xml:space="preserve"><value>这是一个很好的首次测试,也可用于单独复制日历。事件将放入每个目标邮箱的默认日历,联系人将放入其默认联系人。这会永久添加项目:此工具之后无法将其删除。</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>邮件应放到哪里?</value></data>
-  <data name="Opt_Container" xml:space="preserve"><value>仅邮件,放入每个目标邮箱中的一个新文件夹(推荐)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>所有邮件(包括文件夹结构)都会复制到一个新文件夹中。这是最安全的方式,并且便于在有人开始使用邮箱之前在 Outlook 中检查或删除。日历事件和联系人无法放入其中,因此在此模式下不会被复制。</value></data>
+  <data name="Opt_Container" xml:space="preserve"><value>放入每个目标邮箱的一个新文件夹（推荐）</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>整个文件夹结构放入一个新文件夹。最安全，并且在有人开始使用邮箱之前可在 Outlook 中轻松检查或删除。日历事件、联系人和任务无法放入其中。</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>文件夹名称</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>已迁移的邮件</value></data>
-  <data name="Opt_Merge" xml:space="preserve"><value>合并到实际文件夹,包括日历和联系人</value></data>
+  <data name="Opt_Merge" xml:space="preserve"><value>放入每个目标邮箱的实际文件夹</value></data>
   <data name="Opt_MergeNote" xml:space="preserve"><value>邮件会放到用户期望的位置(收件箱到收件箱,已发送邮件到已发送邮件),其他文件夹会在旁边重新创建。这会永久添加项目:此工具无法在之后将其删除。</value></data>
-  <data name="Opt_IncludePim" xml:space="preserve"><value>同时复制日历事件和联系人(默认及所有其他日历和联系人文件夹)</value></data>
-  <data name="Opt_IncludePimNote" xml:space="preserve"><value>取消勾选则仅复制邮件。事件(包括定期会议)会被计数,但尚未逐字段比较。</value></data>
+  <data name="Opt_IncludePim" xml:space="preserve"><value>日历事件和联系人</value></data>
+  <data name="Opt_IncludePimNote" xml:space="preserve"><value>包括其他日历和联系人文件夹。会统计项目数量，但尚不逐字段比较。</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>限制复制内容(可选):无限制,复制全部内容</value></data>
   <data name="Opt_LimitSome" xml:space="preserve"><value>限制复制内容(可选):已启用限制:{0}</value></data>
   <data name="Opt_LimitIntro" xml:space="preserve"><value>默认情况下会复制每个文件夹和每封邮件。仅在需要少复制时才使用这些选项。它们适用于每个邮箱,但不适用于日历事件和联系人,并且被排除的邮件在源中绝不会被更改或删除。</value></data>
@@ -200,13 +195,11 @@
   <data name="Opt_AutoFolderName" xml:space="preserve"><value>新文件夹名称</value></data>
   <data name="Opt_AutoEarliest" xml:space="preserve"><value>最早日期</value></data>
   <data name="Opt_AutoMaxMb" xml:space="preserve"><value>最大邮件大小(MB)</value></data>
-  <data name="Rev_Copy" xml:space="preserve"><value>要复制的邮箱:{0},从“{1}”到“{2}”。</value></data>
-  <data name="Rev_PimOnly" xml:space="preserve"><value>仅复制日历事件和联系人,到每个目标邮箱的默认日历和联系人。不复制任何邮件。</value></data>
   <data name="Rev_Merge" xml:space="preserve"><value>邮件将放入每个目标邮箱的实际文件夹(收件箱、已发送邮件、草稿…);其他文件夹会在旁边重新创建。</value></data>
   <data name="Rev_Container" xml:space="preserve"><value>仅邮件将放入每个目标邮箱中名为“{0}”的新文件夹,包括文件夹结构。</value></data>
   <data name="Rev_LeftOutCal" xml:space="preserve"><value>按名称排除的日历和联系人文件夹:{0}。</value></data>
-  <data name="Rev_PimYes" xml:space="preserve"><value>日历事件和联系人:将复制到每个目标邮箱的默认日历和联系人。</value></data>
-  <data name="Rev_PimNo" xml:space="preserve"><value>日历事件和联系人:不复制。</value></data>
+  <data name="Rev_PimYes" xml:space="preserve"><value>将复制到每个目标邮箱的默认日历和联系人。</value></data>
+  <data name="Rev_PimNo" xml:space="preserve"><value>不复制。</value></data>
   <data name="Rev_DedupeOn" xml:space="preserve"><value>目标中已有的邮件将被跳过。</value></data>
   <data name="Rev_DedupeOff" xml:space="preserve"><value>不会检查目标中是否已有邮件。</value></data>
   <data name="Rev_LeftOut" xml:space="preserve"><value>已排除:{0}。</value></data>
@@ -226,7 +219,7 @@
   <data name="Est_Reading" xml:space="preserve"><value>正在读取邮箱大小({0});只读,不会更改任何内容…</value></data>
   <data name="Est_Skipped" xml:space="preserve"><value>已跳过估算。复制开始后,进度条仍会显示估算值。</value></data>
   <data name="Est_Failed" xml:space="preserve"><value>无法进行估算:{0}</value></data>
-  <data name="Est_Summary" xml:space="preserve"><value>约 {0} 封邮件({1} MB)。邮箱:{2}。</value></data>
+  <data name="Est_Summary" xml:space="preserve"><value>约 {0} 封邮件({1})。邮箱:{2}。</value></data>
   <data name="Est_Time" xml:space="preserve"><value>预计时间:{0}。</value></data>
   <data name="Est_Basis" xml:space="preserve"><value>基于我们使用普通邮件测得的速度;超大附件会花费更长时间。邮箱将依次复制。如果你停止,下次运行会从中断处继续。</value></data>
   <data name="Est_Unreadable" xml:space="preserve"><value>无法读取的邮箱:{0}。它们不在估算范围内,复制时很可能也会失败。首个原因:{1}</value></data>
@@ -242,7 +235,7 @@
   <data name="Run_ConfirmMerge" xml:space="preserve"><value>邮件将添加到每个目标邮箱的实际文件夹中。此工具无法将其删除。</value></data>
   <data name="Run_ConfirmContainer" xml:space="preserve"><value>邮件将添加到每个目标邮箱中的新文件夹“{0}”。</value></data>
   <data name="Run_CannotStart" xml:space="preserve"><value>无法开始</value></data>
-  <data name="Run_NoSecret" xml:space="preserve"><value>这台电脑上缺少客户端密码。请在“应用注册”中添加。</value></data>
+  <data name="Run_NoSecret" xml:space="preserve"><value>这台电脑上缺少客户端密码或证书。请在“应用注册”中添加。</value></data>
   <data name="Run_FixFirst" xml:space="preserve"><value>请先修复以下问题:</value></data>
   <data name="Run_Headline" xml:space="preserve"><value>正在复制邮箱:{0}…</value></data>
   <data name="Run_Starting" xml:space="preserve"><value>正在开始…</value></data>
@@ -273,12 +266,12 @@
   <data name="Part_Problems" xml:space="preserve"><value>需要查看:{0}</value></data>
   <data name="Part_Failed" xml:space="preserve"><value>失败:{0}</value></data>
   <data name="Part_NotRun" xml:space="preserve"><value>未运行:{0}</value></data>
-  <data name="Phase_1" xml:space="preserve"><value>登录并验证帐户</value></data>
-  <data name="Phase_2" xml:space="preserve"><value>源(只读):遍历文件夹树并列出项目</value></data>
-  <data name="Phase_3" xml:space="preserve"><value>目标:定位邮件要放入的文件夹</value></data>
-  <data name="Phase_4" xml:space="preserve"><value>重新创建树并复制项目(从源导出,导入到目标)</value></data>
-  <data name="Phase_5" xml:space="preserve"><value>核对:比较每个文件夹的项目数</value></data>
-  <data name="Phase_6" xml:space="preserve"><value>验证:逐字段将每封复制的邮件与其源邮件进行比较</value></data>
+  <data name="Phase_1" xml:space="preserve"><value>正在登录</value></data>
+  <data name="Phase_2" xml:space="preserve"><value>正在读取源文件夹</value></data>
+  <data name="Phase_3" xml:space="preserve"><value>正在查找目标文件夹</value></data>
+  <data name="Phase_4" xml:space="preserve"><value>正在复制</value></data>
+  <data name="Phase_5" xml:space="preserve"><value>正在比较项目数量</value></data>
+  <data name="Phase_6" xml:space="preserve"><value>正在将每封邮件与源进行比较</value></data>
   <data name="State_Waiting" xml:space="preserve"><value>等待中</value></data>
   <data name="State_Copying" xml:space="preserve"><value>正在复制…</value></data>
   <data name="State_Done" xml:space="preserve"><value>完成</value></data>
@@ -382,7 +375,7 @@
   <data name="Reg_Test" xml:space="preserve"><value>测试连接</value></data>
   <data name="Reg_Testing" xml:space="preserve"><value>正在连接…</value></data>
   <data name="Reg_TestOk" xml:space="preserve"><value>已连接。已授予的应用程序权限:{0}</value></data>
-  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>请先输入并保存客户端密码,然后再测试。</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>请先输入客户端密码或选择证书，然后再测试。</value></data>
   <data name="Reg_TestNeedIds" xml:space="preserve"><value>请先输入有效的租户 ID 和应用程序(客户端)ID。</value></data>
   <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy 迁移 (*.smcmigration)|*.smcmigration</value></data>
   <data name="Mig_SaveTitle" xml:space="preserve"><value>保存此迁移</value></data>
@@ -402,13 +395,12 @@
   <data name="Col_InTarget" xml:space="preserve"><value>目标中</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>显示所有行</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>已自动匹配并隐藏:{0}。勾选“显示所有行”即可查看。</value></data>
-  <data name="Opt_IncludeOther" xml:space="preserve"><value>同时复制任务、便笺和日记</value></data>
-  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>目标应用需要 MailboxFolder.ReadWrite.All 权限。</value></data>
-  <data name="Opt_IncludeArchive" xml:space="preserve"><value>同时复制就地存档邮箱</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>任务、便笺和日记</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>仅统计项目数量，不进行比较。</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>就地存档邮箱</value></data>
   <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>两个邮箱都需要有存档。使用 Microsoft 预览版 API；项目只计数，不比较。</value></data>
-  <data name="Opt_IncludeRules" xml:space="preserve"><value>同时复制收件箱规则</value></data>
-  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>所有规则创建后均为关闭状态，便于您检查。需要 MailboxSettings 权限。</value></data>
-  <data name="Rev_Also" xml:space="preserve"><value>另外复制：{0}</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>收件箱规则</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>每条规则创建时均处于关闭状态，以便你先进行检查。</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>在已匹配的邮箱之间复制完全访问、代理发送、代表发送以及日历和收件箱权限。您需以 Exchange 管理员身份登录每个租户。系统会先显示将授予的内容；在您选择授予之前不会做任何更改。</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>源管理员（可选）</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>目标管理员（可选）</value></data>
@@ -423,7 +415,7 @@
   <data name="Grp_Copy" xml:space="preserve"><value>复制组</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>已找到两个组。选择“复制组”将源组的项目添加到目标组。</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>已导入：{0}。失败：{1}。数量不同的文件夹：{2}。</value></data>
-  <data name="Opt_IncludeSettings" xml:space="preserve"><value>同时复制类别颜色和邮箱设置（时区、工作时间、重点收件箱；自动答复保持关闭）</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>类别和邮箱设置</value></data>
   <data name="Opt_UpdateChanged" xml:space="preserve"><value>更新自上次运行以来在源中更改过的邮件副本</value></data>
   <data name="Opt_ReverifyAll" xml:space="preserve"><value>重新比较所有邮件，包括已比较过的</value></data>
   <data name="Set_KeepLogs" xml:space="preserve"><value>删除早于以下天数的日志文件</value></data>
@@ -441,5 +433,41 @@
   <data name="Ready_Types" xml:space="preserve"><value>共享、会议室或设备邮箱：{0}</value></data>
   <data name="Perm_Extras" xml:space="preserve"><value>还会将旧的内部地址添加为回复别名 (X500)，复制会议室和设备预订规则以及安全和阻止发件人列表，对转发仅作报告而不设置。请确认目标中没有保留策略会在旧邮件到达后不久就将其存档或删除。</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>权限和设置…</value></data>
-  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>同时将仍可恢复的已删除邮件（可恢复的项目）复制到 Recovered items 文件夹</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>仍可恢复的已删除邮件（可恢复的项目）</value></data>
+  <data name="Conn_CertSaved" xml:space="preserve"><value>已选择证书</value></data>
+  <data name="Conn_PermsNeeded" xml:space="preserve"><value>始终需要</value></data>
+  <data name="Conn_PermsOptional" xml:space="preserve"><value>仅某些选项需要</value></data>
+  <data name="Boxes_NoneShown" xml:space="preserve"><value>没有邮箱符合这些筛选条件。</value></data>
+  <data name="Match_AllMatched" xml:space="preserve"><value>每个邮箱都已找到目标，因此此处无需决定。</value></data>
+  <data name="Opt_WhatTitle" xml:space="preserve"><value>要复制什么？</value></data>
+  <data name="Opt_CopyMail" xml:space="preserve"><value>邮件</value></data>
+  <data name="Opt_CopyMailNote" xml:space="preserve"><value>所有文件夹和邮件。取消勾选则仅复制日历事件和联系人。</value></data>
+  <data name="Opt_MoreNone" xml:space="preserve"><value>更多要复制的内容（可选）</value></data>
+  <data name="Opt_IncludeRecoverableNote" xml:space="preserve"><value>将放入名为 Recovered items 的文件夹。</value></data>
+  <data name="Opt_IncludeSettingsNote" xml:space="preserve"><value>时区、语言、工作时间和自动答复文本（保持关闭）会替换目标邮箱自身的设置。类别和重点收件箱选择仅会添加。</value></data>
+  <data name="Opt_NoMailNote" xml:space="preserve"><value>事件将放入每个目标邮箱的默认日历，联系人放入默认联系人。项目会永久添加：之后此工具无法将其移除。</value></data>
+  <data name="Hint_NeedsMerge" xml:space="preserve"><value>日历事件、联系人和任务无法放入新文件夹。请选择实际文件夹，或取消勾选它们。</value></data>
+  <data name="Hint_NothingToCopy" xml:space="preserve"><value>请勾选邮件，或日历事件和联系人，以继续。</value></data>
+  <data name="Rev_RowAlso" xml:space="preserve"><value>同时复制</value></data>
+  <data name="Rev_RowChecks" xml:space="preserve"><value>检查</value></data>
+  <data name="Rev_RowLimits" xml:space="preserve"><value>限制</value></data>
+  <data name="Rev_WarnSettings" xml:space="preserve"><value>邮箱设置会替换目标自身的时区、语言、工作时间和自动答复文本。之前的时区、语言和工作时间会列在报告中。</value></data>
+  <data name="Rev_WarnUpdate" xml:space="preserve"><value>源中已更改的邮件会替换此工具先前创建的副本。他人在目标中更改过的副本保持不变。</value></data>
+  <data name="Ready_Checking" xml:space="preserve"><value>正在检查邮箱（只读）…</value></data>
+  <data name="Ready_Failed" xml:space="preserve"><value>无法完成检查。</value></data>
+  <data name="Run_StopConfirm" xml:space="preserve"><value>要停止复制吗？已完成的项目会被记住，因此以后可以通过“再次运行”继续。</value></data>
+  <data name="Dlg_OutputHint" xml:space="preserve"><value>结果显示在此处。</value></data>
+  <data name="Dlg_NotAllWorked" xml:space="preserve"><value>并非全部成功。请阅读上面的消息。</value></data>
+  <data name="Perm_Ready" xml:space="preserve"><value>尚未更改任何内容。请阅读列表，然后选择“授予这些权限”；若不更改任何内容，请选择“关闭”。</value></data>
+  <data name="Perm_Done" xml:space="preserve"><value>已完成。请查看上面的列表，确认是否有未复制的内容。</value></data>
+  <data name="Grp_NeedBoth" xml:space="preserve"><value>请先输入两个组的地址。</value></data>
+  <data name="Next_Permissions" xml:space="preserve"><value>权限（例如共享邮箱访问权限）需单独复制：请选择下方的“权限和设置”。</value></data>
+  <data name="Perm_Steps" xml:space="preserve"><value>1. 选择“检查权限”并登录每个租户。此时不会更改任何内容。
+2. 阅读将要授予的权限列表。
+3. 选择“授予这些权限”进行更改，或选择“关闭”保持原样。</value></data>
+  <data name="Grp_Steps" xml:space="preserve"><value>1. 输入两个组的地址，选择“查找组”，并登录每个租户。此时不会更改任何内容。
+2. 找到两个组后，选择“复制组”。</value></data>
+  <data name="Opt_MoreSome" xml:space="preserve"><value>更多要复制的内容（可选）: 已启用: {0}</value></data>
+  <data name="Opt_AdvancedSome" xml:space="preserve"><value>高级: 已启用: {0}</value></data>
+  <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
 </root>

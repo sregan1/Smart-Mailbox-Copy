@@ -43,9 +43,9 @@ public partial class RegistrationsDialog : Window
     {
         if (Current is not { } r) return;
         void Say(string text, string brush) { TestResult.Text = text; TestResult.Foreground = ThemeManager.Brush(brush); }
-        if (!Guid.TryParse(r.TenantId, out _) || !Guid.TryParse(r.ClientId, out _)) { Say(Loc.T("Reg_TestNeedIds"), "DangerBrush"); return; }
+        if (!Guid.TryParse(r.TenantId, out _) || !Guid.TryParse(r.ClientId, out _)) { Say(Loc.T("Reg_TestNeedIds"), "DangerTextBrush"); return; }
         var secret = r.GetClientSecret();
-        if (secret == null) { Say(Loc.T("Reg_TestNeedSecret"), "DangerBrush"); return; }
+        if (secret == null) { Say(Loc.T("Reg_TestNeedSecret"), "DangerTextBrush"); return; }
         TestButton.IsEnabled = false; Say(Loc.T("Reg_Testing"), "TextTertiaryBrush");
         try
         {
@@ -55,7 +55,7 @@ public partial class RegistrationsDialog : Window
             var granted = await Task.Run(() => dir.GetGrantedRolesAsync());
             Say(Loc.T("Reg_TestOk", granted.Count == 0 ? "–" : string.Join(", ", granted)), "SuccessBrush");
         }
-        catch (Exception ex) { Say(MainWindow.Friendly(ex.Message), "DangerBrush"); }
+        catch (Exception ex) { Say(MainWindow.Friendly(ex.Message), "DangerTextBrush"); }
         finally { TestButton.IsEnabled = true; }
     }
 

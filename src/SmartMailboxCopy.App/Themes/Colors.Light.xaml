@@ -11,6 +11,8 @@
     <SolidColorBrush x:Key="SuccessBrush"          Color="#107C10"/>
     <SolidColorBrush x:Key="SuccessBgBrush"        Color="#DFF6DD"/>
     <SolidColorBrush x:Key="DangerBrush"           Color="#A4262C"/>
+    <!-- DangerBrush as text: the same here, lighter in the dark palette. -->
+    <SolidColorBrush x:Key="DangerTextBrush"       Color="#A4262C"/>
     <SolidColorBrush x:Key="DangerBgBrush"         Color="#FDE7E9"/>
     <SolidColorBrush x:Key="WarningBrush"          Color="#F7B900"/>
     <SolidColorBrush x:Key="WarningBgBrush"        Color="#FFF4CE"/>
@@ -20,7 +22,7 @@
     <SolidColorBrush x:Key="BorderInputBrush"      Color="#8A8886"/>
     <SolidColorBrush x:Key="TextPrimaryBrush"      Color="#1F1F1F"/>
     <SolidColorBrush x:Key="TextSecondaryBrush"    Color="#323130"/>
-    <SolidColorBrush x:Key="TextTertiaryBrush"     Color="#797775"/>
+    <SolidColorBrush x:Key="TextTertiaryBrush"     Color="#616161"/>
     <SolidColorBrush x:Key="TextPlaceholderBrush"  Color="#A19F9D"/>
     <SolidColorBrush x:Key="WindowBgBrush"         Color="#F3F3F3"/>
     <SolidColorBrush x:Key="SurfaceBrush"          Color="#FFFFFF"/>

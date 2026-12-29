@@ -45,10 +45,10 @@
   <data name="Step8_Title" xml:space="preserve"><value>結果</value></data>
   <data name="Step0_Desc" xml:space="preserve"><value>在 Microsoft 365 租用戶之間移轉郵件:一個信箱、多個信箱或所有人。</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>連線到您要從中複製的租用戶。系統只會讀取該租用戶,不會變更其中任何內容。</value></data>
-  <data name="Step2_Desc" xml:space="preserve"><value>連線到您要複製到的租用戶。郵件會新增到此處,其中已有的內容不會被變更或刪除。</value></data>
+  <data name="Step2_Desc" xml:space="preserve"><value>連線到要複製到的租用戶。這裡會新增項目；不會刪除任何內容。</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>選取要複製的信箱。使用篩選器縮小清單範圍,然後勾選您要的信箱。</value></data>
   <data name="Step4_Desc" xml:space="preserve"><value>告訴工具每個來源信箱要複製到哪個目標信箱。</value></data>
-  <data name="Step5_Desc" xml:space="preserve"><value>選擇郵件在目標中的放置方式,以及要執行的安全檢查。</value></data>
+  <data name="Step5_Desc" xml:space="preserve"><value>選擇要複製的內容、存放位置，以及要執行的安全檢查。</value></data>
   <data name="Step6_Desc" xml:space="preserve"><value>檢查計畫。目前尚未複製任何內容。</value></data>
   <data name="Step7_Desc" xml:space="preserve"><value>正在複製。您可以隨時停止;已完成的項目會被記住,因此稍後可以繼續。</value></data>
   <data name="Step8_Desc" xml:space="preserve"><value>已複製的內容、已檢查的內容,以及後續該做的事。</value></data>
@@ -58,46 +58,43 @@
   <data name="Hint_OneReady" xml:space="preserve"><value>至少要有一列顯示「就緒」才能繼續。</value></data>
   <data name="Hint_EnterFolder" xml:space="preserve"><value>輸入資料夾名稱以繼續。</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>請檢查郵件篩選器:至少勾選一個資料夾、選擇日期,並輸入大於 0 的大小。</value></data>
-  <data name="Hint_Estimating" xml:space="preserve"><value>正在估計大小和時間 (唯讀)。完成後即可開始,或選擇「略過估計」。</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>勾選上方的核取方塊以繼續。</value></data>
   <data name="Welcome_Intro" xml:space="preserve"><value>此工具可在 Microsoft 365 租用戶之間複製郵件。您可以移轉一個信箱、指定的幾個信箱或所有人,並在之後將每封郵件與原始郵件進行比對。</value></data>
   <data name="Welcome_WillTitle" xml:space="preserve"><value>它會做什麼,不會做什麼</value></data>
   <data name="Welcome_WillBody" xml:space="preserve"><value>• 來源租用戶只會被讀取。其中的任何內容都不會被變更或刪除。
-• 目標只會接收項目 (郵件,以及您選擇的行事曆事件和連絡人)。此工具絕不會刪除或變更其中已有的任何內容。
+• 目標會接收項目。其中的任何內容都不會被刪除；除非您開啟註明會取代內容的選項，否則既有內容維持不變。
 • 複製過兩次的郵件會被略過,因此可以放心地重複執行或繼續執行。
 • 每封複製的郵件都會逐欄位與其來源進行比較,並回報結果。</value></data>
   <data name="Welcome_NeedTitle" xml:space="preserve"><value>開始之前所需的準備</value></data>
   <data name="Welcome_NeedBody" xml:space="preserve"><value>1. 每個租用戶 (來源和目標) 中各一個應用程式註冊,由全域管理員設定。後續步驟會確切顯示要新增哪些權限。
-2. 每個註冊的用戶端密碼。
+2. 每個註冊的用戶端密碼或憑證。
 3. 要移轉的信箱必須已存在於目標租用戶中 (請先建立使用者並指派授權)。</value></data>
   <data name="Welcome_HowTitle" xml:space="preserve"><value>運作方式</value></data>
   <data name="Welcome_HowBody" xml:space="preserve"><value>此工具使用應用程式註冊,而非個人登入,因此不需要密碼就能存取其他人的信箱。由於具有這些權限的應用程式註冊可以存取其租用戶中的每個信箱,請妥善保管其密碼,並在移轉完成後移除該註冊。</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>選擇 [下一步] 以連線到來源租用戶。您可以從頂端的步驟列返回任何已完成的步驟。</value></data>
+  <data name="Welcome_NextHint" xml:space="preserve"><value>選擇 [開始使用] 以連線到來源租用戶。您可以從頂端的步驟列返回任何已完成的步驟。</value></data>
   <data name="Conn_SourceIntro" xml:space="preserve"><value>來源是郵件目前所在的租用戶。Smart Mailbox Copy 會使用應用程式註冊登入 (不需要任何人登入),並讀取您選擇的信箱。</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>目標是郵件要移轉到的租用戶。信箱必須已存在於其中,並已指派授權。此工具只會新增郵件。</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>目標是郵件要移轉到的租用戶。信箱必須已存在於其中,並已指派授權。</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>在 Microsoft Entra 系統管理中心:應用程式註冊 &gt; 您的應用程式 &gt; API 權限 &gt; 新增權限 &gt; Microsoft Graph &gt; 應用程式權限。然後選取 [授與管理員同意]。</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>位置與來源相同:API 權限 &gt; 新增權限 &gt; Microsoft Graph &gt; 應用程式權限,然後 [授與管理員同意]。</value></data>
-  <data name="Conn_PermNoteExport" xml:space="preserve"><value>匯出;如果入口網站列出匯出權限,請使用該權限</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>應用程式註冊</value></data>
   <data name="Conn_RegHint" xml:space="preserve"><value>為此租用戶儲存的 Microsoft Entra 應用程式註冊。如果清單中還沒有,請選擇 [管理] 並新增。</value></data>
   <data name="Conn_Manage" xml:space="preserve"><value>管理…</value></data>
   <data name="Conn_PermsTitle" xml:space="preserve"><value>此應用程式註冊所需的權限</value></data>
   <data name="Conn_Connect" xml:space="preserve"><value>連線並列出信箱</value></data>
-  <data name="Conn_TestNote" xml:space="preserve"><value>這會使用應用程式註冊登入、讀取信箱清單,並檢查該應用程式已被授與哪些應用程式權限。它不會變更任何內容。剛新增的權限可能需要幾分鐘才會顯示:請稍候,然後再次連線。</value></data>
+  <data name="Conn_TestNote" xml:space="preserve"><value>這會使用應用程式註冊登入、讀取信箱清單,並檢查該應用程式已被授與哪些應用程式權限。它不會變更任何內容。剛新增的權限可能需要 10 分鐘或更久才能在所有位置生效：請稍候，然後重新連線。</value></data>
   <data name="Conn_Detail" xml:space="preserve"><value>租用戶 {0}  ·  應用程式 {1}  ·  {2}</value></data>
   <data name="Conn_SecretSaved" xml:space="preserve"><value>已儲存用戶端密碼</value></data>
-  <data name="Conn_SecretMissing" xml:space="preserve"><value>尚未儲存用戶端密碼:請在 [管理] 中新增</value></data>
+  <data name="Conn_SecretMissing" xml:space="preserve"><value>沒有用戶端密碼或憑證：請在「管理」中新增</value></data>
   <data name="Conn_NothingSelected" xml:space="preserve"><value>未選取任何項目。</value></data>
   <data name="Conn_Connecting" xml:space="preserve"><value>正在連線…</value></data>
   <data name="Conn_Connected" xml:space="preserve"><value>已連線。找到具有信箱位址的帳戶:{0}。</value></data>
   <data name="Conn_ChooseReg" xml:space="preserve"><value>請先選擇應用程式註冊。</value></data>
-  <data name="Conn_NoSecret" xml:space="preserve"><value>此註冊在這部電腦上沒有儲存用戶端密碼。請選擇 [管理] 並新增。</value></data>
+  <data name="Conn_NoSecret" xml:space="preserve"><value>此註冊在這部電腦上沒有用戶端密碼或憑證。請選擇「管理」並新增。</value></data>
   <data name="Err_SecretInvalid" xml:space="preserve"><value>用戶端密碼無效。可能是填入了密碼的識別碼而非其值,或是其他應用程式的密碼。請建立新密碼,並在 [管理] 中更新。</value></data>
   <data name="Err_SecretExpired" xml:space="preserve"><value>用戶端密碼已到期。請建立新密碼,並在 [管理] 中更新。</value></data>
   <data name="Err_ClientNotFound" xml:space="preserve"><value>在此租用戶中找不到該應用程式 (用戶端) 識別碼。請在 [管理] 中檢查租用戶識別碼和用戶端識別碼。</value></data>
   <data name="Err_TenantNotFound" xml:space="preserve"><value>找不到該租用戶識別碼。請在 [管理] 中檢查。</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>該應用程式缺少 User.Read.All 應用程式權限,或尚未授與管理員同意。</value></data>
-  <data name="Chk_Header" xml:space="preserve"><value>已授與此應用程式的應用程式權限:</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>讀取郵件</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>在目標中建立資料夾</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>匯出及匯入郵件項目</value></data>
@@ -108,7 +105,7 @@
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>僅用於複製工作、記事、日誌和封存</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  缺少:需要用於{1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  未授與 ({1})</value></data>
-  <data name="Chk_AddMissing" xml:space="preserve"><value>請將缺少的權限新增為應用程式權限,並授與管理員同意。它們可能需要幾分鐘才會顯示。</value></data>
+  <data name="Chk_AddMissing" xml:space="preserve"><value>請將缺少的權限新增為應用程式權限,並授與管理員同意。它們可能需要 10 分鐘或更久才能在所有位置生效。</value></data>
   <data name="Boxes_Intro" xml:space="preserve"><value>顯示您要的信箱種類,依網域或文字縮小範圍,然後勾選要複製的信箱。變更篩選器時,您的勾選會保留。未授權的帳戶是共用信箱、會議室信箱或設備信箱;Microsoft 不會說明具體是哪一種。</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>使用者</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>共用、會議室、設備 (無授權)</value></data>
@@ -159,17 +156,15 @@
   <data name="Match_ReadFail" xml:space="preserve"><value>無法讀取對應</value></data>
   <data name="Match_AutoDomain" xml:space="preserve"><value>目標網域</value></data>
   <data name="Match_AutoGrid" xml:space="preserve"><value>信箱對應</value></data>
-  <data name="Opt_PimOnly" xml:space="preserve"><value>僅行事曆事件和連絡人 (不複製任何郵件)</value></data>
-  <data name="Opt_PimOnlyNote" xml:space="preserve"><value>這是很好的初次測試,也可用來單獨複製行事曆。事件會放入每個目標信箱的預設行事曆,連絡人會放入其預設連絡人。這會永久新增項目:此工具之後無法移除它們。</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>郵件要放在哪裡?</value></data>
-  <data name="Opt_Container" xml:space="preserve"><value>僅郵件,放入每個目標信箱中的一個新資料夾 (建議)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>所有郵件 (包含資料夾結構) 都會複製到單一新資料夾中。這是最安全的方式,也方便在有人開始使用信箱之前於 Outlook 中檢閱或刪除。行事曆事件和連絡人無法放入其中,因此在此模式下不會複製。</value></data>
+  <data name="Opt_Container" xml:space="preserve"><value>放入每個目標信箱的一個新資料夾（建議）</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>整個資料夾結構會放入一個新資料夾。最安全，而且在有人開始使用信箱之前，可在 Outlook 中輕鬆檢查或刪除。行事曆事件、連絡人和工作無法放入其中。</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>資料夾名稱</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>已移轉的郵件</value></data>
-  <data name="Opt_Merge" xml:space="preserve"><value>合併到實際資料夾,包含行事曆和連絡人</value></data>
+  <data name="Opt_Merge" xml:space="preserve"><value>放入每個目標信箱的實際資料夾</value></data>
   <data name="Opt_MergeNote" xml:space="preserve"><value>郵件會放在使用者預期的位置 (收件匣到收件匣,寄件備份到寄件備份),其他資料夾會在旁邊重新建立。這會永久新增項目:此工具無法在之後移除它們。</value></data>
-  <data name="Opt_IncludePim" xml:space="preserve"><value>同時複製行事曆事件和連絡人 (預設及任何其他行事曆和連絡人資料夾)</value></data>
-  <data name="Opt_IncludePimNote" xml:space="preserve"><value>取消勾選則僅複製郵件。事件 (包含週期性會議) 會被計數,但尚未逐欄位比較。</value></data>
+  <data name="Opt_IncludePim" xml:space="preserve"><value>行事曆事件和連絡人</value></data>
+  <data name="Opt_IncludePimNote" xml:space="preserve"><value>包含其他行事曆和連絡人資料夾。會計算項目數量，但尚未逐欄比較。</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>限制複製內容 (選用):無限制,複製全部內容</value></data>
   <data name="Opt_LimitSome" xml:space="preserve"><value>限制複製內容 (選用):已開啟限制:{0}</value></data>
   <data name="Opt_LimitIntro" xml:space="preserve"><value>根據預設,會複製每個資料夾和每封郵件。僅在需要少複製時才使用這些選項。它們適用於每個信箱,但不適用於行事曆事件和連絡人,而且被排除的郵件在來源中絕不會被變更或刪除。</value></data>
@@ -200,13 +195,11 @@
   <data name="Opt_AutoFolderName" xml:space="preserve"><value>新資料夾名稱</value></data>
   <data name="Opt_AutoEarliest" xml:space="preserve"><value>最早日期</value></data>
   <data name="Opt_AutoMaxMb" xml:space="preserve"><value>最大郵件大小 (MB)</value></data>
-  <data name="Rev_Copy" xml:space="preserve"><value>要複製的信箱:{0},從「{1}」到「{2}」。</value></data>
-  <data name="Rev_PimOnly" xml:space="preserve"><value>僅複製行事曆事件和連絡人,到每個目標信箱的預設行事曆和連絡人。不複製任何郵件。</value></data>
   <data name="Rev_Merge" xml:space="preserve"><value>郵件會放入每個目標信箱的實際資料夾 (收件匣、寄件備份、草稿…);其他資料夾會在旁邊重新建立。</value></data>
   <data name="Rev_Container" xml:space="preserve"><value>僅郵件會放入每個目標信箱中名為「{0}」的新資料夾,包含資料夾結構。</value></data>
   <data name="Rev_LeftOutCal" xml:space="preserve"><value>依名稱排除的行事曆和連絡人資料夾:{0}。</value></data>
-  <data name="Rev_PimYes" xml:space="preserve"><value>行事曆事件和連絡人:會複製到每個目標信箱的預設行事曆和連絡人。</value></data>
-  <data name="Rev_PimNo" xml:space="preserve"><value>行事曆事件和連絡人:不複製。</value></data>
+  <data name="Rev_PimYes" xml:space="preserve"><value>會複製到每個目標信箱的預設行事曆和連絡人。</value></data>
+  <data name="Rev_PimNo" xml:space="preserve"><value>不複製。</value></data>
   <data name="Rev_DedupeOn" xml:space="preserve"><value>目標中已有的郵件會被略過。</value></data>
   <data name="Rev_DedupeOff" xml:space="preserve"><value>不會檢查目標中是否已有郵件。</value></data>
   <data name="Rev_LeftOut" xml:space="preserve"><value>已排除:{0}。</value></data>
@@ -226,7 +219,7 @@
   <data name="Est_Reading" xml:space="preserve"><value>正在讀取信箱大小 ({0});唯讀,不會變更任何內容…</value></data>
   <data name="Est_Skipped" xml:space="preserve"><value>已略過估計。複製開始後,進度列仍會顯示估計值。</value></data>
   <data name="Est_Failed" xml:space="preserve"><value>無法進行估計:{0}</value></data>
-  <data name="Est_Summary" xml:space="preserve"><value>約 {0} 封郵件 ({1} MB)。信箱:{2}。</value></data>
+  <data name="Est_Summary" xml:space="preserve"><value>約 {0} 封郵件 ({1})。信箱:{2}。</value></data>
   <data name="Est_Time" xml:space="preserve"><value>預估時間:{0}。</value></data>
   <data name="Est_Basis" xml:space="preserve"><value>依據我們以一般郵件測得的速度;非常大的附件會花費更長時間。信箱會依序逐一複製。如果您停止,下次執行會從中斷處繼續。</value></data>
   <data name="Est_Unreadable" xml:space="preserve"><value>無法讀取的信箱:{0}。它們不在估計範圍內,複製時很可能也會失敗。第一個原因:{1}</value></data>
@@ -242,7 +235,7 @@
   <data name="Run_ConfirmMerge" xml:space="preserve"><value>郵件會新增到每個目標信箱的實際資料夾中。此工具無法移除它們。</value></data>
   <data name="Run_ConfirmContainer" xml:space="preserve"><value>郵件會新增到每個目標信箱中的新資料夾「{0}」。</value></data>
   <data name="Run_CannotStart" xml:space="preserve"><value>無法開始</value></data>
-  <data name="Run_NoSecret" xml:space="preserve"><value>這部電腦上缺少用戶端密碼。請在 [應用程式註冊] 中新增。</value></data>
+  <data name="Run_NoSecret" xml:space="preserve"><value>這部電腦上缺少用戶端密碼或憑證。請在「應用程式註冊」中新增。</value></data>
   <data name="Run_FixFirst" xml:space="preserve"><value>請先修正以下問題:</value></data>
   <data name="Run_Headline" xml:space="preserve"><value>正在複製信箱:{0}…</value></data>
   <data name="Run_Starting" xml:space="preserve"><value>正在開始…</value></data>
@@ -273,12 +266,12 @@
   <data name="Part_Problems" xml:space="preserve"><value>需要檢視:{0}</value></data>
   <data name="Part_Failed" xml:space="preserve"><value>失敗:{0}</value></data>
   <data name="Part_NotRun" xml:space="preserve"><value>未執行:{0}</value></data>
-  <data name="Phase_1" xml:space="preserve"><value>登入並驗證帳戶</value></data>
-  <data name="Phase_2" xml:space="preserve"><value>來源 (唯讀):逐一查看資料夾樹狀結構並列出項目</value></data>
-  <data name="Phase_3" xml:space="preserve"><value>目標:找出郵件要放入的資料夾</value></data>
-  <data name="Phase_4" xml:space="preserve"><value>重新建立樹狀結構並複製項目 (從來源匯出,匯入到目標)</value></data>
-  <data name="Phase_5" xml:space="preserve"><value>核對:比較每個資料夾的項目數</value></data>
-  <data name="Phase_6" xml:space="preserve"><value>驗證:逐欄位將每封複製的郵件與其來源進行比較</value></data>
+  <data name="Phase_1" xml:space="preserve"><value>正在登入</value></data>
+  <data name="Phase_2" xml:space="preserve"><value>正在讀取來源資料夾</value></data>
+  <data name="Phase_3" xml:space="preserve"><value>正在尋找目標資料夾</value></data>
+  <data name="Phase_4" xml:space="preserve"><value>正在複製</value></data>
+  <data name="Phase_5" xml:space="preserve"><value>正在比較項目數量</value></data>
+  <data name="Phase_6" xml:space="preserve"><value>正在將每封郵件與來源比較</value></data>
   <data name="State_Waiting" xml:space="preserve"><value>等待中</value></data>
   <data name="State_Copying" xml:space="preserve"><value>正在複製…</value></data>
   <data name="State_Done" xml:space="preserve"><value>完成</value></data>
@@ -382,7 +375,7 @@
   <data name="Reg_Test" xml:space="preserve"><value>測試連線</value></data>
   <data name="Reg_Testing" xml:space="preserve"><value>正在連線…</value></data>
   <data name="Reg_TestOk" xml:space="preserve"><value>已連線。已授與的應用程式權限:{0}</value></data>
-  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>請先輸入並儲存用戶端密碼,然後再測試。</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>請先輸入用戶端密碼或選擇憑證，然後再測試。</value></data>
   <data name="Reg_TestNeedIds" xml:space="preserve"><value>請先輸入有效的租用戶識別碼和應用程式 (用戶端) 識別碼。</value></data>
   <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy 移轉 (*.smcmigration)|*.smcmigration</value></data>
   <data name="Mig_SaveTitle" xml:space="preserve"><value>儲存此移轉</value></data>
@@ -402,13 +395,12 @@
   <data name="Col_InTarget" xml:space="preserve"><value>在目標中</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>顯示所有資料列</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>已自動比對並隱藏:{0}。勾選「顯示所有資料列」即可查看。</value></data>
-  <data name="Opt_IncludeOther" xml:space="preserve"><value>同時複製工作、記事與日誌</value></data>
-  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>目標應用程式需要 MailboxFolder.ReadWrite.All 權限。</value></data>
-  <data name="Opt_IncludeArchive" xml:space="preserve"><value>同時複製就地封存信箱</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>工作、記事和日誌</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>只計算項目數量，不進行比較。</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>就地封存信箱</value></data>
   <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>兩個信箱都需要有封存。使用 Microsoft 預覽版 API；項目只計數，不比對。</value></data>
-  <data name="Opt_IncludeRules" xml:space="preserve"><value>同時複製收件匣規則</value></data>
-  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>所有規則建立後皆為停用狀態，方便您檢查。需要 MailboxSettings 權限。</value></data>
-  <data name="Rev_Also" xml:space="preserve"><value>另外複製：{0}</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>收件匣規則</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>每個規則建立時都是關閉狀態，讓您可以先檢查。</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>在已比對的信箱之間複製完整存取權、傳送為、代表傳送，以及行事曆和收件匣權限。您需以 Exchange 系統管理員身分登入每個租用戶。系統會先顯示將授與的內容；在您選擇授與之前不會進行任何變更。</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>來源系統管理員（選填）</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>目標系統管理員（選填）</value></data>
@@ -423,7 +415,7 @@
   <data name="Grp_Copy" xml:space="preserve"><value>複製群組</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>已找到兩個群組。選擇「複製群組」即可將來源群組的項目新增到目標群組。</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>已匯入：{0}。失敗：{1}。數量不同的資料夾：{2}。</value></data>
-  <data name="Opt_IncludeSettings" xml:space="preserve"><value>同時複製類別色彩和信箱設定（時區、工作時間、焦點收件匣；自動回覆保持關閉）</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>類別和信箱設定</value></data>
   <data name="Opt_UpdateChanged" xml:space="preserve"><value>更新自上次執行以來在來源中變更過的郵件複本</value></data>
   <data name="Opt_ReverifyAll" xml:space="preserve"><value>重新比較所有郵件，包括已比較過的</value></data>
   <data name="Set_KeepLogs" xml:space="preserve"><value>刪除早於下列天數的記錄檔</value></data>
@@ -441,5 +433,41 @@
   <data name="Ready_Types" xml:space="preserve"><value>共用、會議室或設備信箱：{0}</value></data>
   <data name="Perm_Extras" xml:space="preserve"><value>也會將舊的內部位址新增為回覆別名 (X500)，複製會議室和設備預約規則以及安全和封鎖寄件者清單，轉寄僅回報而不設定。請確認目標中沒有保留原則會在舊郵件抵達後不久就將其封存或刪除。</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>權限和設定…</value></data>
-  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>同時將仍可復原的已刪除郵件（可復原的項目）複製到 Recovered items 資料夾</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>仍可復原的已刪除郵件（可復原的項目）</value></data>
+  <data name="Conn_CertSaved" xml:space="preserve"><value>已選擇憑證</value></data>
+  <data name="Conn_PermsNeeded" xml:space="preserve"><value>一律需要</value></data>
+  <data name="Conn_PermsOptional" xml:space="preserve"><value>僅部分選項需要</value></data>
+  <data name="Boxes_NoneShown" xml:space="preserve"><value>沒有信箱符合這些篩選條件。</value></data>
+  <data name="Match_AllMatched" xml:space="preserve"><value>每個信箱都已找到目標，因此這裡不需要決定。</value></data>
+  <data name="Opt_WhatTitle" xml:space="preserve"><value>要複製什麼？</value></data>
+  <data name="Opt_CopyMail" xml:space="preserve"><value>郵件</value></data>
+  <data name="Opt_CopyMailNote" xml:space="preserve"><value>所有資料夾和郵件。取消勾選則只複製行事曆事件和連絡人。</value></data>
+  <data name="Opt_MoreNone" xml:space="preserve"><value>更多要複製的內容（選用）</value></data>
+  <data name="Opt_IncludeRecoverableNote" xml:space="preserve"><value>會放入名為 Recovered items 的資料夾。</value></data>
+  <data name="Opt_IncludeSettingsNote" xml:space="preserve"><value>時區、語言、工作時間和自動回覆文字（保持關閉）會取代目標信箱本身的設定。類別和焦點收件匣選擇只會新增。</value></data>
+  <data name="Opt_NoMailNote" xml:space="preserve"><value>事件會放入每個目標信箱的預設行事曆，連絡人放入預設連絡人。項目會永久新增：此工具之後無法將其移除。</value></data>
+  <data name="Hint_NeedsMerge" xml:space="preserve"><value>行事曆事件、連絡人和工作無法放入新資料夾。請選擇實際資料夾，或取消勾選它們。</value></data>
+  <data name="Hint_NothingToCopy" xml:space="preserve"><value>請勾選郵件，或行事曆事件和連絡人，以繼續。</value></data>
+  <data name="Rev_RowAlso" xml:space="preserve"><value>同時複製</value></data>
+  <data name="Rev_RowChecks" xml:space="preserve"><value>檢查</value></data>
+  <data name="Rev_RowLimits" xml:space="preserve"><value>限制</value></data>
+  <data name="Rev_WarnSettings" xml:space="preserve"><value>信箱設定會取代目標本身的時區、語言、工作時間和自動回覆文字。先前的時區、語言和工作時間會列在報告中。</value></data>
+  <data name="Rev_WarnUpdate" xml:space="preserve"><value>來源中已變更的郵件會取代此工具先前建立的複本。他人在目標中變更過的複本維持不變。</value></data>
+  <data name="Ready_Checking" xml:space="preserve"><value>正在檢查信箱（唯讀）…</value></data>
+  <data name="Ready_Failed" xml:space="preserve"><value>無法完成檢查。</value></data>
+  <data name="Run_StopConfirm" xml:space="preserve"><value>要停止複製嗎？已完成的項目會被記住，因此稍後可以使用「再次執行」繼續。</value></data>
+  <data name="Dlg_OutputHint" xml:space="preserve"><value>結果會顯示在這裡。</value></data>
+  <data name="Dlg_NotAllWorked" xml:space="preserve"><value>並非全部成功。請閱讀上面的訊息。</value></data>
+  <data name="Perm_Ready" xml:space="preserve"><value>尚未變更任何內容。請閱讀清單，然後選擇「授與這些權限」；若不要變更任何內容，請選擇「關閉」。</value></data>
+  <data name="Perm_Done" xml:space="preserve"><value>已完成。請查看上面的清單，確認是否有未複製的內容。</value></data>
+  <data name="Grp_NeedBoth" xml:space="preserve"><value>請先輸入兩個群組的地址。</value></data>
+  <data name="Next_Permissions" xml:space="preserve"><value>權限（例如共用信箱存取權）需另外複製：請選擇下方的「權限和設定」。</value></data>
+  <data name="Perm_Steps" xml:space="preserve"><value>1. 選擇「檢查權限」並登入每個租用戶。此時不會變更任何內容。
+2. 閱讀將要授與的權限清單。
+3. 選擇「授與這些權限」進行變更，或選擇「關閉」維持原狀。</value></data>
+  <data name="Grp_Steps" xml:space="preserve"><value>1. 輸入兩個群組的地址，選擇「尋找群組」，並登入每個租用戶。此時不會變更任何內容。
+2. 找到兩個群組後，選擇「複製群組」。</value></data>
+  <data name="Opt_MoreSome" xml:space="preserve"><value>更多要複製的內容（選用）: 已開啟: {0}</value></data>
+  <data name="Opt_AdvancedSome" xml:space="preserve"><value>進階: 已開啟: {0}</value></data>
+  <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
 </root>

@@ -45,10 +45,10 @@
   <data name="Step8_Title" xml:space="preserve"><value>Resultaten</value></data>
   <data name="Step0_Desc" xml:space="preserve"><value>Verplaats e-mail tussen Microsoft 365-tenants: één postvak, meerdere of alle.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>Maak verbinding met de tenant waaruit u kopieert. Deze wordt alleen gelezen; er wordt niets in gewijzigd.</value></data>
-  <data name="Step2_Desc" xml:space="preserve"><value>Maak verbinding met de tenant waarnaar u kopieert. Hier wordt e-mail toegevoegd; wat er al staat, wordt niet gewijzigd of verwijderd.</value></data>
+  <data name="Step2_Desc" xml:space="preserve"><value>Maak verbinding met de tenant WAARNAAR u kopieert. Hier worden items toegevoegd; er wordt niets verwijderd.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>Kies de postvakken die u wilt kopiëren. Beperk de lijst met de filters en schakel daarna de gewenste postvakken in.</value></data>
   <data name="Step4_Desc" xml:space="preserve"><value>Geef aan in welk doelpostvak elk bronpostvak terechtkomt.</value></data>
-  <data name="Step5_Desc" xml:space="preserve"><value>Kies hoe de e-mail in het doel terechtkomt en welke veiligheidscontroles worden uitgevoerd.</value></data>
+  <data name="Step5_Desc" xml:space="preserve"><value>Kies wat er wordt gekopieerd, waar het komt en welke veiligheidscontroles worden uitgevoerd.</value></data>
   <data name="Step6_Desc" xml:space="preserve"><value>Controleer het plan. Er is nog niets gekopieerd.</value></data>
   <data name="Step7_Desc" xml:space="preserve"><value>Bezig met kopiëren. U kunt op elk moment stoppen; voltooide items worden onthouden, zodat u later kunt hervatten.</value></data>
   <data name="Step8_Desc" xml:space="preserve"><value>Wat er is gekopieerd, wat er is gecontroleerd en wat u hierna kunt doen.</value></data>
@@ -58,46 +58,43 @@
   <data name="Hint_OneReady" xml:space="preserve"><value>Ten minste één rij moet de status Gereed hebben om door te gaan.</value></data>
   <data name="Hint_EnterFolder" xml:space="preserve"><value>Voer een mapnaam in om door te gaan.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>Controleer de e-mailfilters: schakel ten minste één map in, kies een datum en voer een grootte groter dan 0 in.</value></data>
-  <data name="Hint_Estimating" xml:space="preserve"><value>Grootte en tijd worden geschat (alleen lezen). Starten is beschikbaar zodra dit klaar is, of kies Schatting overslaan.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>Schakel het selectievakje hierboven in om door te gaan.</value></data>
   <data name="Welcome_Intro" xml:space="preserve"><value>Met deze tool kopieert u e-mail tussen Microsoft 365-tenants. U kunt één postvak, een selectie of alle postvakken verplaatsen, en achteraf wordt elk bericht met het origineel vergeleken.</value></data>
   <data name="Welcome_WillTitle" xml:space="preserve"><value>Wat de tool wel en niet doet</value></data>
   <data name="Welcome_WillBody" xml:space="preserve"><value>• De brontenant wordt alleen gelezen. Er wordt niets in gewijzigd of verwijderd.
-• Het doel ontvangt alleen items (e-mail en, indien gekozen, agenda-items en contactpersonen). De tool verwijdert of wijzigt nooit iets wat er al staat.
+• Het doel ontvangt items. Er wordt nooit iets verwijderd, en wat er al staat blijft ongemoeid, tenzij u een optie inschakelt die aangeeft dat iets wordt vervangen.
 • Een bericht dat al is gekopieerd, wordt overgeslagen, zodat een uitvoering veilig kan worden herhaald of hervat.
 • Elk gekopieerd bericht wordt veld voor veld met de bron vergeleken en het resultaat wordt gerapporteerd.</value></data>
   <data name="Welcome_NeedTitle" xml:space="preserve"><value>Wat u nodig hebt voordat u begint</value></data>
   <data name="Welcome_NeedBody" xml:space="preserve"><value>1. Een app-registratie in elke tenant (bron en doel), ingesteld door een globale beheerder. In de volgende stappen ziet u precies welke machtigingen u moet toevoegen.
-2. Een clientgeheim voor elke registratie.
+2. Een clientgeheim of een certificaat voor elke registratie.
 3. De postvakken die u wilt verplaatsen, moeten al bestaan in de doeltenant (maak eerst de gebruikers aan en wijs licenties toe).</value></data>
   <data name="Welcome_HowTitle" xml:space="preserve"><value>Hoe het werkt</value></data>
   <data name="Welcome_HowBody" xml:space="preserve"><value>De tool gebruikt de app-registratie, niet de aanmelding van een persoon, en kan zo bij de postvakken van anderen zonder hun wachtwoorden. Omdat een app-registratie met deze machtigingen bij elk postvak in de tenant kan, houdt u het geheim privé en verwijdert u de registratie wanneer de migratie klaar is.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>Kies Volgende om verbinding te maken met de brontenant. U kunt via de stappenbalk bovenaan terugkeren naar elke voltooide stap.</value></data>
+  <data name="Welcome_NextHint" xml:space="preserve"><value>Kies Aan de slag om verbinding te maken met de brontenant. U kunt via de stappenbalk bovenaan terugkeren naar elke voltooide stap.</value></data>
   <data name="Conn_SourceIntro" xml:space="preserve"><value>De bron is de tenant waarin de e-mail zich nu bevindt. Smart Mailbox Copy meldt zich aan met een app-registratie (er meldt zich geen persoon aan) en leest de postvakken die u kiest.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>Het doel is de tenant waarnaar de e-mail wordt verplaatst. De postvakken moeten daar al bestaan, met licenties. De tool voegt alleen e-mail toe.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>Het doel is de tenant waarnaar de e-mail wordt verplaatst. De postvakken moeten daar al bestaan, met licenties.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>In het Microsoft Entra-beheercentrum: App-registraties &gt; uw app &gt; API-machtigingen &gt; Een machtiging toevoegen &gt; Microsoft Graph &gt; Toepassingsmachtigingen. Kies daarna Beheerderstoestemming verlenen.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>Zelfde plek als bij de bron: API-machtigingen &gt; Een machtiging toevoegen &gt; Microsoft Graph &gt; Toepassingsmachtigingen, en daarna Beheerderstoestemming verlenen.</value></data>
-  <data name="Conn_PermNoteExport" xml:space="preserve"><value>exporteren; gebruik de exportmachtiging als de portal er een toont</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>App-registratie</value></data>
   <data name="Conn_RegHint" xml:space="preserve"><value>De opgeslagen Microsoft Entra-app-registratie voor deze tenant. Staat deze nog niet in de lijst, kies dan Beheren en voeg deze toe.</value></data>
   <data name="Conn_Manage" xml:space="preserve"><value>Beheren…</value></data>
   <data name="Conn_PermsTitle" xml:space="preserve"><value>Machtigingen die deze app-registratie nodig heeft</value></data>
   <data name="Conn_Connect" xml:space="preserve"><value>Verbinden en postvakken weergeven</value></data>
-  <data name="Conn_TestNote" xml:space="preserve"><value>Hiermee meldt u zich aan met de app-registratie, wordt de lijst met postvakken gelezen en wordt gecontroleerd welke toepassingsmachtigingen aan de app zijn verleend. Er wordt niets gewijzigd. Een machtiging die u zojuist hebt toegevoegd, kan enkele minuten duren voordat deze verschijnt: wacht even en maak dan opnieuw verbinding.</value></data>
+  <data name="Conn_TestNote" xml:space="preserve"><value>Hiermee meldt u zich aan met de app-registratie, wordt de lijst met postvakken gelezen en wordt gecontroleerd welke toepassingsmachtigingen aan de app zijn verleend. Er wordt niets gewijzigd. Een machtiging die u zojuist hebt toegevoegd, kan 10 minuten of langer nodig hebben om overal te werken: wacht en maak opnieuw verbinding.</value></data>
   <data name="Conn_Detail" xml:space="preserve"><value>Tenant {0}  ·  toepassing {1}  ·  {2}</value></data>
   <data name="Conn_SecretSaved" xml:space="preserve"><value>clientgeheim opgeslagen</value></data>
-  <data name="Conn_SecretMissing" xml:space="preserve"><value>GEEN clientgeheim opgeslagen: voeg er een toe onder Beheren</value></data>
+  <data name="Conn_SecretMissing" xml:space="preserve"><value>GEEN clientgeheim of certificaat: voeg er een toe onder Beheren</value></data>
   <data name="Conn_NothingSelected" xml:space="preserve"><value>Niets geselecteerd.</value></data>
   <data name="Conn_Connecting" xml:space="preserve"><value>Verbinding maken…</value></data>
   <data name="Conn_Connected" xml:space="preserve"><value>Verbonden. Gevonden accounts met een postvakadres: {0}.</value></data>
   <data name="Conn_ChooseReg" xml:space="preserve"><value>Kies eerst een app-registratie.</value></data>
-  <data name="Conn_NoSecret" xml:space="preserve"><value>Voor deze registratie is op deze pc geen clientgeheim opgeslagen. Kies Beheren en voeg er een toe.</value></data>
+  <data name="Conn_NoSecret" xml:space="preserve"><value>Deze registratie heeft geen clientgeheim of certificaat op deze pc. Kies Beheren en voeg er een toe.</value></data>
   <data name="Err_SecretInvalid" xml:space="preserve"><value>Het clientgeheim is ongeldig. Mogelijk is het de ID van het geheim in plaats van de waarde, of het geheim van een andere app. Maak een nieuw geheim en werk het bij onder Beheren.</value></data>
   <data name="Err_SecretExpired" xml:space="preserve"><value>Het clientgeheim is verlopen. Maak een nieuw geheim en werk het bij onder Beheren.</value></data>
   <data name="Err_ClientNotFound" xml:space="preserve"><value>Die toepassings-ID (client-ID) is niet gevonden in deze tenant. Controleer de tenant-ID en de client-ID onder Beheren.</value></data>
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Die tenant-ID is niet gevonden. Controleer deze onder Beheren.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>De app mist de toepassingsmachtiging User.Read.All, of er is geen beheerderstoestemming verleend.</value></data>
-  <data name="Chk_Header" xml:space="preserve"><value>Toepassingsmachtigingen die aan deze app zijn verleend:</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>e-mail te lezen</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>mappen in het doel te maken</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>e-mailitems te exporteren en te importeren</value></data>
@@ -108,7 +105,7 @@
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>alleen om taken, notities, logboek en archief te kopiëren</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  ONTBREEKT: nodig om {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  niet verleend ({1})</value></data>
-  <data name="Chk_AddMissing" xml:space="preserve"><value>Voeg de ontbrekende machtigingen toe als toepassingsmachtigingen en verleen beheerderstoestemming. Het kan een paar minuten duren voordat ze verschijnen.</value></data>
+  <data name="Chk_AddMissing" xml:space="preserve"><value>Voeg de ontbrekende machtigingen toe als toepassingsmachtigingen en verleen beheerderstoestemming. Het kan 10 minuten of langer duren voordat ze overal werken.</value></data>
   <data name="Boxes_Intro" xml:space="preserve"><value>Toon de soorten postvakken die u wilt, beperk de lijst op domein of tekst en schakel daarna de postvakken in die u wilt kopiëren. Uw selectie blijft behouden wanneer u de filters wijzigt. Accounts zonder licentie zijn gedeelde postvakken, ruimtepostvakken of apparatuurpostvakken; Microsoft geeft niet aan welke.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>Gebruikers</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>Gedeeld, ruimte, apparatuur (geen licentie)</value></data>
@@ -159,17 +156,15 @@
   <data name="Match_ReadFail" xml:space="preserve"><value>De koppeling kan niet worden gelezen</value></data>
   <data name="Match_AutoDomain" xml:space="preserve"><value>Doeldomein</value></data>
   <data name="Match_AutoGrid" xml:space="preserve"><value>Postvakkoppeling</value></data>
-  <data name="Opt_PimOnly" xml:space="preserve"><value>Alleen agenda-items en contactpersonen (geen e-mail kopiëren)</value></data>
-  <data name="Opt_PimOnlyNote" xml:space="preserve"><value>Een goede eerste test, of een manier om agenda's apart te kopiëren. Afspraken komen in de standaardagenda en contactpersonen in de standaardmap Contactpersonen van elk doelpostvak. Dit voegt items blijvend toe: de tool kan ze daarna niet verwijderen.</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>Waar moet de e-mail naartoe?</value></data>
-  <data name="Opt_Container" xml:space="preserve"><value>Alleen e-mail, in één nieuwe map in elk doelpostvak (aanbevolen)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>Alle e-mail, inclusief de mapstructuur, wordt gekopieerd naar één nieuwe map. Het veiligst en in Outlook eenvoudig te controleren of te verwijderen voordat iemand het postvak gaat gebruiken. Agenda-items en contactpersonen kunnen hier niet in worden geplaatst en worden in deze modus dus niet gekopieerd.</value></data>
+  <data name="Opt_Container" xml:space="preserve"><value>In één nieuwe map in elk doelpostvak (aanbevolen)</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>De hele mapstructuur komt in één nieuwe map. Het veiligst, en eenvoudig te bekijken of te verwijderen in Outlook voordat iemand het postvak gaat gebruiken. Agenda-items, contactpersonen en taken kunnen er niet in.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>Mapnaam</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>Gemigreerde e-mail</value></data>
-  <data name="Opt_Merge" xml:space="preserve"><value>Samengevoegd in de echte mappen, met agenda en contactpersonen</value></data>
+  <data name="Opt_Merge" xml:space="preserve"><value>In de echte mappen van elk doelpostvak</value></data>
   <data name="Opt_MergeNote" xml:space="preserve"><value>E-mail komt terecht waar de persoon het verwacht (Postvak IN in Postvak IN, Verzonden items in Verzonden items) en de andere mappen worden ernaast opnieuw gemaakt. Dit voegt items blijvend toe: de tool kan ze daarna niet verwijderen.</value></data>
-  <data name="Opt_IncludePim" xml:space="preserve"><value>Ook agenda-items en contactpersonen kopiëren (de standaardmappen en eventuele extra agenda's en contactpersonenmappen)</value></data>
-  <data name="Opt_IncludePimNote" xml:space="preserve"><value>Schakel uit om alleen e-mail te kopiëren. Afspraken, inclusief terugkerende vergaderingen, worden geteld maar nog niet veld voor veld vergeleken.</value></data>
+  <data name="Opt_IncludePim" xml:space="preserve"><value>Agenda-items en contactpersonen</value></data>
+  <data name="Opt_IncludePimNote" xml:space="preserve"><value>Extra agenda's en contactpersonenmappen zijn inbegrepen. Items worden geteld, maar nog niet veld voor veld vergeleken.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>Beperken wat wordt gekopieerd (optioneel): niets beperkt, alles wordt gekopieerd</value></data>
   <data name="Opt_LimitSome" xml:space="preserve"><value>Beperken wat wordt gekopieerd (optioneel): beperkingen ingeschakeld: {0}</value></data>
   <data name="Opt_LimitIntro" xml:space="preserve"><value>Standaard worden alle mappen en alle berichten gekopieerd. Gebruik dit alleen om minder te kopiëren. Het geldt voor elk postvak, nooit voor agenda-items en contactpersonen, en overgeslagen e-mail wordt in de bron nooit gewijzigd of verwijderd.</value></data>
@@ -200,13 +195,11 @@
   <data name="Opt_AutoFolderName" xml:space="preserve"><value>Naam van nieuwe map</value></data>
   <data name="Opt_AutoEarliest" xml:space="preserve"><value>Vroegste datum</value></data>
   <data name="Opt_AutoMaxMb" xml:space="preserve"><value>Grootste bericht in megabytes</value></data>
-  <data name="Rev_Copy" xml:space="preserve"><value>Te kopiëren postvakken: {0}, van "{1}" naar "{2}".</value></data>
-  <data name="Rev_PimOnly" xml:space="preserve"><value>Alleen agenda-items en contactpersonen worden gekopieerd, naar de standaardagenda en standaardmap Contactpersonen van elk doelpostvak. Er wordt geen e-mail gekopieerd.</value></data>
   <data name="Rev_Merge" xml:space="preserve"><value>E-mail komt in de echte mappen van elk doelpostvak (Postvak IN, Verzonden items, Concepten…); andere mappen worden ernaast opnieuw gemaakt.</value></data>
   <data name="Rev_Container" xml:space="preserve"><value>Alleen e-mail komt in een nieuwe map met de naam "{0}" in elk doelpostvak, inclusief de mapstructuur.</value></data>
   <data name="Rev_LeftOutCal" xml:space="preserve"><value>Op naam overgeslagen agenda's en contactpersonenmappen: {0}.</value></data>
-  <data name="Rev_PimYes" xml:space="preserve"><value>Agenda-items en contactpersonen: gekopieerd naar de standaardagenda en standaardmap Contactpersonen van elk doelpostvak.</value></data>
-  <data name="Rev_PimNo" xml:space="preserve"><value>Agenda-items en contactpersonen: niet gekopieerd.</value></data>
+  <data name="Rev_PimYes" xml:space="preserve"><value>Gekopieerd naar de standaardagenda en standaardmap Contactpersonen van elk doelpostvak.</value></data>
+  <data name="Rev_PimNo" xml:space="preserve"><value>Niet gekopieerd.</value></data>
   <data name="Rev_DedupeOn" xml:space="preserve"><value>E-mail die al in het doel staat, wordt overgeslagen.</value></data>
   <data name="Rev_DedupeOff" xml:space="preserve"><value>Er wordt NIET gecontroleerd of e-mail al in het doel staat.</value></data>
   <data name="Rev_LeftOut" xml:space="preserve"><value>Overgeslagen: {0}.</value></data>
@@ -226,7 +219,7 @@
   <data name="Est_Reading" xml:space="preserve"><value>De grootte van de postvakken wordt gelezen ({0}); alleen lezen, er wordt niets gewijzigd…</value></data>
   <data name="Est_Skipped" xml:space="preserve"><value>Schatting overgeslagen. De voortgangsbalk toont alsnog een schatting zodra het kopiëren bezig is.</value></data>
   <data name="Est_Failed" xml:space="preserve"><value>De schatting kan niet worden gemaakt: {0}</value></data>
-  <data name="Est_Summary" xml:space="preserve"><value>Ongeveer {0} berichten ({1} MB). Postvakken: {2}.</value></data>
+  <data name="Est_Summary" xml:space="preserve"><value>Ongeveer {0} berichten ({1}). Postvakken: {2}.</value></data>
   <data name="Est_Time" xml:space="preserve"><value>Geschatte tijd: {0}.</value></data>
   <data name="Est_Basis" xml:space="preserve"><value>Gebaseerd op snelheden die in onze tests met gewone berichten zijn gemeten; zeer grote bijlagen duren langer. Postvakken worden na elkaar gekopieerd. Als u stopt, gaat de volgende uitvoering verder waar die was gebleven.</value></data>
   <data name="Est_Unreadable" xml:space="preserve"><value>Postvakken die niet konden worden gelezen: {0}. Ze zitten niet in de schatting en mislukken waarschijnlijk ook bij het kopiëren. Eerste oorzaak: {1}</value></data>
@@ -242,7 +235,7 @@ Er wordt niets in de bron gewijzigd. U kunt op elk moment stoppen.</value></data
   <data name="Run_ConfirmMerge" xml:space="preserve"><value>E-mail wordt toegevoegd aan de echte mappen van elk doelpostvak. Deze tool kan ze niet verwijderen.</value></data>
   <data name="Run_ConfirmContainer" xml:space="preserve"><value>E-mail wordt toegevoegd in een nieuwe map "{0}" in elk doelpostvak.</value></data>
   <data name="Run_CannotStart" xml:space="preserve"><value>Kan niet starten</value></data>
-  <data name="Run_NoSecret" xml:space="preserve"><value>Op deze pc ontbreekt een clientgeheim. Voeg het toe onder App-registraties.</value></data>
+  <data name="Run_NoSecret" xml:space="preserve"><value>Op deze pc ontbreekt een clientgeheim of certificaat. Voeg het toe onder App-registraties.</value></data>
   <data name="Run_FixFirst" xml:space="preserve"><value>Los eerst het volgende op:</value></data>
   <data name="Run_Headline" xml:space="preserve"><value>Postvakken worden gekopieerd: {0}…</value></data>
   <data name="Run_Starting" xml:space="preserve"><value>Starten…</value></data>
@@ -273,12 +266,12 @@ Toch sluiten?</value></data>
   <data name="Part_Problems" xml:space="preserve"><value>Aandacht nodig: {0}</value></data>
   <data name="Part_Failed" xml:space="preserve"><value>Mislukt: {0}</value></data>
   <data name="Part_NotRun" xml:space="preserve"><value>Niet uitgevoerd: {0}</value></data>
-  <data name="Phase_1" xml:space="preserve"><value>Aanmelden en de accounts verifiëren</value></data>
-  <data name="Phase_2" xml:space="preserve"><value>Bron (alleen lezen): de mapstructuur doorlopen en items weergeven</value></data>
-  <data name="Phase_3" xml:space="preserve"><value>Doel: de mappen zoeken waarin de e-mail terechtkomt</value></data>
-  <data name="Phase_4" xml:space="preserve"><value>De structuur opnieuw maken en items kopiëren (exporteren uit de bron, importeren in het doel)</value></data>
-  <data name="Phase_5" xml:space="preserve"><value>Afstemmen: het aantal items per map vergelijken</value></data>
-  <data name="Phase_6" xml:space="preserve"><value>Verifiëren: elk gekopieerd bericht veld voor veld met de bron vergelijken</value></data>
+  <data name="Phase_1" xml:space="preserve"><value>Aanmelden</value></data>
+  <data name="Phase_2" xml:space="preserve"><value>Bronmappen lezen</value></data>
+  <data name="Phase_3" xml:space="preserve"><value>Doelmappen zoeken</value></data>
+  <data name="Phase_4" xml:space="preserve"><value>Kopiëren</value></data>
+  <data name="Phase_5" xml:space="preserve"><value>Aantal items vergelijken</value></data>
+  <data name="Phase_6" xml:space="preserve"><value>Elk bericht met de bron vergelijken</value></data>
   <data name="State_Waiting" xml:space="preserve"><value>Wacht</value></data>
   <data name="State_Copying" xml:space="preserve"><value>Kopiëren…</value></data>
   <data name="State_Done" xml:space="preserve"><value>Klaar</value></data>
@@ -382,7 +375,7 @@ Dit vergeet de registratie alleen hier. De app-registratie in Microsoft Entra wo
   <data name="Reg_Test" xml:space="preserve"><value>Verbinding testen</value></data>
   <data name="Reg_Testing" xml:space="preserve"><value>Verbinden…</value></data>
   <data name="Reg_TestOk" xml:space="preserve"><value>Verbonden. Verleende toepassingsmachtigingen: {0}</value></data>
-  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Voer eerst een clientgeheim in en sla het op, en test daarna.</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Voer eerst een clientgeheim in of kies een certificaat, en test daarna.</value></data>
   <data name="Reg_TestNeedIds" xml:space="preserve"><value>Voer eerst een geldige tenant-id en toepassings-id (client-id) in.</value></data>
   <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy-migratie (*.smcmigration)|*.smcmigration</value></data>
   <data name="Mig_SaveTitle" xml:space="preserve"><value>Deze migratie opslaan</value></data>
@@ -402,13 +395,12 @@ Dit vergeet de registratie alleen hier. De app-registratie in Microsoft Entra wo
   <data name="Col_InTarget" xml:space="preserve"><value>In het doel</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Alle rijen tonen</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Automatisch gekoppeld en verborgen: {0}. Schakel Alle rijen tonen in om ze te zien.</value></data>
-  <data name="Opt_IncludeOther" xml:space="preserve"><value>Ook taken, notities en logboek kopiëren</value></data>
-  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Vereist de machtiging MailboxFolder.ReadWrite.All voor de doel-app.</value></data>
-  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Ook het archiefpostvak kopiëren</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Taken, notities en logboek</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Items worden geteld, niet vergeleken.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>In-place archiefpostvak</value></data>
   <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Beide postvakken hebben een archief nodig. Gebruikt een preview-API van Microsoft; items worden geteld, niet vergeleken.</value></data>
-  <data name="Opt_IncludeRules" xml:space="preserve"><value>Ook regels voor Postvak IN kopiëren</value></data>
-  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Elke regel wordt uitgeschakeld aangemaakt, zodat u deze kunt controleren. Vereist de MailboxSettings-machtigingen.</value></data>
-  <data name="Rev_Also" xml:space="preserve"><value>Ook gekopieerd: {0}</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Regels voor Postvak IN</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Elke regel wordt uitgeschakeld gemaakt, zodat u deze eerst kunt bekijken.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Kopieert Volledige toegang, Verzenden als, Verzenden namens en de machtigingen voor Agenda en Postvak IN tussen de gekoppelde postvakken. U meldt zich bij elke tenant aan als Exchange-beheerder. Eerst ziet u wat zou worden verleend; er verandert niets totdat u Verlenen kiest.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Bronbeheerder (optioneel)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Doelbeheerder (optioneel)</value></data>
@@ -423,7 +415,7 @@ Dit vergeet de registratie alleen hier. De app-registratie in Microsoft Entra wo
   <data name="Grp_Copy" xml:space="preserve"><value>Groep kopiëren</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Beide groepen zijn gevonden. Kies Groep kopiëren om de items van de brongroep aan de doelgroep toe te voegen.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Geïmporteerd: {0}. Mislukt: {1}. Mappen met een ander aantal: {2}.</value></data>
-  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Ook categoriekleuren en postvakinstellingen kopiëren (tijdzone, werktijden, Postvak IN met prioriteit; automatische antwoorden blijven uit)</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Categorieën en postvakinstellingen</value></data>
   <data name="Opt_UpdateChanged" xml:space="preserve"><value>Kopieën bijwerken van berichten die sinds de vorige uitvoering in de bron zijn gewijzigd</value></data>
   <data name="Opt_ReverifyAll" xml:space="preserve"><value>Alle berichten opnieuw vergelijken, ook de al vergeleken</value></data>
   <data name="Set_KeepLogs" xml:space="preserve"><value>Logbestanden verwijderen die ouder zijn dan</value></data>
@@ -441,5 +433,41 @@ Dit vergeet de registratie alleen hier. De app-registratie in Microsoft Entra wo
   <data name="Ready_Types" xml:space="preserve"><value>Gedeelde postvakken, ruimten of apparatuur: {0}</value></data>
   <data name="Perm_Extras" xml:space="preserve"><value>Voegt ook het oude interne adres toe als antwoordalias (X500), kopieert boekingsregels van ruimten en apparatuur en de lijsten met veilige en geblokkeerde afzenders, en meldt doorsturen zonder het in te stellen. Controleer dat geen bewaarbeleid in het doel oudere e-mail kort na aankomst archiveert of verwijdert.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>Machtigingen en instellingen…</value></data>
-  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Ook verwijderde e-mail die nog te herstellen is (herstelbare items) kopiëren naar de map Recovered items</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Verwijderde e-mail die nog kan worden hersteld (Herstelbare items)</value></data>
+  <data name="Conn_CertSaved" xml:space="preserve"><value>certificaat gekozen</value></data>
+  <data name="Conn_PermsNeeded" xml:space="preserve"><value>Altijd nodig</value></data>
+  <data name="Conn_PermsOptional" xml:space="preserve"><value>Alleen voor sommige keuzes</value></data>
+  <data name="Boxes_NoneShown" xml:space="preserve"><value>Geen postvakken komen overeen met deze filters.</value></data>
+  <data name="Match_AllMatched" xml:space="preserve"><value>Elk postvak heeft zijn doel gevonden, dus hier valt niets te kiezen.</value></data>
+  <data name="Opt_WhatTitle" xml:space="preserve"><value>Wat moet er worden gekopieerd?</value></data>
+  <data name="Opt_CopyMail" xml:space="preserve"><value>E-mail</value></data>
+  <data name="Opt_CopyMailNote" xml:space="preserve"><value>Alle mappen en berichten. Schakel dit uit om alleen agenda-items en contactpersonen te kopiëren.</value></data>
+  <data name="Opt_MoreNone" xml:space="preserve"><value>Meer om te kopiëren (optioneel)</value></data>
+  <data name="Opt_IncludeRecoverableNote" xml:space="preserve"><value>Deze komt in een map met de naam Recovered items.</value></data>
+  <data name="Opt_IncludeSettingsNote" xml:space="preserve"><value>Tijdzone, taal, werktijden en teksten voor automatische antwoorden (blijven uit) vervangen die van het doelpostvak. Categorieën en keuzes voor Postvak IN met prioriteit worden alleen toegevoegd.</value></data>
+  <data name="Opt_NoMailNote" xml:space="preserve"><value>Agenda-items komen in de standaardagenda van elk doelpostvak en contactpersonen in de standaardcontactpersonen. Items worden definitief toegevoegd: het hulpprogramma kan ze daarna niet verwijderen.</value></data>
+  <data name="Hint_NeedsMerge" xml:space="preserve"><value>Agenda-items, contactpersonen en taken kunnen niet in een nieuwe map. Kies de echte mappen of schakel ze uit.</value></data>
+  <data name="Hint_NothingToCopy" xml:space="preserve"><value>Schakel e-mail, of agenda-items en contactpersonen, in om door te gaan.</value></data>
+  <data name="Rev_RowAlso" xml:space="preserve"><value>Ook gekopieerd</value></data>
+  <data name="Rev_RowChecks" xml:space="preserve"><value>Controles</value></data>
+  <data name="Rev_RowLimits" xml:space="preserve"><value>Beperkingen</value></data>
+  <data name="Rev_WarnSettings" xml:space="preserve"><value>De postvakinstellingen vervangen de tijdzone, taal, werktijden en teksten voor automatische antwoorden van het doel. De eerdere tijdzone, taal en werktijden staan in het rapport.</value></data>
+  <data name="Rev_WarnUpdate" xml:space="preserve"><value>Berichten die in de bron zijn gewijzigd, vervangen de kopieën die dit hulpprogramma eerder heeft gemaakt. Een kopie die iemand in het doel heeft gewijzigd, blijft ongemoeid.</value></data>
+  <data name="Ready_Checking" xml:space="preserve"><value>Postvakken controleren (alleen-lezen)…</value></data>
+  <data name="Ready_Failed" xml:space="preserve"><value>De controle kon niet worden voltooid.</value></data>
+  <data name="Run_StopConfirm" xml:space="preserve"><value>Het kopiëren stoppen? Voltooide items worden onthouden, dus u kunt later doorgaan met Opnieuw uitvoeren.</value></data>
+  <data name="Dlg_OutputHint" xml:space="preserve"><value>De resultaten verschijnen hier.</value></data>
+  <data name="Dlg_NotAllWorked" xml:space="preserve"><value>Niet alles is gelukt. Lees de berichten hierboven.</value></data>
+  <data name="Perm_Ready" xml:space="preserve"><value>Er is nog niets gewijzigd. Lees de lijst en kies daarna Deze verlenen, of Sluiten om niets te wijzigen.</value></data>
+  <data name="Perm_Done" xml:space="preserve"><value>Voltooid. Kijk in de lijst hierboven of er iets niet is gekopieerd.</value></data>
+  <data name="Grp_NeedBoth" xml:space="preserve"><value>Voer eerst de adressen van beide groepen in.</value></data>
+  <data name="Next_Permissions" xml:space="preserve"><value>Machtigingen, zoals toegang tot gedeelde postvakken, worden apart gekopieerd: kies hieronder Machtigingen en instellingen.</value></data>
+  <data name="Perm_Steps" xml:space="preserve"><value>1. Kies Machtigingen controleren en meld u aan bij elke tenant. Er wordt nog niets gewijzigd.
+2. Lees de lijst met wat zou worden verleend.
+3. Kies Deze verlenen om de wijzigingen door te voeren, of Sluiten om alles te laten zoals het is.</value></data>
+  <data name="Grp_Steps" xml:space="preserve"><value>1. Voer beide groepsadressen in, kies Groepen zoeken en meld u aan bij elke tenant. Er wordt nog niets gewijzigd.
+2. Kies Groep kopiëren wanneer beide groepen zijn gevonden.</value></data>
+  <data name="Opt_MoreSome" xml:space="preserve"><value>Meer om te kopiëren (optioneel): ingeschakeld: {0}</value></data>
+  <data name="Opt_AdvancedSome" xml:space="preserve"><value>Geavanceerd: ingeschakeld: {0}</value></data>
+  <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
 </root>

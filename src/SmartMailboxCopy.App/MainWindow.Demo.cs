@@ -17,8 +17,10 @@ public partial class MainWindow
         LoadSourceBoxes(src); _sourceOk = true; SourcePanel.SetResult(Loc.T("Conn_Connected", src.Count), true);
         _targetBoxes = tgt; _targetAddrs = tgt.SelectMany(m => new[] { m.Upn, m.Mail }).ToHashSet(StringComparer.OrdinalIgnoreCase); _targetOk = true;
         TargetPanel.SetResult(Loc.T("Conn_Connected", tgt.Count), true);
-        SourcePanel.SetChecks(CheckRoles(SessionRole.Source, new[] { "Mail.Read", "MailboxItem.ImportExport.All", "MailboxItem.Read.All", "MailboxFolder.Read.All", "User.Read.All" }).Text, true);
-        TargetPanel.SetChecks(CheckRoles(SessionRole.Target, new[] { "Mail.ReadWrite", "MailboxItem.ImportExport.All", "MailboxItem.Read.All", "MailboxFolder.Read.All", "User.Read.All", "Calendars.ReadWrite", "Contacts.ReadWrite" }).Text, true);
+        SetGranted(SessionRole.Source, new[] { "Mail.Read", "MailboxItem.ImportExport.All", "MailboxItem.Read.All", "MailboxFolder.Read.All", "User.Read.All" });
+        SetGranted(SessionRole.Target, d.Variant == "missing"
+            ? new[] { "Mail.ReadWrite", "MailboxItem.Read.All", "MailboxFolder.Read.All", "User.Read.All" }
+            : new[] { "Mail.ReadWrite", "MailboxItem.ImportExport.All", "MailboxItem.Read.All", "MailboxFolder.Read.All", "User.Read.All", "Calendars.ReadWrite", "Contacts.ReadWrite" });
         foreach (var m in _boxes) m.Selected = DemoData.Picked.Contains(m.Upn, StringComparer.OrdinalIgnoreCase);
         UpdateSelectionText();
 
@@ -26,14 +28,19 @@ public partial class MainWindow
         if (step >= 4) BuildMap();
 
         if (step == 5 && d.Variant == "filters") SetDemoMergeWithLimits();
-        if (step == 5 && d.Variant == "calendar") { PimOnly.IsChecked = true; Option_Changed(this, (RoutedEventArgs)null!); }
+        if (step == 5 && d.Variant == "calendar") { CopyMail.IsChecked = false; IncludePim.IsChecked = true; Option_Changed(this, (RoutedEventArgs)null!); }
+        if (step == 5 && d.Variant == "more") { MoreExpander.IsExpanded = true; IncludeSettings.IsChecked = true; IncludeRules.IsChecked = true; }
         if (step is 6 or 8) SetDemoMergeWithLimits();
 
         GoTo(step);
 
         if (step == 6)
         {
-            EstimateText.Text = Loc.T("Est_Summary", 41380.ToString("N0"), 12640.ToString("N0"), 5) + "\n" + Loc.T("Est_Time", Dur(new TimeSpan(3, 51, 0)) + "–" + Dur(new TimeSpan(8, 40, 0))).Replace("..", ".") + "\n" + Loc.T("Est_Basis");
+            EstimateText.Text = Loc.T("Est_Summary", 41380.ToString("N0"), SizeText(12640), 5) + "\n" + Loc.T("Est_Time", Dur(new TimeSpan(3, 51, 0)) + "–" + Dur(new TimeSpan(8, 40, 0))).Replace("..", ".") + "\n" + Loc.T("Est_Basis");
+            ReadyCard.Visibility = Visibility.Visible;
+            var none = Enumerable.Range(1, 5).Select(n => new ReadinessFinding(n, false, 0, false, "user"));
+            var (text, problem) = ReadinessText(d.Variant == "problem" ? none.Select(r => r.Row switch { 2 => r with { TargetUnreachable = true }, 4 => r with { TargetInboxItems = 12 }, _ => r }).ToList() : none.ToList(), merge: true);
+            ShowReadiness(text, problem);
             EstimateBar.Visibility = SkipEstimateButton.Visibility = Visibility.Collapsed; _scanning = false; UpdateNav();
         }
         if (step == 7) ShowDemoCopy();
@@ -42,6 +49,7 @@ public partial class MainWindow
         if (d.ScreenshotPath != null)
             ContentRendered += async (_, _) =>
             {
+                if (step == 5 && d.Variant == "filters") Step5.ScrollToVerticalOffset(WhereSection.TranslatePoint(new Point(), Step5).Y);
                 await Task.Delay(1500);
                 await Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
                 ScreenshotWriter.Save(this, d.ScreenshotPath);
@@ -51,7 +59,7 @@ public partial class MainWindow
 
     private void SetDemoMergeWithLimits()
     {
-        ModeMerge.IsChecked = true;
+        ModeMerge.IsChecked = true; IncludePim.IsChecked = true;
         FilterExpander.IsExpanded = true;
         FolderDeleted.IsChecked = true; FolderJunk.IsChecked = true;
         DateFilter.IsChecked = true; SinceDate.SelectedDate = new DateTime(2024, 1, 1);
@@ -88,7 +96,7 @@ public partial class MainWindow
         MailboxBar.Value = 420;
         RunHeadline.Text = Loc.T("Run_Headline", 5);
         EtaText.Text = Loc.T("Run_Eta", 0.42, 2, 5, Loc.T("Run_EtaLeft", Dur(new TimeSpan(1, 12, 0))), Dur(new TimeSpan(0, 52, 0)));
-        PhaseText.Text = Loc.T("Run_Phase", 3, 5, "[4/6] " + Loc.T("Phase_4"));
+        PhaseText.Text = Loc.T("Run_Phase", 3, 5, Loc.T("Phase_4"));
         TotalsText.Text = Loc.T("Run_Totals", 3, 8442.ToString("N0"), 13098.ToString("N0"), 8442.ToString("N0"), 0, 0);
         UpdateNav();
     }

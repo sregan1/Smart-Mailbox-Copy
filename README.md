@@ -62,8 +62,8 @@ A nine-step wizard with a short explanation on every screen:
 | **Source tenant / Target tenant** | Pick a saved app registration, connect, and see which permissions it was granted |
 | **Choose mailboxes** | List every mailbox in the source tenant; filter by users, shared/room/equipment (unlicensed), guests, enabled accounts, domain or text; tick the ones to copy |
 | **Match mailboxes** | Match each source mailbox to a target mailbox (domain swap, editable, CSV import and export); only rows that exist in the target are copied. Skipped when every mailbox matches by itself; otherwise only the rows that need a decision are shown |
-| **Options** | Choose where the mail goes, whether to copy calendar events and contacts, and any limits |
-| **Review** | See the plan, a size and time estimate, and warnings |
+| **Options** | Choose what to copy, where the mail goes, and which safety checks and limits to use |
+| **Review** | See the plan, warnings, a readiness check, and a size and time estimate |
 | **Copy** | Watch overall progress with time remaining; stop and resume at any time |
 | **Results** | Totals, a mailbox-by-mailbox table, what to do next, an Excel report and CSV exports; retry just the mailboxes that need a look |
 
@@ -71,11 +71,11 @@ A nine-step wizard with a short explanation on every screen:
 
 | Mode | What it does |
 |---|---|
-| **Mail only, into one new folder** *(recommended)* | Everything lands in a single new folder in each target mailbox, folder structure included. Easy to review or delete in Outlook |
-| **Merged into the real folders** | Inbox into Inbox, Sent Items into Sent Items and so on, with other folders recreated beside them. Adds items permanently: the tool cannot remove them |
+| **Into one new folder** *(recommended)* | Everything lands in a single new folder in each target mailbox, folder structure included. Easy to review or delete in Outlook |
+| **Into the real folders** (merging) | Inbox into Inbox, Sent Items into Sent Items and so on, with other folders recreated beside them. Adds items permanently: the tool cannot remove them |
 
 **All modes:**
-- **Calendar events and contacts** — the default Calendar and Contacts, plus any additional calendars and contact folders (recreated in the target by name, reused if one already exists; specific ones such as a subscribed holiday calendar can be left out by name). In the merge mode, or on their own with *Calendar events and contacts only*.
+- **Calendar events and contacts** — the default Calendar and Contacts, plus any additional calendars and contact folders (recreated in the target by name, reused if one already exists; specific ones such as a subscribed holiday calendar can be left out by name). In the merge mode, or on their own when **Mail** is unticked.
 - **Tasks, notes and journal** *(new)* — in the merge mode, into folders of the same type
 - **In-place archive** *(new, preview)* — into the target's archive mailbox, through Microsoft's beta API. Items are counted, not compared
 - **Inbox rules** *(new)* — every rule is created switched off for review
@@ -154,7 +154,7 @@ Nothing in the source is ever changed or deleted, and the tool never deletes fro
 
 ### 3. Grant admin consent
 
-Click **Grant admin consent for [organization]** on the API permissions page. Each permission should show a green **Granted for [tenant]** status. A permission added later needs consent granted again, and can take a few minutes to appear.
+Click **Grant admin consent for [organization]** on the API permissions page. Each permission should show a green **Granted for [tenant]** status. A permission added later needs consent granted again, and can take 10 minutes or more to work everywhere.
 
 ### 4. Create a client secret
 
@@ -221,7 +221,7 @@ Create a new secret in Entra and update it under **App registrations**.
 The tenant ID and client ID do not belong together. Check both on the registration's Overview page.
 
 **A ✗ next to a permission on the Source or Target step**
-That application permission was not granted, or admin consent is missing. Add it under API permissions as an **Application** permission (not Delegated), select **Grant admin consent**, wait a few minutes, and connect again.
+That application permission was not granted, or admin consent is missing. Add it under API permissions as an **Application** permission (not Delegated), select **Grant admin consent**, wait 10 minutes or more, and connect again.
 
 **"Access is denied" when the copy starts (HTTP 403)**
 A needed application permission is missing or not consented. The target needs `Mail.ReadWrite` and the import/export and read permissions above; additional calendars and contact folders also need `Calendars.ReadWrite` and `Contacts.ReadWrite`.

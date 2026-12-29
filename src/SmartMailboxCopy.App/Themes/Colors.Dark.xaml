@@ -13,6 +13,8 @@
     <SolidColorBrush x:Key="SuccessBrush"          Color="#4CAF50"/>
     <SolidColorBrush x:Key="SuccessBgBrush"        Color="#233A28"/>
     <SolidColorBrush x:Key="DangerBrush"           Color="#E5484D"/>
+    <!-- DangerBrush as TEXT on dark surfaces is only ~4.2:1; this lighter red clears 4.5:1. -->
+    <SolidColorBrush x:Key="DangerTextBrush"       Color="#FF8A8E"/>
     <SolidColorBrush x:Key="DangerBgBrush"         Color="#432324"/>
     <SolidColorBrush x:Key="WarningBrush"          Color="#D8A526"/>
     <SolidColorBrush x:Key="WarningBgBrush"        Color="#3A3324"/>

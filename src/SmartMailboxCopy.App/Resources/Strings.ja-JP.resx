@@ -45,10 +45,10 @@
   <data name="Step8_Title" xml:space="preserve"><value>結果</value></data>
   <data name="Step0_Desc" xml:space="preserve"><value>Microsoft 365 テナント間でメールを移動します。1 つのメールボックス、複数のメールボックス、または全員のメールボックスを対象にできます。</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>コピー元のテナントに接続します。読み取りのみ行われ、変更は一切加えられません。</value></data>
-  <data name="Step2_Desc" xml:space="preserve"><value>コピー先のテナントに接続します。ここにメールが追加されます。既存のアイテムが変更または削除されることはありません。</value></data>
+  <data name="Step2_Desc" xml:space="preserve"><value>コピー先のテナントに接続します。ここにはアイテムが追加されます。何も削除されません。</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>コピーするメールボックスを選びます。フィルターで一覧を絞り込み、対象にチェックを入れます。</value></data>
   <data name="Step4_Desc" xml:space="preserve"><value>コピー元の各メールボックスをどのコピー先メールボックスに入れるかを指定します。</value></data>
-  <data name="Step5_Desc" xml:space="preserve"><value>メールをコピー先に配置する方法と、実行する安全確認を選びます。</value></data>
+  <data name="Step5_Desc" xml:space="preserve"><value>何をコピーし、どこに入れ、どの安全チェックを実行するかを選びます。</value></data>
   <data name="Step6_Desc" xml:space="preserve"><value>計画を確認します。まだ何もコピーされていません。</value></data>
   <data name="Step7_Desc" xml:space="preserve"><value>コピー中です。いつでも停止できます。完了したアイテムは記憶されるため、後で再開できます。</value></data>
   <data name="Step8_Desc" xml:space="preserve"><value>コピーした内容、確認した内容、次に行うことを表示します。</value></data>
@@ -58,46 +58,43 @@
   <data name="Hint_OneReady" xml:space="preserve"><value>続行するには、1 行以上が「準備完了」になっている必要があります。</value></data>
   <data name="Hint_EnterFolder" xml:space="preserve"><value>続行するには、フォルダー名を入力してください。</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>メールのフィルターを確認してください。フォルダーを 1 つ以上選択し、日付を指定し、0 より大きいサイズを入力します。</value></data>
-  <data name="Hint_Estimating" xml:space="preserve"><value>サイズと時間を見積もっています (読み取りのみ)。完了すると [コピーを開始] を選べます。または [見積もりをスキップ] を選択してください。</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>続行するには、上のチェック ボックスをオンにしてください。</value></data>
   <data name="Welcome_Intro" xml:space="preserve"><value>このツールは Microsoft 365 テナント間でメールをコピーします。1 つのメールボックス、選択した複数のメールボックス、または全員のメールボックスを移動でき、コピー後にすべてのメッセージを元のメッセージと照合します。</value></data>
   <data name="Welcome_WillTitle" xml:space="preserve"><value>できること・できないこと</value></data>
   <data name="Welcome_WillBody" xml:space="preserve"><value>• コピー元テナントは読み取りのみです。変更も削除も行われません。
-• コピー先はアイテム (メール、選択した場合は予定表のイベントと連絡先) を受け取るだけです。既存のものを削除したり変更したりすることはありません。
+• コピー先はアイテムを受け取ります。コピー先のものが削除されることはなく、既存のものは、何かを置き換えると明記されたオプションをオンにしない限り、そのまま残ります。
 • 2 回コピーされたメッセージはスキップされるため、安全に再実行や再開ができます。
 • コピーしたすべてのメッセージはコピー元とフィールドごとに比較され、結果が報告されます。</value></data>
   <data name="Welcome_NeedTitle" xml:space="preserve"><value>開始前に必要なもの</value></data>
   <data name="Welcome_NeedBody" xml:space="preserve"><value>1. 各テナント (コピー元とコピー先) のアプリの登録。グローバル管理者が設定します。追加するアクセス許可は次の手順で正確に示されます。
-2. 各登録のクライアント シークレット。
+2. 登録ごとのクライアント シークレットまたは証明書。
 3. 移動するメールボックスがコピー先テナントに既に存在していること (先にユーザーを作成し、ライセンスを割り当ててください)。</value></data>
   <data name="Welcome_HowTitle" xml:space="preserve"><value>しくみ</value></data>
   <data name="Welcome_HowBody" xml:space="preserve"><value>このツールは個人のサインインではなく、アプリの登録を使用します。そのため、他のユーザーのパスワードなしでそのメールボックスにアクセスできます。これらのアクセス許可を持つアプリの登録はテナント内のすべてのメールボックスにアクセスできるため、シークレットは非公開にし、移動の完了後は登録を削除してください。</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>[次へ] を選択してコピー元テナントに接続します。完了した手順には、上部のステップ バーからいつでも戻れます。</value></data>
+  <data name="Welcome_NextHint" xml:space="preserve"><value>[開始する] を選択してコピー元テナントに接続します。完了した手順には、上部のステップ バーからいつでも戻れます。</value></data>
   <data name="Conn_SourceIntro" xml:space="preserve"><value>コピー元は、メールが現在存在しているテナントです。Smart Mailbox Copy はアプリの登録でサインインし (ユーザーはサインインしません)、選択したメールボックスを読み取ります。</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>コピー先は、メールの移動先のテナントです。メールボックスはライセンス付きで既に存在している必要があります。このツールはメールを追加するだけです。</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>コピー先は、メールの移動先のテナントです。メールボックスはライセンス付きで既に存在している必要があります。</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>Microsoft Entra 管理センターで、[アプリの登録] &gt; 対象のアプリ &gt; [API のアクセス許可] &gt; [アクセス許可の追加] &gt; [Microsoft Graph] &gt; [アプリケーションの許可] の順に選びます。続いて [管理者の同意を与えます] を選択します。</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>コピー元と同じ場所です。[API のアクセス許可] &gt; [アクセス許可の追加] &gt; [Microsoft Graph] &gt; [アプリケーションの許可] の順に選び、[管理者の同意を与えます] を選択します。</value></data>
-  <data name="Conn_PermNoteExport" xml:space="preserve"><value>エクスポート。ポータルにエクスポート用のアクセス許可が表示される場合はそれを使用します</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>アプリの登録</value></data>
   <data name="Conn_RegHint" xml:space="preserve"><value>このテナント用に保存した Microsoft Entra のアプリの登録です。一覧にない場合は、[管理] を選んで追加してください。</value></data>
   <data name="Conn_Manage" xml:space="preserve"><value>管理…</value></data>
   <data name="Conn_PermsTitle" xml:space="preserve"><value>このアプリの登録に必要なアクセス許可</value></data>
   <data name="Conn_Connect" xml:space="preserve"><value>接続してメールボックスを一覧表示</value></data>
-  <data name="Conn_TestNote" xml:space="preserve"><value>アプリの登録でサインインし、メールボックスの一覧を読み取り、アプリに付与されているアプリケーションのアクセス許可を確認します。何も変更しません。追加したばかりのアクセス許可は、表示されるまで数分かかることがあります。しばらく待ってから、もう一度接続してください。</value></data>
+  <data name="Conn_TestNote" xml:space="preserve"><value>アプリの登録でサインインし、メールボックスの一覧を読み取り、アプリに付与されているアプリケーションのアクセス許可を確認します。何も変更しません。追加したばかりのアクセス許可は、すべての場所で有効になるまで 10 分以上かかることがあります。しばらく待ってから、もう一度接続してください。</value></data>
   <data name="Conn_Detail" xml:space="preserve"><value>テナント {0}  ·  アプリケーション {1}  ·  {2}</value></data>
   <data name="Conn_SecretSaved" xml:space="preserve"><value>クライアント シークレット保存済み</value></data>
-  <data name="Conn_SecretMissing" xml:space="preserve"><value>クライアント シークレットが保存されていません。[管理] で追加してください</value></data>
+  <data name="Conn_SecretMissing" xml:space="preserve"><value>クライアント シークレットも証明書もありません: [管理] で追加してください</value></data>
   <data name="Conn_NothingSelected" xml:space="preserve"><value>何も選択されていません。</value></data>
   <data name="Conn_Connecting" xml:space="preserve"><value>接続中…</value></data>
   <data name="Conn_Connected" xml:space="preserve"><value>接続しました。メールボックス アドレスを持つアカウント: {0}。</value></data>
   <data name="Conn_ChooseReg" xml:space="preserve"><value>先にアプリの登録を選択してください。</value></data>
-  <data name="Conn_NoSecret" xml:space="preserve"><value>この登録のクライアント シークレットはこの PC に保存されていません。[管理] を選んで追加してください。</value></data>
+  <data name="Conn_NoSecret" xml:space="preserve"><value>この登録には、この PC にクライアント シークレットも証明書もありません。[管理] を選択して追加してください。</value></data>
   <data name="Err_SecretInvalid" xml:space="preserve"><value>クライアント シークレットが無効です。シークレットの値ではなく ID である、または別のアプリのシークレットである可能性があります。新しいシークレットを作成し、[管理] で更新してください。</value></data>
   <data name="Err_SecretExpired" xml:space="preserve"><value>クライアント シークレットの有効期限が切れています。新しいシークレットを作成し、[管理] で更新してください。</value></data>
   <data name="Err_ClientNotFound" xml:space="preserve"><value>このテナントにそのアプリケーション (クライアント) ID が見つかりません。[管理] でテナント ID とクライアント ID を確認してください。</value></data>
   <data name="Err_TenantNotFound" xml:space="preserve"><value>そのテナント ID が見つかりません。[管理] で確認してください。</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>アプリに User.Read.All アプリケーションのアクセス許可がないか、管理者の同意が付与されていません。</value></data>
-  <data name="Chk_Header" xml:space="preserve"><value>このアプリに付与されているアプリケーションのアクセス許可:</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>メールの読み取り</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>コピー先でのフォルダーの作成</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>メール アイテムのエクスポートとインポート</value></data>
@@ -108,7 +105,7 @@
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>タスク、メモ、履歴、アーカイブをコピーする場合のみ</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  不足: {1}に必要です</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  未付与 ({1})</value></data>
-  <data name="Chk_AddMissing" xml:space="preserve"><value>不足しているアクセス許可をアプリケーションのアクセス許可として追加し、管理者の同意を与えてください。反映まで数分かかることがあります。</value></data>
+  <data name="Chk_AddMissing" xml:space="preserve"><value>不足しているアクセス許可をアプリケーションのアクセス許可として追加し、管理者の同意を与えてください。すべての場所で有効になるまで 10 分以上かかることがあります。</value></data>
   <data name="Boxes_Intro" xml:space="preserve"><value>必要な種類のメールボックスを表示し、ドメインやテキストで絞り込んでから、コピーするものにチェックを入れます。フィルターを変更してもチェックは保持されます。ライセンスのないアカウントは共有、会議室、または機器のメールボックスですが、Microsoft はどれであるかを区別していません。</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>ユーザー</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>共有、会議室、機器 (ライセンスなし)</value></data>
@@ -159,17 +156,15 @@
   <data name="Match_ReadFail" xml:space="preserve"><value>対応表を読み取れませんでした</value></data>
   <data name="Match_AutoDomain" xml:space="preserve"><value>コピー先ドメイン</value></data>
   <data name="Match_AutoGrid" xml:space="preserve"><value>メールボックスの対応表</value></data>
-  <data name="Opt_PimOnly" xml:space="preserve"><value>予定表のイベントと連絡先のみ (メールはコピーしない)</value></data>
-  <data name="Opt_PimOnlyNote" xml:space="preserve"><value>最初のテストや、予定表を別途コピーしたい場合に適しています。イベントは各コピー先メールボックスの既定の予定表に、連絡先は既定の連絡先に入ります。アイテムは恒久的に追加され、このツールで後から削除することはできません。</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>メールの配置先</value></data>
-  <data name="Opt_Container" xml:space="preserve"><value>メールのみ、各コピー先メールボックスの新しい 1 つのフォルダーに (推奨)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>フォルダー構造を含むすべてのメールが、新しい 1 つのフォルダーにコピーされます。最も安全で、誰かがメールボックスを使い始める前に Outlook で簡単に確認したり削除したりできます。予定表のイベントと連絡先はこの中に配置できないため、このモードではコピーされません。</value></data>
+  <data name="Opt_Container" xml:space="preserve"><value>各コピー先メールボックスの 1 つの新しいフォルダーに入れる (推奨)</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>フォルダー構造全体が 1 つの新しいフォルダーに入ります。最も安全で、メールボックスの使用が始まる前に Outlook で簡単に確認または削除できます。予定表のイベント、連絡先、タスクは入れられません。</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>フォルダー名</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>移行したメール</value></data>
-  <data name="Opt_Merge" xml:space="preserve"><value>実際のフォルダーに統合 (予定表と連絡先を含む)</value></data>
+  <data name="Opt_Merge" xml:space="preserve"><value>各コピー先メールボックスの実際のフォルダーに入れる</value></data>
   <data name="Opt_MergeNote" xml:space="preserve"><value>メールは本来の場所に入ります (受信トレイは受信トレイへ、送信済みアイテムは送信済みアイテムへ)。その他のフォルダーはその隣に再作成されます。アイテムは恒久的に追加され、このツールで後から削除する方法はありません。</value></data>
-  <data name="Opt_IncludePim" xml:space="preserve"><value>予定表のイベントと連絡先もコピーする (既定のものと、追加の予定表および連絡先フォルダー)</value></data>
-  <data name="Opt_IncludePimNote" xml:space="preserve"><value>メールのみをコピーするには、チェックを外します。定期的な会議を含むイベントは件数のみ確認され、フィールドごとの比較はまだ行われません。</value></data>
+  <data name="Opt_IncludePim" xml:space="preserve"><value>予定表のイベントと連絡先</value></data>
+  <data name="Opt_IncludePimNote" xml:space="preserve"><value>追加の予定表と連絡先フォルダーも含まれます。アイテム数は数えますが、項目ごとの比較はまだ行いません。</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>コピー対象を制限する (省略可): 制限なし、すべてコピーします</value></data>
   <data name="Opt_LimitSome" xml:space="preserve"><value>コピー対象を制限する (省略可): 有効な制限: {0}</value></data>
   <data name="Opt_LimitIntro" xml:space="preserve"><value>既定では、すべてのフォルダーとすべてのメッセージがコピーされます。コピーする量を減らしたい場合にのみ使用してください。制限はすべてのメールボックスに適用されますが、予定表のイベントと連絡先には適用されません。除外されたメールがコピー元で変更または削除されることはありません。</value></data>
@@ -200,13 +195,11 @@
   <data name="Opt_AutoFolderName" xml:space="preserve"><value>新しいフォルダー名</value></data>
   <data name="Opt_AutoEarliest" xml:space="preserve"><value>最も古い日付</value></data>
   <data name="Opt_AutoMaxMb" xml:space="preserve"><value>最大メッセージ サイズ (MB)</value></data>
-  <data name="Rev_Copy" xml:space="preserve"><value>コピーするメールボックス: {0}、"{1}" から "{2}" へ。</value></data>
-  <data name="Rev_PimOnly" xml:space="preserve"><value>予定表のイベントと連絡先のみを、各コピー先メールボックスの既定の予定表と連絡先にコピーします。メールはコピーしません。</value></data>
   <data name="Rev_Merge" xml:space="preserve"><value>メールは各コピー先メールボックスの実際のフォルダー (受信トレイ、送信済みアイテム、下書きなど) に入ります。その他のフォルダーはその隣に再作成されます。</value></data>
   <data name="Rev_Container" xml:space="preserve"><value>メールのみを、各コピー先メールボックスの "{0}" という新しいフォルダーに、フォルダー構造を含めてコピーします。</value></data>
   <data name="Rev_LeftOutCal" xml:space="preserve"><value>名前で除外した予定表と連絡先フォルダー: {0}。</value></data>
-  <data name="Rev_PimYes" xml:space="preserve"><value>予定表のイベントと連絡先: 各コピー先メールボックスの既定の予定表と連絡先にコピーします。</value></data>
-  <data name="Rev_PimNo" xml:space="preserve"><value>予定表のイベントと連絡先: コピーしません。</value></data>
+  <data name="Rev_PimYes" xml:space="preserve"><value>各コピー先メールボックスの既定の予定表と連絡先にコピーします。</value></data>
+  <data name="Rev_PimNo" xml:space="preserve"><value>コピーされません。</value></data>
   <data name="Rev_DedupeOn" xml:space="preserve"><value>コピー先に既にあるメールはスキップされます。</value></data>
   <data name="Rev_DedupeOff" xml:space="preserve"><value>コピー先に既にあるメールは確認されません。</value></data>
   <data name="Rev_LeftOut" xml:space="preserve"><value>除外: {0}。</value></data>
@@ -226,7 +219,7 @@
   <data name="Est_Reading" xml:space="preserve"><value>メールボックスのサイズを読み取っています ({0})。読み取りのみで、何も変更されません…</value></data>
   <data name="Est_Skipped" xml:space="preserve"><value>見積もりをスキップしました。コピーが始まると、進行状況バーに見積もりが表示されます。</value></data>
   <data name="Est_Failed" xml:space="preserve"><value>見積もりを作成できませんでした: {0}</value></data>
-  <data name="Est_Summary" xml:space="preserve"><value>約 {0} 件のメッセージ ({1} MB)。メールボックス: {2}。</value></data>
+  <data name="Est_Summary" xml:space="preserve"><value>約 {0} 件のメッセージ ({1})。メールボックス: {2}。</value></data>
   <data name="Est_Time" xml:space="preserve"><value>推定時間: {0}。</value></data>
   <data name="Est_Basis" xml:space="preserve"><value>通常のメッセージで実施したテストでの測定速度に基づいています。非常に大きな添付ファイルがある場合は時間がかかります。メールボックスは 1 つずつ順番にコピーされます。停止した場合、次回の実行は中断した位置から再開されます。</value></data>
   <data name="Est_Unreadable" xml:space="preserve"><value>読み取れなかったメールボックス: {0}。これらは見積もりに含まれておらず、コピーでもおそらく失敗します。最初の原因: {1}</value></data>
@@ -242,7 +235,7 @@
   <data name="Run_ConfirmMerge" xml:space="preserve"><value>メールは各コピー先メールボックスの実際のフォルダーに追加されます。このツールで削除することはできません。</value></data>
   <data name="Run_ConfirmContainer" xml:space="preserve"><value>メールは各コピー先メールボックスの新しいフォルダー "{0}" に追加されます。</value></data>
   <data name="Run_CannotStart" xml:space="preserve"><value>開始できません</value></data>
-  <data name="Run_NoSecret" xml:space="preserve"><value>この PC にクライアント シークレットがありません。[アプリの登録] で追加してください。</value></data>
+  <data name="Run_NoSecret" xml:space="preserve"><value>この PC にクライアント シークレットまたは証明書がありません。[アプリの登録] で追加してください。</value></data>
   <data name="Run_FixFirst" xml:space="preserve"><value>先に次の問題を修正してください:</value></data>
   <data name="Run_Headline" xml:space="preserve"><value>メールボックスをコピー中: {0}…</value></data>
   <data name="Run_Starting" xml:space="preserve"><value>開始しています…</value></data>
@@ -273,12 +266,12 @@
   <data name="Part_Problems" xml:space="preserve"><value>要確認: {0}</value></data>
   <data name="Part_Failed" xml:space="preserve"><value>失敗: {0}</value></data>
   <data name="Part_NotRun" xml:space="preserve"><value>未実行: {0}</value></data>
-  <data name="Phase_1" xml:space="preserve"><value>サインインしてアカウントを確認</value></data>
-  <data name="Phase_2" xml:space="preserve"><value>コピー元 (読み取り専用): フォルダー ツリーをたどってアイテムを一覧表示</value></data>
-  <data name="Phase_3" xml:space="preserve"><value>コピー先: メールを入れるフォルダーを特定</value></data>
-  <data name="Phase_4" xml:space="preserve"><value>ツリーを再作成してアイテムをコピー (コピー元からエクスポートし、コピー先にインポート)</value></data>
-  <data name="Phase_5" xml:space="preserve"><value>照合: フォルダーごとにアイテム数を比較</value></data>
-  <data name="Phase_6" xml:space="preserve"><value>検証: コピーしたすべてのメッセージをコピー元とフィールドごとに比較</value></data>
+  <data name="Phase_1" xml:space="preserve"><value>サインイン中</value></data>
+  <data name="Phase_2" xml:space="preserve"><value>コピー元のフォルダーを読み取り中</value></data>
+  <data name="Phase_3" xml:space="preserve"><value>コピー先のフォルダーを検索中</value></data>
+  <data name="Phase_4" xml:space="preserve"><value>コピー中</value></data>
+  <data name="Phase_5" xml:space="preserve"><value>アイテム数を比較中</value></data>
+  <data name="Phase_6" xml:space="preserve"><value>各メッセージをコピー元と比較中</value></data>
   <data name="State_Waiting" xml:space="preserve"><value>待機中</value></data>
   <data name="State_Copying" xml:space="preserve"><value>コピー中…</value></data>
   <data name="State_Done" xml:space="preserve"><value>完了</value></data>
@@ -382,7 +375,7 @@
   <data name="Reg_Test" xml:space="preserve"><value>接続をテスト</value></data>
   <data name="Reg_Testing" xml:space="preserve"><value>接続中…</value></data>
   <data name="Reg_TestOk" xml:space="preserve"><value>接続しました。付与されたアプリケーションのアクセス許可: {0}</value></data>
-  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>先にクライアント シークレットを入力して保存してから、テストしてください。</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>先にクライアント シークレットを入力するか証明書を選択してから、テストしてください。</value></data>
   <data name="Reg_TestNeedIds" xml:space="preserve"><value>先に有効なテナント ID とアプリケーション (クライアント) ID を入力してください。</value></data>
   <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy 移行 (*.smcmigration)|*.smcmigration</value></data>
   <data name="Mig_SaveTitle" xml:space="preserve"><value>この移行を保存</value></data>
@@ -402,13 +395,12 @@
   <data name="Col_InTarget" xml:space="preserve"><value>コピー先</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>すべての行を表示</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>自動で一致して非表示: {0}。表示するには「すべての行を表示」をオンにしてください。</value></data>
-  <data name="Opt_IncludeOther" xml:space="preserve"><value>タスク、メモ、履歴もコピーする</value></data>
-  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>コピー先アプリに MailboxFolder.ReadWrite.All のアクセス許可が必要です。</value></data>
-  <data name="Opt_IncludeArchive" xml:space="preserve"><value>インプレース アーカイブ メールボックスもコピーする</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>タスク、メモ、履歴</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>アイテム数は数えますが、比較はしません。</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>インプレース アーカイブ メールボックス</value></data>
   <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>両方のメールボックスにアーカイブが必要です。Microsoft のプレビュー API を使用します。項目は件数の確認のみで、比較は行いません。</value></data>
-  <data name="Opt_IncludeRules" xml:space="preserve"><value>受信トレイのルールもコピーする</value></data>
-  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>確認できるように、すべてのルールは無効の状態で作成されます。MailboxSettings のアクセス許可が必要です。</value></data>
-  <data name="Rev_Also" xml:space="preserve"><value>追加でコピー: {0}</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>受信トレイのルール</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>先に確認できるように、どのルールもオフの状態で作成されます。</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>対応付けたメールボックス間で、フル アクセス、差出人として送信、代理人として送信、予定表と受信トレイのアクセス許可をコピーします。各テナントに Exchange 管理者としてサインインします。最初に付与される内容を表示し、「付与」を選ぶまで何も変更されません。</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>コピー元の管理者 (省略可)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>コピー先の管理者 (省略可)</value></data>
@@ -423,7 +415,7 @@
   <data name="Grp_Copy" xml:space="preserve"><value>グループをコピー</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>両方のグループが見つかりました。[グループをコピー] を選ぶと、コピー元のアイテムがコピー先に追加されます。</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>インポート: {0}。失敗: {1}。件数が異なるフォルダー: {2}。</value></data>
-  <data name="Opt_IncludeSettings" xml:space="preserve"><value>分類の色とメールボックスの設定もコピーする (タイム ゾーン、勤務時間、優先受信トレイ。自動応答はオフのまま)</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>分類項目とメールボックスの設定</value></data>
   <data name="Opt_UpdateChanged" xml:space="preserve"><value>前回の実行以降にコピー元で変更されたメッセージのコピーを更新する</value></data>
   <data name="Opt_ReverifyAll" xml:space="preserve"><value>比較済みのものを含め、すべてのメッセージを再比較する</value></data>
   <data name="Set_KeepLogs" xml:space="preserve"><value>これより古いログ ファイルを削除する</value></data>
@@ -441,5 +433,41 @@
   <data name="Ready_Types" xml:space="preserve"><value>共有、会議室、備品のメールボックス: {0}</value></data>
   <data name="Perm_Extras" xml:space="preserve"><value>旧内部アドレスを返信用エイリアス (X500) として追加し、会議室と備品の予約ルール、信頼できる差出人と受信拒否の一覧をコピーします。転送は設定せず報告のみです。コピー先の保持ポリシーが、古いメールを到着後すぐにアーカイブや削除しないことを確認してください。</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>アクセス許可と設定…</value></data>
-  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>削除済みでまだ回復できるメール (回復可能なアイテム) も Recovered items フォルダーにコピーする</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>まだ回復できる削除済みメール (回復可能なアイテム)</value></data>
+  <data name="Conn_CertSaved" xml:space="preserve"><value>証明書を選択済み</value></data>
+  <data name="Conn_PermsNeeded" xml:space="preserve"><value>常に必要</value></data>
+  <data name="Conn_PermsOptional" xml:space="preserve"><value>一部の選択肢でのみ必要</value></data>
+  <data name="Boxes_NoneShown" xml:space="preserve"><value>これらのフィルターに一致するメールボックスはありません。</value></data>
+  <data name="Match_AllMatched" xml:space="preserve"><value>すべてのメールボックスのコピー先が見つかったため、ここで決めることはありません。</value></data>
+  <data name="Opt_WhatTitle" xml:space="preserve"><value>何をコピーしますか?</value></data>
+  <data name="Opt_CopyMail" xml:space="preserve"><value>メール</value></data>
+  <data name="Opt_CopyMailNote" xml:space="preserve"><value>すべてのフォルダーとメッセージ。オフにすると、予定表のイベントと連絡先だけをコピーします。</value></data>
+  <data name="Opt_MoreNone" xml:space="preserve"><value>その他にコピーするもの (省略可能)</value></data>
+  <data name="Opt_IncludeRecoverableNote" xml:space="preserve"><value>Recovered items という名前のフォルダーに入ります。</value></data>
+  <data name="Opt_IncludeSettingsNote" xml:space="preserve"><value>タイム ゾーン、言語、勤務時間、自動応答の文面 (オフのまま) は、コピー先メールボックスの設定を置き換えます。分類項目と優先受信トレイの選択は追加されるだけです。</value></data>
+  <data name="Opt_NoMailNote" xml:space="preserve"><value>イベントは各コピー先メールボックスの既定の予定表に、連絡先は既定の連絡先に入ります。アイテムは恒久的に追加され、後からこのツールで削除することはできません。</value></data>
+  <data name="Hint_NeedsMerge" xml:space="preserve"><value>予定表のイベント、連絡先、タスクは新しいフォルダーに入れられません。実際のフォルダーを選ぶか、それらのチェックを外してください。</value></data>
+  <data name="Hint_NothingToCopy" xml:space="preserve"><value>続行するには、メール、または予定表のイベントと連絡先を選択してください。</value></data>
+  <data name="Rev_RowAlso" xml:space="preserve"><value>その他のコピー対象</value></data>
+  <data name="Rev_RowChecks" xml:space="preserve"><value>チェック</value></data>
+  <data name="Rev_RowLimits" xml:space="preserve"><value>制限</value></data>
+  <data name="Rev_WarnSettings" xml:space="preserve"><value>メールボックスの設定は、コピー先のタイム ゾーン、言語、勤務時間、自動応答の文面を置き換えます。以前のタイム ゾーン、言語、勤務時間はレポートに記載されます。</value></data>
+  <data name="Rev_WarnUpdate" xml:space="preserve"><value>コピー元で変更されたメッセージは、このツールが以前に作成したコピーを置き換えます。コピー先で誰かが変更したコピーはそのまま残ります。</value></data>
+  <data name="Ready_Checking" xml:space="preserve"><value>メールボックスを確認しています (読み取り専用)…</value></data>
+  <data name="Ready_Failed" xml:space="preserve"><value>確認を完了できませんでした。</value></data>
+  <data name="Run_StopConfirm" xml:space="preserve"><value>コピーを停止しますか? 完了したアイテムは記録されるため、後で [再実行] から続行できます。</value></data>
+  <data name="Dlg_OutputHint" xml:space="preserve"><value>結果はここに表示されます。</value></data>
+  <data name="Dlg_NotAllWorked" xml:space="preserve"><value>一部が正常に完了しませんでした。上のメッセージを確認してください。</value></data>
+  <data name="Perm_Ready" xml:space="preserve"><value>まだ何も変更されていません。一覧を確認してから [これらを付与] を選択してください。何も変更しない場合は [閉じる] を選択します。</value></data>
+  <data name="Perm_Done" xml:space="preserve"><value>完了しました。コピーされなかったものがないか、上の一覧を確認してください。</value></data>
+  <data name="Grp_NeedBoth" xml:space="preserve"><value>先に両方のグループのアドレスを入力してください。</value></data>
+  <data name="Next_Permissions" xml:space="preserve"><value>共有メールボックスへのアクセスなどのアクセス許可は別にコピーします。下の [アクセス許可と設定] を選択してください。</value></data>
+  <data name="Perm_Steps" xml:space="preserve"><value>1. [アクセス許可を確認] を選択し、各テナントにサインインします。まだ何も変更されません。
+2. 付与される内容の一覧を確認します。
+3. 変更を行うには [これらを付与]、すべてそのままにするには [閉じる] を選択します。</value></data>
+  <data name="Grp_Steps" xml:space="preserve"><value>1. 両方のグループのアドレスを入力し、[グループを検索] を選択して、各テナントにサインインします。まだ何も変更されません。
+2. 両方のグループが見つかったら、[グループをコピー] を選択します。</value></data>
+  <data name="Opt_MoreSome" xml:space="preserve"><value>その他にコピーするもの (省略可能): オン: {0}</value></data>
+  <data name="Opt_AdvancedSome" xml:space="preserve"><value>詳細設定: オン: {0}</value></data>
+  <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
 </root>

@@ -14,9 +14,9 @@ public partial class ConnectionPanel : UserControl
 
     public AppRegistration? Selected => Combo.SelectedItem as AppRegistration;
 
-    public void Setup(string intro, string permissionsIntro, string permissions)
+    public void Setup(string intro, string permissionsIntro, IReadOnlyList<PermissionRow> permissions)
     {
-        IntroText.Text = intro; PermissionsIntro.Text = permissionsIntro; PermissionsText.Text = permissions;
+        IntroText.Text = intro; PermissionsIntro.Text = permissionsIntro; SetPermissions(permissions);
     }
 
     public void SetRegistrations(IEnumerable<AppRegistration> regs, AppRegistration? keep)
@@ -33,13 +33,15 @@ public partial class ConnectionPanel : UserControl
     public void SetResult(string text, bool? ok)
     {
         ResultText.Text = text;
-        ResultText.Foreground = ThemeManager.Brush(ok == true ? "SuccessBrush" : ok == false ? "DangerBrush" : "TextTertiaryBrush");
+        ResultText.Foreground = ThemeManager.Brush(ok == true ? "SuccessBrush" : ok == false ? "DangerTextBrush" : "TextTertiaryBrush");
     }
 
-    public void SetChecks(string text, bool allRequiredOk)
+    /// <summary>Shows each permission once: as a plain list before the connection is checked, and with what was granted afterward.</summary>
+    public void SetPermissions(IReadOnlyList<PermissionRow> rows)
     {
-        CheckText.Text = text;
-        CheckText.Foreground = ThemeManager.Brush(allRequiredOk ? "SuccessBrush" : "DangerBrush");
+        NeededList.ItemsSource = rows.Where(r => r.Required).ToList(); OptionalList.ItemsSource = rows.Where(r => !r.Required).ToList();
+        PermissionAdvice.Text = Loc.T("Chk_AddMissing") + "\n" + Loc.T("Chk_ScopedNote");
+        PermissionAdvice.Visibility = rows.Any(r => r.Required && r.Granted == false) ? Visibility.Visible : Visibility.Collapsed;
     }
 
     public void SetBusy(bool busy) { TestButton.IsEnabled = !busy; Combo.IsEnabled = !busy; }
@@ -47,7 +49,7 @@ public partial class ConnectionPanel : UserControl
     private void ShowDetail()
     {
         Detail.Text = Selected is { } r
-            ? Loc.T("Conn_Detail", r.TenantId, r.ClientId, Loc.T(r.HasClientSecret ? "Conn_SecretSaved" : "Conn_SecretMissing"))
+            ? Loc.T("Conn_Detail", r.TenantId, r.ClientId, Loc.T(r.HasCertificate ? "Conn_CertSaved" : r.HasClientSecret ? "Conn_SecretSaved" : "Conn_SecretMissing"))
             : Loc.T("Conn_NothingSelected");
     }
 
@@ -55,14 +57,14 @@ public partial class ConnectionPanel : UserControl
     {
         ShowDetail();
         if (_syncing) return;
-        SetResult("", null); SetChecks("", true);
+        SetResult("", null);
         SelectionChangedByUser?.Invoke();
     }
 
     /// <summary>Copies just the permission names, one per line, ready to paste into a ticket or a script (the notes beside them are left out).</summary>
     private void CopyPerms_Click(object s, RoutedEventArgs e)
     {
-        var names = PermissionsText.Text.Split('\n', '\r').Select(l => l.Trim().Split(' ')[0]).Where(n => n != "");
+        var names = NeededList.Items.Cast<PermissionRow>().Concat(OptionalList.Items.Cast<PermissionRow>()).Select(r => r.Name);
         try { Clipboard.SetText(string.Join(Environment.NewLine, names)); } catch { }
     }
 

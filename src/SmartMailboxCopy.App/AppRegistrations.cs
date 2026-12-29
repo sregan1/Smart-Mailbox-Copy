@@ -25,6 +25,7 @@ public sealed class AppRegistration : INotifyPropertyChanged
     public string CertificateThumbprint { get; set; } = "";
 
     [JsonIgnore] public bool HasClientSecret => ProtectedClientSecret.Length > 0;
+    [JsonIgnore] public bool HasCertificate => CertificateThumbprint.Length > 0;
     [JsonIgnore] public string DisplayName => string.IsNullOrWhiteSpace(Name) ? Loc.T("Reg_Unnamed") : Name;
 
     public void SetClientSecret(string? secret)

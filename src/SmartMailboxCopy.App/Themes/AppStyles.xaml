@@ -104,6 +104,15 @@
         <Setter Property="TextWrapping" Value="Wrap"/>
     </Style>
 
+    <!-- The note under a check box or radio button, in line with its label; the hint is the same in the warning color, shown when needed -->
+    <Style x:Key="ChoiceNote" TargetType="TextBlock" BasedOn="{StaticResource Note}">
+        <Setter Property="Margin" Value="26,0,0,8"/>
+    </Style>
+    <Style x:Key="ChoiceHint" TargetType="TextBlock" BasedOn="{StaticResource ChoiceNote}">
+        <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}"/>
+        <Setter Property="Visibility" Value="Collapsed"/>
+    </Style>
+
     <Style x:Key="Heading" TargetType="TextBlock">
         <Setter Property="FontSize" Value="13"/>
         <Setter Property="FontWeight" Value="SemiBold"/>

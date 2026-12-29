@@ -45,10 +45,10 @@
   <data name="Step8_Title" xml:space="preserve"><value>Результаты</value></data>
   <data name="Step0_Desc" xml:space="preserve"><value>Перенос почты между клиентами Microsoft 365: один почтовый ящик, несколько или все.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>Подключитесь к клиенту, ИЗ которого выполняется копирование. Он только читается; в нем ничего не изменяется.</value></data>
-  <data name="Step2_Desc" xml:space="preserve"><value>Подключитесь к клиенту, В который выполняется копирование. Здесь добавляется почта; ничто из уже имеющегося не изменяется и не удаляется.</value></data>
+  <data name="Step2_Desc" xml:space="preserve"><value>Подключитесь к клиенту, В который выполняется копирование. Сюда добавляются элементы; ничего не удаляется.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>Выберите почтовые ящики для копирования. Сузьте список с помощью фильтров, затем отметьте нужные.</value></data>
   <data name="Step4_Desc" xml:space="preserve"><value>Укажите, в какой целевой почтовый ящик попадает каждый исходный.</value></data>
-  <data name="Step5_Desc" xml:space="preserve"><value>Выберите, как почта попадет в целевой клиент и какие проверки безопасности выполнять.</value></data>
+  <data name="Step5_Desc" xml:space="preserve"><value>Выберите, что копировать, куда это поместить и какие проверки безопасности выполнить.</value></data>
   <data name="Step6_Desc" xml:space="preserve"><value>Проверьте план. Пока ничего не скопировано.</value></data>
   <data name="Step7_Desc" xml:space="preserve"><value>Идет копирование. Вы можете остановить его в любой момент; завершенные элементы запоминаются, поэтому позже можно продолжить.</value></data>
   <data name="Step8_Desc" xml:space="preserve"><value>Что скопировано, что проверено и что делать дальше.</value></data>
@@ -58,46 +58,43 @@
   <data name="Hint_OneReady" xml:space="preserve"><value>Чтобы продолжить, хотя бы одна строка должна иметь статус "Готово".</value></data>
   <data name="Hint_EnterFolder" xml:space="preserve"><value>Чтобы продолжить, введите имя папки.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>Проверьте фильтры почты: отметьте хотя бы одну папку, выберите дату и введите размер больше 0.</value></data>
-  <data name="Hint_Estimating" xml:space="preserve"><value>Оценка размера и времени (только чтение). Кнопка запуска станет доступна после ее завершения, либо выберите "Пропустить оценку".</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>Чтобы продолжить, установите флажок выше.</value></data>
   <data name="Welcome_Intro" xml:space="preserve"><value>Это средство копирует почту между клиентами Microsoft 365. Можно перенести один почтовый ящик, несколько выбранных или все, после чего каждое сообщение сверяется с оригиналом.</value></data>
   <data name="Welcome_WillTitle" xml:space="preserve"><value>Что оно будет и не будет делать</value></data>
   <data name="Welcome_WillBody" xml:space="preserve"><value>• Исходный клиент только читается. Ничто в нем не изменяется и не удаляется.
-• Целевой клиент только получает элементы (почту и, по вашему выбору, события календаря и контакты). Средство никогда не удаляет и не изменяет то, что там уже есть.
+• Цель принимает элементы. В ней никогда ничего не удаляется, а уже имеющееся остается как есть, если не включить параметр, в котором сказано, что он что-то заменяет.
 • Сообщение, скопированное дважды, пропускается, поэтому запуск можно безопасно повторить или продолжить.
 • Каждое скопированное сообщение сравнивается с источником по полям, а результат сообщается.</value></data>
   <data name="Welcome_NeedTitle" xml:space="preserve"><value>Что нужно до начала работы</value></data>
   <data name="Welcome_NeedBody" xml:space="preserve"><value>1. Регистрация приложения в каждом клиенте (исходном и целевом), настроенная глобальным администратором. На следующих шагах показано, какие именно разрешения нужно добавить.
-2. Клиентский секрет для каждой регистрации.
+2. Клиентский секрет или сертификат для каждой регистрации.
 3. Переносимые почтовые ящики должны уже существовать в целевом клиенте (сначала создайте пользователей и назначьте им лицензии).</value></data>
   <data name="Welcome_HowTitle" xml:space="preserve"><value>Как это работает</value></data>
   <data name="Welcome_HowBody" xml:space="preserve"><value>Средство использует регистрацию приложения, а не вход пользователя, поэтому может получать доступ к чужим почтовым ящикам без их паролей. Поскольку регистрация приложения с такими разрешениями имеет доступ ко всем почтовым ящикам своего клиента, храните ее секрет в тайне и удалите регистрацию после завершения миграции.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>Нажмите "Далее", чтобы подключить исходный клиент. К любому завершенному шагу можно вернуться с помощью панели шагов вверху.</value></data>
+  <data name="Welcome_NextHint" xml:space="preserve"><value>Нажмите "Начать", чтобы подключить исходный клиент. К любому завершенному шагу можно вернуться с помощью панели шагов вверху.</value></data>
   <data name="Conn_SourceIntro" xml:space="preserve"><value>Источник — это клиент, в котором почта находится сейчас. Smart Mailbox Copy входит с помощью регистрации приложения (никто не вводит учетные данные) и читает выбранные вами почтовые ящики.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>Назначение — это клиент, в который переносится почта. Почтовые ящики должны уже существовать там и иметь лицензии. Средство только добавляет почту.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>Назначение — это клиент, в который переносится почта. Почтовые ящики должны уже существовать там и иметь лицензии.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>В центре администрирования Microsoft Entra: Регистрация приложений &gt; ваше приложение &gt; Разрешения API &gt; Добавить разрешение &gt; Microsoft Graph &gt; Разрешения приложения. Затем выберите "Предоставить согласие администратора".</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>То же место, что и для источника: Разрешения API &gt; Добавить разрешение &gt; Microsoft Graph &gt; Разрешения приложения, затем "Предоставить согласие администратора".</value></data>
-  <data name="Conn_PermNoteExport" xml:space="preserve"><value>экспорт; используйте разрешение на экспорт, если оно есть в портале</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>Регистрация приложения</value></data>
   <data name="Conn_RegHint" xml:space="preserve"><value>Сохраненная регистрация приложения Microsoft Entra для этого клиента. Если ее еще нет в списке, выберите "Управление" и добавьте ее.</value></data>
   <data name="Conn_Manage" xml:space="preserve"><value>Управление…</value></data>
   <data name="Conn_PermsTitle" xml:space="preserve"><value>Разрешения, необходимые этой регистрации приложения</value></data>
   <data name="Conn_Connect" xml:space="preserve"><value>Подключиться и показать почтовые ящики</value></data>
-  <data name="Conn_TestNote" xml:space="preserve"><value>Выполняется вход с помощью регистрации приложения, чтение списка почтовых ящиков и проверка того, какие разрешения приложения предоставлены. Ничего не изменяется. Только что добавленное разрешение может появиться через несколько минут: подождите и подключитесь снова.</value></data>
+  <data name="Conn_TestNote" xml:space="preserve"><value>Выполняется вход с помощью регистрации приложения, чтение списка почтовых ящиков и проверка того, какие разрешения приложения предоставлены. Ничего не изменяется. Только что добавленное разрешение может заработать везде лишь через 10 минут или позже: подождите и подключитесь снова.</value></data>
   <data name="Conn_Detail" xml:space="preserve"><value>Клиент {0}  ·  приложение {1}  ·  {2}</value></data>
   <data name="Conn_SecretSaved" xml:space="preserve"><value>клиентский секрет сохранен</value></data>
-  <data name="Conn_SecretMissing" xml:space="preserve"><value>клиентский секрет НЕ сохранен: добавьте его в разделе "Управление"</value></data>
+  <data name="Conn_SecretMissing" xml:space="preserve"><value>НЕТ клиентского секрета или сертификата: добавьте в разделе "Управление"</value></data>
   <data name="Conn_NothingSelected" xml:space="preserve"><value>Ничего не выбрано.</value></data>
   <data name="Conn_Connecting" xml:space="preserve"><value>Подключение…</value></data>
   <data name="Conn_Connected" xml:space="preserve"><value>Подключено. Найдено учетных записей с адресом почтового ящика: {0}.</value></data>
   <data name="Conn_ChooseReg" xml:space="preserve"><value>Сначала выберите регистрацию приложения.</value></data>
-  <data name="Conn_NoSecret" xml:space="preserve"><value>Для этой регистрации на данном компьютере не сохранен клиентский секрет. Выберите "Управление" и добавьте его.</value></data>
+  <data name="Conn_NoSecret" xml:space="preserve"><value>Для этой регистрации на этом компьютере нет клиентского секрета или сертификата. Нажмите "Управление" и добавьте.</value></data>
   <data name="Err_SecretInvalid" xml:space="preserve"><value>Клиентский секрет недействителен. Возможно, указан идентификатор секрета вместо его значения либо секрет другого приложения. Создайте новый секрет и обновите его в разделе "Управление".</value></data>
   <data name="Err_SecretExpired" xml:space="preserve"><value>Срок действия клиентского секрета истек. Создайте новый и обновите его в разделе "Управление".</value></data>
   <data name="Err_ClientNotFound" xml:space="preserve"><value>Идентификатор приложения (клиента) не найден в этом клиенте. Проверьте идентификаторы клиента (tenant) и приложения в разделе "Управление".</value></data>
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Идентификатор клиента (tenant) не найден. Проверьте его в разделе "Управление".</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>У приложения нет разрешения приложения User.Read.All либо не предоставлено согласие администратора.</value></data>
-  <data name="Chk_Header" xml:space="preserve"><value>Разрешения приложения, предоставленные этому приложению:</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>чтения почты</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>создания папок в целевом клиенте</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>экспорта и импорта элементов почты</value></data>
@@ -108,7 +105,7 @@
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>только для копирования задач, заметок, дневника и архива</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  ОТСУТСТВУЕТ: необходимо для {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  не предоставлено ({1})</value></data>
-  <data name="Chk_AddMissing" xml:space="preserve"><value>Добавьте недостающие разрешения как разрешения приложения и предоставьте согласие администратора. Их появление может занять несколько минут.</value></data>
+  <data name="Chk_AddMissing" xml:space="preserve"><value>Добавьте недостающие разрешения как разрешения приложения и предоставьте согласие администратора. Прежде чем они заработают везде, может пройти 10 минут или больше.</value></data>
   <data name="Boxes_Intro" xml:space="preserve"><value>Выберите нужные типы почтовых ящиков, сузьте список по домену или тексту, затем отметьте ящики для копирования. Ваши отметки сохраняются при изменении фильтров. Учетные записи без лицензии — это общие почтовые ящики, а также ящики переговорных или оборудования; Microsoft не указывает, какой именно.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>Пользователи</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>Общие, переговорные, оборудование (без лицензии)</value></data>
@@ -159,17 +156,15 @@
   <data name="Match_ReadFail" xml:space="preserve"><value>Не удалось прочитать сопоставление</value></data>
   <data name="Match_AutoDomain" xml:space="preserve"><value>Целевой домен</value></data>
   <data name="Match_AutoGrid" xml:space="preserve"><value>Сопоставление почтовых ящиков</value></data>
-  <data name="Opt_PimOnly" xml:space="preserve"><value>Только события календаря и контакты (почту не копировать)</value></data>
-  <data name="Opt_PimOnlyNote" xml:space="preserve"><value>Хороший первый тест или способ скопировать календари отдельно. События попадают в календарь по умолчанию каждого целевого почтового ящика, а контакты — в его контакты по умолчанию. Элементы добавляются безвозвратно: средство не может удалить их потом.</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>Куда помещать почту?</value></data>
-  <data name="Opt_Container" xml:space="preserve"><value>Только почта, в одну новую папку в каждом целевом почтовом ящике (рекомендуется)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>Вся почта вместе со структурой папок копируется в одну новую папку. Это самый безопасный вариант, и ее легко проверить или удалить в Outlook, пока никто не начал пользоваться ящиком. События календаря и контакты в нее поместить нельзя, поэтому в этом режиме они не копируются.</value></data>
+  <data name="Opt_Container" xml:space="preserve"><value>В одну новую папку в каждом целевом почтовом ящике (рекомендуется)</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>Вся структура папок помещается в одну новую папку. Это самый безопасный вариант: папку легко проверить или удалить в Outlook, прежде чем ящиком начнут пользоваться. События календаря, контакты и задачи поместить в нее нельзя.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>Имя папки</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>Перенесенная почта</value></data>
-  <data name="Opt_Merge" xml:space="preserve"><value>Слияние с настоящими папками, вместе с календарем и контактами</value></data>
+  <data name="Opt_Merge" xml:space="preserve"><value>В настоящие папки каждого целевого почтового ящика</value></data>
   <data name="Opt_MergeNote" xml:space="preserve"><value>Почта попадает туда, где ее ожидает пользователь (Входящие во Входящие, Отправленные в Отправленные), а остальные папки создаются рядом. Элементы добавляются безвозвратно: у средства нет способа удалить их потом.</value></data>
-  <data name="Opt_IncludePim" xml:space="preserve"><value>Также копировать события календаря и контакты (по умолчанию и любые дополнительные календари и папки контактов)</value></data>
-  <data name="Opt_IncludePimNote" xml:space="preserve"><value>Снимите флажок, чтобы копировать только почту. События, включая повторяющиеся встречи, подсчитываются, но пока не сравниваются по полям.</value></data>
+  <data name="Opt_IncludePim" xml:space="preserve"><value>События календаря и контакты</value></data>
+  <data name="Opt_IncludePimNote" xml:space="preserve"><value>Дополнительные календари и папки контактов включены. Элементы подсчитываются, но пока не сравниваются по полям.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>Ограничить копируемое (необязательно): ограничений нет, копируется все</value></data>
   <data name="Opt_LimitSome" xml:space="preserve"><value>Ограничить копируемое (необязательно): включенные ограничения: {0}</value></data>
   <data name="Opt_LimitIntro" xml:space="preserve"><value>По умолчанию копируются все папки и все сообщения. Используйте это, только чтобы скопировать меньше. Ограничения действуют для каждого почтового ящика, но не для событий календаря и контактов, а пропущенная почта в источнике никогда не изменяется и не удаляется.</value></data>
@@ -200,13 +195,11 @@
   <data name="Opt_AutoFolderName" xml:space="preserve"><value>Имя новой папки</value></data>
   <data name="Opt_AutoEarliest" xml:space="preserve"><value>Самая ранняя дата</value></data>
   <data name="Opt_AutoMaxMb" xml:space="preserve"><value>Наибольшее сообщение в мегабайтах</value></data>
-  <data name="Rev_Copy" xml:space="preserve"><value>Почтовых ящиков для копирования: {0}, из "{1}" в "{2}".</value></data>
-  <data name="Rev_PimOnly" xml:space="preserve"><value>Копируются только события календаря и контакты, в календарь и контакты по умолчанию каждого целевого почтового ящика. Почта не копируется.</value></data>
   <data name="Rev_Merge" xml:space="preserve"><value>Почта попадает в настоящие папки каждого целевого почтового ящика (Входящие, Отправленные, Черновики…); остальные папки создаются рядом.</value></data>
   <data name="Rev_Container" xml:space="preserve"><value>Только почта попадает в новую папку "{0}" в каждом целевом почтовом ящике вместе со структурой папок.</value></data>
   <data name="Rev_LeftOutCal" xml:space="preserve"><value>Календари и папки контактов, пропущенные по имени: {0}.</value></data>
-  <data name="Rev_PimYes" xml:space="preserve"><value>События календаря и контакты: копируются в календарь и контакты по умолчанию каждого целевого почтового ящика.</value></data>
-  <data name="Rev_PimNo" xml:space="preserve"><value>События календаря и контакты: не копируются.</value></data>
+  <data name="Rev_PimYes" xml:space="preserve"><value>Копируются в календарь и контакты по умолчанию каждого целевого почтового ящика.</value></data>
+  <data name="Rev_PimNo" xml:space="preserve"><value>Не копируются.</value></data>
   <data name="Rev_DedupeOn" xml:space="preserve"><value>Почта, которая уже есть в целевом ящике, пропускается.</value></data>
   <data name="Rev_DedupeOff" xml:space="preserve"><value>Наличие почты в целевом ящике НЕ проверяется.</value></data>
   <data name="Rev_LeftOut" xml:space="preserve"><value>Пропущено: {0}.</value></data>
@@ -226,7 +219,7 @@
   <data name="Est_Reading" xml:space="preserve"><value>Чтение размера почтовых ящиков ({0}); только чтение, ничего не изменяется…</value></data>
   <data name="Est_Skipped" xml:space="preserve"><value>Оценка пропущена. Индикатор хода выполнения все равно покажет оценку после начала копирования.</value></data>
   <data name="Est_Failed" xml:space="preserve"><value>Не удалось выполнить оценку: {0}</value></data>
-  <data name="Est_Summary" xml:space="preserve"><value>Около {0} сообщений ({1} МБ). Почтовых ящиков: {2}.</value></data>
+  <data name="Est_Summary" xml:space="preserve"><value>Около {0} сообщений ({1}). Почтовых ящиков: {2}.</value></data>
   <data name="Est_Time" xml:space="preserve"><value>Ориентировочное время: {0}.</value></data>
   <data name="Est_Basis" xml:space="preserve"><value>Основано на скоростях, измеренных в наших тестах с обычными сообщениями; очень большие вложения занимают больше времени. Почтовые ящики копируются один за другим. Если вы остановите копирование, следующий запуск продолжится с того же места.</value></data>
   <data name="Est_Unreadable" xml:space="preserve"><value>Почтовых ящиков, которые не удалось прочитать: {0}. Они не включены в оценку и, вероятно, тоже завершатся ошибкой при копировании. Первая причина: {1}</value></data>
@@ -242,7 +235,7 @@
   <data name="Run_ConfirmMerge" xml:space="preserve"><value>Почта будет добавлена в настоящие папки каждого целевого почтового ящика. Это средство не может ее удалить.</value></data>
   <data name="Run_ConfirmContainer" xml:space="preserve"><value>Почта будет добавлена в новую папку "{0}" в каждом целевом почтовом ящике.</value></data>
   <data name="Run_CannotStart" xml:space="preserve"><value>Не удается начать</value></data>
-  <data name="Run_NoSecret" xml:space="preserve"><value>На этом компьютере отсутствует клиентский секрет. Добавьте его в разделе "Регистрации приложений".</value></data>
+  <data name="Run_NoSecret" xml:space="preserve"><value>На этом компьютере отсутствует клиентский секрет или сертификат. Добавьте его в разделе "Регистрации приложений".</value></data>
   <data name="Run_FixFirst" xml:space="preserve"><value>Сначала исправьте следующее:</value></data>
   <data name="Run_Headline" xml:space="preserve"><value>Копирование почтовых ящиков: {0}…</value></data>
   <data name="Run_Starting" xml:space="preserve"><value>Запуск…</value></data>
@@ -273,12 +266,12 @@
   <data name="Part_Problems" xml:space="preserve"><value>Требуют внимания: {0}</value></data>
   <data name="Part_Failed" xml:space="preserve"><value>С ошибкой: {0}</value></data>
   <data name="Part_NotRun" xml:space="preserve"><value>Не запускались: {0}</value></data>
-  <data name="Phase_1" xml:space="preserve"><value>Вход и проверка учетных записей</value></data>
-  <data name="Phase_2" xml:space="preserve"><value>Источник (только чтение): обход дерева папок и составление списка элементов</value></data>
-  <data name="Phase_3" xml:space="preserve"><value>Целевой клиент: поиск папок, в которые попадает почта</value></data>
-  <data name="Phase_4" xml:space="preserve"><value>Воссоздание дерева и копирование элементов (экспорт из источника, импорт в целевой клиент)</value></data>
-  <data name="Phase_5" xml:space="preserve"><value>Сверка: сравнение количества элементов в каждой папке</value></data>
-  <data name="Phase_6" xml:space="preserve"><value>Проверка: сравнение каждого скопированного сообщения с источником по полям</value></data>
+  <data name="Phase_1" xml:space="preserve"><value>Вход</value></data>
+  <data name="Phase_2" xml:space="preserve"><value>Чтение исходных папок</value></data>
+  <data name="Phase_3" xml:space="preserve"><value>Поиск целевых папок</value></data>
+  <data name="Phase_4" xml:space="preserve"><value>Копирование</value></data>
+  <data name="Phase_5" xml:space="preserve"><value>Сравнение количества элементов</value></data>
+  <data name="Phase_6" xml:space="preserve"><value>Сравнение каждого сообщения с источником</value></data>
   <data name="State_Waiting" xml:space="preserve"><value>Ожидание</value></data>
   <data name="State_Copying" xml:space="preserve"><value>Копирование…</value></data>
   <data name="State_Done" xml:space="preserve"><value>Готово</value></data>
@@ -382,7 +375,7 @@
   <data name="Reg_Test" xml:space="preserve"><value>Проверить подключение</value></data>
   <data name="Reg_Testing" xml:space="preserve"><value>Подключение…</value></data>
   <data name="Reg_TestOk" xml:space="preserve"><value>Подключено. Предоставленные разрешения приложения: {0}</value></data>
-  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Сначала введите и сохраните секрет клиента, затем проверьте.</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Сначала введите клиентский секрет или выберите сертификат, затем выполните проверку.</value></data>
   <data name="Reg_TestNeedIds" xml:space="preserve"><value>Сначала введите действительные идентификатор клиента (tenant) и идентификатор приложения (клиента).</value></data>
   <data name="Mig_FileFilter" xml:space="preserve"><value>Миграция Smart Mailbox Copy (*.smcmigration)|*.smcmigration</value></data>
   <data name="Mig_SaveTitle" xml:space="preserve"><value>Сохранить эту миграцию</value></data>
@@ -402,13 +395,12 @@
   <data name="Col_InTarget" xml:space="preserve"><value>В целевом</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Показать все строки</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Сопоставлено автоматически и скрыто: {0}. Установите флажок «Показать все строки», чтобы увидеть их.</value></data>
-  <data name="Opt_IncludeOther" xml:space="preserve"><value>Также копировать задачи, заметки и дневник</value></data>
-  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Требуется разрешение MailboxFolder.ReadWrite.All для целевого приложения.</value></data>
-  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Также копировать архивный почтовый ящик</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Задачи, заметки и дневник</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Элементы подсчитываются, но не сравниваются.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Архивный почтовый ящик на месте</value></data>
   <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Архив должен быть у обоих ящиков. Используется предварительная версия API Microsoft; элементы подсчитываются, но не сравниваются.</value></data>
-  <data name="Opt_IncludeRules" xml:space="preserve"><value>Также копировать правила для папки «Входящие»</value></data>
-  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Каждое правило создаётся отключённым, чтобы вы могли его проверить. Требуются разрешения MailboxSettings.</value></data>
-  <data name="Rev_Also" xml:space="preserve"><value>Также копируется: {0}</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Правила папки "Входящие"</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Каждое правило создается выключенным, чтобы вы могли сначала его проверить.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Копирует полный доступ, «Отправить как», «Отправить от имени» и разрешения на календарь и папку «Входящие» между сопоставленными ящиками. В каждый клиент вы входите как администратор Exchange. Сначала показывается, что будет выдано; ничего не меняется, пока вы не выберете «Выдать».</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Администратор источника (необязательно)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Администратор назначения (необязательно)</value></data>
@@ -423,7 +415,7 @@
   <data name="Grp_Copy" xml:space="preserve"><value>Копировать группу</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Обе группы найдены. Нажмите «Копировать группу», чтобы добавить элементы исходной группы в целевую.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Импортировано: {0}. Ошибок: {1}. Папок с другим количеством: {2}.</value></data>
-  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Копировать также цвета категорий и параметры ящика (часовой пояс, рабочие часы, «Сортировка»; автоответы остаются выключенными)</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Категории и параметры почтового ящика</value></data>
   <data name="Opt_UpdateChanged" xml:space="preserve"><value>Обновлять копии писем, изменившихся в источнике после прошлого запуска</value></data>
   <data name="Opt_ReverifyAll" xml:space="preserve"><value>Сравнить все письма заново, включая уже сравненные</value></data>
   <data name="Set_KeepLogs" xml:space="preserve"><value>Удалять файлы журналов старше</value></data>
@@ -441,5 +433,41 @@
   <data name="Ready_Types" xml:space="preserve"><value>Общие ящики, переговорные или оборудование: {0}</value></data>
   <data name="Perm_Extras" xml:space="preserve"><value>Также добавляет старый внутренний адрес как псевдоним для ответов (X500), копирует правила бронирования переговорных и оборудования и списки надежных и заблокированных отправителей, а о пересылке только сообщает, не включая ее. Убедитесь, что политики хранения в целевом клиенте не архивируют и не удаляют старые письма вскоре после их поступления.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>Разрешения и параметры…</value></data>
-  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Копировать также удаленные письма, которые еще можно восстановить, в папку Recovered items</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Удаленная почта, которую еще можно восстановить (элементы с возможностью восстановления)</value></data>
+  <data name="Conn_CertSaved" xml:space="preserve"><value>сертификат выбран</value></data>
+  <data name="Conn_PermsNeeded" xml:space="preserve"><value>Нужны всегда</value></data>
+  <data name="Conn_PermsOptional" xml:space="preserve"><value>Только для некоторых вариантов</value></data>
+  <data name="Boxes_NoneShown" xml:space="preserve"><value>Нет почтовых ящиков, соответствующих этим фильтрам.</value></data>
+  <data name="Match_AllMatched" xml:space="preserve"><value>Для каждого почтового ящика найден целевой, поэтому здесь ничего решать не нужно.</value></data>
+  <data name="Opt_WhatTitle" xml:space="preserve"><value>Что скопировать?</value></data>
+  <data name="Opt_CopyMail" xml:space="preserve"><value>Почта</value></data>
+  <data name="Opt_CopyMailNote" xml:space="preserve"><value>Все папки и сообщения. Снимите флажок, чтобы копировать только события календаря и контакты.</value></data>
+  <data name="Opt_MoreNone" xml:space="preserve"><value>Что еще скопировать (необязательно)</value></data>
+  <data name="Opt_IncludeRecoverableNote" xml:space="preserve"><value>Она помещается в папку с именем Recovered items.</value></data>
+  <data name="Opt_IncludeSettingsNote" xml:space="preserve"><value>Часовой пояс, язык, рабочие часы и тексты автоответов (остаются выключенными) заменяют параметры целевого ящика. Категории и варианты для «Сортировки» только добавляются.</value></data>
+  <data name="Opt_NoMailNote" xml:space="preserve"><value>События попадают в календарь по умолчанию каждого целевого ящика, а контакты — в его контакты по умолчанию. Элементы добавляются навсегда: программа не сможет их потом удалить.</value></data>
+  <data name="Hint_NeedsMerge" xml:space="preserve"><value>События календаря, контакты и задачи нельзя поместить в новую папку. Выберите настоящие папки или снимите с них флажки.</value></data>
+  <data name="Hint_NothingToCopy" xml:space="preserve"><value>Чтобы продолжить, отметьте почту или события календаря и контакты.</value></data>
+  <data name="Rev_RowAlso" xml:space="preserve"><value>Также копируется</value></data>
+  <data name="Rev_RowChecks" xml:space="preserve"><value>Проверки</value></data>
+  <data name="Rev_RowLimits" xml:space="preserve"><value>Ограничения</value></data>
+  <data name="Rev_WarnSettings" xml:space="preserve"><value>Параметры ящика заменяют часовой пояс, язык, рабочие часы и тексты автоответов в целевом ящике. Прежние часовой пояс, язык и рабочие часы указаны в отчете.</value></data>
+  <data name="Rev_WarnUpdate" xml:space="preserve"><value>Сообщения, измененные в источнике, заменяют копии, созданные программой ранее. Копия, которую кто-то изменил в целевом ящике, остается как есть.</value></data>
+  <data name="Ready_Checking" xml:space="preserve"><value>Проверка почтовых ящиков (только чтение)…</value></data>
+  <data name="Ready_Failed" xml:space="preserve"><value>Не удалось завершить проверку.</value></data>
+  <data name="Run_StopConfirm" xml:space="preserve"><value>Остановить копирование? Готовые элементы запоминаются, поэтому позже можно продолжить кнопкой "Запустить снова".</value></data>
+  <data name="Dlg_OutputHint" xml:space="preserve"><value>Здесь появятся результаты.</value></data>
+  <data name="Dlg_NotAllWorked" xml:space="preserve"><value>Не все удалось. Прочитайте сообщения выше.</value></data>
+  <data name="Perm_Ready" xml:space="preserve"><value>Пока ничего не изменено. Прочитайте список и нажмите "Выдать" или "Закрыть", чтобы ничего не менять.</value></data>
+  <data name="Perm_Done" xml:space="preserve"><value>Готово. Проверьте по списку выше, не осталось ли что-то нескопированным.</value></data>
+  <data name="Grp_NeedBoth" xml:space="preserve"><value>Сначала введите адреса обеих групп.</value></data>
+  <data name="Next_Permissions" xml:space="preserve"><value>Разрешения, например доступ к общим ящикам, копируются отдельно: выберите ниже "Разрешения и параметры".</value></data>
+  <data name="Perm_Steps" xml:space="preserve"><value>1. Нажмите "Проверить разрешения" и войдите в каждый клиент. Пока ничего не меняется.
+2. Прочитайте список того, что будет предоставлено.
+3. Нажмите "Выдать", чтобы внести изменения, или "Закрыть", чтобы оставить все как есть.</value></data>
+  <data name="Grp_Steps" xml:space="preserve"><value>1. Введите адреса обеих групп, нажмите "Найти группы" и войдите в каждый клиент. Пока ничего не меняется.
+2. Когда обе группы будут найдены, нажмите "Копировать группу".</value></data>
+  <data name="Opt_MoreSome" xml:space="preserve"><value>Что еще скопировать (необязательно): включено: {0}</value></data>
+  <data name="Opt_AdvancedSome" xml:space="preserve"><value>Дополнительно: включено: {0}</value></data>
+  <data name="Opt_GB" xml:space="preserve"><value>ГБ</value></data>
 </root>

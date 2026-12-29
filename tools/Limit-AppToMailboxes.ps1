@@ -5,6 +5,8 @@ Limits one of the tool's app registrations to the members of a group, using Exch
 Run it once per tenant after Connect-ExchangeOnline as an Exchange administrator.  It shows what it would do unless -Commit is given.
 Exchange permissions granted here ADD to the ones consented in Microsoft Entra, so afterwards remove the matching application permissions
 (Mail.*, MailboxItem.*, MailboxFolder.*, Calendars.*, Contacts.*, MailboxSettings.*) from the app registration, or the limit does nothing.
+Some organizations must run Enable-OrganizationCustomization once before -Commit can create the management scope (Exchange says so
+if it is needed).  It applies to the whole organization, so decide on it before running it.
 User.Read.All stays in Entra.  Permissions granted this way do not appear in the app's token, so the tool's connection check reports them as
 missing although the copy works for members of the group.  Changes can take up to two hours to apply.
 .EXAMPLE

@@ -45,10 +45,10 @@
   <data name="Step8_Title" xml:space="preserve"><value>Eredmények</value></data>
   <data name="Step0_Desc" xml:space="preserve"><value>Levelek áthelyezése Microsoft 365-bérlők között: egy postaláda, több, vagy mindenki.</value></data>
   <data name="Step1_Desc" xml:space="preserve"><value>Csatlakozzon ahhoz a bérlőhöz, AMELYBŐL másol. A rendszer csak olvassa; semmi nem módosul benne.</value></data>
-  <data name="Step2_Desc" xml:space="preserve"><value>Csatlakozzon ahhoz a bérlőhöz, AMELYBE másol. A levelek ide kerülnek; a már meglévő tartalom nem módosul és nem törlődik.</value></data>
+  <data name="Step2_Desc" xml:space="preserve"><value>Csatlakozzon ahhoz a bérlőhöz, AMELYBE másol. Ide elemek kerülnek; semmi nem törlődik.</value></data>
   <data name="Step3_Desc" xml:space="preserve"><value>Válassza ki a másolandó postaládákat. A szűrőkkel szűkítse a listát, majd jelölje be a kívántakat.</value></data>
   <data name="Step4_Desc" xml:space="preserve"><value>Adja meg, hogy az egyes forrás-postaládák melyik célpostaládába kerüljenek.</value></data>
-  <data name="Step5_Desc" xml:space="preserve"><value>Válassza ki, hogyan kerüljenek a levelek a célba, és mely biztonsági ellenőrzések fussanak.</value></data>
+  <data name="Step5_Desc" xml:space="preserve"><value>Válassza ki, mi legyen másolva, hová kerüljön, és milyen biztonsági ellenőrzések fussanak.</value></data>
   <data name="Step6_Desc" xml:space="preserve"><value>Ellenőrizze a tervet. Még semmi nem lett átmásolva.</value></data>
   <data name="Step7_Desc" xml:space="preserve"><value>Másolás folyamatban. Bármikor leállíthatja; a befejezett elemeket a rendszer megjegyzi, így később folytathatja.</value></data>
   <data name="Step8_Desc" xml:space="preserve"><value>Mi lett átmásolva, mi lett ellenőrizve, és mi a következő teendő.</value></data>
@@ -58,46 +58,43 @@
   <data name="Hint_OneReady" xml:space="preserve"><value>A folytatáshoz legalább egy sorban a „Kész” állapotnak kell szerepelnie.</value></data>
   <data name="Hint_EnterFolder" xml:space="preserve"><value>A folytatáshoz adjon meg egy mappanevet.</value></data>
   <data name="Hint_Filters" xml:space="preserve"><value>Ellenőrizze a levélszűrőket: jelöljön be legalább egy mappát, válasszon dátumot, és adjon meg 0-nál nagyobb méretet.</value></data>
-  <data name="Hint_Estimating" xml:space="preserve"><value>A méret és az idő becslése folyamatban (csak olvasás). Az indítás a befejezés után érhető el, vagy válassza a Becslés kihagyása lehetőséget.</value></data>
   <data name="Hint_Understand" xml:space="preserve"><value>A folytatáshoz jelölje be a fenti jelölőnégyzetet.</value></data>
   <data name="Welcome_Intro" xml:space="preserve"><value>Ez az eszköz leveleket másol Microsoft 365-bérlők között. Áthelyezhet egy postaládát, néhány kiválasztottat vagy mindenkit, és utána minden üzenetet összehasonlít az eredetivel.</value></data>
   <data name="Welcome_WillTitle" xml:space="preserve"><value>Mit tesz és mit nem tesz</value></data>
   <data name="Welcome_WillBody" xml:space="preserve"><value>• A forrásbérlőt csak olvassa. Semmi nem módosul vagy törlődik benne.
-• A cél csak elemeket kap (leveleket, valamint, ha úgy dönt, naptáresemények és névjegyek). Az eszköz soha nem töröl és nem módosít semmit, ami már ott van.
+• A cél elemeket fogad. Onnan soha semmi nem törlődik, és ami már ott van, változatlan marad, hacsak nem kapcsol be olyan beállítást, amely jelzi, hogy felülír valamit.
 • A kétszer másolt üzenetet kihagyja, így a futtatás biztonságosan megismételhető vagy folytatható.
 • Minden átmásolt üzenetet mezőről mezőre összehasonlít a forrásával, és jelenti az eredményt.</value></data>
   <data name="Welcome_NeedTitle" xml:space="preserve"><value>Mire van szükség az indulás előtt</value></data>
   <data name="Welcome_NeedBody" xml:space="preserve"><value>1. Egy alkalmazásregisztráció mindkét bérlőben (forrás és cél), amelyet globális rendszergazda állít be. A következő lépések pontosan megmutatják, mely engedélyeket kell hozzáadni.
-2. Egy ügyfélkulcs (titkos kód) mindegyik regisztrációhoz.
+2. Ügyfélkulcs (titkos kód) vagy tanúsítvány minden regisztrációhoz.
 3. Az áthelyezendő postaládáknak már létezniük kell a célbérlőben (előbb hozza létre a felhasználókat, és rendeljen hozzájuk licencet).</value></data>
   <data name="Welcome_HowTitle" xml:space="preserve"><value>Hogyan működik</value></data>
   <data name="Welcome_HowBody" xml:space="preserve"><value>Az eszköz az alkalmazásregisztrációt használja, nem egy személy bejelentkezését, így mások postaládáit is el tudja érni a jelszavuk nélkül. Mivel az ilyen engedélyekkel rendelkező alkalmazásregisztráció a bérlő minden postaládáját elérheti, tartsa titokban a titkos kódját, és a migrálás végeztével távolítsa el a regisztrációt.</value></data>
-  <data name="Welcome_NextHint" xml:space="preserve"><value>A forrásbérlőhöz való csatlakozáshoz válassza a Tovább gombot. A felső lépéssávról bármelyik befejezett lépéshez visszatérhet.</value></data>
+  <data name="Welcome_NextHint" xml:space="preserve"><value>A forrásbérlőhöz való csatlakozáshoz válassza az Első lépések gombot. A felső lépéssávról bármelyik befejezett lépéshez visszatérhet.</value></data>
   <data name="Conn_SourceIntro" xml:space="preserve"><value>A forrás az a bérlő, ahol a levelek jelenleg vannak. A Smart Mailbox Copy alkalmazásregisztrációval jelentkezik be (senki nem jelentkezik be személyesen), és a kiválasztott postaládákat olvassa.</value></data>
-  <data name="Conn_TargetIntro" xml:space="preserve"><value>A cél az a bérlő, ahová a levelek költöznek. A postaládáknak már léteznie kell ott, licenccel. Az eszköz csak leveleket ad hozzá.</value></data>
+  <data name="Conn_TargetIntro" xml:space="preserve"><value>A cél az a bérlő, ahová a levelek költöznek. A postaládáknak már léteznie kell ott, licenccel.</value></data>
   <data name="Conn_SourcePermsIntro" xml:space="preserve"><value>A Microsoft Entra felügyeleti központban: Alkalmazásregisztrációk &gt; az Ön alkalmazása &gt; API-engedélyek &gt; Engedély hozzáadása &gt; Microsoft Graph &gt; Alkalmazásengedélyek. Ezután válassza a Rendszergazdai jóváhagyás megadása lehetőséget.</value></data>
   <data name="Conn_TargetPermsIntro" xml:space="preserve"><value>Ugyanott, mint a forrásnál: API-engedélyek &gt; Engedély hozzáadása &gt; Microsoft Graph &gt; Alkalmazásengedélyek, majd Rendszergazdai jóváhagyás megadása.</value></data>
-  <data name="Conn_PermNoteExport" xml:space="preserve"><value>exportálás; használja az exportálási engedélyt, ha a portál felsorol ilyet</value></data>
   <data name="Conn_RegLabel" xml:space="preserve"><value>Alkalmazásregisztráció</value></data>
   <data name="Conn_RegHint" xml:space="preserve"><value>Az ehhez a bérlőhöz mentett Microsoft Entra-alkalmazásregisztráció. Ha még nincs a listában, válassza a Kezelés lehetőséget, és adja hozzá.</value></data>
   <data name="Conn_Manage" xml:space="preserve"><value>Kezelés…</value></data>
   <data name="Conn_PermsTitle" xml:space="preserve"><value>Az alkalmazásregisztrációhoz szükséges engedélyek</value></data>
   <data name="Conn_Connect" xml:space="preserve"><value>Csatlakozás és postaládák listázása</value></data>
-  <data name="Conn_TestNote" xml:space="preserve"><value>Ez bejelentkezik az alkalmazásregisztrációval, beolvassa a postaládák listáját, és ellenőrzi, hogy az alkalmazás mely alkalmazásengedélyeket kapta meg. Semmit nem módosít. Az imént hozzáadott engedély megjelenése eltarthat néhány percig: várjon, majd csatlakozzon újra.</value></data>
+  <data name="Conn_TestNote" xml:space="preserve"><value>Ez bejelentkezik az alkalmazásregisztrációval, beolvassa a postaládák listáját, és ellenőrzi, hogy az alkalmazás mely alkalmazásengedélyeket kapta meg. Semmit nem módosít. Az imént hozzáadott engedély mindenhol való érvényesüléséhez 10 perc vagy több is kellhet: várjon, majd csatlakozzon újra.</value></data>
   <data name="Conn_Detail" xml:space="preserve"><value>Bérlő {0}  ·  alkalmazás {1}  ·  {2}</value></data>
   <data name="Conn_SecretSaved" xml:space="preserve"><value>ügyfélkulcs (titkos kód) mentve</value></data>
-  <data name="Conn_SecretMissing" xml:space="preserve"><value>NINCS mentett ügyfélkulcs (titkos kód): adjon hozzá egyet a Kezelés alatt</value></data>
+  <data name="Conn_SecretMissing" xml:space="preserve"><value>NINCS ügyfélkulcs vagy tanúsítvány: adja hozzá itt: „Kezelés”</value></data>
   <data name="Conn_NothingSelected" xml:space="preserve"><value>Nincs kijelölve semmi.</value></data>
   <data name="Conn_Connecting" xml:space="preserve"><value>Csatlakozás…</value></data>
   <data name="Conn_Connected" xml:space="preserve"><value>Csatlakozva. Postaláda-címmel rendelkező fiókok: {0}.</value></data>
   <data name="Conn_ChooseReg" xml:space="preserve"><value>Először válasszon egy alkalmazásregisztrációt.</value></data>
-  <data name="Conn_NoSecret" xml:space="preserve"><value>Ehhez a regisztrációhoz nincs ügyfélkulcs (titkos kód) mentve ezen a számítógépen. Válassza a Kezelés lehetőséget, és adja hozzá.</value></data>
+  <data name="Conn_NoSecret" xml:space="preserve"><value>Ehhez a regisztrációhoz nincs ügyfélkulcs vagy tanúsítvány ezen a számítógépen. Válassza a(z) „Kezelés” lehetőséget, és adjon hozzá egyet.</value></data>
   <data name="Err_SecretInvalid" xml:space="preserve"><value>Az ügyfélkulcs (titkos kód) érvénytelen. Lehet, hogy a titkos kód azonosítója szerepel az értéke helyett, vagy egy másik alkalmazás titkos kódja. Hozzon létre egy újat, és frissítse a Kezelés alatt.</value></data>
   <data name="Err_SecretExpired" xml:space="preserve"><value>Az ügyfélkulcs (titkos kód) lejárt. Hozzon létre egy újat, és frissítse a Kezelés alatt.</value></data>
   <data name="Err_ClientNotFound" xml:space="preserve"><value>Ez az alkalmazás (ügyfél) azonosítója nem található ebben a bérlőben. Ellenőrizze a bérlő- és az ügyfél-azonosítót a Kezelés alatt.</value></data>
   <data name="Err_TenantNotFound" xml:space="preserve"><value>Ez a bérlőazonosító nem található. Ellenőrizze a Kezelés alatt.</value></data>
   <data name="Err_MissingUserRead" xml:space="preserve"><value>Az alkalmazásból hiányzik a User.Read.All alkalmazásengedély, vagy nem lett megadva a rendszergazdai jóváhagyás.</value></data>
-  <data name="Chk_Header" xml:space="preserve"><value>Az alkalmazásnak megadott alkalmazásengedélyek:</value></data>
   <data name="Chk_WhyReadMail" xml:space="preserve"><value>levelek olvasásához</value></data>
   <data name="Chk_WhyCreateFolders" xml:space="preserve"><value>mappák létrehozásához a célban</value></data>
   <data name="Chk_WhyImportExport" xml:space="preserve"><value>levélelemek exportálásához és importálásához</value></data>
@@ -108,7 +105,7 @@
   <data name="Chk_WhyTasksArchive" xml:space="preserve"><value>csak feladatok, feljegyzések, napló és archívum másolásához</value></data>
   <data name="Chk_Missing" xml:space="preserve"><value>{0}  HIÁNYZIK: szükséges {1}</value></data>
   <data name="Chk_NotGranted" xml:space="preserve"><value>{0}  nincs megadva ({1})</value></data>
-  <data name="Chk_AddMissing" xml:space="preserve"><value>Adja hozzá a hiányzó engedélyeket alkalmazásengedélyként, és adja meg a rendszergazdai jóváhagyást. Megjelenésük eltarthat néhány percig.</value></data>
+  <data name="Chk_AddMissing" xml:space="preserve"><value>Adja hozzá a hiányzó engedélyeket alkalmazásengedélyként, és adja meg a rendszergazdai jóváhagyást. Akár 10 perc vagy több is eltelhet, mire mindenhol működnek.</value></data>
   <data name="Boxes_Intro" xml:space="preserve"><value>Jelenítse meg a kívánt típusú postaládákat, szűkítse tartomány vagy szöveg szerint, majd jelölje be a másolandókat. A bejelölések megmaradnak a szűrők módosítása közben. A licenc nélküli fiókok megosztott, tárgyalói vagy eszköz-postaládák; a Microsoft nem közli, melyik melyik.</value></data>
   <data name="Boxes_Users" xml:space="preserve"><value>Felhasználók</value></data>
   <data name="Boxes_Resources" xml:space="preserve"><value>Megosztott, tárgyaló, eszköz (licenc nélkül)</value></data>
@@ -159,17 +156,15 @@
   <data name="Match_ReadFail" xml:space="preserve"><value>A leképezés nem olvasható</value></data>
   <data name="Match_AutoDomain" xml:space="preserve"><value>Céltartomány</value></data>
   <data name="Match_AutoGrid" xml:space="preserve"><value>Postaláda-leképezés</value></data>
-  <data name="Opt_PimOnly" xml:space="preserve"><value>Csak naptáresemények és névjegyek (levelek nélkül)</value></data>
-  <data name="Opt_PimOnlyNote" xml:space="preserve"><value>Jó első teszt, vagy a naptárak külön másolásának módja. Az események az egyes célpostaládák alapértelmezett naptárába, a névjegyek az alapértelmezett Névjegyek mappába kerülnek. Ez véglegesen ad hozzá elemeket: az eszköz később nem tudja eltávolítani őket.</value></data>
   <data name="Opt_WhereTitle" xml:space="preserve"><value>Hová kerüljenek a levelek?</value></data>
-  <data name="Opt_Container" xml:space="preserve"><value>Csak levelek, az egyes célpostaládákban egy új mappába (ajánlott)</value></data>
-  <data name="Opt_ContainerNote" xml:space="preserve"><value>Az összes levél, a mappaszerkezettel együtt, egyetlen új mappába kerül. Ez a legbiztonságosabb, és az Outlookban könnyen áttekinthető vagy törölhető, mielőtt bárki használni kezdené a postaládát. A naptáresemények és a névjegyek nem helyezhetők bele, ezért ebben a módban nem másolódnak.</value></data>
+  <data name="Opt_Container" xml:space="preserve"><value>Egyetlen új mappába minden célpostaládában (ajánlott)</value></data>
+  <data name="Opt_ContainerNote" xml:space="preserve"><value>A teljes mappaszerkezet egyetlen új mappába kerül. Ez a legbiztonságosabb, és az Outlookban könnyen átnézhető vagy törölhető, mielőtt bárki használni kezdené a postaládát. Naptáresemények, névjegyek és feladatok nem kerülhetnek bele.</value></data>
   <data name="Opt_FolderName" xml:space="preserve"><value>Mappa neve</value></data>
   <data name="Opt_DefaultFolderName" xml:space="preserve"><value>Migrált levelek</value></data>
-  <data name="Opt_Merge" xml:space="preserve"><value>Egyesítés a valódi mappákba, naptárral és névjegyekkel</value></data>
+  <data name="Opt_Merge" xml:space="preserve"><value>Az egyes célpostaládák valódi mappáiba</value></data>
   <data name="Opt_MergeNote" xml:space="preserve"><value>A levelek oda kerülnek, ahol a felhasználó várja (Beérkezett üzenetek a Beérkezett üzenetek közé, Elküldött elemek az Elküldött elemek közé), a többi mappa pedig mellettük jön létre újra. Ez véglegesen ad hozzá elemeket: az eszköz később nem tudja eltávolítani őket.</value></data>
-  <data name="Opt_IncludePim" xml:space="preserve"><value>Naptáresemények és névjegyek másolása is (az alapértelmezett és a további naptárak és névjegymappák)</value></data>
-  <data name="Opt_IncludePimNote" xml:space="preserve"><value>Törölje a jelölést, ha csak leveleket szeretne másolni. Az eseményeket, a visszatérő értekezleteket is beleértve, megszámolja, de még nem hasonlítja össze mezőről mezőre.</value></data>
+  <data name="Opt_IncludePim" xml:space="preserve"><value>Naptáresemények és névjegyek</value></data>
+  <data name="Opt_IncludePimNote" xml:space="preserve"><value>A további naptárak és névjegymappák is ide tartoznak. Az elemeket megszámoljuk, de mezőnként még nem hasonlítjuk össze.</value></data>
   <data name="Opt_LimitNone" xml:space="preserve"><value>A másolt tartalom korlátozása (nem kötelező): nincs korlátozás, minden másolódik</value></data>
   <data name="Opt_LimitSome" xml:space="preserve"><value>A másolt tartalom korlátozása (nem kötelező): bekapcsolt korlátozások: {0}</value></data>
   <data name="Opt_LimitIntro" xml:space="preserve"><value>Alapértelmezés szerint minden mappa és minden üzenet másolódik. Ezeket csak akkor használja, ha kevesebbet szeretne másolni. Minden postaládára érvényesek, a naptáreseményekre és a névjegyekre soha, a kihagyott leveleket pedig a forrásban soha nem módosítja és nem törli.</value></data>
@@ -200,13 +195,11 @@
   <data name="Opt_AutoFolderName" xml:space="preserve"><value>Új mappa neve</value></data>
   <data name="Opt_AutoEarliest" xml:space="preserve"><value>Legkorábbi dátum</value></data>
   <data name="Opt_AutoMaxMb" xml:space="preserve"><value>Legnagyobb üzenet megabájtban</value></data>
-  <data name="Rev_Copy" xml:space="preserve"><value>Másolandó postaládák: {0}, innen: „{1}”, ide: „{2}”.</value></data>
-  <data name="Rev_PimOnly" xml:space="preserve"><value>Csak naptáresemények és névjegyek másolódnak, az egyes célpostaládák alapértelmezett Naptárába és Névjegyek mappájába. Levelek nem másolódnak.</value></data>
   <data name="Rev_Merge" xml:space="preserve"><value>A levelek az egyes célpostaládák valódi mappáiba kerülnek (Beérkezett üzenetek, Elküldött elemek, Piszkozatok…); a többi mappa mellettük jön létre újra.</value></data>
   <data name="Rev_Container" xml:space="preserve"><value>A levelek (csak azok) az egyes célpostaládákban egy „{0}” nevű új mappába kerülnek, a mappaszerkezettel együtt.</value></data>
   <data name="Rev_LeftOutCal" xml:space="preserve"><value>Név szerint kihagyott naptárak és névjegymappák: {0}.</value></data>
-  <data name="Rev_PimYes" xml:space="preserve"><value>Naptáresemények és névjegyek: az egyes célpostaládák alapértelmezett Naptárába és Névjegyek mappájába másolódnak.</value></data>
-  <data name="Rev_PimNo" xml:space="preserve"><value>Naptáresemények és névjegyek: nem másolódnak.</value></data>
+  <data name="Rev_PimYes" xml:space="preserve"><value>Az egyes célpostaládák alapértelmezett Naptárába és Névjegyek mappájába másolódnak.</value></data>
+  <data name="Rev_PimNo" xml:space="preserve"><value>Nincs másolva.</value></data>
   <data name="Rev_DedupeOn" xml:space="preserve"><value>A célban már meglévő leveleket kihagyja.</value></data>
   <data name="Rev_DedupeOff" xml:space="preserve"><value>A célban már meglévő leveleket NEM ellenőrzi.</value></data>
   <data name="Rev_LeftOut" xml:space="preserve"><value>Kihagyva: {0}.</value></data>
@@ -226,7 +219,7 @@
   <data name="Est_Reading" xml:space="preserve"><value>A postaládák méretének beolvasása ({0}); csak olvasás, semmi nem módosul…</value></data>
   <data name="Est_Skipped" xml:space="preserve"><value>A becslés kimaradt. Az előrehaladási sáv a másolás megkezdése után is mutat becslést.</value></data>
   <data name="Est_Failed" xml:space="preserve"><value>A becslést nem sikerült elkészíteni: {0}</value></data>
-  <data name="Est_Summary" xml:space="preserve"><value>Körülbelül {0} üzenet ({1} MB). Postaládák: {2}.</value></data>
+  <data name="Est_Summary" xml:space="preserve"><value>Körülbelül {0} üzenet ({1}). Postaládák: {2}.</value></data>
   <data name="Est_Time" xml:space="preserve"><value>Becsült idő: {0}.</value></data>
   <data name="Est_Basis" xml:space="preserve"><value>A tesztjeinkben, hétköznapi üzenetekkel mért sebességeken alapul; a nagyon nagy mellékletek tovább tartanak. A postaládák egymás után másolódnak. Ha leállítja, a következő futtatás ott folytatja, ahol abbahagyta.</value></data>
   <data name="Est_Unreadable" xml:space="preserve"><value>Nem olvasható postaládák: {0}. Nem szerepelnek a becslésben, és a másolásnál valószínűleg szintén hibát okoznak. Az első ok: {1}</value></data>
@@ -242,7 +235,7 @@ A forrásban semmi nem módosul. Bármikor leállíthatja.</value></data>
   <data name="Run_ConfirmMerge" xml:space="preserve"><value>A levelek az egyes célpostaládák valódi mappáiba kerülnek. Az eszköz nem tudja eltávolítani őket.</value></data>
   <data name="Run_ConfirmContainer" xml:space="preserve"><value>A levelek az egyes célpostaládákban egy új „{0}” mappába kerülnek.</value></data>
   <data name="Run_CannotStart" xml:space="preserve"><value>Nem indítható el</value></data>
-  <data name="Run_NoSecret" xml:space="preserve"><value>Ezen a számítógépen hiányzik egy ügyfélkulcs (titkos kód). Adja hozzá az Alkalmazásregisztrációk alatt.</value></data>
+  <data name="Run_NoSecret" xml:space="preserve"><value>Ezen a számítógépen hiányzik egy ügyfélkulcs vagy tanúsítvány. Adja hozzá itt: „Alkalmazásregisztrációk”.</value></data>
   <data name="Run_FixFirst" xml:space="preserve"><value>Először ezeket javítsa:</value></data>
   <data name="Run_Headline" xml:space="preserve"><value>Postaládák másolása: {0}…</value></data>
   <data name="Run_Starting" xml:space="preserve"><value>Indítás…</value></data>
@@ -273,12 +266,12 @@ Mégis bezárja?</value></data>
   <data name="Part_Problems" xml:space="preserve"><value>Átnézést igényel: {0}</value></data>
   <data name="Part_Failed" xml:space="preserve"><value>Sikertelen: {0}</value></data>
   <data name="Part_NotRun" xml:space="preserve"><value>Nem futott: {0}</value></data>
-  <data name="Phase_1" xml:space="preserve"><value>Bejelentkezés és a fiókok ellenőrzése</value></data>
-  <data name="Phase_2" xml:space="preserve"><value>Forrás (csak olvasás): a mappafa bejárása és az elemek listázása</value></data>
-  <data name="Phase_3" xml:space="preserve"><value>Cél: a levelek célmappáinak megkeresése</value></data>
-  <data name="Phase_4" xml:space="preserve"><value>A fa újralétrehozása és az elemek másolása (exportálás a forrásból, importálás a célba)</value></data>
-  <data name="Phase_5" xml:space="preserve"><value>Egyeztetés: mappánkénti elemszámok összehasonlítása</value></data>
-  <data name="Phase_6" xml:space="preserve"><value>Ellenőrzés: minden átmásolt üzenet összehasonlítása a forrásával, mezőről mezőre</value></data>
+  <data name="Phase_1" xml:space="preserve"><value>Bejelentkezés</value></data>
+  <data name="Phase_2" xml:space="preserve"><value>Forrásmappák olvasása</value></data>
+  <data name="Phase_3" xml:space="preserve"><value>Célmappák keresése</value></data>
+  <data name="Phase_4" xml:space="preserve"><value>Másolás</value></data>
+  <data name="Phase_5" xml:space="preserve"><value>Az elemek számának összehasonlítása</value></data>
+  <data name="Phase_6" xml:space="preserve"><value>Minden üzenet összehasonlítása a forrásával</value></data>
   <data name="State_Waiting" xml:space="preserve"><value>Várakozik</value></data>
   <data name="State_Copying" xml:space="preserve"><value>Másolás…</value></data>
   <data name="State_Done" xml:space="preserve"><value>Kész</value></data>
@@ -382,7 +375,7 @@ Ezzel csak itt felejti el. A Microsoft Entrában lévő alkalmazásregisztráci�
   <data name="Reg_Test" xml:space="preserve"><value>Kapcsolat tesztelése</value></data>
   <data name="Reg_Testing" xml:space="preserve"><value>Csatlakozás…</value></data>
   <data name="Reg_TestOk" xml:space="preserve"><value>Csatlakozva. Megadott alkalmazásengedélyek: {0}</value></data>
-  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Először adjon meg és mentsen el egy ügyfélkulcsot, majd tesztelje.</value></data>
+  <data name="Reg_TestNeedSecret" xml:space="preserve"><value>Előbb adjon meg egy ügyfélkulcsot, vagy válasszon tanúsítványt, majd teszteljen.</value></data>
   <data name="Reg_TestNeedIds" xml:space="preserve"><value>Először adjon meg érvényes bérlőazonosítót és alkalmazás- (ügyfél-) azonosítót.</value></data>
   <data name="Mig_FileFilter" xml:space="preserve"><value>Smart Mailbox Copy migráció (*.smcmigration)|*.smcmigration</value></data>
   <data name="Mig_SaveTitle" xml:space="preserve"><value>Migráció mentése</value></data>
@@ -402,13 +395,12 @@ Ezzel csak itt felejti el. A Microsoft Entrában lévő alkalmazásregisztráci�
   <data name="Col_InTarget" xml:space="preserve"><value>A célban</value></data>
   <data name="Match_ShowAll" xml:space="preserve"><value>Az összes sor megjelenítése</value></data>
   <data name="Match_HiddenMatched" xml:space="preserve"><value>Automatikusan párosítva és elrejtve: {0}. A megtekintésükhöz jelölje be az „Az összes sor megjelenítése” négyzetet.</value></data>
-  <data name="Opt_IncludeOther" xml:space="preserve"><value>A feladatok, jegyzetek és a napló másolása is</value></data>
-  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>A célalkalmazáson MailboxFolder.ReadWrite.All engedély szükséges.</value></data>
-  <data name="Opt_IncludeArchive" xml:space="preserve"><value>A helyi archív postaláda másolása is</value></data>
+  <data name="Opt_IncludeOther" xml:space="preserve"><value>Feladatok, jegyzetek és napló</value></data>
+  <data name="Opt_IncludeOtherNote" xml:space="preserve"><value>Az elemeket megszámoljuk, nem hasonlítjuk össze.</value></data>
+  <data name="Opt_IncludeArchive" xml:space="preserve"><value>Helyi archív postaláda</value></data>
   <data name="Opt_IncludeArchiveNote" xml:space="preserve"><value>Mindkét postaládának rendelkeznie kell archívummal. A Microsoft előzetes verziójú API-ját használja; az elemeket megszámolja, nem hasonlítja össze.</value></data>
-  <data name="Opt_IncludeRules" xml:space="preserve"><value>A Beérkezett üzenetek szabályainak másolása is</value></data>
-  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Minden szabály kikapcsolva jön létre, hogy ellenőrizhesse. MailboxSettings engedélyek szükségesek.</value></data>
-  <data name="Rev_Also" xml:space="preserve"><value>Ezek is másolódnak: {0}</value></data>
+  <data name="Opt_IncludeRules" xml:space="preserve"><value>Beérkezett üzenetek szabályai</value></data>
+  <data name="Opt_IncludeRulesNote" xml:space="preserve"><value>Minden szabály kikapcsolva jön létre, hogy előbb átnézhesse.</value></data>
   <data name="Perm_Intro" xml:space="preserve"><value>Átmásolja a Teljes hozzáférés, a Küldés másként, a Küldés a nevében, valamint a Naptár és a Beérkezett üzenetek engedélyeit a párosított postaládák között. Mindkét bérlőbe Exchange-rendszergazdaként jelentkezik be. Először látja, mit kapnának; semmi sem változik, amíg a Megadás lehetőséget nem választja.</value></data>
   <data name="Perm_SourceAdmin" xml:space="preserve"><value>Forrás rendszergazdája (nem kötelező)</value></data>
   <data name="Perm_TargetAdmin" xml:space="preserve"><value>Cél rendszergazdája (nem kötelező)</value></data>
@@ -423,7 +415,7 @@ Ezzel csak itt felejti el. A Microsoft Entrában lévő alkalmazásregisztráci�
   <data name="Grp_Copy" xml:space="preserve"><value>Csoport másolása</value></data>
   <data name="Grp_Found" xml:space="preserve"><value>Mindkét csoport megvan. A Csoport másolása gombbal a forráscsoport elemei a célcsoportba kerülnek.</value></data>
   <data name="Grp_Done" xml:space="preserve"><value>Importálva: {0}. Sikertelen: {1}. Eltérő darabszámú mappák: {2}.</value></data>
-  <data name="Opt_IncludeSettings" xml:space="preserve"><value>A kategóriaszínek és a postaláda beállításainak másolása is (időzóna, munkaidő, Fókuszált postaláda; az automatikus válaszok kikapcsolva maradnak)</value></data>
+  <data name="Opt_IncludeSettings" xml:space="preserve"><value>Kategóriák és postaláda-beállítások</value></data>
   <data name="Opt_UpdateChanged" xml:space="preserve"><value>Az utolsó futás óta a forrásban módosult üzenetek másolatainak frissítése</value></data>
   <data name="Opt_ReverifyAll" xml:space="preserve"><value>Minden üzenet újbóli összehasonlítása, a már összehasonlítottaké is</value></data>
   <data name="Set_KeepLogs" xml:space="preserve"><value>Az ennél régebbi naplófájlok törlése</value></data>
@@ -441,5 +433,41 @@ Ezzel csak itt felejti el. A Microsoft Entrában lévő alkalmazásregisztráci�
   <data name="Ready_Types" xml:space="preserve"><value>Megosztott, terem- vagy eszközpostaládák: {0}</value></data>
   <data name="Perm_Extras" xml:space="preserve"><value>A régi belső címet válaszaliasként (X500) is hozzáadja, átmásolja a termek és eszközök foglalási szabályait, valamint a megbízható és letiltott feladók listáit, a továbbítást pedig csak jelzi, nem állítja be. Ellenőrizze, hogy a célban egyetlen adatmegőrzési szabály sem archiválja vagy törli a régebbi leveleket nem sokkal a megérkezésük után.</value></data>
   <data name="Perm_Button" xml:space="preserve"><value>Engedélyek és beállítások…</value></data>
-  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>A még helyreállítható törölt levelek másolása is (helyreállítható elemek) a Recovered items mappába</value></data>
+  <data name="Opt_IncludeRecoverable" xml:space="preserve"><value>Törölt, de még helyreállítható levelek (Helyreállítható elemek)</value></data>
+  <data name="Conn_CertSaved" xml:space="preserve"><value>tanúsítvány kiválasztva</value></data>
+  <data name="Conn_PermsNeeded" xml:space="preserve"><value>Mindig szükséges</value></data>
+  <data name="Conn_PermsOptional" xml:space="preserve"><value>Csak egyes beállításokhoz</value></data>
+  <data name="Boxes_NoneShown" xml:space="preserve"><value>Egyetlen postaláda sem felel meg ezeknek a szűrőknek.</value></data>
+  <data name="Match_AllMatched" xml:space="preserve"><value>Minden postaláda megtalálta a célját, így itt nincs teendő.</value></data>
+  <data name="Opt_WhatTitle" xml:space="preserve"><value>Mi legyen másolva?</value></data>
+  <data name="Opt_CopyMail" xml:space="preserve"><value>Levelek</value></data>
+  <data name="Opt_CopyMailNote" xml:space="preserve"><value>Minden mappa és üzenet. Törölje a jelölést, ha csak a naptáreseményeket és a névjegyeket szeretné másolni.</value></data>
+  <data name="Opt_MoreNone" xml:space="preserve"><value>További másolható elemek (nem kötelező)</value></data>
+  <data name="Opt_IncludeRecoverableNote" xml:space="preserve"><value>A Recovered items nevű mappába kerülnek.</value></data>
+  <data name="Opt_IncludeSettingsNote" xml:space="preserve"><value>Az időzóna, a nyelv, a munkaidő és az automatikus válaszok szövege (kikapcsolva marad) felváltja a célpostaláda sajátját. A kategóriák és a Fókuszált postaláda beállításai csak hozzáadódnak.</value></data>
+  <data name="Opt_NoMailNote" xml:space="preserve"><value>Az események az egyes célpostaládák alapértelmezett naptárába, a névjegyek az alapértelmezett névjegyek közé kerülnek. Az elemek véglegesen adódnak hozzá: az eszköz később nem tudja eltávolítani őket.</value></data>
+  <data name="Hint_NeedsMerge" xml:space="preserve"><value>A naptáresemények, névjegyek és feladatok nem kerülhetnek új mappába. Válassza a valódi mappákat, vagy törölje a jelölésüket.</value></data>
+  <data name="Hint_NothingToCopy" xml:space="preserve"><value>A folytatáshoz jelölje be a leveleket vagy a naptáreseményeket és névjegyeket.</value></data>
+  <data name="Rev_RowAlso" xml:space="preserve"><value>Ezenkívül másolva</value></data>
+  <data name="Rev_RowChecks" xml:space="preserve"><value>Ellenőrzések</value></data>
+  <data name="Rev_RowLimits" xml:space="preserve"><value>Korlátozások</value></data>
+  <data name="Rev_WarnSettings" xml:space="preserve"><value>A postaláda-beállítások felváltják a cél saját időzónáját, nyelvét, munkaidejét és automatikus válaszainak szövegét. A korábbi időzóna, nyelv és munkaidő a jelentésben szerepel.</value></data>
+  <data name="Rev_WarnUpdate" xml:space="preserve"><value>A forrásban megváltozott üzenetek felváltják az eszköz által korábban készített másolatokat. Az a másolat, amelyet valaki a célban módosított, változatlan marad.</value></data>
+  <data name="Ready_Checking" xml:space="preserve"><value>Postaládák ellenőrzése (csak olvasás)…</value></data>
+  <data name="Ready_Failed" xml:space="preserve"><value>Az ellenőrzést nem sikerült befejezni.</value></data>
+  <data name="Run_StopConfirm" xml:space="preserve"><value>Leállítja a másolást? A kész elemeket az eszköz megjegyzi, így később a(z) „Futtatás újra” gombbal folytathatja.</value></data>
+  <data name="Dlg_OutputHint" xml:space="preserve"><value>Itt jelennek meg az eredmények.</value></data>
+  <data name="Dlg_NotAllWorked" xml:space="preserve"><value>Nem minden sikerült. Olvassa el a fenti üzeneteket.</value></data>
+  <data name="Perm_Ready" xml:space="preserve"><value>Még semmi nem változott. Olvassa el a listát, majd válassza a(z) „Megadás” lehetőséget, vagy a(z) „Bezárás” gombot, ha nem szeretne változtatni.</value></data>
+  <data name="Perm_Done" xml:space="preserve"><value>Kész. Nézze meg a fenti listában, hogy maradt-e ki valami a másolásból.</value></data>
+  <data name="Grp_NeedBoth" xml:space="preserve"><value>Először adja meg mindkét csoport címét.</value></data>
+  <data name="Next_Permissions" xml:space="preserve"><value>Az engedélyek, például a megosztott postaládák hozzáférése, külön másolhatók: válassza lent a(z) „Engedélyek és beállítások” lehetőséget.</value></data>
+  <data name="Perm_Steps" xml:space="preserve"><value>1. Válassza a(z) „Engedélyek ellenőrzése” lehetőséget, és jelentkezzen be mindkét bérlőbe. Még semmi nem változik.
+2. Olvassa el a megadásra kerülő engedélyek listáját.
+3. A módosításokhoz válassza a(z) „Megadás” lehetőséget, vagy a(z) „Bezárás” gombot, ha mindent változatlanul hagyna.</value></data>
+  <data name="Grp_Steps" xml:space="preserve"><value>1. Adja meg mindkét csoport címét, válassza a(z) „Csoportok keresése” lehetőséget, és jelentkezzen be mindkét bérlőbe. Még semmi nem változik.
+2. Ha mindkét csoport megvan, válassza a(z) „Csoport másolása” lehetőséget.</value></data>
+  <data name="Opt_MoreSome" xml:space="preserve"><value>További másolható elemek (nem kötelező): bekapcsolva: {0}</value></data>
+  <data name="Opt_AdvancedSome" xml:space="preserve"><value>Speciális: bekapcsolva: {0}</value></data>
+  <data name="Opt_GB" xml:space="preserve"><value>GB</value></data>
 </root>
